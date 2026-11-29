@@ -63,12 +63,16 @@ Dispersión de las secciones del municipio con dos variables a elegir, regresió
 - **Ausentes:** una sección sin dato en alguna de las dos variables se descarta (nunca se rellena con 0); se informa del recuento.
 - **Filtros:** excluir secciones incompletas (sin censo o sin votos válidos), candidatura ganadora de la sección y agrupación líder (según tu Ideología).
 
+## Concejales ampliado y Fortaleza ampliada (v6)
+**Concejales** (`js/dhondt.js`, `js/dhondt_view.js`): resumen del reparto (concejales, candidaturas, barrera, representación, mayoría absoluta = ⌊N/2⌋+1), competitividad (diferencia de votos, de puntos porcentuales y de concejales entre las dos más votadas; candidaturas más cerca de un concejal más; margen para perder el último), coste del siguiente concejal por candidatura, simulador con tramos de cambio, mayorías (combinaciones matemáticas mínimas, no acuerdos políticos) y tabla de cocientes con orden de adjudicación. Todo se obtiene **recalculando el reparto completo** (`votesNeeded`, `votesToLose`, `timeline`), con la barrera del 5 % revisada con el nuevo total de válidos.
+**Fortaleza** (`js/territorio.js`, `js/fortaleza_view.js`): un único cálculo (`profile`, `compare`) alimenta tablas y mapa. Indicadores por candidatura, peso de cada sección (votos de la sección ÷ votos de la candidatura), top 5, **HHI = Σ (votos de la sección ÷ votos de la candidatura)²** (referencia: HHI de todos los votos válidos) y comparación entre dos candidaturas o agrupaciones. Las secciones sin votos válidos se excluyen, nunca cuentan como 0 votos. Modos de mapa nuevos: *Peso de la sección* y *Comparación territorial*.
+
 ## Pruebas
 ```
 node tests/test_calc.mjs
 node tests/test_real_data.mjs
 node tests/test_dhondt.mjs      # incluye contraste con el reparto oficial de los 5.272 municipios
-node tests/test_cruce.mjs       # regresión, Pearson, Spearman, variables, filtros
+node tests/test_territorio.mjs  # HHI, top 5, pesos, comparación\npython3 tests/verify_territorio.py  # contraste independiente con NumPy\nnode tests/test_cruce.mjs       # regresión, Pearson, Spearman, variables, filtros
 python3 tests/verify_cruce.py   # contraste independiente con NumPy/SciPy
 node tests/test_app.mjs         # app real con DOM simulado y subruta tipo GitHub Pages
 python3 tests/verify_data.py <carpeta DAT> data/municipales-2023
@@ -86,7 +90,7 @@ python3 tests/verify_data.py <carpeta DAT> data/municipales-2023
 Comparación de partidos y de elecciones, evolución por sección, exportación CSV/Excel/PNG/GeoJSON y la carga de ficheros brutos desde el navegador (hoy se hace con el pipeline).
 
 ## Si en GitHub Pages no ves los cambios
-1. Junto al título debe verse **«v5»**. Si no aparece, el navegador (o el repositorio) tiene JavaScript antiguo.
+1. Junto al título debe verse **«v6»**. Si no aparece, el navegador (o el repositorio) tiene JavaScript antiguo.
 2. Recarga sin caché (Ctrl+Shift+R, o Cmd+Shift+R en Mac). GitHub Pages cachea unos minutos.
 3. Comprueba que en el repositorio están **todas** las carpetas: `js/`, `css/`, `data/`, `config/`, `pipeline/` y `index.html` en la raíz, no dentro de una subcarpeta `app/`.
 4. En la pestaña Actions del repositorio, el último despliegue («pages build and deployment») debe estar en verde.

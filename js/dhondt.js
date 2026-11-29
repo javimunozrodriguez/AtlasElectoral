@@ -43,3 +43,65 @@ export function formulaX(c, seats, last) {
   if ((c.votos + x - 1) * last.k === need && c.votos + x - 1 > last.v) x -= 1;   // igualdad de cocientes con más votos que L gana
   return Math.max(x, 0);
 }
+
+// ================= Competitividad, coste del siguiente concejal, simulación por tramos y mayorías =================
+export const mayoria = N => Math.floor(N / 2) + 1;   // mayoría absoluta del pleno
+const keys = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])];
+const sameSeats = (a, b) => keys(a, b).every(c => (a[c] || 0) === (b[c] || 0));
+const seatDiff = (a, b) => keys(a, b).filter(c => (a[c] || 0) !== (b[c] || 0)).map(c => ({ cod: c, from: a[c] || 0, to: b[c] || 0 }));
+
+// Votos que una candidatura con concejales podría perder antes de perder (o quedar a sorteo) su último concejal.
+// Se recalcula el reparto completo restando votos (también baja el total de válidos y se vuelve a comprobar la barrera).
+export function votesToLose(cands, validos, N, cod) {
+  const c = cands.find(k => k.cod === cod), s0 = distribute(cands, validos, N).seats[cod] || 0;
+  if (!c || s0 === 0) return null;
+  const lost = x => { const r = simulate(cands, validos, N, cod, -x), t = r.tie; return (r.seats[cod] || 0) < s0 || !!(t && t.sorteo && (t.a.cod === cod || t.b.cod === cod)); };
+  let lo = 0, hi = c.votos; if (!lost(hi)) return null;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; lost(m) ? hi = m : lo = m; }
+  const base = distribute(cands, validos, N).seats, sim = simulate(cands, validos, N, cod, -hi);
+  return { x: hi, sim, gained: Object.keys(sim.seats).filter(k => k !== cod && (sim.seats[k] || 0) > (base[k] || 0)), sorteo: (sim.seats[cod] || 0) >= s0 };
+}
+
+// Tramos de la simulación: para votos adicionales crecientes (1..maxExtra) devuelve cada punto en que cambia el reparto completo.
+// Entre dos cambios de la barrera del 5 % la elegibilidad es fija y el reparto D'Hondt es monótono (la candidatura solo gana concejales
+// y el resto solo pierde), así que cada ganancia se localiza por búsqueda binaria; en cada cambio de barrera se revisa el reparto completo.
+export function timeline(cands, validos, N, cod, maxExtra, maxEvents = 15) {
+  const c0 = cands.find(c => c.cod === cod); if (!c0 || maxExtra < 1) return [];
+  const v = c0.votos, seatsAt = y => simulate(cands, validos, N, cod, y).seats, own = y => seatsAt(y)[cod] || 0;
+  const cuts = new Set();   // valores de x en los que cambia la lista de candidaturas elegibles
+  if (!cumple(v, validos)) cuts.add(Math.ceil((BARRERA * validos - 100 * v) / (100 - BARRERA)));
+  for (const o of cands) if (o.cod !== cod && cumple(o.votos, validos)) cuts.add(20 * o.votos - validos + 1);
+  const bounds = [...cuts].filter(x => x >= 1 && x <= maxExtra).sort((a, b) => a - b), out = [];
+  let prev = distribute(cands, validos, N).seats, x = 0;
+  const push = (y, s) => { out.push({ x: y, seats: s, changes: seatDiff(prev, s), tie: simulate(cands, validos, N, cod, y).tie }); prev = s; };
+  const firstGain = (from, upper, s0) => {   // mínimo y en [from, upper] con más concejales que s0
+    if (from > upper || own(upper) <= s0) return null; let lo = from - 1, hi = upper; while (hi - lo > 1) { const m = (lo + hi) >> 1; own(m) > s0 ? hi = m : lo = m; } return hi; };
+  for (let i = 0; i <= bounds.length && out.length < maxEvents; i++) {
+    const upper = (i < bounds.length ? bounds[i] - 1 : maxExtra);
+    for (let y; out.length < maxEvents && (y = firstGain(x + 1, upper, prev[cod] || 0)) != null;) { push(y, seatsAt(y)); x = y; }
+    if (i < bounds.length && out.length < maxEvents) { x = bounds[i]; const s = seatsAt(x); if (!sameSeats(prev, s)) push(x, s); }
+  }
+  return out;
+}
+
+// Combinaciones MATEMÁTICAS mínimas de candidaturas cuyos concejales suman mayoría absoluta (no son acuerdos políticos).
+export function majorities(list, N) {
+  const M = mayoria(N), reps = list.filter(s => s.seats > 0).sort((a, b) => b.seats - a.seats), n = reps.length;
+  const singles = reps.filter(s => s.seats >= M), combos = [];
+  if (n <= 16) for (let mask = 1; mask < (1 << n); mask++) {
+    const m = []; let sum = 0; for (let i = 0; i < n; i++) if (mask & (1 << i)) { m.push(reps[i]); sum += reps[i].seats; }
+    if (m.length >= 2 && sum >= M && m.every(x => sum - x.seats < M)) combos.push({ members: m, seats: sum });
+  }
+  combos.sort((a, b) => a.members.length - b.members.length || b.seats - a.seats);
+  return { M, singles, combos, skipped: n > 16 };
+}
+
+// Análisis completo del municipio (cands: [{cod, votos, conc}] con concejales OFICIALES en conc)
+export function analysis(cands, validos, N) {
+  const base = distribute(cands, validos, N), L = base.last, sorted = [...cands].sort((a, b) => b.votos - a.votos);
+  const rows = sorted.map(c => { const s = base.seats[c.cod] || 0, elig = base.eligible.some(e => e.cod === c.cod), need = votesNeeded(cands, validos, N, c.cod);
+    return { ...c, pct: validos > 0 ? c.votos / validos * 100 : null, calc: s, elig, next: elig ? nextQuotient(c, s) : null, need: need ? need.x : null, displaced: need ? need.lost : [], margin: s > 0 ? votesToLose(cands, validos, N, c.cod) : null }; });
+  const closest = rows.filter(r => r.need != null).sort((a, b) => a.need - b.need).slice(0, 5);
+  const narrow = rows.filter(r => r.margin).sort((a, b) => a.margin.x - b.margin.x).slice(0, 5);
+  return { base, L, rows, closest, narrow, maj: majorities(cands.map(c => ({ cod: c.cod, seats: c.conc })), N) };
+}

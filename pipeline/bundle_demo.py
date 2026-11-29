@@ -22,7 +22,7 @@ for p in provs:
 index = [x for x in json.load(open(f'{D}/index.json')) if x[0][:2] in blobs]
 val = json.load(open(f'{D}/validation.json'))
 mods = {}
-for n in ['calc', 'strength', 'dhondt', 'store', 'ui', 'dhondt_view', 'cruce', 'cruce_view', 'main']: mods[n] = open(f'js/{n}.js').read()
+for n in ['calc', 'strength', 'dhondt', 'store', 'ui', 'dhondt_view', 'territorio', 'fortaleza_view', 'cruce', 'cruce_view', 'main']: mods[n] = open(f'js/{n}.js').read()
 def wrap(name, src):
     names = re.findall(r'^export (?:const|function) (\w+)', src, re.M) + [x for m in re.findall(r'^export \{([^}]*)\}', src, re.M) for x in m.split(',')]
     src = re.sub(r"^import \* as (\w+) from '\./(\w+)\.js(?:\?v=\w+)?';?", lambda m: f'const {m.group(1)} = NS_{m.group(2)};', src, flags=re.M)
@@ -64,7 +64,7 @@ function showLegend(s) { if (!s) { leg.hidden = true; return; } leg.hidden = fal
 return { init, draw, restyle, clear, showLegend, toggleBase: () => {}, resize: () => { if (vb) apply(); } }; })();
 '''
 code = mods['calc'].replace('', '') 
-js = wrap('calc', mods['calc']) + wrap('strength', mods['strength']) + wrap('dhondt', mods['dhondt']) + wrap('store', mods['store']) + data_js + map_js + wrap('ui', mods['ui']) + wrap('dhondt_view', mods['dhondt_view']) + wrap('cruce', mods['cruce']) + wrap('cruce_view', mods['cruce_view']) + wrap('main', mods['main'])
+js = wrap('calc', mods['calc']) + wrap('strength', mods['strength']) + wrap('dhondt', mods['dhondt']) + wrap('store', mods['store']) + data_js + map_js + wrap('ui', mods['ui']) + wrap('dhondt_view', mods['dhondt_view']) + wrap('territorio', mods['territorio']) + wrap('fortaleza_view', mods['fortaleza_view']) + wrap('cruce', mods['cruce']) + wrap('cruce_view', mods['cruce_view']) + wrap('main', mods['main'])
 js = js.replace("const norm = s", "const norm = s", 1)
 css = open('css/app.css').read()
 css = css.replace('@media (prefers-color-scheme:dark){:root{', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){')
@@ -73,7 +73,7 @@ css += f':root[data-theme="dark"]{{{dark}}}:root{{padding-top:env(safe-area-inse
 db = {'eid': a.eid, 'label': 'Municipales 2023', 'index': index, 'val': val, 'blobs': blobs}
 html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Atlas electoral municipal · Municipales 2023</title><style>{css}</style></head><body data-view="mapa">
 <header><div class="brand">Atlas electoral <small class="ver"></small></div><nav class="main-nav"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Cruce</button></nav><select id="elec" hidden></select><div class="search"><input id="q" type="search" placeholder="Buscar municipio…" autocomplete="off"><ul id="results" hidden></ul></div>
-<select id="mode"><option value="participacion">Participación</option><option value="votos">Votos de una candidatura</option><option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option><option value="fortaleza">Fortaleza</option><optgroup label="Ideología"><option value="g:izq">Izquierdas</option><option value="g:der">Derechas</option><option value="g:na">No alineadas</option></optgroup></select><select id="cand"></select><label class="chk"><input type="checkbox" id="base" checked></label></header>
+<select id="mode"><option value="participacion">Participación</option><option value="votos">Votos de una candidatura</option><option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option><option value="fortaleza">Fortaleza</option><option value="peso">Peso de la sección en el voto de la candidatura</option><option value="comp">Comparación territorial (Fortaleza)</option><optgroup label="Ideología"><option value="g:izq">Izquierdas</option><option value="g:der">Derechas</option><option value="g:na">No alineadas</option></optgroup></select><select id="cand"></select><label class="chk"><input type="checkbox" id="base" checked></label></header>
 <main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside></main><section id="dh" hidden></section><section id="cx" hidden></section><footer id="toolbar"><nav id="toolnav"></nav><div id="toolbody" hidden></div></footer>
 <script>window.__DB={json.dumps(db, ensure_ascii=False, separators=(',', ':'))};</script><script>{js}</script></body></html>'''
 open(a.out, 'w').write(html); print(a.out, round(len(html) / 1e6, 2), 'MB;', len(blobs), 'provincias;', len(index), 'municipios')

@@ -94,9 +94,19 @@ body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main
 .eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:6px 10px;border-radius:8px;margin:8px 0}.def dt{font-weight:600;color:var(--ink);margin-top:6px}.def dd{text-align:left;color:var(--mut);margin:0}.def{display:block}
 @media (max-width:1000px){.cx-grid{grid-template-columns:1fr}}
 @media (max-width:900px){.main-nav{padding:6px 8px 0}.main-nav button{flex:1;padding:9px 6px}#cx{flex:none;padding:12px}}
+
+/* --- v6: Concejales ampliado y Fortaleza (concentración y comparación) --- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 12px}.stat{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.stat b{font-size:22px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--mut)}
+.seatbar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px}.seatbar span{color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;min-width:16px}
+.leg3{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px}.leg3 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.badge-of,.badge-sim{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:2px}.badge-of{background:var(--acc);color:#fff}.badge-sim{background:#d6a021;color:#222}
+h4{margin:10px 0 4px;font-size:13px}.cost td,.cost th{white-space:nowrap}.reached td{background:color-mix(in srgb,#2e9e4f 18%,transparent)}
+.qt td sup{font-size:9px;margin-left:2px;color:var(--mut)}.qt td.last3{outline:1px solid #2e7d32;outline-offset:-1px}.leg2 .last3{outline:1px solid #2e7d32;background:color-mix(in srgb,#2e9e4f 25%,transparent)}
+.fsub{margin:0 0 8px}.cmpsel{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}.cmpsel label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.cmpsel select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}.cmpsel button{font:inherit;padding:7px 12px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v5» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v6» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -108,6 +118,7 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
   <select id="mode" title="Modalidad de mapa">
     <option value="participacion">Participación</option><option value="votos">Votos de una candidatura</option>
     <option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option><option value="fortaleza">Fortaleza</option>
+    <option value="peso">Peso de la sección en el voto de la candidatura</option><option value="comp">Comparación territorial (Fortaleza)</option>
     <optgroup label="Ideología (los grupos los defines tú)"><option value="g:izq">Izquierdas</option><option value="g:der">Derechas</option><option value="g:na">No alineadas</option></optgroup>
   </select>
   <select id="cand" title="Candidatura"></select>
@@ -227,7 +238,69 @@ function formulaX(c, seats, last) {
   return Math.max(x, 0);
 }
 
-return {BARRERA, umbralVotos, cumple, distribute, nextQuotient, simulate, votesNeeded, formulaX};
+// ================= Competitividad, coste del siguiente concejal, simulación por tramos y mayorías =================
+const mayoria = N => Math.floor(N / 2) + 1;   // mayoría absoluta del pleno
+const keys = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])];
+const sameSeats = (a, b) => keys(a, b).every(c => (a[c] || 0) === (b[c] || 0));
+const seatDiff = (a, b) => keys(a, b).filter(c => (a[c] || 0) !== (b[c] || 0)).map(c => ({ cod: c, from: a[c] || 0, to: b[c] || 0 }));
+
+// Votos que una candidatura con concejales podría perder antes de perder (o quedar a sorteo) su último concejal.
+// Se recalcula el reparto completo restando votos (también baja el total de válidos y se vuelve a comprobar la barrera).
+function votesToLose(cands, validos, N, cod) {
+  const c = cands.find(k => k.cod === cod), s0 = distribute(cands, validos, N).seats[cod] || 0;
+  if (!c || s0 === 0) return null;
+  const lost = x => { const r = simulate(cands, validos, N, cod, -x), t = r.tie; return (r.seats[cod] || 0) < s0 || !!(t && t.sorteo && (t.a.cod === cod || t.b.cod === cod)); };
+  let lo = 0, hi = c.votos; if (!lost(hi)) return null;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; lost(m) ? hi = m : lo = m; }
+  const base = distribute(cands, validos, N).seats, sim = simulate(cands, validos, N, cod, -hi);
+  return { x: hi, sim, gained: Object.keys(sim.seats).filter(k => k !== cod && (sim.seats[k] || 0) > (base[k] || 0)), sorteo: (sim.seats[cod] || 0) >= s0 };
+}
+
+// Tramos de la simulación: para votos adicionales crecientes (1..maxExtra) devuelve cada punto en que cambia el reparto completo.
+// Entre dos cambios de la barrera del 5 % la elegibilidad es fija y el reparto D'Hondt es monótono (la candidatura solo gana concejales
+// y el resto solo pierde), así que cada ganancia se localiza por búsqueda binaria; en cada cambio de barrera se revisa el reparto completo.
+function timeline(cands, validos, N, cod, maxExtra, maxEvents = 15) {
+  const c0 = cands.find(c => c.cod === cod); if (!c0 || maxExtra < 1) return [];
+  const v = c0.votos, seatsAt = y => simulate(cands, validos, N, cod, y).seats, own = y => seatsAt(y)[cod] || 0;
+  const cuts = new Set();   // valores de x en los que cambia la lista de candidaturas elegibles
+  if (!cumple(v, validos)) cuts.add(Math.ceil((BARRERA * validos - 100 * v) / (100 - BARRERA)));
+  for (const o of cands) if (o.cod !== cod && cumple(o.votos, validos)) cuts.add(20 * o.votos - validos + 1);
+  const bounds = [...cuts].filter(x => x >= 1 && x <= maxExtra).sort((a, b) => a - b), out = [];
+  let prev = distribute(cands, validos, N).seats, x = 0;
+  const push = (y, s) => { out.push({ x: y, seats: s, changes: seatDiff(prev, s), tie: simulate(cands, validos, N, cod, y).tie }); prev = s; };
+  const firstGain = (from, upper, s0) => {   // mínimo y en [from, upper] con más concejales que s0
+    if (from > upper || own(upper) <= s0) return null; let lo = from - 1, hi = upper; while (hi - lo > 1) { const m = (lo + hi) >> 1; own(m) > s0 ? hi = m : lo = m; } return hi; };
+  for (let i = 0; i <= bounds.length && out.length < maxEvents; i++) {
+    const upper = (i < bounds.length ? bounds[i] - 1 : maxExtra);
+    for (let y; out.length < maxEvents && (y = firstGain(x + 1, upper, prev[cod] || 0)) != null;) { push(y, seatsAt(y)); x = y; }
+    if (i < bounds.length && out.length < maxEvents) { x = bounds[i]; const s = seatsAt(x); if (!sameSeats(prev, s)) push(x, s); }
+  }
+  return out;
+}
+
+// Combinaciones MATEMÁTICAS mínimas de candidaturas cuyos concejales suman mayoría absoluta (no son acuerdos políticos).
+function majorities(list, N) {
+  const M = mayoria(N), reps = list.filter(s => s.seats > 0).sort((a, b) => b.seats - a.seats), n = reps.length;
+  const singles = reps.filter(s => s.seats >= M), combos = [];
+  if (n <= 16) for (let mask = 1; mask < (1 << n); mask++) {
+    const m = []; let sum = 0; for (let i = 0; i < n; i++) if (mask & (1 << i)) { m.push(reps[i]); sum += reps[i].seats; }
+    if (m.length >= 2 && sum >= M && m.every(x => sum - x.seats < M)) combos.push({ members: m, seats: sum });
+  }
+  combos.sort((a, b) => a.members.length - b.members.length || b.seats - a.seats);
+  return { M, singles, combos, skipped: n > 16 };
+}
+
+// Análisis completo del municipio (cands: [{cod, votos, conc}] con concejales OFICIALES en conc)
+function analysis(cands, validos, N) {
+  const base = distribute(cands, validos, N), L = base.last, sorted = [...cands].sort((a, b) => b.votos - a.votos);
+  const rows = sorted.map(c => { const s = base.seats[c.cod] || 0, elig = base.eligible.some(e => e.cod === c.cod), need = votesNeeded(cands, validos, N, c.cod);
+    return { ...c, pct: validos > 0 ? c.votos / validos * 100 : null, calc: s, elig, next: elig ? nextQuotient(c, s) : null, need: need ? need.x : null, displaced: need ? need.lost : [], margin: s > 0 ? votesToLose(cands, validos, N, c.cod) : null }; });
+  const closest = rows.filter(r => r.need != null).sort((a, b) => a.need - b.need).slice(0, 5);
+  const narrow = rows.filter(r => r.margin).sort((a, b) => a.margin.x - b.margin.x).slice(0, 5);
+  return { base, L, rows, closest, narrow, maj: majorities(cands.map(c => ({ cod: c.cod, seats: c.conc })), N) };
+}
+
+return {BARRERA, umbralVotos, cumple, distribute, nextQuotient, simulate, votesNeeded, formulaX, mayoria, votesToLose, timeline, majorities, analysis};
 })();
 const NS_store = (() => {
 // Agrupaciones ideológicas configurables, guardadas en localStorage (por navegador). La candidatura se identifica por sus siglas,
@@ -338,20 +411,6 @@ function agregacion(S) {
   <p class="leg"><i class="a"></i>Agregado ${p1(c.pctAgg)} <i class="r"></i>Resto ${p1(c.pctResto)} <i class="b"></i>Blancos ${p1(c.pctBlancos)}</p>
   <p class="mut">Suma de los votos originales de las candidaturas marcadas, dividida entre los votos válidos (suma de secciones: ${n0(c.validos)}).</p></div></div>`;
 }
-function fortaleza(S, f) {
-  const cnt = f.counts, tot = Object.values(cnt).reduce((a, b) => a + b, 0);
-  return `<div class="tcols"><div class="tcol"><p class="mut">Candidatura: <b>${esc(S.cands[S.cand] || '')}</b>${S.useAgg ? ' (suma marcada)' : ''} · cámbiala en el selector superior.</p>
-  <button class="link" data-viewmode="fortaleza">Ver la fortaleza en el mapa</button>
-  <label class="chk"><input type="checkbox" id="useAgg" ${S.useAgg ? 'checked' : ''}> Aplicar a la suma marcada</label>
-  ${f.V === 0 ? '<p class="warn">La candidatura no obtiene votos en el municipio: clasificación no aplicable.</p>' : ''}
-  ${kv([['Media municipal', p2(f.V && pct(f.V, f.BV)) + (f.V ? ' %' : '')], ['Votos / válidos (suma de secciones)', `${n0(f.V)} / ${n0(f.BV)}`]])}
-  </div><div class="tcol"><table><tr><th>Categoría</th><th class="r">Umbral (índice)</th><th class="r">Secciones</th></tr>
-  <tr><td><i class="sw" style="background:#0b4f9c"></i>Fuerte</td><td class="r">&gt; 1,5</td><td class="r">${cnt.fuerte}</td></tr>
-  <tr><td><i class="sw" style="background:#7fb2de"></i>Medio</td><td class="r">0,5 – 1,5</td><td class="r">${cnt.medio}</td></tr>
-  <tr><td><i class="sw" style="background:#dbe9f6;border:1px solid #bbb"></i>Débil</td><td class="r">&lt; 0,5</td><td class="r">${cnt.debil}</td></tr>
-  <tr><td><i class="sw" style="background:#d9d9d9"></i>Sin clasificar / n.a.</td><td></td><td class="r">${cnt.sin + cnt.na}</td></tr></table>
-  <p class="mut">Índice = % del partido en la sección ÷ % del partido en el municipio (ambos sobre votos válidos). La media municipal es votos totales ÷ votos válidos, no la media de porcentajes de las secciones. ${tot} secciones con resultados.</p></div></div>`;
-}
 function popup(S, id, s, extra) {
   const t = totals(s), rows = Object.entries(s[4]).sort((a, b) => b[1] - a[1]);
   return `<div class="pop"><b>${secLabel(id)}</b>
@@ -379,13 +438,15 @@ const INFO = {
     <p>Tú decides dónde va cada candidatura: las clasificaciones son <b>configurables por cada usuario</b> y <b>no representan una clasificación ideológica oficial</b> de la aplicación. Se guardan solo en tu navegador, así que no afectan a nadie más.</p>`,
   suma: `<p>Te permite <b>seleccionar varias candidaturas y sumar sus votos</b> para estudiar su resultado conjunto, por ejemplo un bloque de partidos que suelen presentarse juntos.</p>
     <p>El porcentaje se calcula dividiendo esos votos entre los <b>votos válidos del municipio</b> (candidaturas más votos en blanco). Así se evita sumar porcentajes calculados sobre bases distintas, que daría un resultado incorrecto.</p>`,
-  fortaleza: `<p>Permite identificar en <b>qué secciones censales una candidatura obtiene mejores o peores resultados</b> que su resultado medio en el municipio.</p>
+  fortaleza: `<p>Permite identificar en <b>qué secciones censales una candidatura obtiene mejores o peores resultados</b> que su resultado medio en el municipio, y ver <b>cómo se reparte su voto por el territorio</b>.</p>
     <p><b>Índice de fortaleza</b> = porcentaje de voto de la candidatura en la sección ÷ porcentaje de voto de la candidatura en el municipio.</p>
     <ul><li><b>Fuerte:</b> índice superior a 1,5, es decir, más del 150 % de la media municipal.</li><li><b>Medio:</b> entre 0,5 y 1,5, es decir, entre el 50 % y el 150 %.</li><li><b>Débil:</b> inferior a 0,5, es decir, menos del 50 %.</li></ul>
     <p>Ejemplo: con un 20 % en el municipio y un 35 % en una sección, el índice es 35 ÷ 20 = 1,75: sección fuerte.</p>
-    <p>El resultado municipal se calcula como los <b>votos de la candidatura divididos entre los votos válidos del municipio</b>, no como una media aritmética de los porcentajes de las secciones.</p>`,
+    <p>El resultado municipal se calcula como los <b>votos de la candidatura divididos entre los votos válidos del municipio</b>, no como una media aritmética de los porcentajes de las secciones.</p>
+    <p><b>Concentración del voto.</b> Indica si los votos de una candidatura proceden de pocas secciones (voto concentrado) o están repartidos por todo el municipio. El <b>peso</b> de una sección es la parte del voto total de la candidatura que aporta esa sección. El <b>índice HHI</b> es la suma de los cuadrados de esos pesos (como proporciones): un valor mayor indica más concentración territorial y uno menor, una distribución más repartida. Como las secciones no son todas del mismo tamaño, se compara con una referencia: el HHI de todos los votos válidos. No mide la concentración del voto entre candidaturas.</p>
+    <p><b>Mismo porcentaje, distinta implantación.</b> Imagina un municipio con dos secciones iguales. Una candidatura con un 20 % en ambas y otra con un 40 % en una y un 0 % en la otra suman el mismo 20 % municipal. Pero la primera tiene fortaleza media en las dos, mientras que la segunda es fuerte (índice 2,0) en una y débil (índice 0) en la otra, con todo su voto concentrado en una sola sección.</p>`,
 };
-const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : m === 'fortaleza' ? 'fortaleza' : null;
+const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
 function tool(S, id, title, body) {
   const open = !!S.info[id];
   return `<section class="tool" id="tool-${id}"><div class="tool-h"><button class="tool-t" data-info="${id}" aria-expanded="${open}" title="Qué es ${title}">${title}</button><button class="ibtn" data-info="${id}" aria-expanded="${open}" aria-label="Información sobre ${title}">ⓘ</button>${TOOL_OF(S.mode) === id ? '<span class="badge">en el mapa</span>' : ''}<button class="x" data-closetool aria-label="Cerrar herramienta">✕</button></div><div class="info"${open ? '' : ' hidden'}>${INFO[id]}</div>${body}</section>`;
@@ -396,60 +457,177 @@ const TOOLS = [['ideologia', 'Ideología'], ['fortaleza', 'Fortaleza'], ['suma',
 const toolNav = S => TOOLS.map(([id, l]) => `<button data-tool="${id}" class="${S.tool === id ? 'on' : ''}" aria-pressed="${S.tool === id}">${l}</button>`).join('');
 function toolPanel(S, store, f) {
   const title = TOOLS.find(t => t[0] === S.tool)[1];
-  const body = !S.muni || S.muni.small || !f ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => fortaleza(S, f), suma: () => agregacion(S) }[S.tool]();
+  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => f, suma: () => agregacion(S) }[S.tool]();
   return tool(S, S.tool, title, body);
 }
 
-return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, warnings, resumen, resultados, agregacion, fortaleza, popup, CAT_TXT, grupos, INFO, tool, TOOLS, toolNav, toolPanel};
+return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, warnings, resumen, resultados, agregacion, popup, CAT_TXT, grupos, INFO, tool, TOOLS, toolNav, toolPanel};
 })();
 const NS_dhondt_view = (() => {
-// Apartado D'Hondt: construye el HTML a partir de js/dhondt.js. Datos oficiales del municipio (ficheros 05/06).
-const { distribute, simulate, votesNeeded, nextQuotient } = NS_dhondt;
+// Apartado Concejales: reparto D'Hondt, competitividad, coste del siguiente concejal, simulador, mayorías y tabla de cocientes.
+const { distribute, simulate, votesNeeded, nextQuotient, timeline, analysis } = NS_dhondt;
 const { esc, n0, p2 } = NS_ui;
 const q1 = v => v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const PAL = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#6a3d9a'];
 const ctx = S => { const m = S.muni; return { cands: Object.entries(m.off || {}).map(([cod, [votos, conc]]) => ({ cod, votos, conc })).sort((a, b) => b.votos - a.votos), validos: m.t[3] + m.t[1], N: m.t[4] }; };
+let cache = { key: null, data: null };
+const an = (S, c) => { const key = S.cumun + '|' + S.muni.t.join(','); if (cache.key !== key) cache = { key, data: analysis(c.cands, c.validos, c.N) }; return cache.data; };
 const needed = S => { const { cands, validos, N } = ctx(S); const r = votesNeeded(cands, validos, N, S.dh.cod); return r ? r.x : 0; };
 const tieMsg = (t, S) => !t ? '' : t.sorteo ? `<p class="warn">Empate absoluto en el último concejal: ${esc(S.cands[t.a.cod])} y ${esc(S.cands[t.b.cod])} tienen el mismo cociente y los mismos votos. La ley lo resuelve por sorteo; este cálculo no puede determinarlo.</p>`
   : `<p class="warn">Empate de cocientes en el último concejal entre ${esc(S.cands[t.a.cod])} y ${esc(S.cands[t.b.cod])}: se resuelve a favor de la candidatura con más votos.</p>`;
+const stat = (l, v) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
 
 function html(S) {
   if (!S.muni) return '<p class="mut">Busca un municipio en el buscador superior para analizar su reparto de concejales.</p>';
   if (S.muni.small || !S.muni.off) return `<h2>${esc(S.muni.n)}</h2><p class="warn">Municipio sin resultados por candidatura en los datos: no se puede analizar el reparto D'Hondt.</p>`;
-  const { cands, validos, N } = ctx(S), cod = cands.some(c => c.cod === S.dh.cod) ? S.dh.cod : cands[0].cod, sel = cands.find(c => c.cod === cod), sg = c => S.cands[c] || c;
-  const base = distribute(cands, validos, N), s = base.seats[cod] || 0, elig = base.eligible.some(c => c.cod === cod), extra = S.dh.extra || 0;
-  const need = votesNeeded(cands, validos, N, cod), sim = simulate(cands, validos, N, cod, extra), L = base.last, nq = elig ? nextQuotient(sel, s) : null;
-  const mismatch = cands.filter(c => (base.seats[c.cod] || 0) !== c.conc);
+  const c = ctx(S), { cands, validos, N } = c, cod = cands.some(k => k.cod === S.dh.cod) ? S.dh.cod : cands[0].cod, sel = cands.find(k => k.cod === cod), sg = k => S.cands[k] || k, A = an(S, c), base = A.base;
+  const s = base.seats[cod] || 0, elig = base.eligible.some(e => e.cod === cod), extra = S.dh.extra || 0, row = A.rows.find(r => r.cod === cod), L = base.last, nq = elig ? nextQuotient(sel, s) : null;
+  const need = row.need != null ? { x: row.need, lost: row.displaced } : null, sim = simulate(cands, validos, N, cod, extra), mismatch = cands.filter(k => (base.seats[k.cod] || 0) !== k.conc);
+  const rep = cands.filter(k => k.conc > 0), pos = A.rows.findIndex(r => r.cod === cod) + 1, lead = A.rows[0], sec = A.rows[1];
   const lost = need ? need.lost.map(sg).map(esc).join(', ') : '';
-  const ans = s >= N ? `<b>${esc(sg(cod))}</b> ya tiene los ${N} concejales: no puede obtener más.`
-    : !need ? 'No es posible que esta candidatura obtenga un concejal adicional con votos adicionales.'
+  const ans = s >= N ? `<b>${esc(sg(cod))}</b> ya tiene los ${N} concejales: no puede obtener más.` : !need ? 'No es posible que esta candidatura obtenga un concejal adicional con votos adicionales.'
     : `A <b>${esc(sg(cod))}</b> le han faltado <b>${n0(need.x)} votos</b> para conseguir un concejal más. Con esos votos habría arrebatado un concejal a <b>${lost || 'otra candidatura'}</b>.${elig ? '' : ' (Parte de una situación en la que no alcanzó la barrera del 5 %, que también tendría que superar.)'}`;
-  const gain = (sim.seats[cod] || 0) - s;
-  const simMsg = !extra ? 'Introduce votos adicionales para la candidatura seleccionada y compara el reparto.'
-    : gain > 0 ? `Con <b>${n0(extra)}</b> votos más, ${esc(sg(cod))} pasa de ${s} a <b>${s + gain}</b> concejales.`
-    : `Con ${n0(extra)} votos más ${esc(sg(cod))} <b>no</b> consigue un concejal adicional${need ? ` (faltarían ${n0(Math.max(need.x - extra, 0))} votos más)` : ''}.`;
-  const rows = cands.map(c => { const hs = sim.seats[c.cod] || 0, bs = base.seats[c.cod] || 0, d = hs - bs; return `<tr class="${c.cod === cod ? 'me' : ''}"><td>${esc(sg(c.cod))}</td><td class="r">${n0(c.votos + (c.cod === cod ? extra : 0))}</td><td class="r">${c.conc}</td><td class="r">${hs}</td><td class="r ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '+' : ''}${d || '·'}</td></tr>`; }).join('');
-  const win = new Map(base.win.map((w, i) => [w.cod + '|' + w.k, i + 1])), K = Math.min(N, Math.max(...base.eligible.map(c => c.seats)) + 1);
-  const qrows = base.eligible.map(c => `<tr class="${c.cod === cod ? 'me' : ''}"><th>${esc(sg(c.cod))}</th><td class="r">${n0(c.votos)}</td><td class="r"><b>${c.seats}</b></td>${Array.from({ length: K }, (_, i) => { const k = i + 1, r = win.get(c.cod + '|' + k), cl = [r ? 'w' : '', L && L.cod === c.cod && L.k === k ? 'last' : '', c.cod === cod && k === s + 1 ? 'nx' : '', base.nextLoser && base.nextLoser.cod === c.cod && base.nextLoser.k === k ? 'nl' : ''].join(' ');
-      return `<td class="r ${cl}"${r ? ` title="Concejal nº ${r}"` : ''}>${q1(c.votos / k)}</td>`; }).join('')}</tr>`).join('');
+  const gain = (sim.seats[cod] || 0) - s, H = extra > 0 ? extra : (need ? need.x * 2 : 0), tl = H > 0 ? timeline(cands, validos, N, cod, H) : [];
+  const simMsg = !extra ? 'Introduce votos adicionales para la candidatura seleccionada y compara el reparto.' : gain > 0 ? `Con <b>${n0(extra)}</b> votos más, ${esc(sg(cod))} pasa de ${s} a <b>${s + gain}</b> concejales.` : `Con ${n0(extra)} votos más ${esc(sg(cod))} <b>no</b> consigue un concejal adicional${need ? ` (faltarían ${n0(Math.max(need.x - extra, 0))} votos más)` : ''}.`;
+  const chg = ch => ch.map(d => `${esc(sg(d.cod))} ${d.to > d.from ? '+' : '−'}${Math.abs(d.to - d.from)} (${d.from}→${d.to})`).join('; ');
+  const simRows = cands.map(k => { const hs = sim.seats[k.cod] || 0, bs = base.seats[k.cod] || 0, d = hs - bs; return `<tr class="${k.cod === cod ? 'me' : ''}"><td>${esc(sg(k.cod))}</td><td class="r">${n0(k.votos + (k.cod === cod ? extra : 0))}</td><td class="r">${k.conc}</td><td class="r">${hs}</td><td class="r ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '+' : ''}${d || '·'}</td></tr>`; }).join('');
+  const win = new Map(base.win.map((w, i) => [w.cod + '|' + w.k, i + 1])), K = Math.min(N, Math.max(...base.eligible.map(e => e.seats)) + 1), ranks = { loser: new Map(base.nextLoser ? [[base.nextLoser.cod + '|' + base.nextLoser.k, 1]] : []) };
+  const qrows = base.eligible.map(e => `<tr class="${e.cod === cod ? 'me' : ''}"><th>${esc(sg(e.cod))}</th><td class="r">${n0(e.votos)}</td><td class="r"><b>${e.seats}</b></td>${Array.from({ length: K }, (_, i) => { const k = i + 1, r = win.get(e.cod + '|' + k),
+    cl = [r ? 'w' : '', r && r > N - 3 ? 'last3' : '', L && L.cod === e.cod && L.k === k ? 'last' : '', e.cod === cod && k === s + 1 ? 'nx' : '', base.nextLoser && base.nextLoser.cod === e.cod && base.nextLoser.k === k ? 'nl' : ''].join(' ');
+    return `<td class="r ${cl}"${r ? ` title="Concejal nº ${r}"` : ''}>${q1(e.votos / k)}${r ? `<sup>${r}</sup>` : ''}</td>`; }).join('')}</tr>`).join('');
+  const seatBar = rep.map((k, i) => `<span style="flex:${k.conc};background:${PAL[i % PAL.length]}" title="${esc(sg(k.cod))}: ${k.conc}">${k.conc}</span>`).join('');
+  const mj = A.maj;
   return `<div class="dh-head"><div><h2>${esc(S.muni.n)}</h2><p class="sub">Análisis de representación · ${esc(S.provName)} · ${N} concejales · reparto D'Hondt con barrera del 5 %</p></div>
-  <label>Candidatura <select id="dhCand">${cands.map(c => `<option value="${c.cod}" ${c.cod === cod ? 'selected' : ''}>${esc(sg(c.cod))} (${n0(c.votos)})</option>`).join('')}</select></label></div>
-  ${mismatch.length ? `<p class="warn">El reparto recalculado no coincide con el oficial en: ${mismatch.map(c => `${esc(sg(c.cod))} (oficial ${c.conc}, calculado ${base.seats[c.cod] || 0})`).join('; ')}. ${base.tie ? 'Hay un empate en el último concejal (sorteo o desempate legal).' : 'Puede deberse a una resolución posterior a la proclamación; el fichero conserva el dato oficial.'}</p>` : ''}${tieMsg(base.tie, S)}
-  <div class="dh-grid"><section class="card"><h3>Candidatura</h3><p class="big">${esc(S.names?.[cod] || sg(cod))}</p>
-    <dl><dt>Siglas</dt><dd>${esc(sg(cod))}</dd><dt>Votos</dt><dd>${n0(sel.votos)}</dd><dt>% sobre votos válidos</dt><dd>${p2(sel.votos / validos * 100)} %</dd><dt>Concejales (oficial)</dt><dd><b>${sel.conc}</b></dd>
-    <dt>Cociente de su siguiente concejal</dt><dd>${nq ? `${n0(nq.v)} / ${nq.k} = <b>${q1(nq.q)}</b>` : 'no participa (&lt; 5 %)'}</dd>
-    <dt>Cociente del último concejal</dt><dd>${L ? `${esc(sg(L.cod))}: ${n0(L.v)} / ${L.k} = <b>${q1(L.v / L.k)}</b>` : '—'}</dd></dl></section>
-  <section class="card"><h3>¿Cuánto le ha faltado?</h3><p class="ans">${ans}</p><p class="mut">Se calculan los votos mínimos x para que, con x votos válidos más, la candidatura obtenga un concejal adicional: se recalcula el reparto completo (cocientes, desempate por votos y barrera del 5 % sobre el nuevo total), no solo una resta de votos entre dos candidaturas.</p></section></div>
-  <section class="card"><h3>Barrera legal del 5 %</h3><p>Umbral: <b>${n0(base.umbral)} votos</b> (5 % de ${n0(validos)} votos válidos, que incluyen blancos y excluyen nulos). Superan la barrera ${base.eligible.length} de ${cands.length} candidaturas.</p>
-    ${base.excluded.length ? `<table><tr><th>Excluida del reparto</th><th class="r">Votos</th><th class="r">%</th><th>Motivo</th></tr>${base.excluded.sort((a, b) => b.votos - a.votos).map(c => `<tr><td>${esc(sg(c.cod))}</td><td class="r">${n0(c.votos)}</td><td class="r">${p2(c.pct)}</td><td>${p2(c.pct)} % &lt; 5 % (faltan ${n0(base.umbral - c.votos)} votos)</td></tr>`).join('')}</table>` : '<p class="mut">Ninguna candidatura queda excluida.</p>'}</section>
-  <section class="card"><h3>Simulación</h3><div class="sim"><label>Votos adicionales para ${esc(sg(cod))} <input id="dhExtra" type="number" min="0" step="1" value="${extra}"></label>${need ? `<button data-act="need">Poner los necesarios (${n0(need.x)})</button>` : ''}<button data-act="reset">Restablecer</button></div>
+  <label>Candidatura <select id="dhCand">${cands.map(k => `<option value="${k.cod}" ${k.cod === cod ? 'selected' : ''}>${esc(sg(k.cod))} (${n0(k.votos)})</option>`).join('')}</select></label></div>
+  ${mismatch.length ? `<p class="warn">El reparto recalculado no coincide con el oficial en: ${mismatch.map(k => `${esc(sg(k.cod))} (oficial ${k.conc}, calculado ${base.seats[k.cod] || 0})`).join('; ')}. ${base.tie ? 'Hay un empate en el último concejal (sorteo o desempate legal).' : 'Puede deberse a una resolución posterior a la proclamación; el fichero conserva el dato oficial.'}</p>` : ''}${tieMsg(base.tie, S)}
+  <section class="card"><h3>Resumen del reparto <span class="badge-of">oficial</span></h3><div class="stats">${stat('concejales', N)}${stat('candidaturas presentadas', cands.length)}${stat('superan la barrera del 5 %', base.eligible.length)}${stat('obtienen representación', rep.length)}${stat('mayoría absoluta', mj.M)}</div>
+    <div class="seatbar" aria-label="Distribución de concejales">${seatBar}</div><p class="leg3">${rep.map((k, i) => `<span><i style="background:${PAL[i % PAL.length]}"></i>${esc(sg(k.cod))} <b>${k.conc}</b></span>`).join('')}</p></section>
+  <section class="card"><h3>Competitividad electoral</h3><div class="dh-grid"><div>${(lead && sec) ? `<dl><dt>Más votadas</dt><dd>${esc(sg(lead.cod))} · ${esc(sg(sec.cod))}</dd><dt>Diferencia de votos</dt><dd><b>${n0(lead.votos - sec.votos)}</b></dd><dt>Diferencia porcentual</dt><dd><b>${p2(lead.pct - sec.pct)}</b> puntos (${p2(lead.pct)} % − ${p2(sec.pct)} %)</dd><dt>Diferencia de concejales</dt><dd><b>${lead.conc - sec.conc}</b> (${lead.conc} − ${sec.conc})</dd>` : '<dl>'}
+      <dt>Cociente del último concejal</dt><dd>${L ? `${esc(sg(L.cod))}: ${n0(L.v)} / ${L.k} = <b>${q1(L.v / L.k)}</b>` : '—'}</dd></dl></div>
+    <div><h4>Más cerca de un concejal adicional</h4><table>${A.closest.map(r => `<tr><td>${esc(sg(r.cod))}</td><td class="r">${n0(r.need)} votos</td><td class="mut">desplazaría a ${r.displaced.map(sg).map(esc).join(', ') || '—'}</td></tr>`).join('')}</table>
+    <h4>Representación por margen reducido</h4><table>${A.narrow.map(r => `<tr><td>${esc(sg(r.cod))} <span class="mut">(${r.conc} conc.)</span></td><td class="r">${n0(r.margin.x)} votos</td><td class="mut">${p2(r.margin.x / r.votos * 100)} % de sus votos${r.margin.sorteo ? ' · a sorteo' : ''}</td></tr>`).join('')}</table>
+    <p class="mut">Margen = votos que podría perder esa candidatura antes de perder (o quedar a sorteo) su último concejal.</p></div></div></section>
+  <div class="dh-grid"><section class="card"><h3>Candidatura seleccionada</h3><p class="big">${esc(S.names?.[cod] || sg(cod))}</p>
+    <dl><dt>Siglas</dt><dd>${esc(sg(cod))}</dd><dt>Votos</dt><dd>${n0(sel.votos)}</dd><dt>% sobre votos válidos</dt><dd>${p2(sel.votos / validos * 100)} %</dd><dt>Concejales (oficial)</dt><dd><b>${sel.conc}</b></dd><dt>Posición por votos</dt><dd>${pos}.ª de ${cands.length}</dd><dt>Distancia a la primera</dt><dd>${pos === 1 ? '—' : `${n0(lead.votos - sel.votos)} votos · ${p2(lead.pct - row.pct)} puntos`}</dd>
+    <dt>Cociente de su siguiente concejal</dt><dd>${nq ? `${n0(nq.v)} / ${nq.k} = <b>${q1(nq.q)}</b>` : 'no participa (&lt; 5 %)'}</dd><dt>Cociente del último concejal</dt><dd>${L ? `${esc(sg(L.cod))}: ${n0(L.v)} / ${L.k} = <b>${q1(L.v / L.k)}</b>` : '—'}</dd>
+    <dt>Margen para perder su último concejal</dt><dd>${row.margin ? `${n0(row.margin.x)} votos` : '—'}</dd></dl></section>
+  <section class="card"><h3>¿Cuánto le ha faltado?</h3><p class="ans">${ans}</p><p class="mut">Se calculan los votos mínimos x para que, con x votos válidos más, la candidatura obtenga un concejal adicional: se recalcula el reparto completo (cocientes, desempate por votos y barrera del 5 % sobre el nuevo total), no una resta de votos entre dos candidaturas.</p></section></div>
+  <section class="card"><h3>Coste del siguiente concejal</h3><p class="mut">Cociente del último concejal adjudicado: <b>${L ? `${esc(sg(L.cod))} ${n0(L.v)} / ${L.k} = ${q1(L.v / L.k)}` : '—'}</b>. Los votos adicionales se obtienen simulando el reparto completo.</p>
+    <div class="scroll-x"><table class="cost"><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">%</th><th class="r">Concejales</th><th class="r">Siguiente cociente</th><th class="r">Votos adicionales</th><th>Desplazaría a</th></tr>
+    ${A.rows.map(r => `<tr class="${r.cod === cod ? 'me' : ''}"><td>${esc(sg(r.cod))}</td><td class="r">${n0(r.votos)}</td><td class="r">${p2(r.pct)}</td><td class="r">${r.conc}</td><td class="r">${r.next ? q1(r.next.q) : '—'}</td><td class="r">${r.need != null ? '<b>' + n0(r.need) + '</b>' : '—'}</td><td>${r.displaced.map(sg).map(esc).join(', ') || '—'}</td></tr>`).join('')}</table></div></section>
+  <section class="card"><h3>Simulador <span class="badge-sim">simulación</span></h3><div class="sim"><label>Votos adicionales para ${esc(sg(cod))} <input id="dhExtra" type="number" min="0" step="1" value="${extra}"></label>${need ? `<button data-act="need">Poner los necesarios (${n0(need.x)})</button>` : ''}<button data-act="reset">Restablecer</button></div>
     <p>${simMsg}</p>${extra ? tieMsg(sim.tie, S) + (sim.excluded.length > base.excluded.length ? '<p class="mut">Con el nuevo total de votos válidos cambia la barrera del 5 % y alguna candidatura queda excluida.</p>' : '') : ''}
-    <table><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">Oficial</th><th class="r">Hipotético</th><th class="r">Δ</th></tr>${rows}</table>
-    <p class="mut">«Oficial» son los concejales de los datos; «Hipotético» es la simulación (${n0(validos + extra)} votos válidos). Δ se mide contra el reparto D'Hondt recalculado.</p></section>
-  <section class="card"><h3>Tabla de cocientes</h3><div class="scroll-x"><table class="qt"><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">Conc.</th>${Array.from({ length: K }, (_, i) => `<th class="r">÷${i + 1}</th>`).join('')}</tr>${qrows}</table></div>
-    <p class="leg2"><i class="w"></i>Cociente con concejal <i class="last"></i>Último concejal adjudicado <i class="nx"></i>Siguiente cociente de la candidatura seleccionada <i class="nl"></i>Primer cociente sin concejal</p></section>`;
+    <div class="dh-grid"><div><table><tr><th>Candidatura</th><th class="r">Votos (sim.)</th><th class="r">Oficial</th><th class="r">Simulado</th><th class="r">Δ</th></tr>${simRows}</table>
+    <p class="mut">«Oficial» son los concejales de los datos; «Simulado» es el reparto hipotético con ${n0(validos + extra)} votos válidos. Δ se mide contra el reparto D'Hondt recalculado.</p></div>
+    <div><h4>¿En qué momento cambia el reparto?</h4>${tl.length ? `<table><tr><th class="r">Votos adicionales</th><th>Cambio (simulado)</th></tr>${tl.map(e => `<tr class="${extra >= e.x ? 'reached' : ''}"><td class="r"><b>+${n0(e.x)}</b></td><td>${chg(e.changes)}${e.tie ? (e.tie.sorteo ? ' · <span class="mut">empate a sorteo</span>' : ' · <span class="mut">empate resuelto por votos</span>') : ''}</td></tr>`).join('')}</table><p class="mut">Se muestran los tramos hasta +${n0(H)} votos${extra ? ' (los alcanzados por tu simulación, resaltados)' : ' (el doble de los necesarios)'}.</p>` : '<p class="mut">Sin cambios en el reparto hasta ese número de votos.</p>'}</div></div></section>
+  <section class="card"><h3>Mayorías del pleno</h3><p>Mayoría absoluta: <b>${mj.M}</b> de ${N} concejales. ${mj.singles.length ? `La alcanza por sí sola: <b>${mj.singles.map(k => esc(sg(k.cod))).join(', ')}</b>.` : 'Ninguna candidatura la alcanza por sí sola.'}</p>
+    ${mj.skipped ? '<p class="mut">Demasiadas candidaturas con representación para enumerar combinaciones.</p>' : mj.combos.length ? `<table>${mj.combos.slice(0, 12).map(k => `<tr><td>${k.members.map(m => esc(sg(m.cod)) + ' <span class="mut">' + m.seats + '</span>').join(' + ')}</td><td class="r"><b>${k.seats}</b> concejales</td></tr>`).join('')}</table><p class="mut">${mj.combos.length} combinación(es) mínima(s) de dos o más candidaturas${mj.combos.length > 12 ? ' (se muestran 12)' : ''}.</p>` : '<p class="mut">No hay combinaciones de dos o más candidaturas distintas de las que ya la alcanzan solas.</p>'}
+    <p class="mut">Son combinaciones puramente matemáticas de concejales (con los concejales oficiales); no suponen que exista ningún acuerdo político real.</p></section>
+  <section class="card"><h3>Barrera legal del 5 %</h3><p>Umbral: <b>${n0(base.umbral)} votos</b> (5 % de ${n0(validos)} votos válidos, que incluyen blancos y excluyen nulos). Superan la barrera ${base.eligible.length} de ${cands.length} candidaturas.</p>
+    ${base.excluded.length ? `<table><tr><th>Excluida del reparto</th><th class="r">Votos</th><th class="r">%</th><th>Motivo</th></tr>${[...base.excluded].sort((a, b) => b.votos - a.votos).map(e => `<tr><td>${esc(sg(e.cod))}</td><td class="r">${n0(e.votos)}</td><td class="r">${p2(e.pct)}</td><td>${p2(e.pct)} % &lt; 5 % (faltan ${n0(base.umbral - e.votos)} votos)</td></tr>`).join('')}</table>` : '<p class="mut">Ninguna candidatura queda excluida.</p>'}</section>
+  <section class="card"><h3>Tabla de cocientes D'Hondt</h3><div class="scroll-x"><table class="qt"><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">Conc.</th>${Array.from({ length: K }, (_, i) => `<th class="r">÷${i + 1}</th>`).join('')}</tr>${qrows}</table></div>
+    <p class="leg2"><i class="w"></i>Cociente con concejal (el número pequeño es el orden de adjudicación) <i class="last3"></i>Los tres últimos concejales <i class="last"></i>Último concejal adjudicado <i class="nx"></i>Siguiente cociente de la candidatura seleccionada <i class="nl"></i>Primer cociente sin concejal</p></section>`;
 }
 
 return {needed, html};
+})();
+const NS_territorio = (() => {
+// Análisis territorial de una candidatura, de la Suma o de una agrupación de Ideología (funciones puras, sin DOM).
+// UN solo cálculo alimenta tablas y mapa. Las secciones sin votos válidos NO se tratan como secciones con 0 votos: se excluyen.
+const { totals, votesOf } = NS_calc;
+const { classify } = NS_strength;
+
+function profile(secs, cods) {
+  const rows = []; let V = 0, BV = 0, total = 0;
+  for (const [id, s] of Object.entries(secs)) { total++; const t = totals(s); if (t.validos <= 0) continue; const v = votesOf(s, cods); rows.push({ id, v, validos: t.validos }); V += v; BV += t.validos; }
+  const counts = { fuerte: 0, medio: 0, debil: 0, na: 0 }, byId = {}; let withVotes = 0, above = 0;
+  for (const r of rows) {
+    const c = classify(r.v, r.validos, V, BV);   // índice = (v/válidos de la sección) / (V/BV): misma base, comparación exacta con enteros
+    r.pct = r.v / r.validos * 100; r.idx = c.idx; r.cat = c.cat; r.peso = V > 0 ? r.v / V * 100 : null; r.above = V > 0 && r.v * BV > r.validos * V;
+    counts[c.cat]++; if (r.v > 0) withVotes++; if (r.above) above++; byId[r.id] = r;
+  }
+  const n = rows.length, sorted = [...rows].sort((a, b) => b.v - a.v || (a.id < b.id ? -1 : 1));
+  const top5 = n >= 5 && V > 0 ? { rows: sorted.slice(0, 5), share: sorted.slice(0, 5).reduce((a, r) => a + r.v, 0) / V * 100 } : null;
+  const hhi = V > 0 ? rows.reduce((a, r) => a + (r.v / V) ** 2, 0) : null;                 // HHI = Σ (votos de la sección / votos de la candidatura)²
+  const hhiRef = BV > 0 ? rows.reduce((a, r) => a + (r.validos / BV) ** 2, 0) : null;      // referencia: mismo cálculo con TODOS los votos válidos (cómo se reparte el electorado)
+  return { rows, byId, V, BV, n, total, excluidas: total - n, pctMuni: BV > 0 ? V / BV * 100 : null, counts, withVotes, aboveMean: above, top5, hhi, hhiRef, hhiRel: hhi != null && hhiRef ? hhi / hhiRef : null,
+    hhiMin: n > 0 ? 1 / n : null, nEff: hhi ? 1 / hhi : null, sorted };
+}
+
+// Comparación territorial entre dos conjuntos de candidaturas (dos candidaturas, dos agrupaciones, o una de cada).
+function compare(secs, codsA, codsB) {
+  const A = profile(secs, codsA), B = profile(secs, codsB);
+  if (A.V === 0 || B.V === 0) return { A, B, na: true, rows: [] };
+  const rows = A.rows.map(a => { const b = B.byId[a.id]; return { id: a.id, a, b, idxA: a.idx, idxB: b.idx, diff: a.idx - b.idx, fA: a.cat === 'fuerte', fB: b.cat === 'fuerte' }; });
+  const by = (f, key, dir = -1) => rows.filter(f).sort((x, y) => dir * (key(x) - key(y)) || (x.id < y.id ? -1 : 1));
+  const both = by(r => r.fA && r.fB, r => Math.min(r.idxA, r.idxB)), onlyA = by(r => r.fA && !r.fB, r => r.idxA), onlyB = by(r => !r.fA && r.fB, r => r.idxB);
+  return { A, B, na: false, rows, n: rows.length, both, onlyA, onlyB, neither: rows.length - both.length - onlyA.length - onlyB.length,
+    bothAbove: rows.filter(r => r.a.above && r.b.above).length, aHigher: by(r => r.diff > 0, r => r.diff), bHigher: by(r => r.diff < 0, r => -r.diff), equal: rows.filter(r => r.diff === 0).length };
+}
+const compCat = (r, criterio) => criterio === 'mayor' ? (r.diff > 0 ? 'A' : r.diff < 0 ? 'B' : 'igual') : (r.fA && r.fB ? 'ambas' : r.fA ? 'A' : r.fB ? 'B' : 'ninguna');
+
+return {profile, compare, compCat};
+})();
+const NS_fortaleza_view = (() => {
+// Panel de Fortaleza (menú inferior): indicadores, concentración territorial y comparación. Solo presenta datos de js/territorio.js.
+const { esc, n0, p2, secLabel } = NS_ui;
+const f = (v, d = 2) => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), pc = v => v == null ? '—' : f(v, 2) + ' %';
+const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const SUBS = [['indicadores', 'Indicadores'], ['concentracion', 'Concentración'], ['comparacion', 'Comparación']];
+
+function indicadores(F) {
+  const P = F.P, c = P.counts, n = P.n;
+  return `<div class="tcols"><div class="tcol"><p class="mut">Candidatura: <b>${esc(F.label)}</b>${F.useAgg ? ' (suma marcada)' : ''} · cámbiala en el selector superior.</p>
+    <label class="chk"><input type="checkbox" id="useAgg" ${F.useAgg ? 'checked' : ''}> Aplicar a la suma marcada</label>
+    <p class="seg"><button data-viewmode="fortaleza">Ver el índice en el mapa</button><button data-viewmode="pct">Ver el % de voto</button></p>
+    ${P.V === 0 ? '<p class="warn">La candidatura no obtiene votos en el municipio: clasificación no aplicable.</p>' : ''}
+    ${F.official != null && F.official !== P.V ? `<p class="warn">⚠ Discrepancia en los datos de origen: la suma de las secciones da ${n0(P.V)} votos y el total oficial del municipio ${n0(F.official)}. Estos indicadores usan los votos por sección.</p>` : ''}
+    ${kv([['Votos totales', n0(P.V)], ['Porcentaje de voto municipal (media)', pc(P.pctMuni)], ['Secciones con datos válidos', `${n0(n)}${P.excluidas ? ` (${P.excluidas} sin votos válidos, excluidas)` : ''}`],
+      ['Secciones en las que obtiene votos', n0(P.withVotes)], ['Secciones por encima de su media municipal', n0(P.aboveMean)], ['Secciones con fortaleza superior al 150 %', n0(c.fuerte)], ['Secciones con fortaleza inferior al 50 %', n0(c.debil)],
+      ['Voto procedente de sus 5 secciones con más votos', P.top5 ? pc(P.top5.share) : `no calculable (hay ${n} sección(es); se necesitan al menos 5 y votos)`]])}</div>
+    <div class="tcol"><table><tr><th>Categoría</th><th class="r">Umbral (índice)</th><th class="r">Secciones</th></tr>
+    <tr><td><i class="sw" style="background:#0b4f9c"></i>Fuerte</td><td class="r">&gt; 1,5</td><td class="r">${c.fuerte}</td></tr>
+    <tr><td><i class="sw" style="background:#7fb2de"></i>Medio</td><td class="r">0,5 – 1,5</td><td class="r">${c.medio}</td></tr>
+    <tr><td><i class="sw" style="background:#dbe9f6;border:1px solid #bbb"></i>Débil</td><td class="r">&lt; 0,5</td><td class="r">${c.debil}</td></tr>
+    <tr><td><i class="sw" style="background:#d9d9d9"></i>Sin clasificar / n.a.</td><td></td><td class="r">${P.excluidas + c.na}</td></tr></table>
+    <p class="mut">Índice = % del partido en la sección ÷ % del partido en el municipio (ambos sobre votos válidos). La media municipal es votos totales ÷ votos válidos, no la media de porcentajes de las secciones. ${n} secciones con resultados.</p></div></div>`;
+}
+function concentracion(F) {
+  const P = F.P; if (P.V === 0) return '<p class="warn">La candidatura no obtiene votos en el municipio: no hay distribución territorial que analizar.</p>';
+  const rows = F.all ? P.sorted : P.sorted.slice(0, 15); let acc = 0; const cum = {}; for (const r of P.sorted) { acc += r.v; cum[r.id] = acc / P.V * 100; }
+  return `<div class="tcols"><div class="tcol"><p class="mut">Candidatura: <b>${esc(F.label)}</b> · ¿Cómo se reparte su voto por el municipio?</p>
+    ${kv([['Índice de concentración territorial (HHI)', `<b>${f(P.hhi, 4)}</b>`], ['Referencia: HHI de todos los votos válidos', f(P.hhiRef, 4)], ['HHI relativo (HHI ÷ referencia)', f(P.hhiRel, 2)], ['Mínimo teórico (reparto igual, 1/n)', f(P.hhiMin, 4)], ['Nº equivalente de secciones (1/HHI)', f(P.nEff, 1)],
+      ['Voto de sus 5 secciones con más votos', P.top5 ? pc(P.top5.share) : 'no calculable (menos de 5 secciones)']])}
+    <p class="seg"><button data-viewmode="peso">Ver el peso de cada sección en el mapa</button></p>
+    <p class="mut">HHI = suma de los cuadrados de la proporción del voto de la candidatura que aporta cada sección. Más alto = más concentración territorial; más bajo = voto más repartido. Como las secciones no son iguales, compáralo con la referencia: un HHI relativo cercano a 1 indica que su voto se reparte como el conjunto del electorado. No mide la concentración del voto entre candidaturas.</p></div>
+    <div class="tcol"><table><tr><th>Sección</th><th class="r">Votos</th><th class="r">Peso (%)</th><th class="r">Acum. (%)</th><th class="r">% voto</th></tr>
+    ${rows.map(r => `<tr><td>${secLabel(r.id)}</td><td class="r">${n0(r.v)}</td><td class="r">${f(r.peso, 2)}</td><td class="r">${f(cum[r.id], 1)}</td><td class="r">${f(r.pct, 1)}</td></tr>`).join('')}</table>
+    <p class="mut">Peso = votos de la sección ÷ votos de la candidatura en el municipio (suma 100 %). ${F.all ? '' : `Se muestran las 15 mayores. `}<button class="link" data-fall>${F.all ? 'Mostrar solo las 15 mayores' : `Mostrar las ${n0(P.n)} secciones`}</button></p></div></div>`;
+}
+function comparacion(F) {
+  const C = F.cmp.data, nm = F.cmp.names, opt = v => F.cmp.options.map(([k, l]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  const head = `<div class="cmpsel"><label>A <select data-cmp="a">${opt(F.cmp.a)}</select></label><label>B <select data-cmp="b">${opt(F.cmp.b)}</select></label>
+    <label>Mapa <select data-cmp="map"><option value="fuerte" ${F.cmp.map === 'fuerte' ? 'selected' : ''}>Presencia elevada (índice &gt; 1,5)</option><option value="mayor" ${F.cmp.map === 'mayor' ? 'selected' : ''}>Quién tiene mayor índice</option></select></label>
+    <button data-viewmode="comp">Ver la comparación en el mapa</button></div>`;
+  if (C.na) return head + `<p class="warn">Comparación no aplicable: ${C.A.V === 0 ? esc(nm.A) : ''}${C.A.V === 0 && C.B.V === 0 ? ' y ' : ''}${C.B.V === 0 ? esc(nm.B) : ''} no obtiene(n) votos en el municipio.</p>`;
+  const A = C.A, B = C.B, list = (title, rs, cols) => `<div class="tcol"><h3>${title} <span class="mut">(${rs.length})</span></h3>${rs.length ? `<table>${rs.slice(0, 5).map(r => `<tr><td>${secLabel(r.id)}</td><td class="r">${cols(r)}</td></tr>`).join('')}</table>` : '<p class="mut">Ninguna.</p>'}</div>`;
+  const ix = r => `${esc(nm.A)} ${f(r.idxA, 2)} · ${esc(nm.B)} ${f(r.idxB, 2)}`;
+  return head + `<div class="tcols"><div class="tcol"><table><tr><th>Indicador</th><th class="r">${esc(nm.A)}</th><th class="r">${esc(nm.B)}</th></tr>
+    <tr><td>Votos</td><td class="r">${n0(A.V)}</td><td class="r">${n0(B.V)}</td></tr><tr><td>% de voto municipal</td><td class="r">${pc(A.pctMuni)}</td><td class="r">${pc(B.pctMuni)}</td></tr>
+    <tr><td>Secciones con votos</td><td class="r">${n0(A.withVotes)}</td><td class="r">${n0(B.withVotes)}</td></tr><tr><td>Secciones con fortaleza &gt; 150 %</td><td class="r">${A.counts.fuerte}</td><td class="r">${B.counts.fuerte}</td></tr>
+    <tr><td>Secciones por encima de su media</td><td class="r">${A.aboveMean}</td><td class="r">${B.aboveMean}</td></tr><tr><td>Voto de sus 5 mayores secciones</td><td class="r">${pc(A.top5 && A.top5.share)}</td><td class="r">${pc(B.top5 && B.top5.share)}</td></tr>
+    <tr><td>Concentración (HHI)</td><td class="r">${f(A.hhi, 4)}</td><td class="r">${f(B.hhi, 4)}</td></tr></table>
+    <p class="mut">Presencia elevada = fortaleza superior al 150 % de su media municipal. Secciones comparadas: ${n0(C.n)}.</p>
+    ${kv([['Ambas con presencia elevada', n0(C.both.length)], ['Solo ' + esc(nm.A) + ' con presencia elevada', n0(C.onlyA.length)], ['Solo ' + esc(nm.B) + ' con presencia elevada', n0(C.onlyB.length)], ['Ninguna de las dos', n0(C.neither)], ['Ambas por encima de su media', n0(C.bothAbove)], ['Mayor índice de ' + esc(nm.A), n0(C.aHigher.length)], ['Mayor índice de ' + esc(nm.B), n0(C.bHigher.length)]])}</div>
+    <div class="tcol">${list('Ambas con presencia elevada', C.both, ix)}${list('Destaca solo ' + esc(nm.A), C.onlyA, r => `índice ${f(r.idxA, 2)}`)}${list('Destaca solo ' + esc(nm.B), C.onlyB, r => `índice ${f(r.idxB, 2)}`)}</div>
+    <div class="tcol">${list(esc(nm.A) + ' más fuerte que ' + esc(nm.B), C.aHigher, r => `+${f(r.diff, 2)} · ${ix(r)}`)}${list(esc(nm.B) + ' más fuerte que ' + esc(nm.A), C.bHigher, r => `+${f(-r.diff, 2)} · ${ix(r)}`)}</div></div>`;
+}
+function html(S, F) {
+  const sub = S.fsub || 'indicadores';
+  return `<p class="seg fsub">${SUBS.map(([k, l]) => `<button data-fsub="${k}" class="${k === sub ? 'on' : ''}">${l}</button>`).join('')}</p>` + { indicadores, concentracion, comparacion }[sub](F);
+}
+
+return {html};
 })();
 const NS_cruce = (() => {
 // Cruce: variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
@@ -628,35 +806,52 @@ return {html};
 })();
 const NS_main = (() => {
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-const D = NS_data; const C = NS_calc; const { classify } = NS_strength; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const X = NS_cruce; const XV = NS_cruce_view;
+const D = NS_data; const C = NS_calc; const { classify } = NS_strength; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const T = NS_territorio; const FV = NS_fortaleza_view; const X = NS_cruce; const XV = NS_cruce_view;
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
-const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
+const ORANGES = ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'];
+const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES, peso: ORANGES };
 const CATCOL = { fuerte: '#0b4f9c', medio: '#7fb2de', debil: '#dbe9f6', sin: '#d9d9d9', na: '#d9d9d9' };
-const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' } };
+const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' } };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : m === 'fortaleza' ? 'fortaleza' : null;
+const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
 const groupName = g => S.store.groups().find(x => x.id === g)?.name || g;
 
-function targetCods() { if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || (S.mode === 'fortaleza' && S.useAgg) ? [...S.sel] : [S.cand]; }
+function targetCods() { if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || ((S.mode === 'fortaleza' || S.mode === 'peso') && S.useAgg) ? [...S.sel] : [S.cand]; }
+const COMPCOL = { ambas: '#7b3294', A: '#1f77b4', B: '#ff7f0e', ninguna: '#e0e0e0', igual: '#e0e0e0' };
+// ---- Comparación territorial (Fortaleza): A y B pueden ser una candidatura o una agrupación de Ideología
+const cmpCods = k => !k ? [] : k.startsWith('g:') ? groupCods(k.slice(2)) : [k.slice(2)];
+const cmpName = k => !k ? '—' : k.startsWith('g:') ? groupName(k.slice(2)) : (S.cands[k.slice(2)] || k.slice(2));
+const cmpOptions = () => [...C.resultRows(S.muni, S.cands).map(r => ['c:' + r.cod, r.siglas]), ...S.store.groups().map(g => ['g:' + g.id, 'Ideología: ' + g.name])];
+const cmpData = () => ({ data: T.compare(S.muni.s, cmpCods(S.cmp.a), cmpCods(S.cmp.b)), names: { A: cmpName(S.cmp.a), B: cmpName(S.cmp.b) }, a: S.cmp.a, b: S.cmp.b, map: S.cmp.map, options: cmpOptions() });
+function initCmp() { if (!S.muni || !S.muni.off) return; const L = C.resultRows(S.muni, S.cands); S.cmp = { a: L[0] ? 'c:' + L[0].cod : null, b: L[1] ? 'c:' + L[1].cod : (L[0] ? 'c:' + L[0].cod : null), map: 'fuerte' }; S.fall = false; }
+function fortCtx() { const cods = S.useAgg ? [...S.sel] : [S.cand]; return { P: T.profile(S.muni.s, cods), official: cods.reduce((a, c) => a + ((S.muni.off[c] || [0])[0]), 0), cods, label: cods.map(c => S.cands[c] || c).join(' + '), useAgg: S.useAgg, all: S.fall, cmp: S.fsub === 'comparacion' ? cmpData() : null }; }
+
+// ---- Valores del mapa: Fortaleza, peso y comparación salen de js/territorio.js (los mismos números que las tablas)
 function compute() {
-  const secs = S.muni.s, base = S.base, BV = base[3] + base[1], cods = targetCods(), V = C.votesOf(base, cods);
-  const vals = {}, counts = { fuerte: 0, medio: 0, debil: 0, sin: 0, na: 0 };
+  const secs = S.muni.s, cods = targetCods(), vals = {}, prof = ['fortaleza', 'peso'].includes(S.mode) ? T.profile(secs, cods) : null, cmp = S.mode === 'comp' ? cmpData() : null;
+  const rowOf = cmp && !cmp.data.na ? Object.fromEntries(cmp.data.rows.map(r => [r.id, r])) : {};
   for (const [id, s] of Object.entries(secs)) {
-    const t = C.totals(s), vs = C.votesOf(s, cods);
+    const t = C.totals(s), vs = C.votesOf(s, cods), pr = prof && prof.byId[id];
     if (S.mode === 'participacion') vals[id] = t.part;
     else if (S.mode === 'votos') vals[id] = vs;
-    else if (S.mode === 'fortaleza') { const r = classify(vs, t.validos, V, BV); vals[id] = r; counts[r.cat]++; }
+    else if (S.mode === 'fortaleza') vals[id] = pr ? { cat: pr.cat, idx: pr.idx } : { cat: 'sin', idx: null };   // sección sin votos válidos: sin clasificar (no es un 0)
+    else if (S.mode === 'peso') vals[id] = pr ? pr.peso : null;
+    else if (S.mode === 'comp') vals[id] = rowOf[id] ? T.compCat(rowOf[id], S.cmp.map) : null;
     else vals[id] = C.pct(vs, t.validos);
   }
-  const v = { vals, counts, V, BV, cods, label: isG(S.mode) ? groupName(S.mode.slice(2)) : cods.map(c => S.cands[c] || c).join(' + ') };
-  if (S.mode === 'fortaleza') v.legend = { title: 'Fortaleza', items: [['fuerte', 'Fuerte · índice > 1,5'], ['medio', 'Medio · 0,5 – 1,5'], ['debil', 'Débil · índice < 0,5'], ['sin', V === 0 ? 'No aplicable' : 'Sin clasificar']].map(([k, l]) => ({ color: CATCOL[k], label: l })) };
-  else {
-    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], isP = S.mode !== 'votos', f = x => isP ? U.p1(x) : U.n0(x);
+  const label = isG(S.mode) ? groupName(S.mode.slice(2)) : cods.map(c => S.cands[c] || c).join(' + ');
+  const v = { vals, P: prof, cmp, rowOf, cods, label, V: prof ? prof.V : C.votesOf(S.base, cods), BV: prof ? prof.BV : S.base[3] + S.base[1] };
+  if (S.mode === 'fortaleza') v.legend = { title: 'Fortaleza', items: [['fuerte', 'Fuerte · índice > 1,5'], ['medio', 'Medio · 0,5 – 1,5'], ['debil', 'Débil · índice < 0,5'], ['sin', v.V === 0 ? 'No aplicable' : 'Sin clasificar']].map(([k, l]) => ({ color: CATCOL[k], label: l })) };
+  else if (S.mode === 'comp') {
+    const nm = cmp.names, e = U.esc, its = S.cmp.map === 'fuerte' ? [['ambas', 'Ambas con presencia elevada'], ['A', 'Solo ' + e(nm.A)], ['B', 'Solo ' + e(nm.B)], ['ninguna', 'Ninguna']] : [['A', 'Mayor índice: ' + e(nm.A)], ['B', 'Mayor índice: ' + e(nm.B)], ['igual', 'Igual']];
+    v.legend = { title: S.cmp.map === 'fuerte' ? 'Comparación · presencia elevada (índice > 1,5)' : 'Comparación · quién tiene mayor índice', items: cmp.data.na ? [{ color: '#d9d9d9', label: 'No aplicable (una candidatura sin votos)' }] : its.map(([k, l]) => ({ color: COMPCOL[k], label: l })) };
+  } else {
+    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], f = S.mode === 'votos' ? U.n0 : S.mode === 'peso' ? (x => U.p2(x) + ' %') : U.p1;
     v.br = br; v.ramp = ramp;
-    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label }[S.mode];
+    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label, peso: 'Peso de la sección en el voto de ' + v.label }[S.mode];
     v.legend = { title, items: br.length < 2 ? [] : br.slice(0, -1).map((b, i) => ({ color: ramp[Math.min(i, 4)], label: `${f(b)} – ${f(br[i + 1])}` })) };
   }
   return v;
@@ -666,24 +861,34 @@ const styleFn = id => {
   if (S.geoNr.has(id)) return { ...base, fillColor: '#bbb', fillOpacity: .3, dashArray: '3' };
   const x = v.vals[id];
   if (S.mode === 'fortaleza') return { ...base, fillColor: CATCOL[x.cat] };
+  if (S.mode === 'comp') return { ...base, fillColor: x == null ? '#d9d9d9' : COMPCOL[x] };
   return { ...base, fillColor: x == null ? '#d9d9d9' : v.ramp[Math.min(C.classIndex(x, v.br), 4)] };
 };
-const valText = id => { const x = S.view.vals[id]; if (S.mode === 'fortaleza') return U.CAT_TXT[x.cat] + (x.idx != null ? ' · índice ' + U.p2(x.idx) : ''); return x == null ? 'sin datos' : S.mode === 'votos' ? U.n0(x) + ' votos' : U.p1(x); };
+const valText = id => {
+  const x = S.view.vals[id], nm = S.view.cmp && S.view.cmp.names;
+  if (S.mode === 'fortaleza') return U.CAT_TXT[x.cat] + (x.idx != null ? ' · índice ' + U.p2(x.idx) : '');
+  if (S.mode === 'comp') return x == null ? 'sin datos' : ({ ambas: 'ambas con presencia elevada', A: S.cmp.map === 'fuerte' ? 'destaca ' + nm.A : 'mayor índice: ' + nm.A, B: S.cmp.map === 'fuerte' ? 'destaca ' + nm.B : 'mayor índice: ' + nm.B, ninguna: 'ninguna destaca', igual: 'igual índice' })[x];
+  if (S.mode === 'peso') return x == null ? 'sin datos' : U.p2(x) + ' % del voto de la candidatura';
+  return x == null ? 'sin datos' : S.mode === 'votos' ? U.n0(x) + ' votos' : U.p1(x);
+};
 const popFn = id => {
   const s = S.muni.s[id]; if (!s) return `<b>${U.secLabel(id)}</b><p class="warn">Sin resultados electorales para esta sección.</p>`;
-  const v = S.view, t = C.totals(s), vs = C.votesOf(s, v.cods); let extra = '';
+  const v = S.view, t = C.totals(s); let extra = '';
+  if (S.mode === 'comp') {
+    const r = v.rowOf[id], nm = v.cmp.names, line = (n, q) => `<b>${U.esc(n)}</b>: ${U.p2(q.pct)} % · índice ${U.p2(q.idx)} (${U.CAT_TXT[q.cat]})`;
+    extra = r ? `<p class="tgt">${line(nm.A, r.a)}<br>${line(nm.B, r.b)}</p>` : '<p class="tgt">Comparación no disponible (sección sin votos válidos o candidatura sin votos).</p>';
+    return U.popup(S, id, s, extra);
+  }
+  const vs = C.votesOf(s, v.cods);
   if (S.mode !== 'participacion') extra = `<p class="tgt"><b>${U.esc(v.label)}</b>: ${U.n0(vs)} votos · ${U.p2(C.pct(vs, t.validos))} %`;
-  if (S.mode === 'fortaleza') { const r = v.vals[id]; extra += r.cat === 'na' ? '<br>Fortaleza: no aplicable (0 votos en el municipio)' : `<br>Media municipal: ${U.p2(C.pct(v.V, v.BV))} %<br>Índice de fortaleza: <b>${r.idx == null ? '—' : U.p2(r.idx)}</b> → <b>${U.CAT_TXT[r.cat]}</b>`; }
+  if (S.mode === 'fortaleza' || S.mode === 'peso') {
+    const pr = v.P.byId[id];
+    if (!pr) extra += '<br>Sección sin votos válidos: sin clasificar';
+    else extra += v.V === 0 ? '<br>Fortaleza: no aplicable (0 votos en el municipio)' : `<br>Media municipal: ${U.p2(v.P.pctMuni)} %<br>Índice de fortaleza: <b>${U.p2(pr.idx)}</b> → <b>${U.CAT_TXT[pr.cat]}</b><br>Peso en el voto de la candidatura: <b>${U.p2(pr.peso)} %</b>`;
+  }
   return U.popup(S, id, s, extra + (extra ? '</p>' : ''));
 };
 
-// Estadística de fortaleza independiente de la modalidad activa del mapa (el panel Fortaleza siempre está en Resultados)
-function fstats() {
-  if (!S.muni || S.muni.small) return null;
-  const BV = S.base[3] + S.base[1], cods = S.useAgg ? [...S.sel] : [S.cand], V = C.votesOf(S.base, cods), counts = { fuerte: 0, medio: 0, debil: 0, sin: 0, na: 0 };
-  for (const sec of Object.values(S.muni.s)) counts[classify(C.votesOf(sec, cods), C.totals(sec).validos, V, BV).cat]++;
-  return { V, BV, counts, cods };
-}
 function render() {
   const p = $('#panel'), top = p.scrollTop; $('#tabs').innerHTML = U.tabsHtml(S.tab);
   if (!S.muni) p.innerHTML = '<p class="mut">Busca un municipio para ver sus resultados.</p>';
@@ -696,7 +901,7 @@ function render() {
 function renderTools() {
   const body = $('#toolbody'), top = body.scrollTop; $('#toolnav').innerHTML = U.toolNav(S);
   if (!S.tool) { body.hidden = true; body.innerHTML = ''; }
-  else { body.innerHTML = U.toolPanel(S, S.store, fstats()); body.hidden = false; body.scrollTop = top; }
+  else { body.innerHTML = U.toolPanel(S, S.store, S.tool === 'fortaleza' && S.muni && !S.muni.small ? FV.html(S, fortCtx()) : ''); body.hidden = false; body.scrollTop = top; }
   M.resize();
 }
 function openTool(id) {
@@ -722,7 +927,7 @@ async function selectMuni0(cumun) {
   S.base = C.sumSections(S.muni.s);
   const rows = C.resultRows(S.muni, S.cands); S.cand = rows[0]?.cod; S.sel = new Set(S.cand ? [S.cand] : []);
   $('#cand').innerHTML = rows.map(r => `<option value="${r.cod}">${U.esc(r.siglas)} (${U.n0(r.votos)})</option>`).join('');
-  S.dh = { cod: S.cand, extra: 0 }; initCx(); S.tab = 'resultados'; refresh(true);
+  S.dh = { cod: S.cand, extra: 0 }; initCx(); initCmp(); S.tab = 'resultados'; refresh(true);
 }
 function search(q) {
   const box = $('#results'), n = norm(q.trim()); if (n.length < 2) { box.hidden = true; return; }
@@ -753,14 +958,14 @@ async function loadElection(id) {
   S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.muni = null; S.cumun = null; M.clear(); render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v5';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v6';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
   $('#q').oninput = e => search(e.target.value);
   $('#q').onkeydown = e => { if (e.key === 'Enter') { const li = $('#results li[data-m]'); if (li) selectMuni(li.dataset.m); } };
   $('#results').onclick = e => { const li = e.target.closest('li[data-m]'); if (li) selectMuni(li.dataset.m); };
-  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; refresh(false); $('#panel').scrollTop = 0; };
+  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; if (S.mode === 'peso') S.fsub = 'concentracion'; if (S.mode === 'comp') S.fsub = 'comparacion'; refresh(false); $('#panel').scrollTop = 0; };
   $('#cand').onchange = e => { S.cand = e.target.value; refresh(false); };
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   $('#cx').onchange = e => { const d = e.target.dataset;
@@ -777,10 +982,11 @@ async function init() {
   $('#cx').onmouseout = () => { $('#cxTip').hidden = true; };
   $('#toolnav').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); };
   $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = b.dataset.tab; render(); $('#panel').scrollTop = 0; } };
-  $('#panel').onclick = $('#toolbody').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
+  $('#panel').onclick = $('#toolbody').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const fs = e.target.closest('[data-fsub]'); if (fs) { S.fsub = fs.dataset.fsub; render(); } if (e.target.closest('[data-fall]')) { S.fall = !S.fall; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
   $('#panel').onchange = $('#toolbody').onchange = e => {
     if (e.target.dataset.cod) { e.target.checked ? S.sel.add(e.target.dataset.cod) : S.sel.delete(e.target.dataset.cod); S.mode = 'agregado'; $('#mode').value = 'agregado'; refresh(false); }
     if (e.target.dataset.sig) { S.store.set(e.target.dataset.sig, e.target.checked ? e.target.dataset.g : null); isG(S.mode) ? refresh(false) : render(); }
+    if (e.target.dataset.cmp) { S.cmp[e.target.dataset.cmp] = e.target.value; S.mode === 'comp' ? refresh(false) : render(); }
     if (e.target.id === 'useAgg') { S.useAgg = e.target.checked; refresh(false); }
   };
   document.querySelector('.main-nav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) setPage(b.dataset.view); };

@@ -36,3 +36,40 @@ for (const f of fs.readdirSync('data/municipales-2023/res')) { const j = JSON.pa
 console.log(`municipios: ${tot} | reparto idéntico al oficial: ${ok} | discrepancias: ${bad.length}`); if (bad.length) console.log(JSON.stringify(bad.slice(0, 12)));
 fs.writeFileSync('/tmp/dhondt_bad.json', JSON.stringify(bad));
 console.log('OK pruebas D\'Hondt (casos de libro)');
+
+// ===== Ampliación: votos necesarios, margen, tramos de simulación y mayorías contra implementaciones independientes =====
+import { votesToLose, timeline, majorities, mayoria, analysis } from '../js/dhondt.js';
+const naiveSeats = (votes, V, N, against) => { const e = Object.entries(votes).filter(([, v]) => v * 100 >= 5 * V && v > 0), s = Object.fromEntries(e.map(([c]) => [c, 0]));
+  for (let i = 0; i < N; i++) { let b = null; for (const [c, v] of e) { const d = b ? v * (s[b.c] + 1) - b.v * (s[c] + 1) : 1; if (!b || d > 0 || (d === 0 && (v > b.v || (v === b.v && b.c === against)))) b = { c, v }; } s[b.c]++; } return s; };
+const bsearch = (pred, hi) => { let lo = 0; while (!pred(hi)) { lo = hi; hi *= 2; if (hi > 1e9) return null; } while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); pred(m) ? hi = m : lo = m; } return hi; };
+let nChecked = 0, nLose = 0;
+const files = fs.readdirSync('data/municipales-2023/res').slice(0, 6);
+for (const f of files) { const j = JSON.parse(fs.readFileSync('data/municipales-2023/res/' + f)); let k = 0;
+  for (const x of Object.values(j.muni)) { if (x.small || !x.off || k++ % 4) continue; const V = x.t[3] + x.t[1], N = x.t[4], cs = Object.entries(x.off).map(([cod, [votos, conc]]) => ({ cod, votos, conc })), votes = Object.fromEntries(cs.map(c => [c.cod, c.votos])), base = naiveSeats(votes, V, N);
+    for (const c of cs) { const s0 = base[c.cod] || 0;
+      // votos necesarios: primer x en que gana un concejal aunque los empates absolutos se resuelvan en su contra
+      if (s0 < N) { const nx = bsearch(xx => (naiveSeats({ ...votes, [c.cod]: c.votos + xx }, V + xx, N, c.cod)[c.cod] || 0) > s0, 1), r = votesNeeded(cs, V, N, c.cod); assert.equal(r ? r.x : null, nx, `necesarios ${x.n} ${c.cod}`); nChecked++; }
+      // margen: primer x en que pierde (o queda a sorteo) un concejal
+      if (s0 > 0) { let lo = 0, hi = c.votos; const lost = xx => (naiveSeats({ ...votes, [c.cod]: c.votos - xx }, V - xx, N, c.cod)[c.cod] || 0) < s0; while (hi - lo > 1) { const m = (lo + hi) >> 1; lost(m) ? hi = m : lo = m; } const r = votesToLose(cs, V, N, c.cod); assert.equal(r.x, lost(hi) ? hi : null, `margen ${x.n} ${c.cod}`); nLose++; } } } }
+console.log(`OK votos necesarios (${nChecked}) y margen para perder concejal (${nLose}) = implementación independiente en municipios reales`);
+// tramos de simulación: cambios del reparto = barrido exhaustivo de x (aleatorio, reproducible)
+let seed = 12345; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296; let nTl = 0, nEv = 0;
+for (let t = 0; t < 250; t++) { const nc = 3 + Math.floor(rnd() * 6), N = 5 + 2 * Math.floor(rnd() * 12), cs = Array.from({ length: nc }, (_, i) => ({ cod: 'c' + i, votos: 20 + Math.floor(rnd() ** 2 * 4000), conc: 0 })), V = cs.reduce((a, c) => a + c.votos, 0) + Math.floor(rnd() * 100), cod = 'c' + Math.floor(rnd() * nc), H = 1 + Math.floor(rnd() * 2500);
+  const ev = timeline(cs, V, N, cod, H, 1e9), brute = []; let prev = distribute(cs, V, N).seats;
+  for (let x = 1; x <= H; x++) { const s = simulate(cs, V, N, cod, x).seats, ks = new Set([...Object.keys(prev), ...Object.keys(s)]); if ([...ks].some(c => (prev[c] || 0) !== (s[c] || 0))) { brute.push(x); prev = s; } }
+  assert.deepEqual(ev.map(e => e.x), brute, `tramos caso ${t}`); nTl++; nEv += brute.length; }
+console.log(`OK tramos de simulación: ${nTl} casos aleatorios, ${nEv} cambios; coinciden con el barrido exhaustivo`);
+// mayorías: Burgos (27 concejales, mayoría 14): PSOE 12, PP 11, VOX 4 -> ningún partido solo; combinaciones mínimas PSOE+PP, PSOE+VOX, PP+VOX
+assert.equal(mayoria(27), 14); assert.equal(mayoria(7), 4); assert.equal(mayoria(5), 3);
+let mj = majorities([{ cod: 'a', seats: 12 }, { cod: 'b', seats: 11 }, { cod: 'c', seats: 4 }], 27); assert.equal(mj.singles.length, 0); assert.deepEqual(mj.combos.map(c => c.members.map(m => m.cod).sort().join('+')).sort(), ['a+b', 'a+c', 'b+c']);
+mj = majorities([{ cod: 'a', seats: 14 }, { cod: 'b', seats: 8 }, { cod: 'c', seats: 5 }], 27); assert.deepEqual(mj.singles.map(s => s.cod), ['a']); assert.equal(mj.combos.length, 0, '8 + 5 = 13 < 14: no hay combinación mínima de dos o más sin el partido que ya tiene mayoría');
+// contraste por fuerza bruta con subconjuntos aleatorios
+for (let t = 0; t < 200; t++) { const n = 2 + Math.floor(rnd() * 7), N = 3 + 2 * Math.floor(rnd() * 14), seats = Array.from({ length: n }, () => Math.floor(rnd() * 9)); let tot = seats.reduce((a, b) => a + b, 0); if (!tot) continue;
+  const list = seats.map((s, i) => ({ cod: 'k' + i, seats: s })), got = majorities(list, N), M = mayoria(N), want = new Set(), reps = list.filter(s => s.seats > 0);
+  for (let mask = 1; mask < (1 << reps.length); mask++) { const m = reps.filter((_, i) => mask & (1 << i)), sum = m.reduce((a, s) => a + s.seats, 0); if (m.length >= 2 && sum >= M && m.every(s => sum - s.seats < M)) want.add(m.map(s => s.cod).sort().join('+')); }
+  assert.deepEqual(new Set(got.combos.map(c => c.members.map(m => m.cod).sort().join('+'))), want); }
+console.log('OK mayorías: combinaciones mínimas = enumeración exhaustiva');
+// análisis completo de Burgos
+const bu2 = JSON.parse(fs.readFileSync('data/municipales-2023/res/09.json')).muni['09059'], an = analysis(Object.entries(bu2.off).map(([cod, [votos, conc]]) => ({ cod, votos, conc })), bu2.t[3] + bu2.t[1], bu2.t[4]);
+assert.equal(an.maj.M, 14); assert.equal(an.rows[0].calc, 12); assert.ok(an.closest.length === 5 && an.closest[0].need <= an.closest[1].need); assert.ok(an.narrow.length > 0 && an.narrow[0].margin.x <= an.narrow.at(-1).margin.x);
+console.log('OK análisis Burgos | más cerca de un concejal:', an.closest.slice(0, 3).map(r => r.cod + ':' + r.need).join(', '));

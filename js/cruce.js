@@ -1,7 +1,7 @@
 // Cruce: variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
 // Una sección es s = [censo_escrutinio, blancos, nulos, votosCandidaturas, {codCandidatura: votos}] (ver calc.js).
-import { totals, votesOf, sumSections } from './calc.js?v=5';
-import { classify } from './strength.js?v=5';
+import { totals, votesOf, sumSections } from './calc.js?v=6';
+import { classify } from './strength.js?v=6';
 
 export const WIN_NONE = '_';   // clave para «sin candidatura ganadora única» / «sin agrupación líder»
 export const KINDS = [['censo', 'Censo electoral (electores)'], ['votantes', 'Votantes'], ['part', 'Participación (%)'], ['abst', 'Abstención (%)'], ['abstn', 'Abstenciones (n.º)'],
