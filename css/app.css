@@ -68,14 +68,14 @@ main{min-height:240px}
   #toolnav{gap:5px;padding:6px 8px}#toolnav button{padding:9px 2px;font-size:13px;letter-spacing:0}#toolbody{max-height:48vh;padding:4px 10px 10px}
 }
 
-/* --- v5: navegación principal (Mapa · Concejales · Cruce) y mapa con límites propios --- */
+/* --- v5: navegación principal (Mapa · Concejales · Análisis) y mapa con límites propios --- */
 .main-nav{display:flex;gap:4px;padding:6px 14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible;background:var(--bg);flex:none}
 .main-nav button{padding:9px 26px;font-weight:700;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:0;color:var(--mut);cursor:pointer;font:inherit;font-weight:700}
 .main-nav button:hover{color:var(--ink)}
 body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main-nav [data-view=concejales],body[data-view=cruce] .main-nav [data-view=cruce]{background:var(--acc);color:#fff}
 #map{position:relative;z-index:0;isolation:isolate;overflow:hidden;min-height:260px}   /* contiene los z-index de Leaflet: leyenda y atribución no pueden salirse del mapa */
 #toolbar{position:relative;z-index:1}
-/* --- Cruce --- */
+/* --- Análisis (antes Cruce) --- */
 #cx{flex:1;overflow:auto;padding:16px 20px 28px;max-width:1380px;width:100%;margin:0 auto}#cx[hidden]{display:none}
 .cx-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.chip{border:1px solid var(--line);border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;background:var(--card);color:var(--ink)}
 .chip:hover{border-color:var(--acc)}.chip.off{opacity:.45;text-decoration:line-through}.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}

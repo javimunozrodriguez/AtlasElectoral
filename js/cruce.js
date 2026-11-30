@@ -1,7 +1,7 @@
-// Cruce: variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
+// Análisis (antes «Cruce»): variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
 // Una sección es s = [censo_escrutinio, blancos, nulos, votosCandidaturas, {codCandidatura: votos}] (ver calc.js).
-import { totals, votesOf, sumSections } from './calc.js?v=6';
-import { classify } from './strength.js?v=6';
+import { totals, votesOf, sumSections } from './calc.js?v=7';
+import { classify } from './strength.js?v=7';
 
 export const WIN_NONE = '_';   // clave para «sin candidatura ganadora única» / «sin agrupación líder»
 export const KINDS = [['censo', 'Censo electoral (electores)'], ['votantes', 'Votantes'], ['part', 'Participación (%)'], ['abst', 'Abstención (%)'], ['abstn', 'Abstenciones (n.º)'],
@@ -88,7 +88,7 @@ export function dataset(ctx, cx) {
   return { ax, ay, points, excl, total, mayor100, winCounts, grpCounts, reg: regression(xs, ys), sp: spearman(xs, ys) };
 }
 
-// ---- Cruces sugeridos (accesos rápidos; el usuario puede modificarlos después)
+// ---- Análisis sugeridos (accesos rápidos; el usuario puede modificarlos después)
 export function presets(ctx, c1) {
   const L = ctx.candList, a = L.find(c => c.cod === c1) || L[0], b = L.find(c => c.cod !== a?.cod), g1 = a ? ctx.groupOf(a.siglas) : null;
   const firstG = ctx.groups.find(g => ctx.codsOfGroup(g.id).length)?.id || ctx.groups[0].id;

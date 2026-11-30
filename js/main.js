@@ -1,5 +1,5 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=6'; import * as C from './calc.js?v=6'; import { classify } from './strength.js?v=6'; import * as M from './map.js?v=6'; import * as U from './ui.js?v=6'; import { createStore } from './store.js?v=6'; import * as H from './dhondt_view.js?v=6'; import * as T from './territorio.js?v=6'; import * as FV from './fortaleza_view.js?v=6'; import * as X from './cruce.js?v=6'; import * as XV from './cruce_view.js?v=6';
+import * as D from './data.js?v=7'; import * as C from './calc.js?v=7'; import { classify } from './strength.js?v=7'; import * as M from './map.js?v=7'; import * as U from './ui.js?v=7'; import { createStore } from './store.js?v=7'; import * as H from './dhondt_view.js?v=7'; import * as T from './territorio.js?v=7'; import * as FV from './fortaleza_view.js?v=7'; import * as X from './cruce.js?v=7'; import * as XV from './cruce_view.js?v=7';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
@@ -127,7 +127,7 @@ function search(q) {
   const hits = S.index.filter(x => norm(x[1]).startsWith(n)).concat(S.index.filter(x => !norm(x[1]).startsWith(n) && norm(x[1]).includes(n))).slice(0, 12);
   box.innerHTML = hits.map(x => `<li data-m="${x[0]}">${U.esc(x[1])} <span>${U.esc(x[2])}${x[3] === 1 ? ' · sin mapa (<250 hab.)' : x[3] === 0 ? ' · sin resultados' : ''}</span></li>`).join('') || '<li class="mut">Sin coincidencias</li>'; box.hidden = false;
 }
-// ---- Cruce
+// ---- Análisis (antes «Cruce»; los identificadores internos, p. ej. data-view="cruce", se conservan)
 function cxCtx() { return X.makeCtx({ secs: S.muni.s, cands: S.cands, off: S.muni.off, sel: S.sel, groupOf: s => S.store.groupOf(s), groups: S.store.groups() }); }
 function initCx() {
   S.cx = { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' };
@@ -140,10 +140,11 @@ function cxFix(sp) {   // valores por defecto coherentes al cambiar de variable
 }
 function toggleSet(cur, all, key) { const s = new Set(cur || all); s.has(key) ? s.delete(key) : s.add(key); return s.size === all.length ? null : s; }
 function renderCx() {
-  if (S.page !== 'cruce') return; const box = $('#cx'), top = box.scrollTop;
-  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar el Cruce.</p>';
+  if (S.page !== 'cruce') return; const box = $('#cx'), top = box.scrollTop, a = document.activeElement;
+  const keep = a && box.contains?.(a) && a.dataset ? (a.dataset.ax ? `[data-ax="${a.dataset.ax}"][data-f="${a.dataset.f}"]` : a.dataset.flt ? `[data-flt="${a.dataset.flt}"]` : null) : null;
+  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar el Análisis.</p>';
   else { const ctx = cxCtx(); ctx.presetList = X.presets(ctx, S.cand); box.innerHTML = XV.html(S, ctx, X.dataset(ctx, S.cx), S.cx); }
-  box.scrollTop = top;
+  box.scrollTop = top; if (keep) box.querySelector(keep)?.focus();   // tras repintar (p. ej. al elegir una variable) se devuelve el foco al mismo selector
 }
 function renderDh() { if (S.page === 'concejales') $('#dh').innerHTML = H.html(S); }
 function setPage(p) { S.page = p; $('main').hidden = p !== 'mapa'; $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = p !== 'cruce'; $('#toolbar').hidden = p !== 'mapa'; document.body.dataset.view = p; if (p === 'mapa') { M.resize(); if (S.muni && !S.muni.small) refresh(true); } else { renderDh(); renderCx(); } }
@@ -151,7 +152,7 @@ async function loadElection(id) {
   S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.muni = null; S.cumun = null; M.clear(); render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v6';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v7';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
@@ -163,12 +164,14 @@ async function init() {
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   $('#cx').onchange = e => { const d = e.target.dataset;
     if (d.ax) { const sp = S.cx[d.ax]; sp[d.f] = e.target.value; if (d.f === 'kind') cxFix(sp); S.cx.note = ''; } else if (d.flt === 'incomplete') S.cx.excl = e.target.checked; renderCx(); };
-  $('#cx').onclick = e => { const c = e.target.closest.bind(e.target), ctx = cxCtx(), D = X.dataset(ctx, S.cx), pr = c('[data-preset]'), w = c('[data-win]'), g = c('[data-grp]');
+  $('#cx').onclick = e => { const c = e.target.closest.bind(e.target), pr = c('[data-preset]'), w = c('[data-win]'), g = c('[data-grp]'), sw = c('[data-swap]'), rs = c('[data-resetf]');
+    if (!(pr || w || g || sw || rs)) return;   // un clic sobre un desplegable (o cualquier zona sin acción) NO repinta: repintar destruiría el <select> recién abierto
+    const ctx = cxCtx();
     if (pr) { const p = X.presets(ctx, S.cand).find(q => q.id === pr.dataset.preset); if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; S.cx.note = p.warn || ''; } }
-    if (w) S.cx.win = toggleSet(S.cx.win, [...D.winCounts.keys()], w.dataset.win);
+    if (w) S.cx.win = toggleSet(S.cx.win, [...X.dataset(ctx, S.cx).winCounts.keys()], w.dataset.win);
     if (g) S.cx.grp = toggleSet(S.cx.grp, [...ctx.groups.map(q => q.id), X.WIN_NONE], g.dataset.grp);
-    if (c('[data-swap]')) [S.cx.x, S.cx.y] = [S.cx.y, S.cx.x];
-    if (c('[data-resetf]')) { S.cx.excl = true; S.cx.win = null; S.cx.grp = null; }
+    if (sw) [S.cx.x, S.cx.y] = [S.cx.y, S.cx.x];
+    if (rs) { S.cx.excl = true; S.cx.win = null; S.cx.grp = null; }
     renderCx(); };
   $('#cx').onmouseover = $('#cx').onmousemove = e => { const c = e.target.closest('[data-tip]'), tip = $('#cxTip'); if (!c) { tip.hidden = true; return; }
     tip.textContent = c.dataset.tip; tip.hidden = false; const r = $('#cxChart').getBoundingClientRect?.() || { left: 0, top: 0 }; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };

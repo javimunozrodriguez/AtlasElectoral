@@ -31,9 +31,9 @@ console.log('OK participación por defecto |', tip, '| popup sin Población');
 
 // ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Fortaleza, Suma) =====
 const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
-assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Cruce']);
+assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
-assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Cruce|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
+assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
 assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior, en ese orden');
 const iFoot = idx.indexOf('id="toolbar"'); assert.ok(iFoot > idx.indexOf('</main>') && !/<aside>[\s\S]*id="toolbar"[\s\S]*<\/aside>/.test(idx), 'franja inferior fuera del <main> y del <aside>: ocupa todo el ancho');
 let rp = els['#panel'].innerHTML; assert.ok(rp.includes('Resultados por candidatura') && !/id="tool-|data-info|data-sig|Ideología|Fortaleza|>Suma</.test(rp), 'Resultados ya no contiene las herramientas');
@@ -60,7 +60,7 @@ els['#mode'].onchange({ target: { value: 'agregado' } }); assert.ok(body().inclu
 click('#toolbody', '[data-closetool]', '1'); assert.equal(els['#toolbody'].hidden, true, 'botón de cerrar');
 await pick('03014'); tab('resumen'); assert.ok(els['#panel'].innerHTML.includes('se muestran en gris') && /Distrito \d\d - Sección \d{3}/.test(els['#panel'].innerHTML), 'avisos internos de datos intactos');
 await pick('09059'); els['#mode'].onchange({ target: { value: 'participacion' } }); tab('resultados');
-console.log('OK navegación: principal [Mapa, Concejales, Cruce] · lateral [Resultados, Resumen] · inferior [Ideología, Fortaleza, Suma]');
+console.log('OK navegación: principal [Mapa, Concejales, Análisis] · lateral [Resultados, Resumen] · inferior [Ideología, Fortaleza, Suma]');
 
 // 1) agrupaciones (menú inferior)
 openTool('ideologia'); assert.ok(body().includes('data-sig="PSOE"'));
@@ -91,6 +91,8 @@ page('cruce'); assert.equal(els['#cx'].hidden, false); for (const k of ['main', 
 const cxh = () => els['#cx'].innerHTML, stat = k => +cxh().match(new RegExp(`data-stat="${k}" data-v="([^"]+)"`))[1], cxClick = (k, d) => els['#cx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } }), cxSet = (ax, f, value) => els['#cx'].onchange({ target: { dataset: { ax, f }, value } });
 assert.ok(cxh().includes('Los datos representan secciones censales, no personas individuales') && cxh().includes('Debe evitarse la falacia ecológica'), 'advertencia metodológica');
 assert.ok(Object.keys(bur.s).every(k => !cxh().includes(k)), 'ningún código de sección (CUSEC) aparece en la interfaz de Cruce');
+assert.ok(!/Cruce/.test(cxh()) && !/Cruce/.test(idx), 'ninguna etiqueta visible dice Cruce'); assert.ok(cxh().includes('Análisis ·') && cxh().includes('Análisis sugeridos:'), 'títulos y rótulos del apartado: Análisis');
+{ const small = JSON.parse(fs.readFileSync('data/municipales-2023/index.json')).find(x => x[3] === 1)[0]; await pick(small); assert.ok(els['#cx'].innerHTML.includes('usar el Análisis') && !/Cruce/.test(els['#cx'].innerHTML), 'mensaje sin datos: Análisis'); await pick('09059'); }
 const tips = () => [...cxh().matchAll(/<circle[^>]*data-tip="([^"]*)"/g)].map(m => m[1]); assert.equal(tips().length, 147); assert.ok(tips().every(t => /^Distrito \d\d - Sección \d{3}\n/.test(t)), 'puntos identificados como Distrito XX - Sección XXX');
 const naiveReg = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; }); return { slope: sxy / sxx, r: sxy / Math.sqrt(sxx * syy), n }; };
 const SEC = Object.values(bur.s), part = s => (s[1] + s[2] + s[3]) / s[0] * 100, valid = s => s[3] + s[1], vo = (s, cs) => cs.reduce((a, c) => a + (s[4][c] || 0), 0);
@@ -117,7 +119,7 @@ cxClick('[data-preset]', { preset: 'peso-pct' }); assert.ok(cxh().includes('Peso
 // información emergente
 const tp = tips()[0]; els['#cx'].onmouseover({ target: { closest: () => ({ dataset: { tip: tp } }) }, clientX: 50, clientY: 60 }); assert.equal(els['#cxTip'].textContent, tp); assert.equal(els['#cxTip'].hidden, false); els['#cx'].onmouseout(); assert.equal(els['#cxTip'].hidden, true);
 cxClick('[data-swap]', {}); page('mapa'); assert.equal(els['main'].hidden, false); assert.equal(els['#toolbar'].hidden, false); assert.equal(els['#cx'].hidden, true);
-console.log('OK Cruce: tres pestañas principales, variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
+console.log('OK Análisis: tres pestañas principales, variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
 
 // 5) D'Hondt: independiente del módulo (implementación ingenua)
 // Implementación ingenua con enteros exactos. `against`: en empates absolutos (mismo cociente y votos) se desfavorece a esa candidatura.

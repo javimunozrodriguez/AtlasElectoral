@@ -1,6 +1,6 @@
-// Apartado Cruce: HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
-import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=6';
-import { esc, n0, secLabel } from './ui.js?v=6';
+// Apartado Análisis (antes «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
+import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=7';
+import { esc, n0, secLabel } from './ui.js?v=7';
 const f = (v, d = 2) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), sig = v => v.toLocaleString('es-ES', { maximumSignificantDigits: 5 });
 const val = (v, u) => u === 'n' ? n0(v) : u === '%' ? f(v, 2) + ' %' : f(v, 3);
 const PAL = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#6a3d9a'], GREY = '#9aa6b6';
@@ -37,8 +37,8 @@ export function html(S, ctx, D, cx) {
   const grp = [...ctx.groups.map(g => [g.id, g.name]), [WIN_NONE, 'Sin agrupación líder']].filter(([k]) => D.grpCounts.has(k) || k !== WIN_NONE);
   const warns = [D.ax.note, D.ay.note, cx.note, r.warn, sp.warn, r.caution ? 'Con menos de 10 secciones, los indicadores son poco fiables.' : '', D.mayor100 ? `${D.mayor100} sección(es) tienen más votantes que censo en los datos originales (participación > 100 %); se mantienen tal cual.` : ''].filter(Boolean);
   const stat = (k, v, txt) => `<dt>${k}</dt><dd><b data-stat="${k}" data-v="${v}">${txt}</b></dd>`;
-  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Cruce · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
-  <div class="cx-presets"><span class="mut">Cruces sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
+  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Análisis · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
+  <div class="cx-presets"><span class="mut">Análisis sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
   <div class="cx-grid"><div class="cx-main">
     <section class="card cx-axes">${axisCtl('x', cx.x, ctx, S)}<button class="swap" data-swap title="Intercambiar ejes" aria-label="Intercambiar ejes">⇄</button>${axisCtl('y', cx.y, ctx, S)}</section>
     <section class="card cx-chart" id="cxChart">${chart(D, color)}<div id="cxTip" class="cxtip" hidden></div>

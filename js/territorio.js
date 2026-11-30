@@ -1,7 +1,7 @@
 // Análisis territorial de una candidatura, de la Suma o de una agrupación de Ideología (funciones puras, sin DOM).
 // UN solo cálculo alimenta tablas y mapa. Las secciones sin votos válidos NO se tratan como secciones con 0 votos: se excluyen.
-import { totals, votesOf } from './calc.js?v=6';
-import { classify } from './strength.js?v=6';
+import { totals, votesOf } from './calc.js?v=7';
+import { classify } from './strength.js?v=7';
 
 export function profile(secs, cods) {
   const rows = []; let V = 0, BV = 0, total = 0;

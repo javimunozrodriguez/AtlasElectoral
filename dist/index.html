@@ -73,14 +73,14 @@ main{min-height:240px}
   #toolnav{gap:5px;padding:6px 8px}#toolnav button{padding:9px 2px;font-size:13px;letter-spacing:0}#toolbody{max-height:48vh;padding:4px 10px 10px}
 }
 
-/* --- v5: navegación principal (Mapa · Concejales · Cruce) y mapa con límites propios --- */
+/* --- v5: navegación principal (Mapa · Concejales · Análisis) y mapa con límites propios --- */
 .main-nav{display:flex;gap:4px;padding:6px 14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible;background:var(--bg);flex:none}
 .main-nav button{padding:9px 26px;font-weight:700;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:0;color:var(--mut);cursor:pointer;font:inherit;font-weight:700}
 .main-nav button:hover{color:var(--ink)}
 body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main-nav [data-view=concejales],body[data-view=cruce] .main-nav [data-view=cruce]{background:var(--acc);color:#fff}
 #map{position:relative;z-index:0;isolation:isolate;overflow:hidden;min-height:260px}   /* contiene los z-index de Leaflet: leyenda y atribución no pueden salirse del mapa */
 #toolbar{position:relative;z-index:1}
-/* --- Cruce --- */
+/* --- Análisis (antes Cruce) --- */
 #cx{flex:1;overflow:auto;padding:16px 20px 28px;max-width:1380px;width:100%;margin:0 auto}#cx[hidden]{display:none}
 .cx-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.chip{border:1px solid var(--line);border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;background:var(--card);color:var(--ink)}
 .chip:hover{border-color:var(--acc)}.chip.off{opacity:.45;text-decoration:line-through}.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
@@ -106,7 +106,7 @@ h4{margin:10px 0 4px;font-size:13px}.cost td,.cost th{white-space:nowrap}.reache
 .cmpsel select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}.cmpsel button{font:inherit;padding:7px 12px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v6» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v7» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -124,7 +124,7 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
   <select id="cand" title="Candidatura"></select>
   <label class="chk"><input type="checkbox" id="base" checked> Mapa base</label>
 </header>
-<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Cruce</button></nav>
+<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Análisis</button></nav>
 <main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside></main>
 <section id="dh" hidden></section>
 <section id="cx" hidden></section>
@@ -630,7 +630,7 @@ function html(S, F) {
 return {html};
 })();
 const NS_cruce = (() => {
-// Cruce: variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
+// Análisis (antes «Cruce»): variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
 // Una sección es s = [censo_escrutinio, blancos, nulos, votosCandidaturas, {codCandidatura: votos}] (ver calc.js).
 const { totals, votesOf, sumSections } = NS_calc;
 const { classify } = NS_strength;
@@ -720,7 +720,7 @@ function dataset(ctx, cx) {
   return { ax, ay, points, excl, total, mayor100, winCounts, grpCounts, reg: regression(xs, ys), sp: spearman(xs, ys) };
 }
 
-// ---- Cruces sugeridos (accesos rápidos; el usuario puede modificarlos después)
+// ---- Análisis sugeridos (accesos rápidos; el usuario puede modificarlos después)
 function presets(ctx, c1) {
   const L = ctx.candList, a = L.find(c => c.cod === c1) || L[0], b = L.find(c => c.cod !== a?.cod), g1 = a ? ctx.groupOf(a.siglas) : null;
   const firstG = ctx.groups.find(g => ctx.codsOfGroup(g.id).length)?.id || ctx.groups[0].id;
@@ -740,7 +740,7 @@ function presets(ctx, c1) {
 return {WIN_NONE, KINDS, MEASURES, hasMeasure, makeCtx, axis, winnerOf, leaderGroup, ranks, regression, spearman, dataset, presets};
 })();
 const NS_cruce_view = (() => {
-// Apartado Cruce: HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
+// Apartado Análisis (antes «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
 const { KINDS, MEASURES, hasMeasure, WIN_NONE } = NS_cruce;
 const { esc, n0, secLabel } = NS_ui;
 const f = (v, d = 2) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), sig = v => v.toLocaleString('es-ES', { maximumSignificantDigits: 5 });
@@ -779,8 +779,8 @@ function html(S, ctx, D, cx) {
   const grp = [...ctx.groups.map(g => [g.id, g.name]), [WIN_NONE, 'Sin agrupación líder']].filter(([k]) => D.grpCounts.has(k) || k !== WIN_NONE);
   const warns = [D.ax.note, D.ay.note, cx.note, r.warn, sp.warn, r.caution ? 'Con menos de 10 secciones, los indicadores son poco fiables.' : '', D.mayor100 ? `${D.mayor100} sección(es) tienen más votantes que censo en los datos originales (participación > 100 %); se mantienen tal cual.` : ''].filter(Boolean);
   const stat = (k, v, txt) => `<dt>${k}</dt><dd><b data-stat="${k}" data-v="${v}">${txt}</b></dd>`;
-  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Cruce · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
-  <div class="cx-presets"><span class="mut">Cruces sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
+  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Análisis · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
+  <div class="cx-presets"><span class="mut">Análisis sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
   <div class="cx-grid"><div class="cx-main">
     <section class="card cx-axes">${axisCtl('x', cx.x, ctx, S)}<button class="swap" data-swap title="Intercambiar ejes" aria-label="Intercambiar ejes">⇄</button>${axisCtl('y', cx.y, ctx, S)}</section>
     <section class="card cx-chart" id="cxChart">${chart(D, color)}<div id="cxTip" class="cxtip" hidden></div>
@@ -934,7 +934,7 @@ function search(q) {
   const hits = S.index.filter(x => norm(x[1]).startsWith(n)).concat(S.index.filter(x => !norm(x[1]).startsWith(n) && norm(x[1]).includes(n))).slice(0, 12);
   box.innerHTML = hits.map(x => `<li data-m="${x[0]}">${U.esc(x[1])} <span>${U.esc(x[2])}${x[3] === 1 ? ' · sin mapa (<250 hab.)' : x[3] === 0 ? ' · sin resultados' : ''}</span></li>`).join('') || '<li class="mut">Sin coincidencias</li>'; box.hidden = false;
 }
-// ---- Cruce
+// ---- Análisis (antes «Cruce»; los identificadores internos, p. ej. data-view="cruce", se conservan)
 function cxCtx() { return X.makeCtx({ secs: S.muni.s, cands: S.cands, off: S.muni.off, sel: S.sel, groupOf: s => S.store.groupOf(s), groups: S.store.groups() }); }
 function initCx() {
   S.cx = { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' };
@@ -947,10 +947,11 @@ function cxFix(sp) {   // valores por defecto coherentes al cambiar de variable
 }
 function toggleSet(cur, all, key) { const s = new Set(cur || all); s.has(key) ? s.delete(key) : s.add(key); return s.size === all.length ? null : s; }
 function renderCx() {
-  if (S.page !== 'cruce') return; const box = $('#cx'), top = box.scrollTop;
-  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar el Cruce.</p>';
+  if (S.page !== 'cruce') return; const box = $('#cx'), top = box.scrollTop, a = document.activeElement;
+  const keep = a && box.contains?.(a) && a.dataset ? (a.dataset.ax ? `[data-ax="${a.dataset.ax}"][data-f="${a.dataset.f}"]` : a.dataset.flt ? `[data-flt="${a.dataset.flt}"]` : null) : null;
+  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar el Análisis.</p>';
   else { const ctx = cxCtx(); ctx.presetList = X.presets(ctx, S.cand); box.innerHTML = XV.html(S, ctx, X.dataset(ctx, S.cx), S.cx); }
-  box.scrollTop = top;
+  box.scrollTop = top; if (keep) box.querySelector(keep)?.focus();   // tras repintar (p. ej. al elegir una variable) se devuelve el foco al mismo selector
 }
 function renderDh() { if (S.page === 'concejales') $('#dh').innerHTML = H.html(S); }
 function setPage(p) { S.page = p; $('main').hidden = p !== 'mapa'; $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = p !== 'cruce'; $('#toolbar').hidden = p !== 'mapa'; document.body.dataset.view = p; if (p === 'mapa') { M.resize(); if (S.muni && !S.muni.small) refresh(true); } else { renderDh(); renderCx(); } }
@@ -958,7 +959,7 @@ async function loadElection(id) {
   S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.muni = null; S.cumun = null; M.clear(); render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v6';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v7';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
@@ -970,12 +971,14 @@ async function init() {
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   $('#cx').onchange = e => { const d = e.target.dataset;
     if (d.ax) { const sp = S.cx[d.ax]; sp[d.f] = e.target.value; if (d.f === 'kind') cxFix(sp); S.cx.note = ''; } else if (d.flt === 'incomplete') S.cx.excl = e.target.checked; renderCx(); };
-  $('#cx').onclick = e => { const c = e.target.closest.bind(e.target), ctx = cxCtx(), D = X.dataset(ctx, S.cx), pr = c('[data-preset]'), w = c('[data-win]'), g = c('[data-grp]');
+  $('#cx').onclick = e => { const c = e.target.closest.bind(e.target), pr = c('[data-preset]'), w = c('[data-win]'), g = c('[data-grp]'), sw = c('[data-swap]'), rs = c('[data-resetf]');
+    if (!(pr || w || g || sw || rs)) return;   // un clic sobre un desplegable (o cualquier zona sin acción) NO repinta: repintar destruiría el <select> recién abierto
+    const ctx = cxCtx();
     if (pr) { const p = X.presets(ctx, S.cand).find(q => q.id === pr.dataset.preset); if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; S.cx.note = p.warn || ''; } }
-    if (w) S.cx.win = toggleSet(S.cx.win, [...D.winCounts.keys()], w.dataset.win);
+    if (w) S.cx.win = toggleSet(S.cx.win, [...X.dataset(ctx, S.cx).winCounts.keys()], w.dataset.win);
     if (g) S.cx.grp = toggleSet(S.cx.grp, [...ctx.groups.map(q => q.id), X.WIN_NONE], g.dataset.grp);
-    if (c('[data-swap]')) [S.cx.x, S.cx.y] = [S.cx.y, S.cx.x];
-    if (c('[data-resetf]')) { S.cx.excl = true; S.cx.win = null; S.cx.grp = null; }
+    if (sw) [S.cx.x, S.cx.y] = [S.cx.y, S.cx.x];
+    if (rs) { S.cx.excl = true; S.cx.win = null; S.cx.grp = null; }
     renderCx(); };
   $('#cx').onmouseover = $('#cx').onmousemove = e => { const c = e.target.closest('[data-tip]'), tip = $('#cxTip'); if (!c) { tip.hidden = true; return; }
     tip.textContent = c.dataset.tip; tip.hidden = false; const r = $('#cxChart').getBoundingClientRect?.() || { left: 0, top: 0 }; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
