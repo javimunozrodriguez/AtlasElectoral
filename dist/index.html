@@ -1,10 +1,26 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><polygon points='1,1 25,1 13,23' fill='%23d6001c'/></svg>">
 <title>Atlas electoral municipal</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#6b7686;--line:#e2e6ec;--acc:#0b4f9c;--warn:#8a5a00;--warnbg:#fff6e0}
-@media (prefers-color-scheme:dark){:root{--bg:#161a20;--card:#1e242c;--ink:#e6ebf2;--mut:#9aa6b6;--line:#2d3640;--acc:#6baed6;--warn:#ffd27a;--warnbg:#3a2f14}}
+/* =====================================================================================================
+   IDENTIDAD VISUAL (v8): blanco predominante · rojo corporativo como acento · grises claros · texto oscuro.
+   Todos los colores, radios, sombras y la tipografía salen de estas variables: cámbialas aquí y se aplican en toda la app.
+   (Las escalas de color de los MAPAS y de los GRÁFICOS son datos y se definen en js/: no dependen de esta paleta.)
+   ===================================================================================================== */
+:root{
+  color-scheme:light;
+  --red:#d6001c; --red-dark:#a80016; --red-tint:#fdeced;            /* rojo corporativo (acento), su hover y un tinte para fondos */
+  --page:#ffffff; --card:#ffffff; --bg:#f4f5f7; --bg-2:#eceef1;     /* blanco predominante; grises claros para zonas secundarias */
+  --ink:#14181f; --ink-2:#2f3640; --mut:#5d6673;                    /* texto: negro, gris oscuro, gris de apoyo */
+  --line:#e1e4e9; --line-strong:#c8cdd5;                            /* bordes finos */
+  --warn:#7a4a00; --warnbg:#fff7e6; --warn-line:#f0cf8a;            /* avisos */
+  --acc:var(--red);                                                 /* nombre histórico del acento usado por el resto del CSS */
+  --radius:10px; --radius-sm:6px; --radius-lg:14px;
+  --shadow:0 1px 2px rgba(20,24,31,.05),0 2px 8px rgba(20,24,31,.05); --shadow-pop:0 8px 28px rgba(20,24,31,.16);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);z-index:1000}
 .brand{font-weight:700;color:var(--acc);margin-right:6px}
@@ -104,15 +120,121 @@ h4{margin:10px 0 4px;font-size:13px}.cost td,.cost th{white-space:nowrap}.reache
 .qt td sup{font-size:9px;margin-left:2px;color:var(--mut)}.qt td.last3{outline:1px solid #2e7d32;outline-offset:-1px}.leg2 .last3{outline:1px solid #2e7d32;background:color-mix(in srgb,#2e9e4f 25%,transparent)}
 .fsub{margin:0 0 8px}.cmpsel{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}.cmpsel label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
 .cmpsel select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}.cmpsel button{font:inherit;padding:7px 12px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+
+/* ===== v8 · Identidad corporativa: componentes (solo apariencia; ningún cambio de estructura ni de lógica) ===== */
+body{font-family:var(--font);background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}
+table,dl,.stat,.stat b{font-variant-numeric:tabular-nums}
+h2{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+h3{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--mut)}h4{color:var(--ink-2)}
+#panel h2::before,.dh-head h2::before,.cx-head h2::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--red);margin-right:9px;vertical-align:2px}   /* ▽ pequeño junto al título de cada pantalla */
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+::selection{background:var(--red-tint)}
+
+/* --- cabecera --- */
+header{position:relative;gap:10px 14px;padding:12px 20px;background:var(--page);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:20px;bottom:-1px;width:64px;height:3px;background:var(--red)}
+.brand{display:flex;align-items:center;gap:11px;margin:0 16px 0 0;color:var(--ink)}
+.brand .tri{width:30px;height:27px;flex:none;display:block}.brand .tri polygon{fill:var(--red)}
+.brand-t{display:flex;flex-direction:column;gap:3px;line-height:1}.brand-t strong{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.brand-t span{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.ver{align-self:flex-start;font-size:10px;font-weight:600;color:var(--mut);border:1px solid var(--line-strong);border-radius:8px;padding:0 6px;margin-left:-4px}.ver:empty{display:none}
+
+/* --- selectores, desplegables y campos (el desplegable sigue siendo el nativo: solo cambia su aspecto cerrado) --- */
+select,input[type=search],input[type=number],.sim input,.cmpsel select,.axis select,.dh-head select{font:inherit;color:var(--ink);background-color:#fff;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:7px 10px;min-height:34px}
+select{-webkit-appearance:none;appearance:none;padding-right:30px;cursor:pointer;background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%235d6673' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+select:hover,input[type=search]:hover,input[type=number]:hover{border-color:#8c939e}select:focus,input:focus{border-color:var(--red);outline:2px solid var(--red-tint);outline-offset:0}
+option,optgroup{color:var(--ink);background:#fff}
+input[type=checkbox]{accent-color:var(--red)}
+.chk{color:var(--ink-2)}
+#results{border-radius:var(--radius);box-shadow:var(--shadow-pop);border:1px solid var(--line)}#results li:hover{background:var(--red-tint)}#results span{color:var(--mut)}
+
+/* --- navegación principal: pestañas Mapa · Concejales · Análisis --- */
+.main-nav{gap:6px;padding:10px 20px 0;background:var(--page);border-bottom:1px solid var(--line)}
+.main-nav button{padding:9px 26px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;margin-bottom:-1px}
+.main-nav button:hover{background:var(--bg-2);color:var(--ink)}
+body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main-nav [data-view=concejales],body[data-view=cruce] .main-nav [data-view=cruce]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* --- menú lateral: Resultados · Resumen --- */
+aside{background:var(--card);border-left:1px solid var(--line)}
+#tabs{background:var(--page)}#tabs button{font-weight:600;color:var(--mut);border-bottom-width:3px;padding:12px 8px}#tabs button:hover{color:var(--ink)}#tabs button.on{color:var(--red);border-bottom-color:var(--red)}
+
+/* --- tarjetas y paneles --- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.tool{border-color:var(--line)}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}.stat b{color:var(--ink)}.stat span{color:var(--mut)}
+.info{background:var(--bg);border-left:3px solid var(--red);border-radius:var(--radius-sm)}
+.ans{background:var(--bg);border-left:4px solid var(--red);border-radius:var(--radius-sm)}
+.eq{background:var(--bg);border:1px solid var(--line)}
+.tgt{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.warn{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn-line);border-left:4px solid #d98b00;border-radius:var(--radius-sm)}
+.cx-empty{border:1px dashed var(--line-strong);border-radius:var(--radius);background:var(--bg);margin:14px;color:var(--mut)}
+p.mut,.mut{color:var(--mut)}.sub{color:var(--mut)}
+
+/* --- tablas --- */
+table{margin:8px 0}th,td{padding:6px 6px;border-bottom:1px solid #eceef1}
+th{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line-strong)}
+tbody tr:hover td,table tr:hover td{background:#fafbfc}
+tr.me td,tr.me th{background:var(--red-tint)}.tot td{color:var(--mut)}
+dt{color:var(--mut)}dd b{color:var(--ink)}
+.checks{border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+
+/* --- botones: principales en rojo; secundarios discretos --- */
+button{font-family:inherit}
+.sim button:first-of-type,.cmpsel button{background:var(--red);border:1px solid var(--red);color:#fff;font-weight:600;border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer}
+.sim button:first-of-type:hover,.cmpsel button:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.sim button,.seg button,p.seg button,.chip,.swap{background:#fff;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-weight:600}
+.sim button:hover:not(:first-of-type),.seg button:hover,p.seg button:hover,.chip:hover,.swap:hover{border-color:var(--red);color:var(--red);background:#fff}
+.seg{border-color:var(--line-strong);border-radius:var(--radius-sm)}.seg .on,p.seg .on,.fsub .on{background:var(--red);border-color:var(--red);color:#fff}
+.chip{border-radius:16px;font-weight:500}.chip.off{background:var(--bg);color:var(--mut)}
+.link{color:var(--red);font-weight:600}.link:hover{text-decoration:underline;color:var(--red-dark)}
+.swap{color:var(--red)}
+.ibtn{color:var(--red);border:1px solid var(--line-strong);background:#fff}.ibtn:hover{background:var(--red-tint);border-color:var(--red)}
+.tool-t{color:var(--ink);text-decoration-color:var(--line-strong)}.tool-t:hover{color:var(--red)}
+.badge{background:var(--red);color:#fff}.badge-of{background:var(--ink-2);color:#fff}.badge-sim{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn-line)}
+.tool-h .x{color:var(--mut)}.tool-h .x:hover{color:var(--red)}
+
+/* --- menú inferior: Ideología · Fortaleza · Suma --- */
+#toolbar{border-top:3px solid var(--red);background:var(--bg)}
+#toolnav button{background:#fff;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-weight:700}
+#toolnav button:hover{border-color:var(--red);color:var(--red)}#toolnav button.on{background:var(--red);border-color:var(--red);color:#fff}
+#toolbody{background:var(--card);border-top:1px solid var(--line)}
+
+/* --- Análisis: ejes, leyenda del gráfico y gráfico (los colores de las series son datos y no cambian) --- */
+.axis{border:1px solid var(--line);border-radius:var(--radius);background:#fff}.axis legend{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cx-svg text{fill:var(--mut)}.cx-svg .al{fill:var(--ink)}.cx-svg .grid{stroke:#e9ebef}.cx-svg .frame{stroke:var(--line-strong)}.cx-svg .reg{stroke:var(--ink)}
+.cx-svg circle:hover{stroke:var(--red);stroke-width:2}
+.cxtip{background:var(--ink);border-radius:var(--radius-sm);box-shadow:var(--shadow-pop)}
+.cx-warn{margin-top:0}
+
+/* --- mapa: leyenda, controles de Leaflet, ventanas emergentes y atribución (la capa cartográfica no se toca) --- */
+#map.leaflet-container,.leaflet-container{font-family:var(--font);background:#fff}
+.legend{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:9px 12px;font-size:12px;line-height:1.55}
+.legend b{display:block;margin-bottom:3px;color:var(--ink)}.legend i{border-radius:3px;border:1px solid rgba(20,24,31,.25)}
+.leaflet-bar{border:1px solid var(--line-strong)!important;border-radius:var(--radius-sm)!important;box-shadow:var(--shadow)!important}
+.leaflet-bar a{background-color:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:var(--red-tint);color:var(--red)}
+.leaflet-control-attribution{background:rgba(255,255,255,.92)!important;color:var(--mut)!important;border-top-left-radius:var(--radius-sm)}.leaflet-control-attribution a{color:var(--red)!important}
+.leaflet-popup-content-wrapper{border-radius:var(--radius);box-shadow:var(--shadow-pop);color:var(--ink)}.leaflet-popup-content{font-family:var(--font)}
+.leaflet-popup-close-button{color:var(--mut)!important}.leaflet-popup-close-button:hover{color:var(--red)!important}
+.leaflet-tooltip{background:#fff;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius-sm);box-shadow:var(--shadow);font:12px/1.4 var(--font)}
+.pop b{color:var(--ink)}
+
+/* --- adaptación a pantallas pequeñas --- */
+@media (max-width:900px){
+  header{padding:10px 14px}header::after{left:14px}.brand-t span{display:none}.brand .tri{width:26px;height:24px}
+  .main-nav{padding:8px 14px 0}.main-nav button{flex:1;padding:9px 8px}
+  #panel h2::before,.dh-head h2::before,.cx-head h2::before{border-left-width:5px;border-right-width:5px;border-top-width:8px}
+}
+header #mode{max-width:215px;text-overflow:ellipsis}header #cand{max-width:170px;text-overflow:ellipsis}header #elec{max-width:170px}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v7» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v8» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
 setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent)staleShow();},4000);</script>
 <header>
-  <div class="brand">Atlas electoral <small class="ver"></small></div>
+  <div class="brand"><svg class="tri" viewBox="0 0 26 24" aria-hidden="true" focusable="false"><polygon points="1,1 25,1 13,23"/></svg><div class="brand-t"><strong>Atlas electoral</strong><span>Análisis electoral municipal</span></div><small class="ver"></small></div>
   <select id="elec" title="Elección"></select>
   <div class="search"><input id="q" type="search" placeholder="Buscar municipio…" autocomplete="off"><ul id="results" hidden></ul></div>
   <select id="mode" title="Modalidad de mapa">
@@ -959,7 +1081,7 @@ async function loadElection(id) {
   S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.muni = null; S.cumun = null; M.clear(); render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v7';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v8';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
