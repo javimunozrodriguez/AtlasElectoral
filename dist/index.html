@@ -232,12 +232,24 @@ header #mode{max-width:215px;text-overflow:ellipsis}header #cand{max-width:170px
 .evo-c label{align-items:flex-start}.evo-c label>span:first-of-type{flex:1;line-height:1.25}.evo-c .mut{font-size:11px}
 .evo-t td,.evo-t th{white-space:nowrap}
 .lv{display:inline-block;padding:1px 7px;border-radius:8px;font-size:12px}.lv-C{background:#d9f0d3}.lv-P{background:#fee0b6}.lv-N{background:#eee;border:1px dashed var(--red)}
-/* Histórico (v9): sección principal; mapa arriba y panel propio debajo, con el mismo aspecto que la franja de herramientas */
-#hx{flex:none;max-height:min(42vh,380px);overflow:auto;padding:8px 18px 14px;border-top:3px solid var(--red);background:var(--card)}#hx[hidden]{display:none}#hx .tool{border:0;padding:0;margin:0}
-@media (max-width:900px){#hx{max-height:none;padding:8px 10px 12px}.evo-cols{grid-template-columns:1fr}}
+/* Histórico (v11): dos columnas de igual anchura. Izquierda, el mapa; derecha, el panel del histórico (sustituye a Resultados y Resumen solo aquí) */
+body[data-view=historico] main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body[data-view=historico] aside{display:none}
+#hx{min-width:0;min-height:0;overflow:auto;padding:14px 20px 20px;background:var(--card);border-left:1px solid var(--line)}#hx[hidden]{display:none}
+#hx .tool{border:0;padding:0;margin:0}#hx .tool-t{font-size:21px;font-weight:800;letter-spacing:-.015em;text-decoration:none}
+#hx .tool-t::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--red);margin-right:9px;vertical-align:3px}
+.hx-step{border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px 12px;margin:12px 0;background:var(--card)}
+.hx-step h3{margin:10px 0 8px;color:var(--ink-2)}.hx-step>label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hx-step .seg{display:flex;flex-wrap:wrap;gap:6px;border:0;overflow:visible}.hx-step .seg button{border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+.hx-step .checks{max-height:260px}
+@media (max-width:900px){
+  body[data-view=historico] main{grid-template-columns:1fr;grid-template-rows:minmax(280px,46vh) auto}
+  #hx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}.evo-cols{grid-template-columns:1fr}
+  body[data-view=historico] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}   /* títulos largos: la leyenda queda por encima de la atribución */
+}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v10» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v11» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -256,8 +268,7 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
   <label class="chk"><input type="checkbox" id="base" checked> Mapa base</label>
 </header>
 <nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Análisis</button><button data-view="historico">Histórico</button></nav>
-<main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside></main>
-<section id="hx" hidden></section>
+<main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside><section id="hx" hidden></section></main>
 <section id="dh" hidden></section>
 <section id="cx" hidden></section>
 <footer id="toolbar"><nav id="toolnav" aria-label="Herramientas de análisis territorial"></nav><div id="toolbody" hidden></div></footer>
@@ -1056,17 +1067,21 @@ function html(S, E) {
   const table = `<table class="evo-t"><tr><th>Convocatoria</th><th class="r">Censo</th><th class="r">Particip.</th><th class="r">Votos selección</th><th class="r">% s/ válidos</th><th class="r">Concejales</th></tr>${rows.map(tr).join('')}
     <tr class="tot"><td>Variación</td><td></td><td class="r">${dl ? sgn(dl.part, x => p2(x)) + ' p.' : '—'}</td><td class="r">${dl ? sgn(dl.votos, n0) : '—'}</td><td class="r">${dl ? sgn(dl.pct, p2) + (dl.pct == null ? '' : ' p.') : '—'}</td><td class="r">${dl ? sgn(dl.conc, x => String(x)) : '—'}</td></tr></table>`;
   const ids = Object.keys(S.muni.s || {}), lc = levelCounts(ids, E.idx);
+  const on = m => S.mode === m ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
   const comp = !E.table ? `<p class="warn">⚠ No hay tabla de comparabilidad territorial entre ${esc(rows[0].label)} y ${esc(rows[1].label)}: no se muestran variaciones por sección.</p>`
     : `<p>Secciones de ${esc(cur.label)} con resultados: <b>${ids.length}</b> · <span class="lv lv-C">${lc.C} comparables</span> · <span class="lv lv-P">${lc.P} con cautela</span> · <span class="lv lv-N">${lc.N} no comparables</span></p>
-      <p class="seg"><button data-viewmode="evo">Ver variación de la selección</button><button data-viewmode="evopart">Ver variación de la participación</button><button data-viewmode="comparab">Ver comparabilidad</button></p>`;
-  return `<div class="tcols"><div class="tcol">${sel}
+      <p class="mut">Elige qué muestra el mapa:</p>
+      <p class="seg"><button data-viewmode="comparab"${on('comparab')}>Comparabilidad</button><button data-viewmode="evo"${on('evo')}>Variación de la selección</button><button data-viewmode="evopart"${on('evopart')}>Variación de la participación</button></p>`;
+  return `<div class="hx-steps">
+    <div class="hx-step"><h3>1 · Convocatorias</h3>${sel}</div>
+    <div class="hx-step"><h3>2 · Candidaturas</h3>
     <p class="mut">Marca en cada convocatoria las candidaturas que quieras comparar. No hay equivalencias automáticas: aunque compartan siglas, cada año es una candidatura distinta. La cabecera nacional es solo información auxiliar.</p>
     <div class="evo-cols"><div><h4>${esc(cur.label)}</h4>${candList('cur', { muni: S.muni, cands: S.cands, names: S.names, nac: S.nac }, E.selCur)}</div>
     <div><h4>${esc(ref.label)}</h4>${candList('ref', { muni: E.refMuni, cands: E.refCands, names: E.refNames, nac: E.refNac }, E.selRef)}</div></div></div>
-    <div class="tcol"><h3>Evolución municipal</h3>${table}
+    <div class="hx-step"><h3>3 · Evolución municipal</h3><div class="scroll-x">${table}</div>
     <p class="mut">Votos y porcentajes: suma de las mesas (fuente de referencia del histórico). Concejales: reparto oficial (fichero 06).</p>
-    ${notes.map(n => `<p class="warn">⚠ ${esc(n)}</p>`).join('')}
-    <h3>Comparabilidad territorial</h3>${comp}</div></div>`;
+    ${notes.map(n => `<p class="warn">⚠ ${esc(n)}</p>`).join('')}</div>
+    <div class="hx-step"><h3>4 · Mapa por sección · Comparabilidad territorial</h3>${comp}</div></div>`;
 }
 
 return {html};
@@ -1291,7 +1306,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v10';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v11';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);

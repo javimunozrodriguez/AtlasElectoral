@@ -1,6 +1,6 @@
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-import { esc, n0, p1, p2 } from './ui.js?v=10';
-import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=10';
+import { esc, n0, p1, p2 } from './ui.js?v=11';
+import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=11';
 
 const sgn = (x, f) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
 function candList(side, d, sel) {
@@ -27,15 +27,19 @@ export function html(S, E) {
   const table = `<table class="evo-t"><tr><th>Convocatoria</th><th class="r">Censo</th><th class="r">Particip.</th><th class="r">Votos selección</th><th class="r">% s/ válidos</th><th class="r">Concejales</th></tr>${rows.map(tr).join('')}
     <tr class="tot"><td>Variación</td><td></td><td class="r">${dl ? sgn(dl.part, x => p2(x)) + ' p.' : '—'}</td><td class="r">${dl ? sgn(dl.votos, n0) : '—'}</td><td class="r">${dl ? sgn(dl.pct, p2) + (dl.pct == null ? '' : ' p.') : '—'}</td><td class="r">${dl ? sgn(dl.conc, x => String(x)) : '—'}</td></tr></table>`;
   const ids = Object.keys(S.muni.s || {}), lc = levelCounts(ids, E.idx);
+  const on = m => S.mode === m ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
   const comp = !E.table ? `<p class="warn">⚠ No hay tabla de comparabilidad territorial entre ${esc(rows[0].label)} y ${esc(rows[1].label)}: no se muestran variaciones por sección.</p>`
     : `<p>Secciones de ${esc(cur.label)} con resultados: <b>${ids.length}</b> · <span class="lv lv-C">${lc.C} comparables</span> · <span class="lv lv-P">${lc.P} con cautela</span> · <span class="lv lv-N">${lc.N} no comparables</span></p>
-      <p class="seg"><button data-viewmode="evo">Ver variación de la selección</button><button data-viewmode="evopart">Ver variación de la participación</button><button data-viewmode="comparab">Ver comparabilidad</button></p>`;
-  return `<div class="tcols"><div class="tcol">${sel}
+      <p class="mut">Elige qué muestra el mapa:</p>
+      <p class="seg"><button data-viewmode="comparab"${on('comparab')}>Comparabilidad</button><button data-viewmode="evo"${on('evo')}>Variación de la selección</button><button data-viewmode="evopart"${on('evopart')}>Variación de la participación</button></p>`;
+  return `<div class="hx-steps">
+    <div class="hx-step"><h3>1 · Convocatorias</h3>${sel}</div>
+    <div class="hx-step"><h3>2 · Candidaturas</h3>
     <p class="mut">Marca en cada convocatoria las candidaturas que quieras comparar. No hay equivalencias automáticas: aunque compartan siglas, cada año es una candidatura distinta. La cabecera nacional es solo información auxiliar.</p>
     <div class="evo-cols"><div><h4>${esc(cur.label)}</h4>${candList('cur', { muni: S.muni, cands: S.cands, names: S.names, nac: S.nac }, E.selCur)}</div>
     <div><h4>${esc(ref.label)}</h4>${candList('ref', { muni: E.refMuni, cands: E.refCands, names: E.refNames, nac: E.refNac }, E.selRef)}</div></div></div>
-    <div class="tcol"><h3>Evolución municipal</h3>${table}
+    <div class="hx-step"><h3>3 · Evolución municipal</h3><div class="scroll-x">${table}</div>
     <p class="mut">Votos y porcentajes: suma de las mesas (fuente de referencia del histórico). Concejales: reparto oficial (fichero 06).</p>
-    ${notes.map(n => `<p class="warn">⚠ ${esc(n)}</p>`).join('')}
-    <h3>Comparabilidad territorial</h3>${comp}</div></div>`;
+    ${notes.map(n => `<p class="warn">⚠ ${esc(n)}</p>`).join('')}</div>
+    <div class="hx-step"><h3>4 · Mapa por sección · Comparabilidad territorial</h3>${comp}</div></div>`;
 }

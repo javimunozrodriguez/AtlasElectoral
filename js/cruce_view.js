@@ -1,6 +1,6 @@
 // Apartado Análisis (antes «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
-import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=10';
-import { esc, n0, secLabel } from './ui.js?v=10';
+import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=11';
+import { esc, n0, secLabel } from './ui.js?v=11';
 const f = (v, d = 2) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), sig = v => v.toLocaleString('es-ES', { maximumSignificantDigits: 5 });
 const val = (v, u) => u === 'n' ? n0(v) : u === '%' ? f(v, 2) + ' %' : f(v, 3);
 const PAL = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#6a3d9a'], GREY = '#9aa6b6';
