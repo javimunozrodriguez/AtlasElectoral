@@ -291,9 +291,18 @@ body[data-view=diagnostico] aside{display:none}
 }
 .dx-t td.r{white-space:nowrap}
 .dx-t td:first-child{white-space:nowrap}
+/* Diagnóstico › Evolución (v14) */
+.ev-sel td{vertical-align:middle}.ev-sel tr.off td{opacity:.55}.ev-sel select{max-width:240px}.ev-chk{display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer}
+.ev-chart{margin:6px 0}.ev-svg{width:100%;height:auto;display:block}.ev-svg text{fill:var(--mut);font-size:11.5px}.ev-svg .grid{stroke:#e9ebef}.ev-svg .axis{stroke:var(--line-strong)}
+.ev-svg .yr{fill:var(--ink);font-weight:700;font-size:12.5px}.ev-svg .sg{font-size:10.5px}
+.ev-svg .ev-line{stroke:var(--red);stroke-width:2.5}.ev-svg .ev-line.caut{stroke-dasharray:6 4;stroke:#d98b00}
+.ev-svg .ev-pt circle{fill:var(--red);stroke:#fff;stroke-width:2;cursor:help}.ev-svg .ev-pt.caut circle{fill:#fff;stroke:#d98b00;stroke-width:3}
+.ev-svg .ev-pt .v{fill:var(--ink);font-weight:700;font-size:12px}.ev-svg .ev-na text{fill:var(--mut);font-style:italic;font-size:12px}
+.ev-k{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px -1px 8px}.ev-k.ok{background:var(--red)}.ev-k.caut{background:#fff;border:2.5px solid #d98b00}
+.ev-t tr.na td{color:var(--mut)}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v13» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v14» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -304,8 +313,7 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
   <div class="search"><input id="q" type="search" placeholder="Buscar municipio…" autocomplete="off"><ul id="results" hidden></ul></div>
   <select id="mode" title="Modalidad de mapa">
     <option value="participacion">Participación</option><option value="votos">Votos de una candidatura</option>
-    <option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option><option value="fortaleza">Fortaleza</option>
-    <option value="peso">Peso de la sección en el voto de la candidatura</option><option value="comp">Comparación territorial (Fortaleza)</option>
+    <option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option>
     <optgroup label="Ideología (los grupos los defines tú)"><option value="g:izq">Izquierdas</option><option value="g:der">Derechas</option><option value="g:na">No alineadas</option></optgroup>
   </select>
   <select id="cand" title="Candidatura"></select>
@@ -585,7 +593,7 @@ const tabsHtml = cur => TABS.map(([k, l]) => `<button data-tab="${k}" class="${k
 const alerta = S => S.muni && S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial.</b> La cartografía de esta convocatoria no coincide con la de 2011 en este municipio (IoU municipal &lt; 0,95). Los resultados se pueden consultar, pero el municipio queda fuera de las comparaciones del Histórico.</p>' : '';
 function warnings(S) {
   const m = S.muni, v = S.val, w = [];
-  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y la fortaleza usan la suma de secciones.');
+  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
   const nr = v.resultados_sin_poligono.filter(x => x.seccion.startsWith(S.cumun)), np = v.poligonos_sin_resultados_en_municipios_con_mesas.filter(x => x.seccion.startsWith(S.cumun));
   if (nr.length) w.push(`${nr.length} sección(es) con resultados no tienen polígono en la cartografía (${nr.map(x => secLabel(x.seccion)).join('; ')}); cuentan en los totales pero no se ven en el mapa.`);
   if (np.length) w.push(`${np.length} polígono(s) sin resultados (${np.map(x => secLabel(x.seccion)).join('; ')}) se muestran en gris.`);
@@ -637,41 +645,34 @@ function grupos(S, store) {
   <p class="mut">Suma de secciones (misma base que el mapa). Ninguna candidatura viene clasificada de antemano.</p></div></div>`;
 }
 
-// ---- Resultados: consulta + análisis territorial (Ideología, Suma, Fortaleza) en la zona inferior, con explicación didáctica
+// ---- Resultados: consulta + análisis territorial (Ideología, Suma) en la zona inferior, con explicación didáctica
 const INFO = {
   ideologia: `<p>Esta herramienta te permite <b>clasificar libremente las candidaturas</b> del municipio en tres grupos: <b>izquierdas</b>, <b>derechas</b> y <b>no alineadas</b>. Marca una casilla por candidatura y se suman los votos de cada grupo, que además puedes ver en el mapa.</p>
     <p>Tú decides dónde va cada candidatura: las clasificaciones son <b>configurables por cada usuario</b> y <b>no representan una clasificación ideológica oficial</b> de la aplicación. Se guardan solo en tu navegador, así que no afectan a nadie más.</p>`,
   suma: `<p>Te permite <b>seleccionar varias candidaturas y sumar sus votos</b> para estudiar su resultado conjunto, por ejemplo un bloque de partidos que suelen presentarse juntos.</p>
     <p>El porcentaje se calcula dividiendo esos votos entre los <b>votos válidos del municipio</b> (candidaturas más votos en blanco). Así se evita sumar porcentajes calculados sobre bases distintas, que daría un resultado incorrecto.</p>`,
-  fortaleza: `<p>Permite identificar en <b>qué secciones censales una candidatura obtiene mejores o peores resultados</b> que su resultado medio en el municipio, y ver <b>cómo se reparte su voto por el territorio</b>.</p>
-    <p><b>Índice de fortaleza</b> = porcentaje de voto de la candidatura en la sección ÷ porcentaje de voto de la candidatura en el municipio.</p>
-    <ul><li><b>Fuerte:</b> índice superior a 1,5, es decir, más del 150 % de la media municipal.</li><li><b>Medio:</b> entre 0,5 y 1,5, es decir, entre el 50 % y el 150 %.</li><li><b>Débil:</b> inferior a 0,5, es decir, menos del 50 %.</li></ul>
-    <p>Ejemplo: con un 20 % en el municipio y un 35 % en una sección, el índice es 35 ÷ 20 = 1,75: sección fuerte.</p>
-    <p>El resultado municipal se calcula como los <b>votos de la candidatura divididos entre los votos válidos del municipio</b>, no como una media aritmética de los porcentajes de las secciones.</p>
-    <p><b>Concentración del voto.</b> Indica si los votos de una candidatura proceden de pocas secciones (voto concentrado) o están repartidos por todo el municipio. El <b>peso</b> de una sección es la parte del voto total de la candidatura que aporta esa sección. El <b>índice HHI</b> es la suma de los cuadrados de esos pesos (como proporciones): un valor mayor indica más concentración territorial y uno menor, una distribución más repartida. Como las secciones no son todas del mismo tamaño, se compara con una referencia: el HHI de todos los votos válidos. No mide la concentración del voto entre candidaturas.</p>
-    <p><b>Mismo porcentaje, distinta implantación.</b> Imagina un municipio con dos secciones iguales. Una candidatura con un 20 % en ambas y otra con un 40 % en una y un 0 % en la otra suman el mismo 20 % municipal. Pero la primera tiene fortaleza media en las dos, mientras que la segunda es fuerte (índice 2,0) en una y débil (índice 0) en la otra, con todo su voto concentrado en una sola sección.</p>`,
   historico: `<p>Compara el municipio entre <b>dos convocatorias</b>: participación, votos, porcentaje y concejales de las candidaturas que elijas, y en el mapa la variación por sección.</p>
     <p><b>Candidaturas:</b> cada convocatoria tiene sus propias candidaturas. La aplicación <b>no supone equivalencias</b> entre años aunque compartan siglas: tú marcas qué candidaturas de cada año quieres comparar. Las siglas, la denominación y la cabecera nacional se muestran solo como ayuda.</p>
     <p><b>Secciones:</b> el seccionado cambia con el tiempo. Una sección solo se compara si su territorio es prácticamente el mismo en las dos convocatorias, medido con el <b>IoU</b> (superficie común ÷ superficie total de las dos versiones): <b>≥ 0,98</b> comparable; <b>entre 0,95 y 0,98</b> comparable con cautela (borde discontinuo ámbar); <b>< 0,95</b> no comparable: se muestran sus resultados de cada año, pero <b>no se calcula variación</b> y aparece como «Datos no disponibles» (gris con borde rojo discontinuo: ruptura de la serie). Nunca se reparten votos entre secciones divididas o fusionadas.</p>
     <p><b>Fuentes:</b> votos y porcentajes salen de la suma de las mesas; los concejales, del reparto oficial. Los municipios de menos de 250 habitantes quedan fuera del histórico (no tienen resultados por sección).</p>`,
 };
-const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : null;
 function tool(S, id, title, body) {
   const open = !!S.info[id];
   return `<section class="tool" id="tool-${id}"><div class="tool-h"><button class="tool-t" data-info="${id}" aria-expanded="${open}" title="Qué es ${title}">${title}</button><button class="ibtn" data-info="${id}" aria-expanded="${open}" aria-label="Información sobre ${title}">ⓘ</button>${TOOL_OF(S.mode) === id ? '<span class="badge">en el mapa</span>' : ''}<button class="x" data-closetool aria-label="Cerrar herramienta">✕</button></div><div class="info"${open ? '' : ' hidden'}>${INFO[id]}</div>${body}</section>`;
 }
 
-// ---- Menú inferior (independiente del menú lateral): Ideología, Fortaleza, Suma. Reutiliza grupos()/fortaleza()/agregacion().
+// ---- Menú inferior (independiente del menú lateral): Ideología y Suma. Reutiliza grupos()/agregacion().
 // ---- Histórico: sección principal (menú superior). Mismo contenido que generaba la antigua herramienta «Evolución» (js/evolucion_view.js)
 function historico(S, body) {
   const open = !!S.info.historico;
   return `<section class="tool hx-sec"><div class="tool-h"><button class="tool-t" data-info="historico" aria-expanded="${open}" title="Qué es Histórico">Histórico</button><button class="ibtn" data-info="historico" aria-expanded="${open}" aria-label="Información sobre Histórico">ⓘ</button></div><div class="info"${open ? '' : ' hidden'}>${INFO.historico}</div>${body}</section>`;
 }
-const TOOLS = [['ideologia', 'Ideología'], ['fortaleza', 'Fortaleza'], ['suma', 'Suma']];
+const TOOLS = [['ideologia', 'Ideología'], ['suma', 'Suma']];   // «Fortaleza» se retiró en v14: su función vive en Diagnóstico › Fortalezas y debilidades
 const toolNav = S => TOOLS.map(([id, l]) => `<button data-tool="${id}" class="${S.tool === id ? 'on' : ''}" aria-pressed="${S.tool === id}">${l}</button>`).join('');
-function toolPanel(S, store, f) {
+function toolPanel(S, store) {
   const title = TOOLS.find(t => t[0] === S.tool)[1];
-  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => f, suma: () => agregacion(S) }[S.tool]();
+  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), suma: () => agregacion(S) }[S.tool]();
   return tool(S, S.tool, title, body);
 }
 
@@ -781,67 +782,6 @@ function compare(secs, codsA, codsB) {
 const compCat = (r, criterio) => criterio === 'mayor' ? (r.diff > 0 ? 'A' : r.diff < 0 ? 'B' : 'igual') : (r.fA && r.fB ? 'ambas' : r.fA ? 'A' : r.fB ? 'B' : 'ninguna');
 
 return {profile, compare, compCat};
-})();
-const NS_fortaleza_view = (() => {
-// Panel de Fortaleza (menú inferior): indicadores, concentración territorial y comparación. Solo presenta datos de js/territorio.js.
-const { esc, n0, p2, secLabel } = NS_ui;
-const f = (v, d = 2) => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), pc = v => v == null ? '—' : f(v, 2) + ' %';
-const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-const SUBS = [['indicadores', 'Indicadores'], ['concentracion', 'Concentración'], ['comparacion', 'Comparación']];
-
-function indicadores(F) {
-  const P = F.P, c = P.counts, n = P.n;
-  return `<div class="tcols"><div class="tcol"><p class="mut">Candidatura: <b>${esc(F.label)}</b>${F.useAgg ? ' (suma marcada)' : ''} · cámbiala en el selector superior.</p>
-    <label class="chk"><input type="checkbox" id="useAgg" ${F.useAgg ? 'checked' : ''}> Aplicar a la suma marcada</label>
-    <p class="seg"><button data-viewmode="fortaleza">Ver el índice en el mapa</button><button data-viewmode="pct">Ver el % de voto</button></p>
-    ${P.V === 0 ? '<p class="warn">La candidatura no obtiene votos en el municipio: clasificación no aplicable.</p>' : ''}
-    ${F.official != null && F.official !== P.V ? `<p class="warn">⚠ Discrepancia en los datos de origen: la suma de las secciones da ${n0(P.V)} votos y el total oficial del municipio ${n0(F.official)}. Estos indicadores usan los votos por sección.</p>` : ''}
-    ${kv([['Votos totales', n0(P.V)], ['Porcentaje de voto municipal (media)', pc(P.pctMuni)], ['Secciones con datos válidos', `${n0(n)}${P.excluidas ? ` (${P.excluidas} sin votos válidos, excluidas)` : ''}`],
-      ['Secciones en las que obtiene votos', n0(P.withVotes)], ['Secciones por encima de su media municipal', n0(P.aboveMean)], ['Secciones con fortaleza superior al 150 %', n0(c.fuerte)], ['Secciones con fortaleza inferior al 50 %', n0(c.debil)],
-      ['Voto procedente de sus 5 secciones con más votos', P.top5 ? pc(P.top5.share) : `no calculable (hay ${n} sección(es); se necesitan al menos 5 y votos)`]])}</div>
-    <div class="tcol"><table><tr><th>Categoría</th><th class="r">Umbral (índice)</th><th class="r">Secciones</th></tr>
-    <tr><td><i class="sw" style="background:#0b4f9c"></i>Fuerte</td><td class="r">&gt; 1,5</td><td class="r">${c.fuerte}</td></tr>
-    <tr><td><i class="sw" style="background:#7fb2de"></i>Medio</td><td class="r">0,5 – 1,5</td><td class="r">${c.medio}</td></tr>
-    <tr><td><i class="sw" style="background:#dbe9f6;border:1px solid #bbb"></i>Débil</td><td class="r">&lt; 0,5</td><td class="r">${c.debil}</td></tr>
-    <tr><td><i class="sw" style="background:#d9d9d9"></i>Sin clasificar / n.a.</td><td></td><td class="r">${P.excluidas + c.na}</td></tr></table>
-    <p class="mut">Índice = % del partido en la sección ÷ % del partido en el municipio (ambos sobre votos válidos). La media municipal es votos totales ÷ votos válidos, no la media de porcentajes de las secciones. ${n} secciones con resultados.</p></div></div>`;
-}
-function concentracion(F) {
-  const P = F.P; if (P.V === 0) return '<p class="warn">La candidatura no obtiene votos en el municipio: no hay distribución territorial que analizar.</p>';
-  const rows = F.all ? P.sorted : P.sorted.slice(0, 15); let acc = 0; const cum = {}; for (const r of P.sorted) { acc += r.v; cum[r.id] = acc / P.V * 100; }
-  return `<div class="tcols"><div class="tcol"><p class="mut">Candidatura: <b>${esc(F.label)}</b> · ¿Cómo se reparte su voto por el municipio?</p>
-    ${kv([['Índice de concentración territorial (HHI)', `<b>${f(P.hhi, 4)}</b>`], ['Referencia: HHI de todos los votos válidos', f(P.hhiRef, 4)], ['HHI relativo (HHI ÷ referencia)', f(P.hhiRel, 2)], ['Mínimo teórico (reparto igual, 1/n)', f(P.hhiMin, 4)], ['Nº equivalente de secciones (1/HHI)', f(P.nEff, 1)],
-      ['Voto de sus 5 secciones con más votos', P.top5 ? pc(P.top5.share) : 'no calculable (menos de 5 secciones)']])}
-    <p class="seg"><button data-viewmode="peso">Ver el peso de cada sección en el mapa</button></p>
-    <p class="mut">HHI = suma de los cuadrados de la proporción del voto de la candidatura que aporta cada sección. Más alto = más concentración territorial; más bajo = voto más repartido. Como las secciones no son iguales, compáralo con la referencia: un HHI relativo cercano a 1 indica que su voto se reparte como el conjunto del electorado. No mide la concentración del voto entre candidaturas.</p></div>
-    <div class="tcol"><table><tr><th>Sección</th><th class="r">Votos</th><th class="r">Peso (%)</th><th class="r">Acum. (%)</th><th class="r">% voto</th></tr>
-    ${rows.map(r => `<tr><td>${secLabel(r.id)}</td><td class="r">${n0(r.v)}</td><td class="r">${f(r.peso, 2)}</td><td class="r">${f(cum[r.id], 1)}</td><td class="r">${f(r.pct, 1)}</td></tr>`).join('')}</table>
-    <p class="mut">Peso = votos de la sección ÷ votos de la candidatura en el municipio (suma 100 %). ${F.all ? '' : `Se muestran las 15 mayores. `}<button class="link" data-fall>${F.all ? 'Mostrar solo las 15 mayores' : `Mostrar las ${n0(P.n)} secciones`}</button></p></div></div>`;
-}
-function comparacion(F) {
-  const C = F.cmp.data, nm = F.cmp.names, opt = v => F.cmp.options.map(([k, l]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('');
-  const head = `<div class="cmpsel"><label>A <select data-cmp="a">${opt(F.cmp.a)}</select></label><label>B <select data-cmp="b">${opt(F.cmp.b)}</select></label>
-    <label>Mapa <select data-cmp="map"><option value="fuerte" ${F.cmp.map === 'fuerte' ? 'selected' : ''}>Presencia elevada (índice &gt; 1,5)</option><option value="mayor" ${F.cmp.map === 'mayor' ? 'selected' : ''}>Quién tiene mayor índice</option></select></label>
-    <button data-viewmode="comp">Ver la comparación en el mapa</button></div>`;
-  if (C.na) return head + `<p class="warn">Comparación no aplicable: ${C.A.V === 0 ? esc(nm.A) : ''}${C.A.V === 0 && C.B.V === 0 ? ' y ' : ''}${C.B.V === 0 ? esc(nm.B) : ''} no obtiene(n) votos en el municipio.</p>`;
-  const A = C.A, B = C.B, list = (title, rs, cols) => `<div class="tcol"><h3>${title} <span class="mut">(${rs.length})</span></h3>${rs.length ? `<table>${rs.slice(0, 5).map(r => `<tr><td>${secLabel(r.id)}</td><td class="r">${cols(r)}</td></tr>`).join('')}</table>` : '<p class="mut">Ninguna.</p>'}</div>`;
-  const ix = r => `${esc(nm.A)} ${f(r.idxA, 2)} · ${esc(nm.B)} ${f(r.idxB, 2)}`;
-  return head + `<div class="tcols"><div class="tcol"><table><tr><th>Indicador</th><th class="r">${esc(nm.A)}</th><th class="r">${esc(nm.B)}</th></tr>
-    <tr><td>Votos</td><td class="r">${n0(A.V)}</td><td class="r">${n0(B.V)}</td></tr><tr><td>% de voto municipal</td><td class="r">${pc(A.pctMuni)}</td><td class="r">${pc(B.pctMuni)}</td></tr>
-    <tr><td>Secciones con votos</td><td class="r">${n0(A.withVotes)}</td><td class="r">${n0(B.withVotes)}</td></tr><tr><td>Secciones con fortaleza &gt; 150 %</td><td class="r">${A.counts.fuerte}</td><td class="r">${B.counts.fuerte}</td></tr>
-    <tr><td>Secciones por encima de su media</td><td class="r">${A.aboveMean}</td><td class="r">${B.aboveMean}</td></tr><tr><td>Voto de sus 5 mayores secciones</td><td class="r">${pc(A.top5 && A.top5.share)}</td><td class="r">${pc(B.top5 && B.top5.share)}</td></tr>
-    <tr><td>Concentración (HHI)</td><td class="r">${f(A.hhi, 4)}</td><td class="r">${f(B.hhi, 4)}</td></tr></table>
-    <p class="mut">Presencia elevada = fortaleza superior al 150 % de su media municipal. Secciones comparadas: ${n0(C.n)}.</p>
-    ${kv([['Ambas con presencia elevada', n0(C.both.length)], ['Solo ' + esc(nm.A) + ' con presencia elevada', n0(C.onlyA.length)], ['Solo ' + esc(nm.B) + ' con presencia elevada', n0(C.onlyB.length)], ['Ninguna de las dos', n0(C.neither)], ['Ambas por encima de su media', n0(C.bothAbove)], ['Mayor índice de ' + esc(nm.A), n0(C.aHigher.length)], ['Mayor índice de ' + esc(nm.B), n0(C.bHigher.length)]])}</div>
-    <div class="tcol">${list('Ambas con presencia elevada', C.both, ix)}${list('Destaca solo ' + esc(nm.A), C.onlyA, r => `índice ${f(r.idxA, 2)}`)}${list('Destaca solo ' + esc(nm.B), C.onlyB, r => `índice ${f(r.idxB, 2)}`)}</div>
-    <div class="tcol">${list(esc(nm.A) + ' más fuerte que ' + esc(nm.B), C.aHigher, r => `+${f(r.diff, 2)} · ${ix(r)}`)}${list(esc(nm.B) + ' más fuerte que ' + esc(nm.A), C.bHigher, r => `+${f(-r.diff, 2)} · ${ix(r)}`)}</div></div>`;
-}
-function html(S, F) {
-  const sub = S.fsub || 'indicadores';
-  return `<p class="seg fsub">${SUBS.map(([k, l]) => `<button data-fsub="${k}" class="${k === sub ? 'on' : ''}">${l}</button>`).join('')}</p>` + { indicadores, concentracion, comparacion }[sub](F);
-}
-
-return {html};
 })();
 const NS_cruce = (() => {
 // Análisis (antes «Cruce»): variables por sección censal, filtros y estadística (regresión lineal, Pearson, Spearman). Funciones puras, sin DOM.
@@ -1339,13 +1279,96 @@ function diagnose({ m, cands, cod, groupOf, groups, rival = null, thr = CRIT.thr
 
 return {CRIT, CATS, distOf, situacion, secciones, halfCount, implantacion, sectionRanks, rivalRows, competencia, partAssoc, strength, sintesis, diagnose};
 })();
+const NS_diag_evolucion = (() => {
+// Diagnóstico › Evolución: series históricas de una candidatura elegida POR EL USUARIO en cada convocatoria. Funciones puras (sin DOM).
+// Reutiliza el Histórico: mismos datos (data/<elección>/res), misma fuente (suma de mesas), mismas tablas de comparabilidad
+// (data/comparabilidad, IoU) y mismas funciones (js/evolucion.js). No hay equivalencias automáticas ni interpolación.
+//  · % de voto = votos de la candidatura ÷ votos válidos (candidaturas + blancos), suma de las mesas, en todas las convocatorias.
+//  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
+//    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
+//  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
+const { totals, pct, votesOf } = NS_calc;
+const { muniRow, matchIndex, matchOf, pairOf, yearOf } = NS_evolucion;
+
+// Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
+const ECRIT = { stable: 1, big: 3 };
+const LV = { self: 'Convocatoria de referencia', C: 'Comparable (IoU ≥ 0,98)', P: 'Con cautela (IoU 0,95 – 0,98)' };
+
+// e = { id, label, muni, cands, names, cod } (cod = candidatura elegida en ESA convocatoria, o '' / null)
+const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
+function muniPoint(e) {
+  const p = base(e);
+  if (!e.muni) return { ...p, ok: false, why: 'El municipio no figura en esta convocatoria.' };
+  if (e.muni.small) return { ...p, ok: false, why: 'Municipio de menos de 250 habitantes en esta convocatoria: sin resultados por candidatura.' };
+  if (e.muni.al) return { ...p, ok: false, why: 'Advertencia de alineación territorial (2007): fuera de las comparaciones históricas.' };
+  if (!e.cod) return { ...p, ok: false, why: 'Sin candidatura seleccionada.' };
+  if (!(e.muni.off || {})[e.cod]) return { ...p, ok: false, why: 'La candidatura seleccionada no se presenta en este municipio.' };
+  const r = muniRow({ id: e.id, label: e.label, muni: e.muni, cods: [e.cod] });   // misma función que el Histórico (suma de mesas)
+  return { ...p, ok: true, lvl: 'self', votos: r.votos, validos: r.validos, pct: r.pct };
+}
+// Índice de correspondencia de las secciones de la convocatoria vista (viewId) con otra (e.id), a partir de la tabla de la pareja
+const corrIndex = (viewId, otherId, table) => table ? matchIndex(table, pairOf(viewId, otherId)[0] === viewId) : null;
+// sid = sección de la convocatoria vista; idx = corrIndex(...) (null si no hay tabla); viewMuni = municipio en la convocatoria vista
+function sectionPoint(e, sid, viewId, viewMuni, idx) {
+  const p = base(e), self = e.id === viewId;
+  if (!e.muni) return { ...p, ok: false, why: 'El municipio no figura en esta convocatoria.' };
+  if (e.muni.small) return { ...p, ok: false, why: 'Municipio de menos de 250 habitantes: sin resultados por sección.' };
+  if (e.muni.al || (!self && viewMuni && viewMuni.al)) return { ...p, ok: false, why: 'Advertencia de alineación territorial (2007): fuera de las comparaciones históricas.' };
+  let other = sid, lvl = 'self', iou = null;
+  if (!self) {
+    if (!idx) return { ...p, ok: false, why: 'No hay tabla de comparabilidad territorial entre estas dos convocatorias.' };
+    const m = matchOf(idx, sid); iou = m.iou;
+    if (m.lvl === 'N' || !m.other) return { ...p, ok: false, lvl: 'N', iou, why: m.iou != null ? `Sección no comparable: sus límites cambiaron (IoU ${String(m.iou.toFixed(2)).replace('.', ',')} < 0,95).` : 'Sin sección equivalente (IoU ≥ 0,95) en esta convocatoria.' };
+    other = m.other; lvl = m.lvl;
+  }
+  const s = (e.muni.s || {})[other]; if (!s) return { ...p, ok: false, lvl, iou, other, why: 'La sección equivalente no tiene resultados en esta convocatoria.' };
+  if (!e.cod) return { ...p, ok: false, lvl, iou, other, why: 'Sin candidatura seleccionada.' };
+  const t = totals(s); if (t.validos <= 0) return { ...p, ok: false, lvl, iou, other, why: 'La sección no tiene votos válidos.' };
+  if (!(e.muni.off || {})[e.cod]) return { ...p, ok: false, lvl, iou, other, why: 'La candidatura seleccionada no se presenta en este municipio.' };
+  const v = votesOf(s, [e.cod]);
+  return { ...p, ok: true, lvl, iou, other, votos: v, validos: t.validos, pct: pct(v, t.validos) };
+}
+// Número de convocatorias (además de la vista) en las que una sección tiene correspondencia fiable (C o P): para el mapa
+function corrCount(sid, others) { let n = 0; for (const o of others) if (o.idx) { const m = matchOf(o.idx, sid); if (m.lvl !== 'N' && m.other) n++; } return n; }
+
+// ---- Lectura automática: solo describe la serie (sin causas). metric 'pct' (puntos) o 'votos'.
+const fp = v => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), fn = v => Math.round(v).toLocaleString('es-ES');
+const ft = v => v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+function interpret(points, scope, metric = 'pct', crit = ECRIT) {
+  const P = points.filter(p => p.ok).sort((a, b) => a.year - b.year), miss = points.filter(p => !p.ok), obs = [], ind = [], it = [];
+  const val = p => metric === 'pct' ? p.pct : p.votos, f = metric === 'pct' ? (v => fp(v) + ' %') : (v => fn(v) + ' votos'), d = metric === 'pct' ? (v => sg(v, fp) + ' p.') : (v => sg(v, fn) + ' votos');
+  obs.push(`${scope}: ${P.length ? P.map(p => `${p.year} ${f(val(p))} (${p.siglas})`).join(' · ') : 'ninguna convocatoria con datos'}.`);
+  if (miss.length) obs.push(`Sin dato: ${miss.map(p => `${p.year} (${p.why.replace(/\.$/, '').toLowerCase()})`).join('; ')}. No se rellenan ni se interpolan.`);
+  if (P.length < 2) { it.push(`No hay al menos dos convocatorias con datos ${scope === 'Municipio' ? 'municipales' : 'de la sección'}: no se puede describir una evolución.`); return { obs, ind, it, n: P.length }; }
+  const first = P[0], last = P[P.length - 1], tot = val(last) - val(first), steps = P.slice(1).map((p, i) => ({ a: P[i], b: p, d: val(p) - val(P[i]) }));
+  const st = metric === 'pct' ? crit.stable : null, bg = metric === 'pct' ? crit.big : null;
+  ind.push(`Variación ${first.year}–${last.year}: ${d(tot)}`);
+  const mx = P.reduce((a, b) => val(b) > val(a) ? b : a), mn = P.reduce((a, b) => val(b) < val(a) ? b : a);
+  ind.push(`Máximo: ${f(val(mx))} en ${mx.year}. Mínimo: ${f(val(mn))} en ${mn.year}.`);
+  if (metric === 'pct') {
+    it.push(Math.abs(tot) < st ? `Estabilidad: entre ${first.year} y ${last.year} el porcentaje varía menos de ${ft(st)} ${st === 1 ? 'punto' : 'puntos'}${Math.abs(val(mx) - val(mn)) >= st ? `, aunque entre medias oscila entre ${f(val(mn))} y ${f(val(mx))}` : ''}.` : tot > 0 ? `Crecimiento: el porcentaje de voto aumenta ${fp(tot)} puntos entre ${first.year} y ${last.year}.` : `Retroceso: el porcentaje de voto disminuye ${fp(-tot)} puntos entre ${first.year} y ${last.year}.`);
+    const big = steps.filter(s => Math.abs(s.d) >= bg); if (big.length) it.push(`Cambios importantes (${ft(bg)} puntos o más entre convocatorias consecutivas de la serie): ${big.map(s => `${s.a.year}→${s.b.year} ${d(s.d)}`).join('; ')}.`);
+    for (let i = 0; i < steps.length - 1; i++) { const dn = steps[i], up = steps.slice(i + 1).find(s => s.d >= st);
+      if (dn.d <= -st && up) { it.push(`Recuperación tras una caída: baja ${fp(-dn.d)} puntos en ${dn.a.year}→${dn.b.year} y sube ${fp(up.d)} puntos en ${up.a.year}→${up.b.year}${val(up.b) >= val(dn.a) ? `, hasta superar el nivel de ${dn.a.year}` : ''}.`); break; } }
+  } else it.push(tot > 0 ? `En votos absolutos aumenta en ${fn(tot)} entre ${first.year} y ${last.year}.` : tot < 0 ? `En votos absolutos disminuye en ${fn(-tot)} entre ${first.year} y ${last.year}.` : 'En votos absolutos no varía entre la primera y la última convocatoria.');
+  if (metric === 'votos') it.push('Los votos absolutos dependen también del censo y de la participación de cada convocatoria; el porcentaje es más comparable.');
+  const names = [...new Set(P.map(p => p.siglas))]; if (names.length > 1) it.push(`La serie une candidaturas con denominaciones distintas (${names.join(', ')}): la correspondencia entre ellas la has establecido tú.`);
+  const caut = P.filter(p => p.lvl === 'P'); if (caut.length) it.push(`Con cautela: en ${caut.map(p => p.year).join(', ')} la sección equivalente tiene límites ligeramente distintos (IoU entre 0,95 y 0,98).`);
+  if (P.length < points.length) it.push('La serie tiene huecos: las variaciones se calculan solo entre convocatorias con datos.');
+  return { obs, ind, it, n: P.length };
+}
+
+return {ECRIT, LV, muniPoint, corrIndex, sectionPoint, corrCount, interpret};
+})();
 const NS_diagnostico_view = (() => {
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
 const { esc, n0, p2, secLabel } = NS_ui;
 const { CATS, CRIT, strength } = NS_diagnostico;
+const { ECRIT, LV } = NS_diag_evolucion;
 
-const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['sintesis', 'Síntesis']];
+const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
 const CAT_ORDER = ['fd', 'enc', 'med', 'deb', 'dd'];
 const f = (v, d = 2) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -1486,7 +1509,57 @@ function sintesis(S, R) {
       <li>Aspectos señalados: discrepancias de origen, pocas secciones, fortalezas con poco volumen, debilidades en secciones con mucho electorado, distancia corta con la candidatura inmediatamente anterior o posterior y asociación con la participación.</li></ul></section>${sources(R)}`;
 }
 
-const VIEWS = { situacion, fortalezas, competitividad, sintesis };
+// ------------------------------------------------------------------ Evolución (series con la candidatura que el usuario elige en cada convocatoria)
+const YEARS_W = 640, YEARS_H = 250;
+function lineChart(points, metric, title) {
+  const W = YEARS_W, H = YEARS_H, m = { l: 58, r: 46, t: 24, b: 52 }, pw = W - m.l - m.r, ph = H - m.t - m.b, val = p => metric === 'pct' ? p.pct : p.votos;
+  if (!points.length) return '<div class="cx-empty">Marca al menos una convocatoria.</div>';
+  const ys = points.map(p => p.year), y0 = Math.min(...ys), y1 = Math.max(...ys), ok = points.filter(p => p.ok);
+  const sx = y => y1 === y0 ? m.l + pw / 2 : m.l + (y - y0) / (y1 - y0) * pw, top = Math.max(1, ...ok.map(val)) * 1.15, sy = v => m.t + ph - v / top * ph;
+  const step = (() => { const raw = top / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), k = raw / p10; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10) * p10; })();
+  const grid = []; for (let v = 0; v <= top + 1e-9; v += step) grid.push(v);
+  const fmt = v => metric === 'pct' ? f(v, 2) + ' %' : n0(v), lab = v => metric === 'pct' ? v.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %' : n0(v);
+  // Tramos: solo entre convocatorias CONSECUTIVAS de la serie con dato en ambas (sin interpolar huecos); discontinuo si alguna es «con cautela»
+  const seg = []; for (let i = 1; i < points.length; i++) { const a = points[i - 1], b = points[i]; if (a.ok && b.ok) seg.push(`<line x1="${sx(a.year).toFixed(1)}" y1="${sy(val(a)).toFixed(1)}" x2="${sx(b.year).toFixed(1)}" y2="${sy(val(b)).toFixed(1)}" class="ev-line${a.lvl === 'P' || b.lvl === 'P' ? ' caut' : ''}"/>`); }
+  const dots = points.map(p => { const x = sx(p.year).toFixed(1);
+    if (!p.ok) return `<g class="ev-na"><title>${esc(`${p.label}: datos no disponibles. ${p.why}`)}</title><text x="${x}" y="${m.t + ph - 6}" text-anchor="middle">n/d</text></g>`;
+    const y = sy(val(p)).toFixed(1), tip = `${p.label} · ${p.siglas}${p.name ? ` (${p.name})` : ''}\n${fmt(val(p))}${metric === 'pct' ? ` · ${n0(p.votos)} votos de ${n0(p.validos)} válidos` : ` · ${f(p.pct, 2)} %`}${p.lvl === 'P' ? '\nCon cautela: IoU ' + f(p.iou) : p.lvl === 'C' ? '\nComparable: IoU ' + f(p.iou) : ''}`;
+    return `<g class="ev-pt${p.lvl === 'P' ? ' caut' : ''}" data-tip="${esc(tip)}"><title>${esc(tip)}</title><circle cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${(+y - 11).toFixed(1)}" text-anchor="middle" class="v">${metric === 'pct' ? f(val(p), 1) + ' %' : n0(val(p))}</text></g>`; }).join('');
+  const xl = points.map(p => `<text x="${sx(p.year).toFixed(1)}" y="${H - 30}" text-anchor="middle" class="yr">${p.year}</text><text x="${sx(p.year).toFixed(1)}" y="${H - 14}" text-anchor="middle" class="sg">${esc(p.ok || p.siglas ? (p.siglas || '').slice(0, 15) : '')}</text>`).join('');
+  return `<svg class="ev-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${grid.map(v => `<line x1="${m.l}" x2="${m.l + pw}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" class="grid"/><text x="${m.l - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${lab(v)}</text>`).join('')}
+    <line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" class="axis"/>${seg.join('')}${dots}${xl}</svg>`;
+}
+const ptTable = (pts, sec) => `<div class="scroll-x"><table class="dx-t ev-t"><tr><th>Convocatoria</th><th>Candidatura</th><th class="r">Votos</th><th class="r">Válidos</th><th class="r">% voto</th>${sec ? '<th>Correspondencia</th>' : ''}</tr>
+  ${pts.map(p => p.ok ? `<tr><td>${esc(p.label)}</td><td title="${esc(p.name)}">${esc(p.siglas)}</td><td class="r">${n0(p.votos)}</td><td class="r">${n0(p.validos)}</td><td class="r"><b>${pc(p.pct)}</b></td>${sec ? `<td>${p.lvl === 'self' ? 'Sección elegida' : `${p.other !== sec ? secLabel(p.other) + ' · ' : ''}<span class="lv lv-${p.lvl}">${p.lvl === 'C' ? 'Comparable' : 'Con cautela'}</span> IoU ${f(p.iou)}`}</td>` : ''}</tr>`
+    : `<tr class="na"><td>${esc(p.label)}</td><td>${p.siglas ? esc(p.siglas) : '—'}</td><td colspan="3"><b>Datos no disponibles</b>${sec ? '' : ` · <span class="mut">${esc(p.why)}</span>`}</td>${sec ? `<td>${p.lvl === 'N' ? '<span class="lv lv-N">No comparable</span> ' : ''}<span class="mut">${esc(p.why)}</span></td>` : ''}</tr>`).join('')}</table></div>`;
+function evolucion(S, R) {
+  const V = S.ev, Dd = S.evd; if (!Dd) return head(S, R, 'Evolución') + '<p class="mut">Cargando las convocatorias…</p>';
+  const met = V.metric, on = k => met === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
+  const rows = Dd.entries.map(e => { const opts = e.list.map(c => `<option value="${c.cod}" ${c.cod === e.cod ? 'selected' : ''} title="${esc(c.name)}">${esc(c.siglas)} (${n0(c.votos)})</option>`).join('');
+    return `<tr${e.inc ? '' : ' class="off"'}><td><label class="ev-chk"><input type="checkbox" data-evinc="${e.id}" ${e.inc ? 'checked' : ''}> ${esc(e.label)}${e.id === S.election ? ' <span class="badge g">vista</span>' : ''}</label></td>
+      <td>${e.list.length ? `<select data-evsel="${e.id}" aria-label="Candidatura en ${esc(e.label)}" ${e.inc ? '' : 'disabled'}><option value="">— Sin seleccionar —</option>${opts}</select>` : `<span class="mut">${esc(e.noList)}</span>`}</td>
+      <td class="mut">${e.cod && e.names[e.cod] ? esc(e.names[e.cod]) : ''}</td></tr>`; }).join('');
+  const mp = Dd.muniPts, sp = Dd.secPts, secOpts = Dd.secList.map(id => `<option value="${id}" ${id === V.sec ? 'selected' : ''}>${secLabel(id)} · ${Dd.secN[id]} de ${Dd.others} convocatorias con correspondencia</option>`).join('');
+  return `${head(S, R, 'Evolución')}
+    <section class="card"><h3>1 · Convocatorias y candidaturas</h3><p class="mut">Marca las convocatorias de la serie y elige en cada una la candidatura que quieres seguir. No hay equivalencias automáticas: aunque coincidan las siglas, la correspondencia la decides tú. Estas selecciones son propias de Evolución y no cambian las del Histórico.</p>
+      <div class="scroll-x"><table class="dx-t ev-sel"><tr><th>Convocatoria</th><th>Candidatura seleccionada</th><th>Denominación completa</th></tr>${rows}</table></div>
+      <p class="seg"><button data-evall>Incluir todas</button><button data-evclear>Quitar todas las selecciones</button></p></section>
+    <section class="card"><h3>2 · Evolución municipal</h3><p class="seg"><button data-evmet="pct"${on('pct')}>% de voto</button><button data-evmet="votos"${on('votos')}>Votos</button></p>
+      <div class="ev-chart">${lineChart(mp, met, 'Evolución municipal')}</div>
+      <p class="leg"><i class="ev-k ok"></i>Dato de la convocatoria · <b>n/d</b> datos no disponibles (sin línea: no se interpola)</p>
+      ${reading(Dd.muniRead)}${ptTable(mp, null)}</section>
+    <section class="card"><h3>3 · Evolución de una sección</h3>
+      <div class="dx-flt"><label>Sección (${esc(Dd.viewLabel)}) <select data-evsec><option value="">— Elige una sección —</option>${secOpts}</select></label>${V.sec ? `<button data-dxsec="${V.sec}" class="link">Localizar en el mapa</button>` : ''}</div>
+      ${!V.sec ? '<p class="mut">Elige una sección en el selector o pulsa una sección del mapa. El mapa colorea cada sección según en cuántas convocatorias tiene una sección equivalente fiable.</p>' : `<div class="ev-chart">${lineChart(sp, met, 'Evolución de la sección')}</div>
+      <p class="leg"><i class="ev-k ok"></i>Comparable (IoU ≥ 0,98) <i class="ev-k caut"></i>Con cautela (IoU 0,95 – 0,98; línea discontinua) · <b>n/d</b> no comparable o sin dato</p>
+      ${reading(Dd.secRead)}${ptTable(sp, V.sec)}`}</section>
+    ${help(S, 'evo', `<p><b>Porcentaje:</b> votos de la candidatura ÷ votos válidos (candidaturas + blancos), con la suma de las mesas en todas las convocatorias. Es la misma fuente que usa el Histórico; los totales oficiales del municipio pueden diferir ligeramente.</p>
+      <p><b>Secciones:</b> el seccionado cambia con el tiempo. La sección elegida se compara con su equivalente en cada convocatoria mediante las tablas de comparabilidad del proyecto (superficie común ÷ superficie total, IoU): ≥ 0,98 comparable; 0,95 – 0,98 con cautela; &lt; 0,95 o sin equivalente: datos no disponibles. No se reparten votos entre secciones divididas o fusionadas ni se interpolan años.</p>
+      <p><b>Lectura automática:</b> estabilidad si la variación entre la primera y la última convocatoria con datos es menor de ${f(ECRIT.stable, 0)} punto; «cambio importante» si entre dos convocatorias consecutivas de la serie varía ${f(ECRIT.big, 0)} puntos o más; «recuperación» si a una caída le sigue una subida de al menos ${f(ECRIT.stable, 0)} punto. No se atribuyen causas.</p>
+      <p><b>Municipios con alerta de alineación (2007)</b> y de menos de 250 habitantes quedan fuera de la serie en esa convocatoria.</p>`, 'Cómo se calcula')}${sources(R)}`;
+}
+
+const VIEWS = { situacion, fortalezas, competitividad, evolucion, sintesis };
 function html(S, R) {
   if (!S.muni) return '<p class="mut">Busca un municipio en el buscador superior para ver su diagnóstico.</p>';
   if (S.muni.small || !S.muni.off) return `<h2>${esc(S.muni.n)}</h2><p class="warn">Municipio de menos de 250 habitantes: los datos no incluyen resultados por candidatura ni por sección, así que no se puede hacer el diagnóstico.</p>`;
@@ -1499,39 +1572,28 @@ function nav(S, cands) {
     ${cands.length ? `<label class="dx-cand">Candidatura <select id="dxCand">${cands.map(r => `<option value="${r.cod}" ${r.cod === S.dx.cod ? 'selected' : ''}>${esc(r.siglas)} (${n0(r.votos)})</option>`).join('')}</select></label>` : ''}`;
 }
 
-return {SUBS, DXCOL, CAT_ORDER, help, reading, html, nav};
+return {SUBS, DXCOL, CAT_ORDER, help, reading, lineChart, html, nav};
 })();
 const NS_main = (() => {
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-const D = NS_data; const C = NS_calc; const { classify } = NS_strength; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const T = NS_territorio; const FV = NS_fortaleza_view; const X = NS_cruce; const XV = NS_cruce_view; const E = NS_evolucion; const EV = NS_evolucion_view; const DG = NS_diagnostico; const DV = NS_diagnostico_view;
+const D = NS_data; const C = NS_calc; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const X = NS_cruce; const XV = NS_cruce_view; const E = NS_evolucion; const EV = NS_evolucion_view; const DG = NS_diagnostico; const DV = NS_diagnostico_view; const EVD = NS_diag_evolucion;
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
-const ORANGES = ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'];
-const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES, peso: ORANGES };
-const CATCOL = { fuerte: '#0b4f9c', medio: '#7fb2de', debil: '#dbe9f6', sin: '#d9d9d9', na: '#d9d9d9' };
-const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
-  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} } };
+const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
+const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
+  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
+  ev: { inc: {}, sel: {}, sigBy: {}, metric: 'pct', sec: '', key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo)
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:');
 // Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
-const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', sintesis: 'dx:cat' };
+const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', evolucion: 'dx:sec', sintesis: 'dx:cat' };
 const dxOn = () => S.page === 'diagnostico', dxCruces = () => dxOn() && S.dx.sub === 'cruces', dxMap = () => dxOn() && !dxCruces();
-const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
 const groupName = g => S.store.groups().find(x => x.id === g)?.name || g;
 
-function targetCods() { if (dxOn() && (S.mode === 'pct' || isDx(S.mode))) return [S.dx.cod]; if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || ((S.mode === 'fortaleza' || S.mode === 'peso') && S.useAgg) ? [...S.sel] : [S.cand]; }
-const COMPCOL = { ambas: '#7b3294', A: '#1f77b4', B: '#ff7f0e', ninguna: '#e0e0e0', igual: '#e0e0e0' };
-// ---- Comparación territorial (Fortaleza): A y B pueden ser una candidatura o una agrupación de Ideología
-const cmpCods = k => !k ? [] : k.startsWith('g:') ? groupCods(k.slice(2)) : [k.slice(2)];
-const cmpName = k => !k ? '—' : k.startsWith('g:') ? groupName(k.slice(2)) : (S.cands[k.slice(2)] || k.slice(2));
-const cmpOptions = () => [...C.resultRows(S.muni, S.cands).map(r => ['c:' + r.cod, r.siglas]), ...S.store.groups().map(g => ['g:' + g.id, 'Ideología: ' + g.name])];
-const cmpData = () => ({ data: T.compare(S.muni.s, cmpCods(S.cmp.a), cmpCods(S.cmp.b)), names: { A: cmpName(S.cmp.a), B: cmpName(S.cmp.b) }, a: S.cmp.a, b: S.cmp.b, map: S.cmp.map, options: cmpOptions() });
-function initCmp() { if (!S.muni || !S.muni.off) return; const L = C.resultRows(S.muni, S.cands); S.cmp = { a: L[0] ? 'c:' + L[0].cod : null, b: L[1] ? 'c:' + L[1].cod : (L[0] ? 'c:' + L[0].cod : null), map: 'fuerte' }; S.fall = false; }
-function fortCtx() { const cods = S.useAgg ? [...S.sel] : [S.cand]; return { P: T.profile(S.muni.s, cods), official: cods.reduce((a, c) => a + ((S.muni.off[c] || [0])[0]), 0), cods, label: cods.map(c => S.cands[c] || c).join(' + '), useAgg: S.useAgg, all: S.fall, cmp: S.fsub === 'comparacion' ? cmpData() : null }; }
-
-// ---- Valores del mapa: Fortaleza, peso y comparación salen de js/territorio.js (los mismos números que las tablas)
+function targetCods() { if (dxOn() && (S.mode === 'pct' || isDx(S.mode))) return [S.dx.cod]; if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' ? [...S.sel] : [S.cand]; }
 // ---- Evolución entre convocatorias (js/evolucion.js): variación por sección solo donde la sección es comparable
 const DIV = ['#b35806', '#f1a340', '#f7f7f7', '#998ec3', '#542788'], LVCOL = { C: '#1a9850', P: '#fdae61', N: '#e0e0e0' };
 const evoLabel = id => (S.els.find(e => e.id === id) || { label: id }).label;
@@ -1561,10 +1623,14 @@ function dxResult() {
   if (dxCache.key !== key) dxCache = { key, R: DG.diagnose({ m: S.muni, cands: S.cands, cod: S.dx.cod, groupOf: s => S.store.groupOf(s), groups: S.store.groups(), rival: S.dx.rival, thr: S.dx.thr, secLabel: U.secLabel }) };
   return dxCache.R;
 }
+const EVCOL = (k, n) => n ? ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'][Math.round(k / n * 4)] : '#e0e0e0';
 function computeDx() {
   const R = dxResult(), vals = {}, v = { vals, cods: [S.dx.cod], label: S.cands[S.dx.cod] || '' };
   if (!R || R.na) { v.legend = { title: 'Diagnóstico', items: [] }; return v; }
-  if (S.mode === 'dx:cat') {
+  if (S.mode === 'dx:sec') {
+    const Dd = S.evd; v.n = Dd ? Dd.others : 0; for (const id of Object.keys(S.muni.s)) vals[id] = Dd ? Dd.secN[id] ?? 0 : null;
+    v.legend = { title: 'Evolución · convocatorias con sección equivalente fiable<br><span class="mut">(IoU ≥ 0,95; la seleccionada, con borde rojo)</span>', items: !Dd ? [{ color: '#e0e0e0', label: 'Cargando…' }] : Array.from({ length: v.n + 1 }, (_, k) => ({ color: EVCOL(k, v.n), label: k === v.n ? `${k} de ${v.n} (serie completa)` : `${k} de ${v.n}` })) };
+  } else if (S.mode === 'dx:cat') {
     for (const r of R.SX.rows) vals[r.id] = r;
     v.legend = { title: `Fortalezas y debilidades: ${U.esc(v.label)}<br><span class="mut">Media municipal ${U.p2(R.SX.pm)} % · desviación típica ${U.p2(R.SX.sd)} p.</span>`, items: DV.CAT_ORDER.map(k => ({ color: DV.DXCOL[k], label: DG.CATS[k] })).concat([{ color: '#d9d9d9', label: 'Sin votos válidos' }]) };
   } else {
@@ -1578,27 +1644,19 @@ function computeDx() {
 function compute() {
   if (isEvo(S.mode)) return computeEvo();
   if (isDx(S.mode)) return computeDx();
-  const secs = S.muni.s, cods = targetCods(), vals = {}, prof = ['fortaleza', 'peso'].includes(S.mode) ? T.profile(secs, cods) : null, cmp = S.mode === 'comp' ? cmpData() : null;
-  const rowOf = cmp && !cmp.data.na ? Object.fromEntries(cmp.data.rows.map(r => [r.id, r])) : {};
+  const secs = S.muni.s, cods = targetCods(), vals = {};
   for (const [id, s] of Object.entries(secs)) {
-    const t = C.totals(s), vs = C.votesOf(s, cods), pr = prof && prof.byId[id];
+    const t = C.totals(s), vs = C.votesOf(s, cods);
     if (S.mode === 'participacion') vals[id] = t.part;
     else if (S.mode === 'votos') vals[id] = vs;
-    else if (S.mode === 'fortaleza') vals[id] = pr ? { cat: pr.cat, idx: pr.idx } : { cat: 'sin', idx: null };   // sección sin votos válidos: sin clasificar (no es un 0)
-    else if (S.mode === 'peso') vals[id] = pr ? pr.peso : null;
-    else if (S.mode === 'comp') vals[id] = rowOf[id] ? T.compCat(rowOf[id], S.cmp.map) : null;
     else vals[id] = C.pct(vs, t.validos);
   }
   const label = isG(S.mode) ? groupName(S.mode.slice(2)) : cods.map(c => S.cands[c] || c).join(' + ');
-  const v = { vals, P: prof, cmp, rowOf, cods, label, V: prof ? prof.V : C.votesOf(S.base, cods), BV: prof ? prof.BV : S.base[3] + S.base[1] };
-  if (S.mode === 'fortaleza') v.legend = { title: 'Fortaleza', items: [['fuerte', 'Fuerte · índice > 1,5'], ['medio', 'Medio · 0,5 – 1,5'], ['debil', 'Débil · índice < 0,5'], ['sin', v.V === 0 ? 'No aplicable' : 'Sin clasificar']].map(([k, l]) => ({ color: CATCOL[k], label: l })) };
-  else if (S.mode === 'comp') {
-    const nm = cmp.names, e = U.esc, its = S.cmp.map === 'fuerte' ? [['ambas', 'Ambas con presencia elevada'], ['A', 'Solo ' + e(nm.A)], ['B', 'Solo ' + e(nm.B)], ['ninguna', 'Ninguna']] : [['A', 'Mayor índice: ' + e(nm.A)], ['B', 'Mayor índice: ' + e(nm.B)], ['igual', 'Igual']];
-    v.legend = { title: S.cmp.map === 'fuerte' ? 'Comparación · presencia elevada (índice > 1,5)' : 'Comparación · quién tiene mayor índice', items: cmp.data.na ? [{ color: '#d9d9d9', label: 'No aplicable (una candidatura sin votos)' }] : its.map(([k, l]) => ({ color: COMPCOL[k], label: l })) };
-  } else {
-    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], f = S.mode === 'votos' ? U.n0 : S.mode === 'peso' ? (x => U.p2(x) + ' %') : U.p1;
+  const v = { vals, cods, label };
+  {
+    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], f = S.mode === 'votos' ? U.n0 : U.p1;
     v.br = br; v.ramp = ramp;
-    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label, peso: 'Peso de la sección en el voto de ' + v.label }[S.mode];
+    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label }[S.mode];
     v.legend = { title, items: br.length < 2 ? [] : br.slice(0, -1).map((b, i) => ({ color: ramp[Math.min(i, 4)], label: `${f(b)} – ${f(br[i + 1])}` })) };
   }
   return v;
@@ -1612,22 +1670,19 @@ const styleFn = id => {
     const fill = S.mode === 'comparab' ? LVCOL[x.lvl] : x.d == null ? '#e0e0e0' : DIV[Math.min(C.classIndex(x.d, v.br), 4)];
     return x.lvl === 'P' ? { ...base, fillColor: fill, color: '#d98b00', weight: 2, dashArray: '5 3' } : { ...base, fillColor: fill };
   }
+  if (S.mode === 'dx:sec') return id === S.ev.sec ? { ...base, fillColor: x == null ? '#e0e0e0' : EVCOL(x, v.n), color: '#d6001c', weight: 3.5, fillOpacity: .9 } : { ...base, fillColor: x == null ? '#e0e0e0' : EVCOL(x, v.n) };
   if (S.mode === 'dx:cat') return { ...base, fillColor: x ? DV.DXCOL[x.cat] || '#d9d9d9' : '#d9d9d9' };
   if (S.mode === 'dx:riv') return { ...base, fillColor: x && v.br && v.br.length > 1 ? DIV[Math.min(C.classIndex(x.d, v.br), 4)] : '#d9d9d9' };
-  if (S.mode === 'fortaleza') return { ...base, fillColor: CATCOL[x.cat] };
-  if (S.mode === 'comp') return { ...base, fillColor: x == null ? '#d9d9d9' : COMPCOL[x] };
   return { ...base, fillColor: x == null ? '#d9d9d9' : v.ramp[Math.min(C.classIndex(x, v.br), 4)] };
 };
 const evoText = x => x.lvl === 'N' ? 'no comparable: datos no disponibles' : S.mode === 'comparab' ? E.LEVELS[x.lvl].toLowerCase() + ' (IoU ' + U.p2(x.iou) + ')'
   : (x.d == null ? 'sin dato' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos') + (x.lvl === 'P' ? ' · con cautela' : '');
 const valText = id => {
-  const x = S.view.vals[id], nm = S.view.cmp && S.view.cmp.names;
+  const x = S.view.vals[id];
   if (isEvo(S.mode)) return evoText(x);
+  if (S.mode === 'dx:sec') return x == null ? 'cargando' : `sección equivalente fiable en ${x} de ${S.view.n} convocatorias`;
   if (S.mode === 'dx:cat') return x ? `${U.p1(x.pct)} · ${DG.CATS[x.cat]}` : 'sin votos válidos';
   if (S.mode === 'dx:riv') return x ? `${U.p1(x.pc)} frente a ${U.p1(x.pr)} (${x.d > 0 ? '+' : ''}${U.p2(x.d)} p.)` : 'sin votos válidos';
-  if (S.mode === 'fortaleza') return U.CAT_TXT[x.cat] + (x.idx != null ? ' · índice ' + U.p2(x.idx) : '');
-  if (S.mode === 'comp') return x == null ? 'sin datos' : ({ ambas: 'ambas con presencia elevada', A: S.cmp.map === 'fuerte' ? 'destaca ' + nm.A : 'mayor índice: ' + nm.A, B: S.cmp.map === 'fuerte' ? 'destaca ' + nm.B : 'mayor índice: ' + nm.B, ninguna: 'ninguna destaca', igual: 'igual índice' })[x];
-  if (S.mode === 'peso') return x == null ? 'sin datos' : U.p2(x) + ' % del voto de la candidatura';
   return x == null ? 'sin datos' : S.mode === 'votos' ? U.n0(x) + ' votos' : U.p1(x);
 };
 const popFn = id => {
@@ -1641,6 +1696,7 @@ const popFn = id => {
         ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`; }
     return U.popup(S, id, s, extra);
   }
+  if (S.mode === 'dx:sec') return U.popup(S, id, s, `<p class="tgt">Sección equivalente fiable en <b>${v.vals[id] ?? '—'} de ${v.n}</b> convocatorias.<br><button class="link" data-evpick="${id}">Ver la evolución de esta sección</button></p>`);
   if (S.mode === 'dx:cat' || S.mode === 'dx:riv') {
     const x = v.vals[id], nm = U.esc(v.label);
     extra = !x ? '<p class="tgt">Sección sin votos válidos: no se clasifica.</p>' : S.mode === 'dx:cat'
@@ -1648,18 +1704,8 @@ const popFn = id => {
       : `<p class="tgt"><b>${nm}</b> ${U.p2(x.pc)} % · <b>${U.esc(v.rival)}</b> ${U.p2(x.pr)} %<br>Diferencia: <b>${x.d > 0 ? '+' : ''}${U.p2(x.d)} puntos</b>${x.near ? ' · resultados próximos' : ''}</p>`;
     return U.popup(S, id, s, extra);
   }
-  if (S.mode === 'comp') {
-    const r = v.rowOf[id], nm = v.cmp.names, line = (n, q) => `<b>${U.esc(n)}</b>: ${U.p2(q.pct)} % · índice ${U.p2(q.idx)} (${U.CAT_TXT[q.cat]})`;
-    extra = r ? `<p class="tgt">${line(nm.A, r.a)}<br>${line(nm.B, r.b)}</p>` : '<p class="tgt">Comparación no disponible (sección sin votos válidos o candidatura sin votos).</p>';
-    return U.popup(S, id, s, extra);
-  }
   const vs = C.votesOf(s, v.cods);
   if (S.mode !== 'participacion') extra = `<p class="tgt"><b>${U.esc(v.label)}</b>: ${U.n0(vs)} votos · ${U.p2(C.pct(vs, t.validos))} %`;
-  if (S.mode === 'fortaleza' || S.mode === 'peso') {
-    const pr = v.P.byId[id];
-    if (!pr) extra += '<br>Sección sin votos válidos: sin clasificar';
-    else extra += v.V === 0 ? '<br>Fortaleza: no aplicable (0 votos en el municipio)' : `<br>Media municipal: ${U.p2(v.P.pctMuni)} %<br>Índice de fortaleza: <b>${U.p2(pr.idx)}</b> → <b>${U.CAT_TXT[pr.cat]}</b><br>Peso en el voto de la candidatura: <b>${U.p2(pr.peso)} %</b>`;
-  }
   return U.popup(S, id, s, extra + (extra ? '</p>' : ''));
 };
 
@@ -1675,13 +1721,13 @@ function render() {
 function renderTools() {
   const body = $('#toolbody'), top = body.scrollTop; $('#toolnav').innerHTML = U.toolNav(S);
   if (!S.tool) { body.hidden = true; body.innerHTML = ''; }
-  else { body.innerHTML = U.toolPanel(S, S.store, !S.muni || S.muni.small ? '' : S.tool === 'fortaleza' ? FV.html(S, fortCtx()) : ''); body.hidden = false; body.scrollTop = top; }
+  else { body.innerHTML = U.toolPanel(S, S.store); body.hidden = false; body.scrollTop = top; }
   M.resize();
 }
 function openTool(id) {
   if (S.tool === id) { S.tool = null; render(); return; }   // pulsar de nuevo la herramienta activa la cierra
   S.tool = id;
-  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : id === 'suma' ? 'agregado' : 'fortaleza'; $('#mode').value = S.mode; refresh(false); } else render();
+  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : 'agregado'; $('#mode').value = S.mode; refresh(false); } else render();
 }
 function refresh(redraw) {
   if (!S.muni || S.muni.small) { render(); return; }
@@ -1701,7 +1747,7 @@ async function selectMuni0(cumun) {
   S.base = C.sumSections(S.muni.s);
   const rows = C.resultRows(S.muni, S.cands); S.cand = rows[0]?.cod; S.sel = new Set(S.cand ? [S.cand] : []);
   $('#cand').innerHTML = rows.map(r => `<option value="${r.cod}">${U.esc(r.siglas)} (${U.n0(r.votos)})</option>`).join('');
-  S.dh = { cod: S.cand, extra: 0 }; initDx(rows); initCx(); initCmp(); await loadEvo(); S.tab = 'resultados'; refresh(true);
+  S.dh = { cod: S.cand, extra: 0 }; initDx(rows); initCx(); await loadEvo(); S.tab = 'resultados'; refresh(true);
 }
 // Carga la convocatoria de comparación (solo resultados) y la tabla de comparabilidad de la pareja; la selección de candidaturas empieza vacía
 async function loadEvo() {
@@ -1755,8 +1801,39 @@ function renderDxNav() {
   const nav = $('#dxnav'); if (!dxOn()) { nav.hidden = true; return; } nav.hidden = false;
   nav.innerHTML = DV.nav(S, S.muni && S.muni.off && !S.muni.small ? C.resultRows(S.muni, S.cands) : []);
 }
+// ---- Diagnóstico › Evolución: datos de todas las convocatorias (los mismos ficheros y tablas que el Histórico; caché de js/data.js)
+async function loadEv() {
+  const key = S.election + '|' + S.cumun, V = S.ev; if (V.key === key && V.raw) return; if (V.loading && V.loading.key === key) return V.loading.p;
+  const p = (async () => {
+    const prov = S.cumun.slice(0, 2), raw = {};
+    await Promise.all(S.els.map(async e => { const [res, table] = await Promise.all([e.id === S.election ? Promise.resolve({ muni: { [S.cumun]: S.muni }, cands: S.cands, names: S.names }) : D.results(e.id, prov).catch(() => null),
+      e.id === S.election ? null : D.comparability(...E.pairOf(S.election, e.id), prov)]);
+      raw[e.id] = { res, idx: e.id === S.election ? null : EVD.corrIndex(S.election, e.id, table) }; }));
+    if (S.election + '|' + S.cumun !== key) return;
+    V.raw = raw; V.key = key; V.sec = '';
+    for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
+      V.inc[e.id] = V.inc[e.id] ?? true;
+      const hit = sig && m && m.off ? Object.keys(m.off).find(c => cands[c] === sig) : null;   // memoria por siglas SOLO dentro de la misma convocatoria
+      V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : ''); }
+  })();
+  V.loading = { key, p }; await p; V.loading = null; buildEvd();
+}
+function buildEvd() {
+  const V = S.ev; if (!V.raw || V.key !== S.election + '|' + S.cumun) { S.evd = null; return; }
+  const all = [...S.els].sort((a, b) => E.yearOf(a.id) - E.yearOf(b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
+    const list = m && m.off && !m.small ? C.resultRows(m, cands).map(x => ({ ...x, name: names[x.cod] || '' })) : [];
+    return { id: e.id, label: e.label, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
+  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election);
+  const muniPts = inc.map(EVD.muniPoint), secPts = V.sec ? inc.map(e => EVD.sectionPoint(e, V.sec, S.election, S.muni, e.idx)) : [];
+  const secList = Object.keys(S.muni.s || {}).sort(), secN = Object.fromEntries(secList.map(id => [id, S.muni.al ? 0 : EVD.corrCount(id, others.filter(o => !(o.muni && o.muni.al)))]));
+  S.evd = { entries: all, muniPts, secPts, secList, secN, others: others.length, viewLabel: evoLabel(S.election),
+    muniRead: EVD.interpret(muniPts, 'Municipio', V.metric), secRead: V.sec ? EVD.interpret(secPts, U.secLabel(V.sec), V.metric) : null };
+}
 function renderDx() {
   if (!dxMap()) return; const box = $('#dx'), top = box.scrollTop;
+  if (S.dx.sub === 'evolucion' && S.muni && S.muni.off && !S.muni.small) {
+    if (S.ev.key !== S.election + '|' + S.cumun) { S.evd = null; loadEv().then(() => { if (S.dx.sub === 'evolucion' && dxMap()) refresh(false); }); } else buildEvd();
+  }
   S.elLabel = evoLabel(S.election); box.innerHTML = DV.html(S, dxResult()); box.scrollTop = top;
 }
 // Localizar una sección de las tablas en el mapa (en pantallas estrechas el mapa queda arriba: se desplaza hasta él)
@@ -1788,14 +1865,14 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v13';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v14';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
   $('#q').oninput = e => search(e.target.value);
   $('#q').onkeydown = e => { if (e.key === 'Enter') { const li = $('#results li[data-m]'); if (li) selectMuni(li.dataset.m); } };
   $('#results').onclick = e => { const li = e.target.closest('li[data-m]'); if (li) selectMuni(li.dataset.m); };
-  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; if (S.mode === 'peso') S.fsub = 'concentracion'; if (S.mode === 'comp') S.fsub = 'comparacion'; refresh(false); $('#panel').scrollTop = 0; };
+  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; refresh(false); $('#panel').scrollTop = 0; };
   $('#cand').onchange = e => { S.cand = e.target.value; refresh(false); };
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   $('#cx').onchange = e => { const d = e.target.dataset;
@@ -1814,12 +1891,10 @@ async function init() {
   $('#cx').onmouseout = () => { $('#cxTip').hidden = true; };
   $('#toolnav').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); };
   $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = b.dataset.tab; render(); $('#panel').scrollTop = 0; } };
-  $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const fs = e.target.closest('[data-fsub]'); if (fs) { S.fsub = fs.dataset.fsub; render(); } if (e.target.closest('[data-fall]')) { S.fall = !S.fall; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
+  $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
   $('#panel').onchange = $('#toolbody').onchange = $('#hx').onchange = e => {
     if (e.target.dataset.cod) { e.target.checked ? S.sel.add(e.target.dataset.cod) : S.sel.delete(e.target.dataset.cod); S.mode = 'agregado'; $('#mode').value = 'agregado'; refresh(false); }
     if (e.target.dataset.sig) { S.store.set(e.target.dataset.sig, e.target.checked ? e.target.dataset.g : null); isG(S.mode) ? refresh(false) : render(); }
-    if (e.target.dataset.cmp) { S.cmp[e.target.dataset.cmp] = e.target.value; S.mode === 'comp' ? refresh(false) : render(); }
-    if (e.target.id === 'useAgg') { S.useAgg = e.target.checked; refresh(false); }
     if (e.target.dataset.evoc) { const set = e.target.dataset.evoc === 'cur' ? S.evo.selCur : S.evo.selRef; e.target.checked ? set.add(e.target.dataset.cod) : set.delete(e.target.dataset.cod); if (!isEvo(S.mode) || S.mode === 'comparab') { S.mode = 'evo'; $('#mode').value = 'evo'; } refresh(false); }
     if (e.target.dataset.evo === 'ref') { S.evo.ref = e.target.value; loadEvo().then(() => refresh(false)); }
   };
@@ -1831,14 +1906,23 @@ async function init() {
   $('#dxnav').onchange = e => { if (e.target.id !== 'dxCand') return; S.dx.cod = e.target.value; S.dx.sigBy[S.election] = S.cands[S.dx.cod]; S.dx.rival = null; S.dx.cat = ''; S.dx.all = false;
     renderDxNav(); if (dxCruces()) { initCx(); renderCx(); } else refresh(false); };
   $('#dx').onclick = e => { const c = s => e.target.closest(s), inf = c('[data-dxinfo]'), so = c('[data-dxsort]'), sec = c('[data-dxsec]'), go = c('[data-dxgo]'), mp = c('[data-dxmap]');
-    if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
+    const em = c('[data-evmet]');
+    if (em) { S.ev.metric = em.dataset.evmet; renderDx(); } else if (c('[data-evall]')) { for (const k of Object.keys(S.ev.inc)) S.ev.inc[k] = true; renderDx(); }
+    else if (c('[data-evclear]')) { for (const k of Object.keys(S.ev.sel)) S.ev.sel[k] = ''; S.ev.sigBy = {}; renderDx(); }
+    else if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
     else if (so) { const k = so.dataset.dxsort, F = S.dx.sort; S.dx.sort = { k, dir: F.k === k ? -F.dir : (k === 'id' || k === 'dist' || k === 'cat' ? 1 : -1) }; renderDx(); }
     else if (c('[data-dxall]')) { S.dx.all = !S.dx.all; renderDx(); }
     else if (go) setDxSub(go.dataset.dxgo);
     else if (mp) { S.mode = mp.dataset.dxmap; S.dx.mapMode[S.dx.sub] = S.mode; refresh(false); }
     else if (sec) dxFocus(sec.dataset.dxsec); };
+  const evPick = id => { S.ev.sec = id; if (S.dx.sub !== 'evolucion') setDxSub('evolucion'); else refresh(false); };
+  $('#map').onclick = e => { const b = e.target.closest && e.target.closest('[data-evpick]'); if (b) evPick(b.dataset.evpick); };
   $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
-  $('#dx').onchange = e => { const k = e.target.dataset.dxf; if (!k) return;
+  $('#dx').onchange = e => { const t = e.target, ds = t.dataset;
+    if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; renderDx(); return; }
+    if (ds.evsel) { S.ev.sel[ds.evsel] = t.value; const r = S.ev.raw[ds.evsel].res; if (t.value && r) S.ev.sigBy[ds.evsel] = r.cands[t.value]; else delete S.ev.sigBy[ds.evsel]; renderDx(); return; }
+    if ('evsec' in ds) { S.ev.sec = t.value; refresh(false); if (t.value) dxFocus(t.value); return; }
+    const k = ds.dxf; if (!k) return;
     if (k === 'thr') { const v = +String(e.target.value).replace(',', '.'); if (!(v > 0)) return; S.dx.thr = v; } else S.dx[k] = e.target.value;
     if (k === 'cat' || k === 'dist') S.dx.all = false;
     if (k === 'rival' || k === 'thr') refresh(false); else renderDx(); };

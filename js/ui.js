@@ -1,6 +1,6 @@
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
-import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=13';
-import { CATS } from './strength.js?v=13';
+import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=14';
+import { CATS } from './strength.js?v=14';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 export const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -16,7 +16,7 @@ export const tabsHtml = cur => TABS.map(([k, l]) => `<button data-tab="${k}" cla
 export const alerta = S => S.muni && S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial.</b> La cartografía de esta convocatoria no coincide con la de 2011 en este municipio (IoU municipal &lt; 0,95). Los resultados se pueden consultar, pero el municipio queda fuera de las comparaciones del Histórico.</p>' : '';
 export function warnings(S) {
   const m = S.muni, v = S.val, w = [];
-  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y la fortaleza usan la suma de secciones.');
+  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
   const nr = v.resultados_sin_poligono.filter(x => x.seccion.startsWith(S.cumun)), np = v.poligonos_sin_resultados_en_municipios_con_mesas.filter(x => x.seccion.startsWith(S.cumun));
   if (nr.length) w.push(`${nr.length} sección(es) con resultados no tienen polígono en la cartografía (${nr.map(x => secLabel(x.seccion)).join('; ')}); cuentan en los totales pero no se ven en el mapa.`);
   if (np.length) w.push(`${np.length} polígono(s) sin resultados (${np.map(x => secLabel(x.seccion)).join('; ')}) se muestran en gris.`);
@@ -68,40 +68,33 @@ export function grupos(S, store) {
   <p class="mut">Suma de secciones (misma base que el mapa). Ninguna candidatura viene clasificada de antemano.</p></div></div>`;
 }
 
-// ---- Resultados: consulta + análisis territorial (Ideología, Suma, Fortaleza) en la zona inferior, con explicación didáctica
+// ---- Resultados: consulta + análisis territorial (Ideología, Suma) en la zona inferior, con explicación didáctica
 export const INFO = {
   ideologia: `<p>Esta herramienta te permite <b>clasificar libremente las candidaturas</b> del municipio en tres grupos: <b>izquierdas</b>, <b>derechas</b> y <b>no alineadas</b>. Marca una casilla por candidatura y se suman los votos de cada grupo, que además puedes ver en el mapa.</p>
     <p>Tú decides dónde va cada candidatura: las clasificaciones son <b>configurables por cada usuario</b> y <b>no representan una clasificación ideológica oficial</b> de la aplicación. Se guardan solo en tu navegador, así que no afectan a nadie más.</p>`,
   suma: `<p>Te permite <b>seleccionar varias candidaturas y sumar sus votos</b> para estudiar su resultado conjunto, por ejemplo un bloque de partidos que suelen presentarse juntos.</p>
     <p>El porcentaje se calcula dividiendo esos votos entre los <b>votos válidos del municipio</b> (candidaturas más votos en blanco). Así se evita sumar porcentajes calculados sobre bases distintas, que daría un resultado incorrecto.</p>`,
-  fortaleza: `<p>Permite identificar en <b>qué secciones censales una candidatura obtiene mejores o peores resultados</b> que su resultado medio en el municipio, y ver <b>cómo se reparte su voto por el territorio</b>.</p>
-    <p><b>Índice de fortaleza</b> = porcentaje de voto de la candidatura en la sección ÷ porcentaje de voto de la candidatura en el municipio.</p>
-    <ul><li><b>Fuerte:</b> índice superior a 1,5, es decir, más del 150 % de la media municipal.</li><li><b>Medio:</b> entre 0,5 y 1,5, es decir, entre el 50 % y el 150 %.</li><li><b>Débil:</b> inferior a 0,5, es decir, menos del 50 %.</li></ul>
-    <p>Ejemplo: con un 20 % en el municipio y un 35 % en una sección, el índice es 35 ÷ 20 = 1,75: sección fuerte.</p>
-    <p>El resultado municipal se calcula como los <b>votos de la candidatura divididos entre los votos válidos del municipio</b>, no como una media aritmética de los porcentajes de las secciones.</p>
-    <p><b>Concentración del voto.</b> Indica si los votos de una candidatura proceden de pocas secciones (voto concentrado) o están repartidos por todo el municipio. El <b>peso</b> de una sección es la parte del voto total de la candidatura que aporta esa sección. El <b>índice HHI</b> es la suma de los cuadrados de esos pesos (como proporciones): un valor mayor indica más concentración territorial y uno menor, una distribución más repartida. Como las secciones no son todas del mismo tamaño, se compara con una referencia: el HHI de todos los votos válidos. No mide la concentración del voto entre candidaturas.</p>
-    <p><b>Mismo porcentaje, distinta implantación.</b> Imagina un municipio con dos secciones iguales. Una candidatura con un 20 % en ambas y otra con un 40 % en una y un 0 % en la otra suman el mismo 20 % municipal. Pero la primera tiene fortaleza media en las dos, mientras que la segunda es fuerte (índice 2,0) en una y débil (índice 0) en la otra, con todo su voto concentrado en una sola sección.</p>`,
   historico: `<p>Compara el municipio entre <b>dos convocatorias</b>: participación, votos, porcentaje y concejales de las candidaturas que elijas, y en el mapa la variación por sección.</p>
     <p><b>Candidaturas:</b> cada convocatoria tiene sus propias candidaturas. La aplicación <b>no supone equivalencias</b> entre años aunque compartan siglas: tú marcas qué candidaturas de cada año quieres comparar. Las siglas, la denominación y la cabecera nacional se muestran solo como ayuda.</p>
     <p><b>Secciones:</b> el seccionado cambia con el tiempo. Una sección solo se compara si su territorio es prácticamente el mismo en las dos convocatorias, medido con el <b>IoU</b> (superficie común ÷ superficie total de las dos versiones): <b>≥ 0,98</b> comparable; <b>entre 0,95 y 0,98</b> comparable con cautela (borde discontinuo ámbar); <b>< 0,95</b> no comparable: se muestran sus resultados de cada año, pero <b>no se calcula variación</b> y aparece como «Datos no disponibles» (gris con borde rojo discontinuo: ruptura de la serie). Nunca se reparten votos entre secciones divididas o fusionadas.</p>
     <p><b>Fuentes:</b> votos y porcentajes salen de la suma de las mesas; los concejales, del reparto oficial. Los municipios de menos de 250 habitantes quedan fuera del histórico (no tienen resultados por sección).</p>`,
 };
-const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : null;
 export function tool(S, id, title, body) {
   const open = !!S.info[id];
   return `<section class="tool" id="tool-${id}"><div class="tool-h"><button class="tool-t" data-info="${id}" aria-expanded="${open}" title="Qué es ${title}">${title}</button><button class="ibtn" data-info="${id}" aria-expanded="${open}" aria-label="Información sobre ${title}">ⓘ</button>${TOOL_OF(S.mode) === id ? '<span class="badge">en el mapa</span>' : ''}<button class="x" data-closetool aria-label="Cerrar herramienta">✕</button></div><div class="info"${open ? '' : ' hidden'}>${INFO[id]}</div>${body}</section>`;
 }
 
-// ---- Menú inferior (independiente del menú lateral): Ideología, Fortaleza, Suma. Reutiliza grupos()/fortaleza()/agregacion().
+// ---- Menú inferior (independiente del menú lateral): Ideología y Suma. Reutiliza grupos()/agregacion().
 // ---- Histórico: sección principal (menú superior). Mismo contenido que generaba la antigua herramienta «Evolución» (js/evolucion_view.js)
 export function historico(S, body) {
   const open = !!S.info.historico;
   return `<section class="tool hx-sec"><div class="tool-h"><button class="tool-t" data-info="historico" aria-expanded="${open}" title="Qué es Histórico">Histórico</button><button class="ibtn" data-info="historico" aria-expanded="${open}" aria-label="Información sobre Histórico">ⓘ</button></div><div class="info"${open ? '' : ' hidden'}>${INFO.historico}</div>${body}</section>`;
 }
-export const TOOLS = [['ideologia', 'Ideología'], ['fortaleza', 'Fortaleza'], ['suma', 'Suma']];
+export const TOOLS = [['ideologia', 'Ideología'], ['suma', 'Suma']];   // «Fortaleza» se retiró en v14: su función vive en Diagnóstico › Fortalezas y debilidades
 export const toolNav = S => TOOLS.map(([id, l]) => `<button data-tool="${id}" class="${S.tool === id ? 'on' : ''}" aria-pressed="${S.tool === id}">${l}</button>`).join('');
-export function toolPanel(S, store, f) {
+export function toolPanel(S, store) {
   const title = TOOLS.find(t => t[0] === S.tool)[1];
-  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => f, suma: () => agregacion(S) }[S.tool]();
+  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), suma: () => agregacion(S) }[S.tool]();
   return tool(S, S.tool, title, body);
 }
