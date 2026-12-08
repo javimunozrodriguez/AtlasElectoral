@@ -4,9 +4,13 @@ los tramos del borde de B que quedan dentro de A y los tramos compartidos con el
 Área = Σ ½ (x1·y2 − x2·y1) sobre esos tramos. Coordenadas proyectadas (metros, UTM)."""
 import numpy as np
 
-EPS = 1e-3   # metros (1 mm): tolerancia para «sobre el mismo borde». Entre convocatorias el INE reexporta los mismos límites
-             # con diferencias de micras en las coordenadas; con una tolerancia menor (1e-6) esos tramos compartidos se clasificaban
-             # mal y el IoU salía bajo (detectado en 2015→2019 con el contraste Monte Carlo). 1 mm está muy por debajo de la precisión cartográfica.
+EPS = 1e-2   # metros (1 cm): tolerancia para «sobre el mismo borde». Entre convocatorias el INE reexporta los mismos límites
+             # con diferencias de micras a milímetros en las coordenadas. Con 1e-6 esos tramos compartidos se clasificaban mal
+             # (detectado en 2015→2019); con 1 mm aún quedaban tramos con 2–3 mm de separación que ninguna de las dos geometrías
+             # reconocía como compartidos, el contorno de A∩B quedaba abierto y el área salía mal (detectado en 2011→2019, sección
+             # 2908402003: 0,92 frente a 0,96 por Monte Carlo). 1 cm sigue muy por debajo de la precisión cartográfica.
+GAP_MAX = 1e-2   # metros: si el contorno calculado de A∩B no cierra (suma de vectores de sus tramos) por más de esto, se anota
+GAPS = []        # (hueco en metros, área calculada) de los pares cuyo contorno no cerró: lo revisa build_comparability
 SIN_PAR = 1e-6   # aristas casi paralelas (desvío < 1 mm por km) se tratan como paralelas
 
 def rings_ccw(rings):
@@ -108,10 +112,54 @@ def inter_area(A, B, cell=None):
     a0, a1 = _pieces(E, F, cell); ca = _classify(a0, a1, F, cell)
     k = (ca == 1) | (ca == 2); tot += 0.5 * np.sum(a0[k, 0] * a1[k, 1] - a1[k, 0] * a0[k, 1])
     b0, b1 = _pieces(F, E, cell); cb = _classify(b0, b1, E, cell)
-    k = cb == 1; tot += 0.5 * np.sum(b0[k, 0] * b1[k, 1] - b1[k, 0] * b0[k, 1])
+    kb = cb == 1; tot += 0.5 * np.sum(b0[kb, 0] * b1[kb, 1] - b1[kb, 0] * b0[kb, 1])
+    # Comprobación de cierre: los tramos elegidos forman contornos cerrados, así que sus vectores deben sumar cero.
+    # Un contorno abierto haría depender el área del origen de coordenadas (resultado no fiable).
+    gap = float(np.hypot(*((a1[k] - a0[k]).sum(0) + (b1[kb] - b0[kb]).sum(0))))
+    if gap > GAP_MAX: GAPS.append((gap, float(tot)))
     return float(tot)
 
+SCAN_N = 8000   # número máximo de líneas de barrido del método de respaldo
+STATS = {'green': 0, 'barrido': 0}
+
+def inter_area_scan(A, B, n=None):
+    """Método de respaldo, independiente de la topología: integra por líneas horizontales la longitud común de A y B.
+    En cada línea, los cortes con los bordes delimitan los tramos interiores (par-impar) y la longitud común es exacta;
+    el área se obtiene con la regla del punto medio. Como el ancho de A∩B es lineal a trozos en y, el error solo aparece
+    en las franjas con vértices y es despreciable (orden h²). No le afectan los bordes casi coincidentes."""
+    o = np.vstack(A + B).mean(axis=0); A = [r - o for r in A]; B = [r - o for r in B]
+    P = np.vstack(A + B); y0, y1 = P[:, 1].min(), P[:, 1].max(); H = y1 - y0
+    if H <= 0: return 0.0
+    if n is None: n = int(min(SCAN_N, max(200, np.ceil(H / 0.05))))
+    h = H / n; ys = y0 + (np.arange(n) + 0.5) * h
+    EA = edges(A); EB = edges(B); tot = 0.0
+    step = max(1, 6_000_000 // (len(EA) + len(EB)))
+    for c in range(0, n, step):
+        yy = ys[c:c + step][:, None]; L, X, T = [], [], []
+        for lab, E in ((0, EA), (1, EB)):
+            m = (E[:, 1] > yy) != (E[:, 3] > yy); li, ei = np.nonzero(m)
+            e = E[ei]; x = e[:, 0] + (yy[li, 0] - e[:, 1]) * (e[:, 2] - e[:, 0]) / (e[:, 3] - e[:, 1])
+            L.append(li); X.append(x); T.append(np.full(len(li), lab, np.int8))
+        L = np.concatenate(L); X = np.concatenate(X); T = np.concatenate(T)
+        if not len(L): continue
+        o2 = np.lexsort((X, L)); L, X, T = L[o2], X[o2], T[o2]
+        pa = np.cumsum(T == 0) % 2; pb = np.cumsum(T == 1) % 2   # cada línea tiene un número par de cortes de A y de B
+        both = (pa[:-1] == 1) & (pb[:-1] == 1) & (L[1:] == L[:-1])
+        tot += float(np.sum((X[1:] - X[:-1])[both])) * h
+    return tot
+
 def iou(A, B):
+    """IoU con el método exacto (Green). Si su resultado no es fiable (contorno sin cerrar o intersección imposible),
+    se recalcula con el barrido, que no depende de la topología de los bordes."""
     if len(A) == len(B) and all(a.shape == b.shape and np.array_equal(a, b) for a, b in zip(A, B)): return 1.0, area(A)
-    i = inter_area(A, B); u = area(A) + area(B) - i
+    aA, aB = area(A), area(B); n0 = len(GAPS)
+    i = inter_area(A, B)
+    if len(GAPS) > n0 or i < -1e-6 * max(aA, aB) or i > min(aA, aB) * (1 + 1e-9):
+        i = inter_area_scan(A, B); STATS['barrido'] += 1
+    else: STATS['green'] += 1
+    i = min(max(i, 0.0), min(aA, aB)); u = aA + aB - i
     return (i / u if u > 0 else 0.0), i
+
+def iou_scan(A, B):
+    aA, aB = area(A), area(B); i = min(max(inter_area_scan(A, B), 0.0), min(aA, aB)); u = aA + aB - i
+    return i / u if u > 0 else 0.0

@@ -1,0 +1,830 @@
+municipio;nombre;campo;oficial_05;suma_mesas;diferencia
+04037;Chirivel;votos_candidaturas;1146;1145;-1
+11001;Alcalá de los Gazules;votos_candidaturas;3152;3148;-4
+11002;Alcalá del Valle;censo_escrutinio;4285;4286;1
+11002;Alcalá del Valle;blancos;25;26;1
+11003;Algar;censo_escrutinio;1295;1297;2
+11006;Arcos de la Frontera;censo_escrutinio;24283;24289;6
+11006;Arcos de la Frontera;blancos;193;192;-1
+11018;Gastor (El);censo_escrutinio;1553;1549;-4
+11019;Grazalema;censo_escrutinio;1874;1878;4
+11019;Grazalema;nulos;29;28;-1
+11022;Línea de la Concepción (La);censo_escrutinio;48918;48920;2
+11024;Olvera;censo_escrutinio;6850;6856;6
+11026;Prado del Rey;censo_escrutinio;4834;4840;6
+11029;Puerto Serrano;censo_escrutinio;5322;5321;-1
+11033;San Roque;censo_escrutinio;20333;20339;6
+11033;San Roque;nulos;252;251;-1
+11033;San Roque;votos_candidaturas;11984;11985;1
+11036;Torre Alháquime;censo_escrutinio;729;721;-8
+11038;Ubrique;censo_escrutinio;13861;13862;1
+11041;Villamartín;blancos;116;119;3
+11041;Villamartín;votos_candidaturas;6890;6902;12
+11042;Zahara;censo_escrutinio;1258;1247;-11
+14008;Belalcázar;votos_candidaturas;2323;2317;-6
+14009;Belmez;blancos;15;17;2
+14009;Belmez;votos_candidaturas;2248;2084;-164
+14010;Benamejí;censo_escrutinio;4057;4058;1
+14013;Cabra;censo_escrutinio;16977;16978;1
+14013;Cabra;votos_candidaturas;12153;12203;50
+14017;Carlota (La);censo_escrutinio;10707;10704;-3
+14017;Carlota (La);nulos;67;70;3
+14017;Carlota (La);votos_candidaturas;7469;7446;-23
+14022;Doña Mencía;censo_escrutinio;4380;4080;-300
+14024;Encinas Reales;censo_escrutinio;1949;1931;-18
+14024;Encinas Reales;votos_candidaturas;1570;1660;90
+14027;Fernán-Núñez;censo_escrutinio;7984;7948;-36
+14027;Fernán-Núñez;votos_candidaturas;5677;5676;-1
+14030;Fuente Palmera;votos_candidaturas;6219;6229;10
+14035;Hinojosa del Duque;blancos;88;89;1
+14037;Iznájar;censo_escrutinio;3625;3626;1
+14038;Lucena;censo_escrutinio;31739;31733;-6
+14038;Lucena;blancos;365;364;-1
+14038;Lucena;nulos;201;202;1
+14040;Montalbán de Córdoba;nulos;27;25;-2
+14040;Montalbán de Córdoba;votos_candidaturas;3016;3009;-7
+14041;Montemayor;votos_candidaturas;2592;2593;1
+14046;Nueva Carteya;censo_escrutinio;4585;4588;3
+14052;Peñarroya-Pueblonuevo;votos_candidaturas;6132;6130;-2
+14055;Priego de Córdoba;censo_escrutinio;19613;18615;-998
+14058;Rute;censo_escrutinio;8221;8227;6
+14060;Santaella;nulos;83;84;1
+14060;Santaella;votos_candidaturas;3710;3709;-1
+14063;Valenzuela;votos_candidaturas;948;485;-463
+14065;Victoria (La);votos_candidaturas;1382;1386;4
+18004;Albondón;censo_escrutinio;861;862;1
+18017;Almuñécar;votos_candidaturas;12432;12422;-10
+18023;Baza;censo_escrutinio;16198;16212;14
+18046;Castril;nulos;8;10;2
+18056;Cúllar;nulos;29;32;3
+18124;Lújar;nulos;0;2;2
+18124;Lújar;votos_candidaturas;322;320;-2
+18182;Ugíjar;votos_candidaturas;1682;1632;-50
+18906;Guajares (Los);blancos;1;5;4
+18906;Guajares (Los);nulos;17;13;-4
+21006;Alosno;censo_escrutinio;3558;3556;-2
+21028;Cumbres de San Bartolomé;votos_candidaturas;354;357;3
+21055;Palos de la Frontera;nulos;61;62;1
+21055;Palos de la Frontera;votos_candidaturas;5299;5298;-1
+23005;Andújar;censo_escrutinio;30647;30649;2
+23005;Andújar;blancos;390;391;1
+23015;Bélmez de la Moraleda;censo_escrutinio;1468;1469;1
+23017;Cabra del Santo Cristo;blancos;17;25;8
+23017;Cabra del Santo Cristo;nulos;30;28;-2
+23017;Cabra del Santo Cristo;votos_candidaturas;1400;1393;-7
+23018;Cambil;censo_escrutinio;2401;2402;1
+23019;Campillo de Arenas;censo_escrutinio;1538;1582;44
+23020;Canena;votos_candidaturas;1394;1294;-100
+23024;Carolina (La);blancos;199;200;1
+23024;Carolina (La);votos_candidaturas;9874;9873;-1
+23025;Castellar;votos_candidaturas;2141;2157;16
+23028;Cazorla;censo_escrutinio;6455;6468;13
+23028;Cazorla;votos_candidaturas;4551;4491;-60
+23050;Jaén;censo_escrutinio;91072;91074;2
+23050;Jaén;blancos;1420;1408;-12
+23050;Jaén;nulos;798;793;-5
+23050;Jaén;votos_candidaturas;60844;60709;-135
+23055;Linares;censo_escrutinio;48073;48111;38
+23060;Martos;blancos;191;195;4
+23063;Navas de San Juan;blancos;37;47;10
+23064;Noalejo;censo_escrutinio;1689;1688;-1
+23067;Pegalajar;censo_escrutinio;2509;2510;1
+23070;Pozo Alcón;votos_candidaturas;2865;2870;5
+23073;Quesada;censo_escrutinio;4565;4671;106
+23074;Rus;censo_escrutinio;3033;3034;1
+23086;Torre del Campo;censo_escrutinio;11410;11413;3
+23086;Torre del Campo;blancos;145;149;4
+23086;Torre del Campo;nulos;99;104;5
+23086;Torre del Campo;votos_candidaturas;8286;8693;407
+23087;Torredonjimeno;votos_candidaturas;8781;8784;3
+23090;Torres;votos_candidaturas;1161;1165;4
+23092;Úbeda;blancos;490;489;-1
+23092;Úbeda;nulos;297;298;1
+23092;Úbeda;votos_candidaturas;17528;17538;10
+23902;Bedmar y Garcíez;censo_escrutinio;2513;2515;2
+29045;Cómpeta;votos_candidaturas;1779;1749;-30
+41024;Carmona;censo_escrutinio;22325;22326;1
+41026;Casariche;censo_escrutinio;4284;4286;2
+41032;Cazalla de la Sierra;votos_candidaturas;2987;2982;-5
+41033;Constantina;votos_candidaturas;3762;3852;90
+41036;Coronil (El);censo_escrutinio;4061;4062;1
+41037;Corrales (Los);censo_escrutinio;3232;3231;-1
+41041;Estepa;censo_escrutinio;9402;9621;219
+41041;Estepa;blancos;100;107;7
+41041;Estepa;votos_candidaturas;7941;7940;-1
+41042;Fuentes de Andalucía;nulos;64;65;1
+41042;Fuentes de Andalucía;votos_candidaturas;4271;4340;69
+41046;Gilena;censo_escrutinio;3071;3070;-1
+41058;Mairena del Alcor;blancos;202;200;-2
+41058;Mairena del Alcor;nulos;137;139;2
+41060;Marchena;censo_escrutinio;15191;15192;1
+41061;Marinaleda;censo_escrutinio;1772;2202;430
+41061;Marinaleda;blancos;22;28;6
+41061;Marinaleda;nulos;39;47;8
+41061;Marinaleda;votos_candidaturas;1510;1870;360
+41062;Martín de la Jara;votos_candidaturas;1872;1875;3
+41064;Montellano;censo_escrutinio;5624;5623;-1
+41065;Morón de la Frontera;censo_escrutinio;23042;23044;2
+41068;Osuna;censo_escrutinio;13828;13829;1
+41068;Osuna;nulos;132;137;5
+41076;Pruna;censo_escrutinio;2241;2245;4
+41090;Saucejo (El);censo_escrutinio;3479;3481;2
+41102;Viso del Alcor (El);blancos;233;223;-10
+41102;Viso del Alcor (El);votos_candidaturas;10916;10911;-5
+41901;Cañada Rosal;nulos;13;16;3
+41901;Cañada Rosal;votos_candidaturas;2139;2136;-3
+22009;Albelda;nulos;13;14;1
+22009;Albelda;votos_candidaturas;503;502;-1
+22013;Alberuela de Tubo;nulos;6;3;-3
+22022;Almunia de San Juan;nulos;8;9;1
+22022;Almunia de San Juan;votos_candidaturas;470;439;-31
+22048;Barbastro;censo_escrutinio;12498;12501;3
+22048;Barbastro;nulos;96;100;4
+22048;Barbastro;votos_candidaturas;8202;8198;-4
+22061;Binéfar;censo_escrutinio;6775;6794;19
+22061;Binéfar;nulos;58;67;9
+22061;Binéfar;votos_candidaturas;4410;4401;-9
+22086;Castiello de Jaca;blancos;2;1;-1
+22109;Fiscal;nulos;1;2;1
+22117;Graus;nulos;20;21;1
+22117;Graus;votos_candidaturas;1911;1910;-1
+22130;Jaca;votos_candidaturas;6336;6342;6
+22158;Monzón;censo_escrutinio;12067;12069;2
+22158;Monzón;blancos;231;227;-4
+22158;Monzón;nulos;109;115;6
+22158;Monzón;votos_candidaturas;7615;7613;-2
+22193;Pueyo de Santa Cruz;nulos;4;6;2
+22909;Vencillón;nulos;11;3;-8
+50057;Brea de Aragón;blancos;35;38;3
+50067;Calatayud;votos_candidaturas;9662;9661;-1
+50086;Codos;censo_escrutinio;196;194;-2
+50086;Codos;blancos;4;1;-3
+50086;Codos;nulos;0;1;1
+50088;Cosuenda;blancos;4;6;2
+50095;Ejea de los Caballeros;censo_escrutinio;12705;12706;1
+50095;Ejea de los Caballeros;blancos;243;246;3
+50095;Ejea de los Caballeros;nulos;108;110;2
+50095;Ejea de los Caballeros;votos_candidaturas;8382;8380;-2
+50143;Longares;blancos;7;12;5
+50143;Longares;nulos;5;0;-5
+50148;Luesia;nulos;3;4;1
+50148;Luesia;votos_candidaturas;311;310;-1
+50182;Muela (La);censo_escrutinio;3641;3841;200
+50290;Villanueva de Huerva;blancos;1;2;1
+33001;Allande;censo_escrutinio;1792;1800;8
+33002;Aller;votos_candidaturas;7570;7440;-130
+33004;Avilés;censo_escrutinio;69395;69393;-2
+33004;Avilés;votos_candidaturas;42617;42628;11
+33011;Cangas del Narcea;censo_escrutinio;11483;12167;684
+33011;Cangas del Narcea;nulos;90;88;-2
+33011;Cangas del Narcea;votos_candidaturas;7886;7892;6
+33012;Cangas de Onís;censo_escrutinio;5400;5415;15
+33012;Cangas de Onís;nulos;53;50;-3
+33012;Cangas de Onís;votos_candidaturas;3829;3832;3
+33016;Castrillón;nulos;200;202;2
+33016;Castrillón;votos_candidaturas;12700;12699;-1
+33020;Corvera de Asturias;censo_escrutinio;13594;13581;-13
+33021;Cudillero;censo_escrutinio;4953;4954;1
+33024;Gijón;censo_escrutinio;230674;230673;-1
+33024;Gijón;blancos;3517;3515;-2
+33024;Gijón;nulos;1818;1817;-1
+33024;Gijón;votos_candidaturas;147122;147237;115
+33025;Gozón;censo_escrutinio;9493;9495;2
+33025;Gozón;votos_candidaturas;5980;5990;10
+33031;Langreo;votos_candidaturas;21895;21893;-2
+33036;Llanes;censo_escrutinio;11786;11788;2
+33045;Parres;censo_escrutinio;4742;4748;6
+33045;Parres;blancos;61;77;16
+33045;Parres;nulos;49;59;10
+33049;Piloña;censo_escrutinio;6894;6861;-33
+33060;San Martín del Rey Aurelio;censo_escrutinio;15837;15836;-1
+33066;Siero;blancos;812;813;1
+33066;Siero;votos_candidaturas;25913;25912;-1
+33067;Sobrescobio;censo_escrutinio;808;810;2
+33073;Tineo;censo_escrutinio;9429;9431;2
+33073;Tineo;blancos;145;147;2
+33073;Tineo;nulos;61;59;-2
+33073;Tineo;votos_candidaturas;6383;6376;-7
+33076;Villaviciosa;votos_candidaturas;8562;8564;2
+07014;Capdepera;censo_escrutinio;7153;7189;36
+07014;Capdepera;blancos;98;93;-5
+07014;Capdepera;nulos;50;55;5
+07027;Inca;censo_escrutinio;20251;20247;-4
+07027;Inca;blancos;194;199;5
+07027;Inca;nulos;124;119;-5
+07028;Lloret de Vistalegre;nulos;18;22;4
+07029;Lloseta;censo_escrutinio;4100;4103;3
+07032;Maó;votos_candidaturas;11170;11322;152
+07033;Manacor;censo_escrutinio;26399;26405;6
+07034;Mancor de la Vall;censo_escrutinio;990;989;-1
+07039;Muro;censo_escrutinio;4992;4993;1
+07039;Muro;votos_candidaturas;3898;3899;1
+07041;Petra;censo_escrutinio;2113;2116;3
+07041;Petra;blancos;12;15;3
+07043;Porreres;censo_escrutinio;3655;3654;-1
+07044;Pobla (Sa);censo_escrutinio;8414;8438;24
+07048;Sant Josep de sa Talaia;nulos;88;85;-3
+07050;Sant Joan de Labritja;nulos;45;44;-1
+07054;Santa Eulalia del Río;censo_escrutinio;20492;20488;-4
+07054;Santa Eulalia del Río;nulos;176;177;1
+07057;Santanyí;blancos;103;102;-1
+07057;Santanyí;nulos;84;85;1
+35004;Arrecife;censo_escrutinio;34198;35524;1326
+35004;Arrecife;blancos;749;748;-1
+35010;Haría;censo_escrutinio;4196;3809;-387
+35018;San Bartolomé;censo_escrutinio;11797;11833;36
+35024;Teguise;censo_escrutinio;12731;12825;94
+35028;Tías;censo_escrutinio;9506;9508;2
+35029;Tinajo;votos_candidaturas;2600;2574;-26
+35034;Yaiza;votos_candidaturas;3470;3472;2
+38002;Agulo;censo_escrutinio;1018;1014;-4
+38003;Alajeró;censo_escrutinio;1497;1493;-4
+38007;Barlovento;censo_escrutinio;1881;1861;-20
+38021;Hermigua;censo_escrutinio;1740;1829;89
+38024;Llanos de Aridane (Los);censo_escrutinio;15129;15124;-5
+38027;Paso (El);censo_escrutinio;5729;5731;2
+38036;San Sebastián de la Gomera;censo_escrutinio;6616;6574;-42
+38045;Tazacorte;nulos;18;26;8
+38045;Tazacorte;votos_candidaturas;2890;2917;27
+38049;Valle Gran Rey;censo_escrutinio;3421;3352;-69
+38049;Valle Gran Rey;nulos;25;19;-6
+38049;Valle Gran Rey;votos_candidaturas;2451;2305;-146
+38050;Vallehermoso;censo_escrutinio;2678;2597;-81
+38050;Vallehermoso;votos_candidaturas;1968;1958;-10
+38901;Pinar de El Hierro (El);censo_escrutinio;1405;1403;-2
+38901;Pinar de El Hierro (El);votos_candidaturas;1045;1046;1
+39002;Ampuero;censo_escrutinio;3421;3423;2
+39002;Ampuero;blancos;57;58;1
+39020;Castro-Urdiales;votos_candidaturas;13504;13512;8
+39031;Hazas de Cesto;nulos;162;18;-144
+39031;Hazas de Cesto;votos_candidaturas;917;1001;84
+39077;Santiurde de Reinosa;censo_escrutinio;253;263;10
+39079;Santoña;blancos;110;101;-9
+39079;Santoña;nulos;108;116;8
+39079;Santoña;votos_candidaturas;6625;6570;-55
+02002;Alatoz;censo_escrutinio;498;497;-1
+02009;Almansa;censo_escrutinio;19783;19736;-47
+02033;Fuente-Álamo;nulos;34;31;-3
+13005;Alcázar de San Juan;censo_escrutinio;22982;22983;1
+13010;Alhambra;censo_escrutinio;914;915;1
+13019;Argamasilla de Alba;censo_escrutinio;5340;5345;5
+13028;Campo de Criptana;censo_escrutinio;40480;10588;-29892
+13028;Campo de Criptana;nulos;144;143;-1
+13032;Carrizosa;votos_candidaturas;1031;981;-50
+13045;Granátula de Calatrava;nulos;11;9;-2
+13047;Herencia;blancos;129;130;1
+13047;Herencia;nulos;138;141;3
+13053;Manzanares;censo_escrutinio;14792;14789;-3
+13054;Membrilla;blancos;78;75;-3
+13054;Membrilla;nulos;69;72;3
+13061;Pedro Muñoz;censo_escrutinio;5948;5959;11
+13076;Santa Cruz de los Cáñamos;censo_escrutinio;507;509;2
+13078;Socuéllamos;censo_escrutinio;9439;9443;4
+13078;Socuéllamos;blancos;134;146;12
+13078;Socuéllamos;nulos;85;94;9
+13078;Socuéllamos;votos_candidaturas;7080;7468;388
+13079;Solana (La);censo_escrutinio;12253;12254;1
+13079;Solana (La);blancos;244;271;27
+13079;Solana (La);nulos;171;165;-6
+13082;Tomelloso;censo_escrutinio;25736;25731;-5
+13087;Valdepeñas;blancos;420;427;7
+13087;Valdepeñas;nulos;302;327;25
+13087;Valdepeñas;votos_candidaturas;15333;15249;-84
+13092;Villanueva de la Fuente;blancos;52;51;-1
+13092;Villanueva de la Fuente;nulos;524;520;-4
+13093;Villanueva de los Infantes;nulos;90;84;-6
+13093;Villanueva de los Infantes;votos_candidaturas;3102;3101;-1
+13097;Villarta de San Juan;votos_candidaturas;1884;1886;2
+16027;Barajas de Melo;votos_candidaturas;622;642;20
+16060;Casas de Benítez;censo_escrutinio;865;866;1
+16061;Casas de Fernando Alonso;blancos;12;16;4
+16098;Herrumblar (El);censo_escrutinio;601;591;-10
+16102;Honrubia;censo_escrutinio;1325;1334;9
+16106;Horcajo de Santiago;nulos;29;32;3
+16113;Iniesta;censo_escrutinio;3104;3114;10
+16125;Minglanilla;censo_escrutinio;1852;1851;-1
+16158;Picazo (El);censo_escrutinio;566;565;-1
+16159;Pinarejo;censo_escrutinio;341;340;-1
+16170;Priego;blancos;6;5;-1
+16171;Provencio (El);censo_escrutinio;2010;2012;2
+16173;Valle de Altomira (El);censo_escrutinio;263;262;-1
+16175;Quintanar del Rey;censo_escrutinio;5232;5230;-2
+16186;Saelices;censo_escrutinio;553;549;-4
+16190;San Clemente;censo_escrutinio;5186;5183;-3
+16198;Sisante;censo_escrutinio;1503;1504;1
+16204;Tébar;censo_escrutinio;306;312;6
+16244;Villagarcía del Llano;censo_escrutinio;742;736;-6
+16248;Villalpardo;censo_escrutinio;875;874;-1
+19071;Casar (El);votos_candidaturas;4538;4539;1
+19086;Cifuentes;votos_candidaturas;1344;1343;-1
+19103;Checa;censo_escrutinio;302;300;-2
+19107;Driebes;blancos;2;5;3
+19126;Galápagos;blancos;3;20;17
+19130;Guadalajara;votos_candidaturas;41052;41048;-4
+19152;Illana;blancos;6;5;-1
+19170;Maranchón;censo_escrutinio;230;228;-2
+19190;Molina de Aragón;censo_escrutinio;2523;2518;-5
+19331;Yunquera de Henares;votos_candidaturas;1769;1768;-1
+45031;Camarena;nulos;60;61;1
+45031;Camarena;votos_candidaturas;1938;1937;-1
+45084;Lillo;censo_escrutinio;2436;2438;2
+45087;Madridejos;censo_escrutinio;8455;8459;4
+45090;Manzaneque;blancos;3;2;-1
+45090;Manzaneque;nulos;2;3;1
+45106;Mora;blancos;139;143;4
+45106;Mora;nulos;125;126;1
+45135;Puebla de Almoradiel (La);blancos;77;68;-9
+45135;Puebla de Almoradiel (La);nulos;69;79;10
+45135;Puebla de Almoradiel (La);votos_candidaturas;3544;3543;-1
+45142;Quintanar de la Orden;blancos;202;210;8
+45142;Quintanar de la Orden;nulos;211;203;-8
+45156;Santa Cruz de la Zarza;votos_candidaturas;2845;2865;20
+45158;Santa Olalla;nulos;29;28;-1
+45158;Santa Olalla;votos_candidaturas;2043;1904;-139
+45163;Sonseca;censo_escrutinio;8190;8188;-2
+45166;Tembleque;censo_escrutinio;1755;1758;3
+45175;Turleque;blancos;5;7;2
+45175;Turleque;nulos;7;5;-2
+45186;Villa de Don Fadrique (La);blancos;38;41;3
+45186;Villa de Don Fadrique (La);nulos;62;59;-3
+45187;Villafranca de los Caballeros;censo_escrutinio;4114;4198;84
+45187;Villafranca de los Caballeros;blancos;81;73;-8
+45187;Villafranca de los Caballeros;nulos;113;120;7
+45200;Yébenes (Los);censo_escrutinio;4658;4654;-4
+05021;Barco de Ávila (El);censo_escrutinio;2065;2083;18
+05024;Becedas;censo_escrutinio;270;271;1
+05186;Piedrahíta;blancos;51;53;2
+09018;Aranda de Duero;votos_candidaturas;14710;14711;1
+09020;Arauzo de Miel;blancos;5;6;1
+09023;Arcos;censo_escrutinio;991;992;1
+09023;Arcos;blancos;42;35;-7
+09023;Arcos;nulos;10;13;3
+09023;Arcos;votos_candidaturas;646;644;-2
+09048;Belorado;nulos;15;16;1
+09048;Belorado;votos_candidaturas;1139;1138;-1
+09058;Buniel;votos_candidaturas;235;234;-1
+09059;Burgos;censo_escrutinio;137230;137280;50
+09059;Burgos;votos_candidaturas;84962;84916;-46
+09072;Carcedo de Burgos;nulos;15;7;-8
+09091;Castrojeriz;censo_escrutinio;678;761;83
+09091;Castrojeriz;blancos;78;89;11
+09091;Castrojeriz;nulos;54;72;18
+09091;Castrojeriz;votos_candidaturas;270;302;32
+09098;Cerezo de Río Tirón;nulos;14;17;3
+09098;Cerezo de Río Tirón;votos_candidaturas;434;431;-3
+09124;Espinosa de los Monteros;censo_escrutinio;1619;1620;1
+09124;Espinosa de los Monteros;blancos;20;22;2
+09124;Espinosa de los Monteros;nulos;18;16;-2
+09177;Ibeas de Juarros;censo_escrutinio;1150;1151;1
+09177;Ibeas de Juarros;blancos;16;15;-1
+09177;Ibeas de Juarros;nulos;18;20;2
+09177;Ibeas de Juarros;votos_candidaturas;756;755;-1
+09181;Isar;blancos;15;14;-1
+09181;Isar;nulos;3;4;1
+09209;Medina de Pomar;censo_escrutinio;4622;4655;33
+09209;Medina de Pomar;blancos;101;103;2
+09209;Medina de Pomar;nulos;94;96;2
+09211;Melgar de Fernamental;blancos;29;28;-1
+09211;Melgar de Fernamental;nulos;20;21;1
+09213;Merindad de Cuesta-Urria;votos_candidaturas;268;258;-10
+09214;Merindad de Montija;censo_escrutinio;734;732;-2
+09214;Merindad de Montija;blancos;10;13;3
+09216;Merindad de Valdeporres;censo_escrutinio;396;401;5
+09217;Merindad de Valdivielso;censo_escrutinio;392;396;4
+09217;Merindad de Valdivielso;nulos;6;3;-3
+09287;Quintanaortuño;censo_escrutinio;207;203;-4
+09297;Quintanillas (Las);censo_escrutinio;329;331;2
+09301;Quintanilla Vivar;blancos;16;13;-3
+09330;Salas de los Infantes;blancos;20;22;2
+09330;Salas de los Infantes;nulos;26;24;-2
+09338;San Mamés de Burgos;nulos;2;1;-1
+09363;Sasamón;censo_escrutinio;1493;1053;-440
+09363;Sasamón;blancos;14;10;-4
+09363;Sasamón;nulos;6;3;-3
+09363;Sasamón;votos_candidaturas;1138;820;-318
+09394;Trespaderne;censo_escrutinio;807;815;8
+09410;Valle de Mena;censo_escrutinio;3190;3225;35
+09410;Valle de Mena;blancos;109;112;3
+09410;Valle de Mena;votos_candidaturas;1966;1975;9
+09413;Valle de Valdebezana;censo_escrutinio;496;499;3
+09427;Villadiego;blancos;95;84;-11
+09427;Villadiego;nulos;24;36;12
+09427;Villadiego;votos_candidaturas;898;895;-3
+09434;Villagonzalo Pedernales;nulos;27;28;1
+09434;Villagonzalo Pedernales;votos_candidaturas;833;832;-1
+09439;Villalbilla de Burgos;censo_escrutinio;894;893;-1
+09903;Villarcayo de Merindad de Castilla la Vieja;censo_escrutinio;3435;3437;2
+09903;Villarcayo de Merindad de Castilla la Vieja;blancos;48;52;4
+09906;Merindad de Río Ubierna;censo_escrutinio;1215;1220;5
+09907;Alfoz de Quintanadueñas;blancos;28;29;1
+09907;Alfoz de Quintanadueñas;nulos;10;11;1
+24006;Ardón;censo_escrutinio;520;521;1
+24006;Ardón;blancos;11;13;2
+24006;Ardón;nulos;1;11;10
+24008;Astorga;censo_escrutinio;9813;9832;19
+24008;Astorga;blancos;224;230;6
+24012;Barrios de Luna (Los);censo_escrutinio;293;294;1
+24014;Bembibre;censo_escrutinio;7871;7881;10
+24014;Bembibre;blancos;125;108;-17
+24014;Bembibre;nulos;59;47;-12
+24014;Bembibre;votos_candidaturas;5623;5625;2
+24015;Benavides;censo_escrutinio;2403;2408;5
+24015;Benavides;blancos;53;32;-21
+24015;Benavides;nulos;31;23;-8
+24015;Benavides;votos_candidaturas;1773;1821;48
+24016;Benuza;censo_escrutinio;552;556;4
+24019;Berlanga del Bierzo;censo_escrutinio;375;376;1
+24021;Boñar;censo_escrutinio;1801;1803;2
+24022;Borrenes;censo_escrutinio;374;387;13
+24024;Burgo Ranero (El);votos_candidaturas;531;541;10
+24026;Bustillo del Páramo;blancos;25;26;1
+24027;Cabañas Raras;censo_escrutinio;1186;1190;4
+24029;Cabrillanes;votos_candidaturas;718;708;-10
+24030;Cacabelos;censo_escrutinio;4407;4421;14
+24030;Cacabelos;blancos;80;84;4
+24030;Cacabelos;votos_candidaturas;3178;3196;18
+24034;Camponaraya;censo_escrutinio;3443;3441;-2
+24034;Camponaraya;blancos;54;55;1
+24037;Cármenes;censo_escrutinio;437;440;3
+24038;Carracedelo;censo_escrutinio;3244;3267;23
+24038;Carracedelo;blancos;35;33;-2
+24038;Carracedelo;votos_candidaturas;2311;2401;90
+24040;Carrocera;censo_escrutinio;488;489;1
+24046;Castrocalbón;censo_escrutinio;1015;1014;-1
+24049;Castropodame;blancos;15;23;8
+24051;Cea;censo_escrutinio;484;485;1
+24051;Cea;blancos;5;0;-5
+24051;Cea;nulos;2;7;5
+24054;Cimanes de la Vega;censo_escrutinio;491;493;2
+24056;Cistierna;censo_escrutinio;3224;3225;1
+24061;Cuadros;censo_escrutinio;1721;1722;1
+24061;Cuadros;blancos;54;53;-1
+24065;Chozas de Abajo;blancos;37;38;1
+24066;Destriana;nulos;5;4;-1
+24070;Fabero;blancos;41;50;9
+24070;Fabero;nulos;71;87;16
+24076;Garrafe de Torío;blancos;32;33;1
+24078;Gordoncillo;censo_escrutinio;440;450;10
+24079;Gradefes;blancos;15;16;1
+24083;Igüeña;censo_escrutinio;1153;1201;48
+24083;Igüeña;nulos;11;10;-1
+24086;Joarilla de las Matas;censo_escrutinio;323;326;3
+24089;León;censo_escrutinio;106541;106559;18
+24089;León;blancos;2567;2565;-2
+24089;León;nulos;1710;1709;-1
+24089;León;votos_candidaturas;64525;64538;13
+24091;Luyego;censo_escrutinio;718;719;1
+24091;Luyego;blancos;4;3;-1
+24092;Llamas de la Ribera;censo_escrutinio;875;874;-1
+24092;Llamas de la Ribera;votos_candidaturas;741;745;4
+24093;Magaz de Cepeda;censo_escrutinio;393;394;1
+24098;Matallana de Torío;censo_escrutinio;1288;1289;1
+24102;Noceda del Bierzo;blancos;4;3;-1
+24102;Noceda del Bierzo;votos_candidaturas;613;614;1
+24103;Oencia;censo_escrutinio;331;353;22
+24110;Páramo del Sil;censo_escrutinio;1302;1311;9
+24110;Páramo del Sil;blancos;6;11;5
+24110;Páramo del Sil;nulos;11;13;2
+24112;Peranzanes;blancos;0;4;4
+24114;Pola de Gordón (La);blancos;54;55;1
+24114;Pola de Gordón (La);votos_candidaturas;2291;2290;-1
+24115;Ponferrada;censo_escrutinio;54658;54629;-29
+24115;Ponferrada;blancos;741;740;-1
+24115;Ponferrada;nulos;565;563;-2
+24115;Ponferrada;votos_candidaturas;33863;33865;2
+24119;Priaranza del Bierzo;censo_escrutinio;766;773;7
+24121;Puebla de Lillo;blancos;3;4;1
+24122;Puente de Domingo Flórez;votos_candidaturas;1074;1072;-2
+24127;Regueras de Arriba;censo_escrutinio;329;330;1
+24132;Riello;blancos;2;3;1
+24134;Robla (La);blancos;60;61;1
+24137;Sabero;censo_escrutinio;1248;1247;-1
+24137;Sabero;blancos;23;24;1
+24139;Sahagún;censo_escrutinio;2216;2374;158
+24139;Sahagún;blancos;48;51;3
+24142;San Andrés del Rabanedo;censo_escrutinio;24833;24851;18
+24142;San Andrés del Rabanedo;blancos;622;625;3
+24142;San Andrés del Rabanedo;votos_candidaturas;14142;14154;12
+24145;San Emiliano;censo_escrutinio;650;671;21
+24148;San Justo de la Vega;votos_candidaturas;1238;1338;100
+24151;Santa Colomba de Curueño;blancos;10;12;2
+24152;Santa Colomba de Somoza;censo_escrutinio;518;492;-26
+24159;Santa Marina del Rey;votos_candidaturas;1645;1545;-100
+24163;Sariegos;censo_escrutinio;3704;3705;1
+24169;Toreno;censo_escrutinio;3226;3237;11
+24170;Torre del Bierzo;censo_escrutinio;2085;2103;18
+24171;Trabadelo;censo_escrutinio;434;436;2
+24173;Turcia;votos_candidaturas;774;773;-1
+24176;Valdefuentes del Páramo;votos_candidaturas;311;291;-20
+24181;Valderas;blancos;36;38;2
+24182;Valderrey;censo_escrutinio;455;457;2
+24187;Valdevimbre;blancos;8;9;1
+24187;Valdevimbre;nulos;13;12;-1
+24189;Valverde de la Virgen;censo_escrutinio;5421;5423;2
+24189;Valverde de la Virgen;blancos;107;112;5
+24196;Vega de Espinareda;blancos;26;28;2
+24198;Vega de Valcarce;censo_escrutinio;642;644;2
+24201;Vegas del Condado;censo_escrutinio;1149;1150;1
+24201;Vegas del Condado;blancos;17;22;5
+24201;Vegas del Condado;nulos;17;7;-10
+24202;Villablino;censo_escrutinio;8783;8781;-2
+24202;Villablino;blancos;197;219;22
+24202;Villablino;nulos;123;172;49
+24202;Villablino;votos_candidaturas;5350;5449;99
+24209;Villafranca del Bierzo;censo_escrutinio;3028;3042;14
+24212;Villamañán;blancos;20;21;1
+24214;Villamejil;censo_escrutinio;737;729;-8
+24216;Villamontán de la Valduerna;censo_escrutinio;797;798;1
+24219;Villaobispo de Otero;blancos;3;4;1
+24219;Villaobispo de Otero;votos_candidaturas;467;465;-2
+24222;Villaquilambre;censo_escrutinio;13933;13945;12
+24222;Villaquilambre;blancos;419;425;6
+24223;Villarejo de Órbigo;censo_escrutinio;3032;2779;-253
+24223;Villarejo de Órbigo;blancos;92;51;-41
+24223;Villarejo de Órbigo;nulos;64;99;35
+24223;Villarejo de Órbigo;votos_candidaturas;1257;1875;618
+24225;Villasabariego;censo_escrutinio;1094;1101;7
+24229;Villazanzo de Valderaduey;censo_escrutinio;472;507;35
+24229;Villazanzo de Valderaduey;blancos;2;3;1
+24229;Villazanzo de Valderaduey;nulos;1;6;5
+24230;Zotes del Páramo;votos_candidaturas;317;318;1
+24902;Villaornate y Castro;blancos;5;4;-1
+37038;Babilafuente;blancos;12;13;1
+37046;Béjar;censo_escrutinio;12017;12019;2
+37046;Béjar;blancos;231;239;8
+37046;Béjar;nulos;242;243;1
+37052;Boada;blancos;0;2;2
+37052;Boada;nulos;2;0;-2
+37054;Bodón (El);blancos;3;1;-2
+37054;Bodón (El);nulos;1;3;2
+37078;Candelario;censo_escrutinio;895;896;1
+37082;Cantalpino;blancos;13;15;2
+37107;Ciudad Rodrigo;blancos;146;148;2
+37107;Ciudad Rodrigo;nulos;102;104;2
+37171;Ledrada;censo_escrutinio;453;465;12
+37246;Peñaranda de Bracamonte;blancos;118;121;3
+37256;Poveda de las Cintas;votos_candidaturas;187;188;1
+37286;San Martín del Castañar;censo_escrutinio;234;235;1
+42113;Medinaceli;blancos;8;10;2
+49129;Morales de Toro;blancos;14;26;12
+49156;Pinilla de Toro;censo_escrutinio;269;267;-2
+49219;Toro;censo_escrutinio;7769;7781;12
+49219;Toro;blancos;101;107;6
+08010;Artés;nulos;87;64;-23
+08019;Barcelona;nulos;10491;10553;62
+08019;Barcelona;votos_candidaturas;578939;578876;-63
+08077;Esplugues de Llobregat;votos_candidaturas;17100;17160;60
+08161;Piera;votos_candidaturas;5261;5251;-10
+08210;Sant Feliu de Codines;votos_candidaturas;2435;2425;-10
+17033;Caldes de Malavella;votos_candidaturas;2515;2550;35
+17066;Figueres;nulos;219;187;-32
+17066;Figueres;votos_candidaturas;12320;12352;32
+17079;Girona;nulos;585;583;-2
+17079;Girona;votos_candidaturas;30709;30711;2
+17088;Lladó;votos_candidaturas;398;458;60
+17095;Lloret de Mar;blancos;215;216;1
+17095;Lloret de Mar;nulos;93;92;-1
+17103;Maçanet de la Selva;blancos;63;62;-1
+17103;Maçanet de la Selva;nulos;55;56;1
+17103;Maçanet de la Selva;votos_candidaturas;2477;2317;-160
+17118;Palamós;nulos;132;130;-2
+17152;Roses;votos_candidaturas;6168;6172;4
+17160;Sant Feliu de Guíxols;votos_candidaturas;7964;7934;-30
+17180;Santa Coloma de Farners;nulos;71;70;-1
+17180;Santa Coloma de Farners;votos_candidaturas;3983;4003;20
+17193;Sils;nulos;75;76;1
+17193;Sils;votos_candidaturas;1843;1842;-1
+17209;Vall-llobrega;blancos;17;8;-9
+17209;Vall-llobrega;nulos;9;17;8
+17221;Vilafant;votos_candidaturas;2249;2289;40
+25217;Tàrrega;blancos;391;393;2
+25217;Tàrrega;nulos;126;131;5
+25217;Tàrrega;votos_candidaturas;5392;5478;86
+06004;Alange;censo_escrutinio;1821;1621;-200
+06010;Almendral;votos_candidaturas;965;955;-10
+06035;Castilblanco;censo_escrutinio;1047;1049;2
+06051;Fuenlabrada de los Montes;censo_escrutinio;1615;1619;4
+06057;Garlitos;censo_escrutinio;578;577;-1
+06062;Helechosa de los Montes;votos_candidaturas;561;560;-1
+06064;Higuera de la Serena;censo_escrutinio;890;899;9
+06066;Higuera de Vargas;nulos;48;46;-2
+06095;Olivenza;votos_candidaturas;7208;7206;-2
+06101;Peraleda del Zaucejo;votos_candidaturas;438;439;1
+06102;Puebla de Alcocer;censo_escrutinio;1036;1037;1
+06127;Talarrubias;censo_escrutinio;2813;2930;117
+06146;Valle de la Serena;votos_candidaturas;1040;1041;1
+06157;Villarta de los Montes;censo_escrutinio;493;496;3
+10003;Acebo;censo_escrutinio;830;630;-200
+10007;Albalá;nulos;2;8;6
+10035;Cabezuela del Valle;votos_candidaturas;1466;1506;40
+10060;Castañar de Ibor;blancos;21;20;-1
+10067;Coria;blancos;242;272;30
+10105;Jarandilla de la Vera;censo_escrutinio;2573;2575;2
+10121;Miajadas;votos_candidaturas;6042;6039;-3
+10128;Moraleja;blancos;81;84;3
+10180;Talayuela;censo_escrutinio;5416;5419;3
+10203;Valencia de Alcántara;censo_escrutinio;4833;4835;2
+10203;Valencia de Alcántara;votos_candidaturas;3531;3529;-2
+10204;Valverde de la Vera;votos_candidaturas;416;415;-1
+15001;Abegondo;censo_escrutinio;5000;5006;6
+15008;Bergondo;nulos;72;73;1
+15008;Bergondo;votos_candidaturas;4000;3999;-1
+15009;Betanzos;votos_candidaturas;7437;7441;4
+15014;Cabana de Bergantiños;votos_candidaturas;3281;3282;1
+15019;Carballo;nulos;190;186;-4
+15019;Carballo;votos_candidaturas;17496;17500;4
+15029;Coristanco;votos_candidaturas;5033;5043;10
+15032;Curtis;censo_escrutinio;3664;3666;2
+15040;Laxe;nulos;41;43;2
+15040;Laxe;votos_candidaturas;2338;2336;-2
+15041;Laracha (A);censo_escrutinio;9746;9752;6
+15069;Pontedeume;censo_escrutinio;6975;6983;8
+15075;Sada;censo_escrutinio;12053;12062;9
+15075;Sada;votos_candidaturas;7956;7955;-1
+15078;Santiago de Compostela;nulos;1006;998;-8
+15078;Santiago de Compostela;votos_candidaturas;46113;46123;10
+15090;Vilasantar;censo_escrutinio;1305;1265;-40
+15091;Vilarmaior;censo_escrutinio;1161;1162;1
+27006;Becerreá;censo_escrutinio;2832;2823;-9
+27047;Pobra do Brollón (A);blancos;10;6;-4
+32013;Boborás;censo_escrutinio;2490;2488;-2
+32013;Boborás;blancos;14;10;-4
+32013;Boborás;nulos;9;13;4
+32019;Carballiño (O);censo_escrutinio;11527;11491;-36
+32019;Carballiño (O);blancos;216;207;-9
+32019;Carballiño (O);nulos;156;165;9
+32019;Carballiño (O);votos_candidaturas;7917;7916;-1
+32033;Gomesende;votos_candidaturas;652;662;10
+32042;Lobios;nulos;9;7;-2
+32042;Lobios;votos_candidaturas;1494;1495;1
+32061;Piñor;blancos;8;7;-1
+32061;Piñor;nulos;10;11;1
+32074;San Amaro;blancos;5;4;-1
+32074;San Amaro;nulos;15;16;1
+32087;Vilamarín;votos_candidaturas;1586;1539;-47
+32092;Vilariño de Conso;votos_candidaturas;529;528;-1
+36001;Arbo;censo_escrutinio;3201;3204;3
+36001;Arbo;votos_candidaturas;2352;2362;10
+36006;Cambados;censo_escrutinio;11424;11423;-1
+36006;Cambados;nulos;201;200;-1
+36017;Estrada (A);votos_candidaturas;13709;13708;-1
+36022;Grove (O);censo_escrutinio;9217;9218;1
+36022;Grove (O);blancos;134;97;-37
+36034;Neves (As);censo_escrutinio;3740;3737;-3
+36042;Ponteareas;nulos;203;205;2
+36042;Ponteareas;votos_candidaturas;11912;11910;-2
+36051;Sanxenxo;censo_escrutinio;14319;14309;-10
+36051;Sanxenxo;blancos;206;192;-14
+36060;Vilagarcía de Arousa;nulos;315;319;4
+36061;Vilanova de Arousa;votos_candidaturas;6170;6180;10
+28005;Alcalá de Henares;nulos;1320;1321;1
+28005;Alcalá de Henares;votos_candidaturas;85606;85605;-1
+28006;Alcobendas;votos_candidaturas;49699;49696;-3
+28009;Algete;nulos;172;173;1
+28009;Algete;votos_candidaturas;9062;9061;-1
+28010;Alpedrete;votos_candidaturas;6327;6329;2
+28014;Arganda del Rey;votos_candidaturas;19687;19507;-180
+28038;Cercedilla;nulos;199;200;1
+28038;Cercedilla;votos_candidaturas;3310;3309;-1
+28049;Coslada;votos_candidaturas;39377;39376;-1
+28061;Galapagar;nulos;292;294;2
+28061;Galapagar;votos_candidaturas;13245;13243;-2
+28080;Majadahonda;nulos;530;536;6
+28080;Majadahonda;votos_candidaturas;31480;31474;-6
+28100;Nuevo Baztán;nulos;47;49;2
+28100;Nuevo Baztán;votos_candidaturas;2502;2500;-2
+28123;Rivas-Vaciamadrid;nulos;579;580;1
+28123;Rivas-Vaciamadrid;votos_candidaturas;32895;32894;-1
+28131;San Lorenzo de El Escorial;nulos;299;301;2
+28131;San Lorenzo de El Escorial;votos_candidaturas;7779;7762;-17
+28132;San Martín de la Vega;censo_escrutinio;11168;11166;-2
+28135;Santa María de la Alameda;nulos;23;25;2
+28135;Santa María de la Alameda;votos_candidaturas;653;651;-2
+28152;Torrelodones;nulos;128;129;1
+28152;Torrelodones;votos_candidaturas;10655;10652;-3
+28158;Valdemanco;nulos;8;13;5
+28158;Valdemanco;votos_candidaturas;526;525;-1
+28160;Valdemorillo;censo_escrutinio;7661;7681;20
+28170;Villaconejos;votos_candidaturas;1789;1790;1
+28177;Villanueva del Pardillo;votos_candidaturas;6789;6791;2
+28183;Zarzalejo;votos_candidaturas;606;610;4
+31084;Etxarri-Aranatz;nulos;17;16;-1
+31123;Uharte-Arakil;blancos;49;0;-49
+31123;Uharte-Arakil;nulos;7;51;44
+31149;Leitza;blancos;89;84;-5
+31149;Leitza;nulos;31;36;5
+31189;Olazti/Olazagutía;censo_escrutinio;1240;1239;-1
+31189;Olazti/Olazagutía;nulos;36;35;-1
+31902;Berrioplano;censo_escrutinio;3625;3633;8
+31903;Berriozar;censo_escrutinio;5981;5985;4
+31908;Lekunberri;censo_escrutinio;1008;1001;-7
+20009;Andoain;blancos;146;142;-4
+20009;Andoain;nulos;59;58;-1
+20009;Andoain;votos_candidaturas;7295;7300;5
+48013;Barakaldo;votos_candidaturas;43953;43963;10
+48027;Durango;nulos;145;146;1
+48027;Durango;votos_candidaturas;13440;13439;-1
+48059;Mañaria;nulos;4;3;-1
+48075;Orozko;votos_candidaturas;1516;1514;-2
+48076;Sukarrieta;blancos;1;2;1
+48076;Sukarrieta;nulos;2;1;-1
+48078;Portugalete;censo_escrutinio;39898;39989;91
+48080;Valle de Trápaga-Trapagaran;votos_candidaturas;6394;6389;-5
+48903;Loiu;censo_escrutinio;1905;1906;1
+30009;Archena;censo_escrutinio;11972;11959;-13
+30009;Archena;votos_candidaturas;9444;9443;-1
+30015;Caravaca de la Cruz;censo_escrutinio;18888;18890;2
+30015;Caravaca de la Cruz;nulos;186;187;1
+30015;Caravaca de la Cruz;votos_candidaturas;13006;13005;-1
+30017;Cehegín;nulos;117;120;3
+30017;Cehegín;votos_candidaturas;8719;8716;-3
+30022;Jumilla;blancos;286;284;-2
+30022;Jumilla;nulos;170;176;6
+30022;Jumilla;votos_candidaturas;11205;11201;-4
+30038;Torres de Cotillas (Las);blancos;176;177;1
+30043;Yecla;nulos;473;481;8
+30043;Yecla;votos_candidaturas;16596;16588;-8
+26002;Agoncillo;votos_candidaturas;662;663;1
+26011;Alfaro;nulos;114;120;6
+26018;Arnedo;blancos;211;204;-7
+26018;Arnedo;nulos;141;163;22
+26026;Baños de Río Tobía;votos_candidaturas;1128;1125;-3
+26125;Rincón de Soto;blancos;35;32;-3
+26125;Rincón de Soto;votos_candidaturas;2155;2158;3
+03002;Agost;votos_candidaturas;2685;2683;-2
+03003;Agres;blancos;14;8;-6
+03003;Agres;nulos;7;13;6
+03009;Alcoy/Alcoi;censo_escrutinio;47555;47799;244
+03009;Alcoy/Alcoi;blancos;490;805;315
+03009;Alcoy/Alcoi;nulos;208;426;218
+03009;Alcoy/Alcoi;votos_candidaturas;31093;31077;-16
+03019;Aspe;censo_escrutinio;15054;15060;6
+03019;Aspe;blancos;218;217;-1
+03056;Cocentaina;blancos;110;106;-4
+03056;Cocentaina;nulos;103;107;4
+03066;Elda;censo_escrutinio;43030;42733;-297
+03066;Elda;votos_candidaturas;27154;27157;3
+03088;Monforte del Cid;censo_escrutinio;5472;5571;99
+03089;Monóvar/Monòver;votos_candidaturas;7288;7188;-100
+03092;Muro de Alcoy;votos_candidaturas;5105;5102;-3
+03093;Novelda;censo_escrutinio;20022;20024;2
+03096;Onil;blancos;134;137;3
+03104;Petrer;censo_escrutinio;26861;26830;-31
+03104;Petrer;blancos;475;477;2
+03104;Petrer;nulos;268;267;-1
+03105;Pinós (El)/Pinoso;censo_escrutinio;5525;5511;-14
+03114;Romana (La);censo_escrutinio;1795;1793;-2
+03119;Sant Joan d'Alacant;blancos;252;264;12
+03119;Sant Joan d'Alacant;nulos;200;237;37
+03119;Sant Joan d'Alacant;votos_candidaturas;10757;10851;94
+03123;Sax;blancos;171;172;1
+03123;Sax;votos_candidaturas;5339;5338;-1
+03140;Villena;nulos;298;299;1
+03140;Villena;votos_candidaturas;18306;18305;-1
+12032;Borriana/Burriana;votos_candidaturas;14781;14771;-10
+12077;Moncofa;votos_candidaturas;3741;3541;-200
+12082;Nules;votos_candidaturas;7445;7245;-200
+12130;Villahermosa del Río;blancos;8;5;-3
+46002;Ador;blancos;15;16;1
+46032;Almàssera;blancos;62;58;-4
+46032;Almàssera;nulos;70;55;-15
+46032;Almàssera;votos_candidaturas;4024;4038;14
+46035;Almussafes;nulos;64;62;-2
+46046;Barx;blancos;16;15;-1
+46048;Bellreguard;censo_escrutinio;3516;3519;3
+46054;Benetússer;blancos;110;107;-3
+46054;Benetússer;nulos;81;84;3
+46055;Beniarjó;censo_escrutinio;1290;1285;-5
+46059;Benifairó de la Valldigna;blancos;10;11;1
+46060;Benifaió;blancos;200;203;3
+46060;Benifaió;nulos;115;114;-1
+46060;Benifaió;votos_candidaturas;6969;6970;1
+46064;Benimuslem;nulos;14;16;2
+46066;Benirredrà;blancos;22;24;2
+46083;Carcaixent;nulos;215;221;6
+46083;Carcaixent;votos_candidaturas;11240;11234;-6
+46090;Castelló de Rugat;blancos;31;33;2
+46105;Cullera;censo_escrutinio;16940;16955;15
+46105;Cullera;nulos;228;225;-3
+46131;Gandia;votos_candidaturas;37139;37109;-30
+46139;Guadassuar;votos_candidaturas;3624;3621;-3
+46184;Ontinyent;blancos;537;546;9
+46194;Picassent;nulos;149;154;5
+46194;Picassent;votos_candidaturas;10611;10608;-3
+46203;Pobla Llarga (La);blancos;43;45;2
+46212;Real;nulos;35;37;2
+46212;Real;votos_candidaturas;1230;1228;-2
+46214;Riba-roja de Túria;blancos;355;328;-27
+46214;Riba-roja de Túria;nulos;225;253;28
+46214;Riba-roja de Túria;votos_candidaturas;10378;10377;-1
+46233;Sollana;blancos;43;42;-1
+46238;Tavernes de la Valldigna;blancos;106;109;3
+46238;Tavernes de la Valldigna;nulos;73;76;3
+46255;Villalonga;votos_candidaturas;2645;2644;-1
+46257;Villanueva de Castellón;votos_candidaturas;4437;4441;4
+51001;Ceuta;censo_escrutinio;60357;58202;-2155
+51001;Ceuta;blancos;468;466;-2
+51001;Ceuta;votos_candidaturas;30308;30244;-64
+52001;Melilla;censo_escrutinio;54282;50745;-3537
+52001;Melilla;nulos;332;328;-4
+52001;Melilla;votos_candidaturas;30875;30809;-66

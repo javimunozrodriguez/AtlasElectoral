@@ -109,11 +109,13 @@ python3 pipeline/build_single.py --out dist/index.html
 La pestaña «Cruce» pasó a llamarse **Análisis** (solo presentación). Los identificadores internos conservan el nombre antiguo (`data-view="cruce"`, `js/cruce.js`, `js/cruce_view.js`, `#cx`) para no tocar el código innecesariamente.
 
 ## Perspectiva histórica (v9): fase 2019
-Convocatorias cargadas: **2023**, **2019** y **2015**. 2011 se añadirá con el mismo procedimiento; 2007 espera su cartografía depurada.
+Convocatorias cargadas: **2023**, **2019**, **2015** y **2011**. 2007 espera su integración con la cartografía depurada.
 
 **2015:** el `.dbf` de la cartografía viene en latin-1 (sin `.cpg`), indicado con `shapefile.encoding` en `config/municipales_2015.json`. Tres municipios segregados después del 1 de enero de 2015 (Montecorto, Serrato y Pueblonuevo de Miramontes) tienen resultados pero no cartografía: quedan registrados en `validation.json` y no aparecen en la app de 2015. Tablas de comparabilidad: 2015→2019, 2015→2023 y 2019→2023.
 
-**Precisión del IoU (corregido en la fase 2015):** los límites que se repiten entre convocatorias pueden diferir en micras o centímetros. `pipeline/overlay.py` usa ahora una tolerancia de 1 mm para tramos coincidentes y calcula en coordenadas centradas; contrastado con Monte Carlo en 360 pares (diferencia máxima 0,006, salvo ruido de muestreo).
+**2011:** cartografía `SECC_CE_20110101_03_R_INE` (UTF-8). 32 municipios (3 de Burgos y 29 de Navarra) tienen polígono pero no aparecen en ningún fichero de resultados (ni 05 ni 11): se muestran como «sin resultados». 541 municipios con diferencias entre el fichero 05 y la suma de mesas (registradas, sin corregir). Tablas de comparabilidad: 2011→2015, 2011→2019 y 2011→2023.
+
+**Precisión del IoU:** los límites que se repiten entre convocatorias pueden diferir en micras o milímetros. `pipeline/overlay.py` calcula en coordenadas centradas y usa una tolerancia de **1 cm** para tramos coincidentes (fase 2015: 1 mm; en 2011 apareció un caso con 2–3 mm de separación que dejaba abierto el contorno de la intersección). Además comprueba que el contorno calculado cierra (los vectores de sus tramos suman cero) y anota en `resumen.json` (`contornos_sin_cerrar`) los pares que no cierran.
 
 **Generar una convocatoria** (mismo parser, parametrizado por `config/municipales_<año>.json`; solo cambian `id`, `label`, `suffix` y el nombre del shapefile):
 ```
@@ -132,6 +134,6 @@ Salida: `data/comparabilidad/<antigua>__<reciente>/<prov>.json` (`{sección anti
 
 **Criterios del histórico:** fuente de referencia = suma de mesas; concejales = oficiales (fichero 06); municipios < 250 hab. excluidos; sin equivalencias automáticas de candidaturas (selección manual por convocatoria; siglas, denominación y cabecera nacional solo como ayuda).
 
-**Interfaz:** el selector superior cambia de convocatoria conservando el municipio. Nueva sección principal **Histórico** (menú superior, junto a Concejales y Análisis; antes «Evolución» en el menú inferior): usa el mismo mapa con tres modos propios (variación de la selección, variación de la participación y comparabilidad de secciones) y un panel propio bajo el mapa. Al volver a «Mapa» se recupera la participación y el menú inferior. Las agrupaciones de Ideología se guardan **por convocatoria** (las de 2023 se migran solas). Pruebas: `node tests/test_evolucion.mjs`.
+**Interfaz:** el selector superior cambia de convocatoria conservando el municipio. Nueva sección principal **Histórico** (menú superior, junto a Concejales y Análisis; antes «Evolución» en el menú inferior): usa el mismo mapa con tres modos propios (variación de la selección, variación de la participación y comparabilidad de secciones) y un panel propio a la derecha del mapa (dos columnas al 50 %; en pantallas estrechas, debajo). Al volver a «Mapa» se recupera la participación y el menú inferior. Las agrupaciones de Ideología se guardan **por convocatoria** (las de 2023 se migran solas). Pruebas: `node tests/test_evolucion.mjs`.
 
 **Canarias:** la conversión UTM30→WGS84 usa ahora la serie de Krüger (error < 1 mm). La fórmula anterior desplazaba Canarias 7–20 m; la geometría de 2023 se regeneró con la fórmula exacta y se validó antes de sustituir la anterior con `python3 tests/compare_geo_versions.py <publicada> <corregida> data/municipales-2019 data/comparabilidad/municipales-2019__municipales-2023`: resultados, claves, índice y validación idénticos; solo se mueve Canarias (mediana 7,9 m, máximo 20 m) y su desfase con 2019 en secciones idénticas pasa de 5,6 m a 0.

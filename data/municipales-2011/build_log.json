@@ -1,0 +1,244 @@
+{
+ "eleccion": "municipales-2011",
+ "config": {
+  "id": "municipales-2011",
+  "label": "Municipales 2011",
+  "suffix": "041105",
+  "files": {
+   "cands": "03",
+   "muni": "05",
+   "muni_c": "06",
+   "mesa": "09",
+   "mesa_c": "10",
+   "small": "11"
+  },
+  "fields": {
+   "cands": {
+    "cod": [
+     9,
+     14
+    ],
+    "siglas": [
+     15,
+     64
+    ],
+    "nombre": [
+     65,
+     214
+    ],
+    "nac": [
+     227,
+     232
+    ]
+   },
+   "muni": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "nombre": [
+     19,
+     118
+    ],
+    "pob": [
+     129,
+     136
+    ],
+    "censo_esc": [
+     150,
+     157
+    ],
+    "blancos": [
+     190,
+     197
+    ],
+    "nulos": [
+     198,
+     205
+    ],
+    "cand": [
+     206,
+     213
+    ],
+    "esc": [
+     214,
+     216
+    ]
+   },
+   "muni_c": {
+    "pro": [
+     10,
+     11
+    ],
+    "mun": [
+     12,
+     14
+    ],
+    "dis": [
+     15,
+     16
+    ],
+    "cod": [
+     17,
+     22
+    ],
+    "votos": [
+     23,
+     30
+    ],
+    "conc": [
+     31,
+     33
+    ]
+   },
+   "mesa": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "sec4": [
+     22,
+     22
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "censo_esc": [
+     31,
+     37
+    ],
+    "blancos": [
+     66,
+     72
+    ],
+    "nulos": [
+     73,
+     79
+    ],
+    "cand": [
+     80,
+     86
+    ]
+   },
+   "mesa_c": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "cod": [
+     24,
+     29
+    ],
+    "votos": [
+     30,
+     36
+    ]
+   },
+   "small": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "nombre": [
+     17,
+     116
+    ],
+    "pob": [
+     126,
+     128
+    ],
+    "censo_esc": [
+     134,
+     136
+    ],
+    "blancos": [
+     149,
+     151
+    ],
+    "nulos": [
+     152,
+     154
+    ],
+    "cand": [
+     155,
+     157
+    ]
+   }
+  },
+  "encoding": {
+   "cands": "latin-1",
+   "muni": "latin-1",
+   "muni_c": "utf-8",
+   "mesa": "utf-8",
+   "mesa_c": "utf-8",
+   "small": "latin-1"
+  },
+  "totalDistrict": "99",
+  "shapefile": {
+   "name": "SECC_CE_20110101_03_R_INE",
+   "crs": "EPSG:25830",
+   "key": "CUSEC",
+   "muni": "CUMUN",
+   "muniName": "NMUN",
+   "proName": "NPRO",
+   "pro": "CPRO",
+   "encoding": "utf-8"
+  }
+ },
+ "tolerancia_simplificacion_m": 4.0,
+ "proyeccion_entrada": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+ "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+ "entradas_sha256": {
+  "03041105.DAT": "becd323e0f648ec0622b6d9ba70fad977192d34ffe1473f15aeaf91f14977126",
+  "05041105.DAT": "eac79037199c39b4b649a6c15e8da7324b7c3ab4bdd8b27c2f3118e769e14bc9",
+  "06041105.DAT": "1bf6f3e920f9f134a7a0819b4963be914b812c68e87865a10cc3a0e36d19562f",
+  "09041105.DAT": "9bcef09450e4865d727cb72a33999604c9873a7316a5be1b8361473fdd13b7eb",
+  "10041105.DAT": "48fa318a95c32320d25cb58d40269b6e5ac28b37dda2903d29037a93f6507daf",
+  "11041105.DAT": "aaebd9c18bdff0144cc8def35c404c0d505e9854dbab270cc4f9cc23b26b565a",
+  "SECC_CE_20110101_03_R_INE.shp": "1a1dfd26772fedf0eb7eb733f7766215b9154cdc92293cf68949bb2a216f09bc",
+  "SECC_CE_20110101_03_R_INE.dbf": "572c161056d32f66c6452f955dda742671fedfda53a41fa578da6c65d061d7d1",
+  "SECC_CE_20110101_03_R_INE.prj": "03329a8b83248ce6963187291d05a46dfd70b28854fccb01c3fcabd2a28fdcce"
+ },
+ "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"
+}
