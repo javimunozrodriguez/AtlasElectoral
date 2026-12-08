@@ -15,13 +15,21 @@ for f in glob.glob(out+'/res/*.json'):
         for k, s in d.get('s', {}).items(): gen[k] = s
 for f in glob.glob(out+'/geo/*.json'):
     for ft in json.load(open(f))['features']: geo[ft['properties']['id']] = ft
+# secciones de municipios que no existen en la cartografía (p. ej. municipios segregados después del 1 de enero): el pipeline
+# no puede publicarlas; se cuentan aparte y deben figurar en validation.json → resultados_sin_poligono
+val = json.load(open(out + '/validation.json')); nopoly = {x['seccion'] for x in val['resultados_sin_poligono']}
+gen_munis = {k[:5] for k in gen}
+fuera = {k for k in secs if k not in gen and k[:5] not in gen_munis}
+assert fuera <= nopoly, 'secciones sin publicar que no están registradas en validation.json'
 bad = 0
 for k, s in secs.items():
+    if k in fuera: continue
     g = gen.get(k)
     if g is None or g[:4] != s: bad += 1
 for (k, c), v in votes.items():
+    if k in fuera: continue
     if gen[k][4].get(c, 0) != v: bad += 1
-print('secciones recalculadas:', len(secs), '| generadas:', len(gen), '| diferencias:', bad)
+print('secciones recalculadas:', len(secs), '| generadas:', len(gen), '| diferencias:', bad, '| sin publicar por no tener municipio en la cartografía (registradas):', sorted(fuera))
 # totales nacionales
 print('suma nacional  censo/blancos/nulos/cand:', [sum(s[i] for s in secs.values()) for i in range(4)])
 # cada polígono con resultados: ¿cae dentro del bbox de su provincia? (lon/lat plausibles para España)

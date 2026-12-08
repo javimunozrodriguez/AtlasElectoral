@@ -109,7 +109,11 @@ python3 pipeline/build_single.py --out dist/index.html
 La pestaña «Cruce» pasó a llamarse **Análisis** (solo presentación). Los identificadores internos conservan el nombre antiguo (`data-view="cruce"`, `js/cruce.js`, `js/cruce_view.js`, `#cx`) para no tocar el código innecesariamente.
 
 ## Perspectiva histórica (v9): fase 2019
-Convocatorias cargadas: **2023** y **2019**. 2015 y 2011 se añadirán con el mismo procedimiento; 2007 espera su cartografía depurada.
+Convocatorias cargadas: **2023**, **2019** y **2015**. 2011 se añadirá con el mismo procedimiento; 2007 espera su cartografía depurada.
+
+**2015:** el `.dbf` de la cartografía viene en latin-1 (sin `.cpg`), indicado con `shapefile.encoding` en `config/municipales_2015.json`. Tres municipios segregados después del 1 de enero de 2015 (Montecorto, Serrato y Pueblonuevo de Miramontes) tienen resultados pero no cartografía: quedan registrados en `validation.json` y no aparecen en la app de 2015. Tablas de comparabilidad: 2015→2019, 2015→2023 y 2019→2023.
+
+**Precisión del IoU (corregido en la fase 2015):** los límites que se repiten entre convocatorias pueden diferir en micras o centímetros. `pipeline/overlay.py` usa ahora una tolerancia de 1 mm para tramos coincidentes y calcula en coordenadas centradas; contrastado con Monte Carlo en 360 pares (diferencia máxima 0,006, salvo ruido de muestreo).
 
 **Generar una convocatoria** (mismo parser, parametrizado por `config/municipales_<año>.json`; solo cambian `id`, `label`, `suffix` y el nombre del shapefile):
 ```

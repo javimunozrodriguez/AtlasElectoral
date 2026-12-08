@@ -4,7 +4,10 @@ los tramos del borde de B que quedan dentro de A y los tramos compartidos con el
 Área = Σ ½ (x1·y2 − x2·y1) sobre esos tramos. Coordenadas proyectadas (metros, UTM)."""
 import numpy as np
 
-EPS = 1e-6   # metros: tolerancia para «sobre el borde»
+EPS = 1e-3   # metros (1 mm): tolerancia para «sobre el mismo borde». Entre convocatorias el INE reexporta los mismos límites
+             # con diferencias de micras en las coordenadas; con una tolerancia menor (1e-6) esos tramos compartidos se clasificaban
+             # mal y el IoU salía bajo (detectado en 2015→2019 con el contraste Monte Carlo). 1 mm está muy por debajo de la precisión cartográfica.
+SIN_PAR = 1e-6   # aristas casi paralelas (desvío < 1 mm por km) se tratan como paralelas
 
 def rings_ccw(rings):
     """Normaliza orientación: anillos exteriores antihorarios (área +) y huecos horarios (área −).
@@ -49,7 +52,7 @@ def _split_params(E, F, cell):
         t = (qp[:, 0] * s[:, 1] - qp[:, 1] * s[:, 0]) / den; u = (qp[:, 0] * r[:, 1] - qp[:, 1] * r[:, 0]) / den
     L = np.sqrt(rr); Ls = np.sqrt(np.einsum('ij,ij->i', s, s))
     tolt = EPS / np.maximum(L, 1e-12); tolu = EPS / np.maximum(Ls, 1e-12)
-    par = np.abs(den) <= 1e-12 * L * Ls
+    par = np.abs(den) <= SIN_PAR * L * Ls
     cross = ~par & (t > -tolt) & (t < 1 + tolt) & (u > -tolu) & (u < 1 + tolu)
     outI = [I[cross]]; outT = [t[cross]]
     # colineales: proyectar los extremos de F sobre E
@@ -94,6 +97,9 @@ def _classify(P0, P1, F, cell):
 
 def inter_area(A, B, cell=None):
     """A y B: listas de anillos cerrados (N,2) ya normalizados con rings_ccw."""
+    # Coordenadas relativas al centro de las dos geometrías: en UTM (x≈10⁵–10⁶, y≈4·10⁶) cada tramo aporta ½(x1·y2 − x2·y1) con
+    # valores enormes y un tramo dudoso junto a un borde casi coincidente pesaría millones de m². Centrado, su peso es despreciable.
+    o = np.vstack(A + B).mean(axis=0); A = [r - o for r in A]; B = [r - o for r in B]
     E = edges(A); F = edges(B)
     if cell is None:
         L = np.concatenate([np.hypot(E[:, 2] - E[:, 0], E[:, 3] - E[:, 1]), np.hypot(F[:, 2] - F[:, 0], F[:, 3] - F[:, 1])])
