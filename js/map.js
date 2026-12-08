@@ -18,6 +18,11 @@ export function draw(features, styleFn, tipFn, popFn, onClick) {
   }).addTo(map);
   if (features.length) map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
+// Localiza una sección: encuadra su polígono y abre su ficha (desde las tablas del Diagnóstico)
+export function focus(id) {
+  if (!layer || !layer.eachLayer) return false; let hit = null; layer.eachLayer(l => { if (l.feature && l.feature.properties.id === id) hit = l; });
+  if (!hit) return false; map.invalidateSize(); map.fitBounds(hit.getBounds(), { padding: [40, 40], maxZoom: 16 }); hit.openPopup(); return true;
+}
 export function restyle(styleFn) { if (layer) layer.setStyle(f => styleFn(f.properties.id)); }
 export function clear() { if (layer) { map.removeLayer(layer); layer = null; } showLegend(null); }
 export function showLegend(spec) {

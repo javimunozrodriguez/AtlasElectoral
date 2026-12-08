@@ -20,6 +20,8 @@ js/ui.js         Paneles HTML (resumen, resultados, agrupaciones, agregación, f
 js/store.js      Agrupaciones del usuario en localStorage (por navegador; candidaturas identificadas por siglas)
 js/dhondt.js     Reparto D'Hondt con barrera del 5 %, votos necesarios y simulación (funciones puras)
 js/dhondt_view.js  Apartado D'Hondt
+js/diagnostico.js       Diagnóstico: cálculos puros (situación, fortalezas y debilidades, implantación, competitividad, síntesis)
+js/diagnostico_view.js  Diagnóstico: interfaz (subapartados registrados en SUBS)
 js/main.js       Estado y orquestación
 config/municipales_2023.json   Posiciones de campos de los .DAT y del shapefile (por elección)
 pipeline/build_data.py         Lee DAT + shapefile -> data/ (agrega mesas a secciones, reproyecta, valida)
@@ -78,7 +80,8 @@ node tests/test_real_data.mjs
 node tests/test_dhondt.mjs      # incluye contraste con el reparto oficial de los 5.272 municipios
 node tests/test_territorio.mjs  # HHI, top 5, pesos, comparación\npython3 tests/verify_territorio.py  # contraste independiente con NumPy\nnode tests/test_cruce.mjs       # regresión, Pearson, Spearman, variables, filtros
 python3 tests/verify_cruce.py   # contraste independiente con NumPy/SciPy
-node tests/test_desplegables.mjs  # desplegables de Análisis (un clic no repinta; foco; ejes independientes)\nnode tests/test_diseno.mjs      # paleta, contraste WCAG AA, triángulo invertido, navegación intacta\nnode tests/test_app.mjs         # app real con DOM simulado y subruta tipo GitHub Pages
+node tests/test_desplegables.mjs  # desplegables de Análisis (un clic no repinta; foco; ejes independientes)\nnode tests/test_diseno.mjs      # paleta, contraste WCAG AA, triángulo invertido, navegación intacta\nnode tests/test_diagnostico.mjs # Diagnóstico contrastado con cálculos independientes (--todos: todas las candidaturas y convocatorias)
+node tests/test_app.mjs         # app real con DOM simulado y subruta tipo GitHub Pages
 python3 tests/verify_data.py <carpeta DAT> data/municipales-2023
 ```
 
@@ -140,3 +143,14 @@ Salida: `data/comparabilidad/<antigua>__<reciente>/<prov>.json` (`{sección anti
 **Interfaz:** el selector superior cambia de convocatoria conservando el municipio. Nueva sección principal **Histórico** (menú superior, junto a Concejales y Análisis; antes «Evolución» en el menú inferior): usa el mismo mapa con tres modos propios (variación de la selección, variación de la participación y comparabilidad de secciones) y un panel propio a la derecha del mapa (dos columnas al 50 %; en pantallas estrechas, debajo). Al volver a «Mapa» se recupera la participación y el menú inferior. Las agrupaciones de Ideología se guardan **por convocatoria** (las de 2023 se migran solas). Pruebas: `node tests/test_evolucion.mjs`.
 
 **Canarias:** la conversión UTM30→WGS84 usa ahora la serie de Krüger (error < 1 mm). La fórmula anterior desplazaba Canarias 7–20 m; la geometría de 2023 se regeneró con la fórmula exacta y se validó antes de sustituir la anterior con `python3 tests/compare_geo_versions.py <publicada> <corregida> data/municipales-2019 data/comparabilidad/municipales-2019__municipales-2023`: resultados, claves, índice y validación idénticos; solo se mueve Canarias (mediana 7,9 m, máximo 20 m) y su desfase con 2019 en secciones idénticas pasa de 5,6 m a 0.
+
+## Diagnóstico (v13)
+**Navegación principal:** Mapa · Concejales · **Diagnóstico** · Histórico. El antiguo «Análisis» pasa a ser **Diagnóstico › Cruces** (mismo módulo `js/cruce.js` + `js/cruce_view.js`, mismas variables y filtros; `data-view="cruce"` se redirige a Cruces por compatibilidad). Histórico sigue siendo independiente y no se duplica.
+**Subapartados** (barra secundaria `#dxnav`, con selector de candidatura propio; la candidatura se recuerda por siglas dentro de la misma convocatoria, nunca entre años): Situación electoral · Fortalezas y debilidades · Competitividad electoral · Cruces · Síntesis. Salvo Cruces (a todo el ancho), usan el mapa a la izquierda y el panel `#dx` a la derecha; pulsar una sección de una tabla la localiza en el mapa.
+**Criterios** (constantes en `CRIT`, `js/diagnostico.js`):
+- Situación municipal = totales oficiales (05/06); análisis por sección = suma de mesas; % sobre votos válidos. Sin concejales, D'Hondt ni barreras (solo en Concejales).
+- Fortaleza/debilidad destacada: z = (% sección − media municipal) ÷ desviación típica ponderada por votos válidos; destacada si |z| ≥ 1. Media municipal = votos ÷ válidos (suma de secciones).
+- Implantación: coeficiente de variación del % por sección (comparado con las demás candidaturas), secciones que reúnen la mitad de sus votos frente a la mitad de los votos válidos, HHI relativo y desglose por distritos.
+- Competitividad: diferencias de votos y puntos; competidoras directas por sección (justo por delante o por detrás); con una candidatura elegida, secciones a ≤ margen (5 p. por defecto, ajustable) y secciones donde su ventaja supera la habitual en ≥ 1 desviación típica. La proximidad no se interpreta como transferencia de votos.
+- Síntesis: reglas fijas; cada respuesta separa dato observado, indicador e interpretación; sin afirmaciones causales. Asociación con la participación: r de Pearson (|r| ≥ 0,3 moderada, ≥ 0,5 fuerte).
+**Añadir un indicador:** una función pura en `js/diagnostico.js` (incluida en `diagnose()`), su presentación en `js/diagnostico_view.js` y, si es un subapartado nuevo, una entrada en `SUBS` y en `DXMODE` (`js/main.js`).
