@@ -74,6 +74,33 @@ console.log('OK interfaz: cuatro subapartados, tabla ordenable y filtrable, sin 
 { const small = Object.values(r09.muni).find(m => m.small); assert.ok(V.html({ ...S, muni: small }, null).includes('menos de 250 habitantes')); }
 console.log('OK casos límite');
 
+// ---------- Evolución: series con selección manual por convocatoria (js/diag_evolucion.js)
+{ const EV = await import('../js/diag_evolucion.js'), Y = [2007, 2011, 2015, 2019, 2023], id = y => 'municipales-' + y, RR = Object.fromEntries(Y.map(y => [y, load(id(y), '09')]));
+  const ent = (y, re) => { const r = RR[y], m = r.muni['09059'], c = re ? Object.keys(m.off).find(k => re.test(r.cands[k])) : null; return { id: id(y), label: 'Municipales ' + y, muni: m, cands: r.cands, names: r.names, cod: c || '' }; };
+  const es = [ent(2007, /^IU/), ent(2011, /^IU/), ent(2015, null), ent(2019, /^PODEMOS$/), ent(2023, /^PODEMOS-IU-AV$/)];
+  const mp = es.map(EV.muniPoint);
+  for (const p of mp.filter(p => p.ok)) { const m = RR[p.year].muni['09059']; let v = 0, w = 0; for (const s of Object.values(m.s)) { v += s[4][p.cod] || 0; w += s[3] + s[1]; } assert.equal(p.votos, v); near(p.pct, v / w * 100); }
+  assert.equal(mp[2].ok, false); assert.equal(mp[2].pct, undefined, 'sin selección: sin valor (no 0)');
+  assert.ok(new Set(mp.filter(p => p.ok).map(p => p.siglas)).size === 4, 'una candidatura distinta por año');
+  // secciones: nivel = tabla de comparabilidad directa entre la convocatoria vista (2023) y cada una
+  for (const e of es) e.idx = e.id === id(2023) ? null : EV.corrIndex(id(2023), e.id, JSON.parse(fs.readFileSync(`data/comparabilidad/${e.id}__${id(2023)}/09.json`)));
+  let nC = 0, nP = 0, nN = 0;
+  for (const sid of Object.keys(bur.s)) for (const e of es.filter(e => e.id !== id(2023) && e.cod)) {
+    const T = JSON.parse(fs.readFileSync(`data/comparabilidad/${e.id}__${id(2023)}/09.json`)), hit = Object.entries(T).find(([, [o, , l]]) => o === sid && l !== 'N');
+    const p = EV.sectionPoint(e, sid, id(2023), bur, e.idx);
+    if (!hit) { assert.equal(p.ok, false); assert.equal(p.pct, undefined); nN++; continue; }
+    const s = e.muni.s[hit[0]]; assert.equal(p.lvl, hit[1][2]); assert.equal(p.other, hit[0]); if (s) { near(p.pct, (s[4][e.cod] || 0) / (s[3] + s[1]) * 100); p.lvl === 'C' ? nC++ : nP++; }
+  }
+  assert.ok(nC > 0 && nP > 0 && nN > 0);
+  // reglas de la lectura automática (series sintéticas)
+  const sp = (y, pct, extra = {}) => ({ year: y, label: '' + y, ok: true, lvl: 'self', pct, votos: pct * 100, siglas: 'A', ...extra });
+  assert.match(EV.interpret([sp(2011, 10), sp(2015, 10.5)], 'Municipio').it[0], /^Estabilidad/);
+  assert.match(EV.interpret([sp(2011, 10), sp(2015, 14)], 'Municipio').it.join(' '), /Crecimiento.*Cambios importantes.*2011→2015 \+4,00 p\./);
+  assert.match(EV.interpret([sp(2011, 10), sp(2015, 6), sp(2019, 9)], 'Municipio').it.join(' '), /Retroceso.*Recuperación tras una caída: baja 4,00 puntos en 2011→2015 y sube 3,00 puntos en 2015→2019/);
+  assert.match(EV.interpret([sp(2011, 10), { year: 2015, label: '2015', ok: false, why: 'Sin candidatura seleccionada.' }], 'Sección').it[0], /No hay al menos dos convocatorias/);
+  assert.match(EV.interpret([sp(2011, 10, { lvl: 'P' }), sp(2015, 10, { siglas: 'B' })], 'Sección').it.join(' '), /denominaciones distintas \(A, B\).*Con cautela: en 2011/);
+  console.log(`OK Evolución: porcentajes municipales = suma de mesas, secciones según la tabla de comparabilidad (${nC} C, ${nP} P, ${nN} sin correspondencia), lectura automática`); }
+
 // ---------- Recorrido completo (opcional): ningún municipio rompe el cálculo ni la interfaz
 if (process.argv.includes('--todos')) {
   const els = JSON.parse(fs.readFileSync('data/elections.json')).elections; let n = 0, t0 = Date.now(), worst = 0;

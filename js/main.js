@@ -1,33 +1,22 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=13'; import * as C from './calc.js?v=13'; import { classify } from './strength.js?v=13'; import * as M from './map.js?v=13'; import * as U from './ui.js?v=13'; import { createStore } from './store.js?v=13'; import * as H from './dhondt_view.js?v=13'; import * as T from './territorio.js?v=13'; import * as FV from './fortaleza_view.js?v=13'; import * as X from './cruce.js?v=13'; import * as XV from './cruce_view.js?v=13'; import * as E from './evolucion.js?v=13'; import * as EV from './evolucion_view.js?v=13'; import * as DG from './diagnostico.js?v=13'; import * as DV from './diagnostico_view.js?v=13';
+import * as D from './data.js?v=14'; import * as C from './calc.js?v=14'; import * as M from './map.js?v=14'; import * as U from './ui.js?v=14'; import { createStore } from './store.js?v=14'; import * as H from './dhondt_view.js?v=14'; import * as X from './cruce.js?v=14'; import * as XV from './cruce_view.js?v=14'; import * as E from './evolucion.js?v=14'; import * as EV from './evolucion_view.js?v=14'; import * as DG from './diagnostico.js?v=14'; import * as DV from './diagnostico_view.js?v=14'; import * as EVD from './diag_evolucion.js?v=14';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
-const ORANGES = ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'];
-const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES, peso: ORANGES };
-const CATCOL = { fuerte: '#0b4f9c', medio: '#7fb2de', debil: '#dbe9f6', sin: '#d9d9d9', na: '#d9d9d9' };
-const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
-  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} } };
+const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
+const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
+  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
+  ev: { inc: {}, sel: {}, sigBy: {}, metric: 'pct', sec: '', key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo)
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:');
 // Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
-const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', sintesis: 'dx:cat' };
+const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', evolucion: 'dx:sec', sintesis: 'dx:cat' };
 const dxOn = () => S.page === 'diagnostico', dxCruces = () => dxOn() && S.dx.sub === 'cruces', dxMap = () => dxOn() && !dxCruces();
-const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
 const groupName = g => S.store.groups().find(x => x.id === g)?.name || g;
 
-function targetCods() { if (dxOn() && (S.mode === 'pct' || isDx(S.mode))) return [S.dx.cod]; if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || ((S.mode === 'fortaleza' || S.mode === 'peso') && S.useAgg) ? [...S.sel] : [S.cand]; }
-const COMPCOL = { ambas: '#7b3294', A: '#1f77b4', B: '#ff7f0e', ninguna: '#e0e0e0', igual: '#e0e0e0' };
-// ---- Comparación territorial (Fortaleza): A y B pueden ser una candidatura o una agrupación de Ideología
-const cmpCods = k => !k ? [] : k.startsWith('g:') ? groupCods(k.slice(2)) : [k.slice(2)];
-const cmpName = k => !k ? '—' : k.startsWith('g:') ? groupName(k.slice(2)) : (S.cands[k.slice(2)] || k.slice(2));
-const cmpOptions = () => [...C.resultRows(S.muni, S.cands).map(r => ['c:' + r.cod, r.siglas]), ...S.store.groups().map(g => ['g:' + g.id, 'Ideología: ' + g.name])];
-const cmpData = () => ({ data: T.compare(S.muni.s, cmpCods(S.cmp.a), cmpCods(S.cmp.b)), names: { A: cmpName(S.cmp.a), B: cmpName(S.cmp.b) }, a: S.cmp.a, b: S.cmp.b, map: S.cmp.map, options: cmpOptions() });
-function initCmp() { if (!S.muni || !S.muni.off) return; const L = C.resultRows(S.muni, S.cands); S.cmp = { a: L[0] ? 'c:' + L[0].cod : null, b: L[1] ? 'c:' + L[1].cod : (L[0] ? 'c:' + L[0].cod : null), map: 'fuerte' }; S.fall = false; }
-function fortCtx() { const cods = S.useAgg ? [...S.sel] : [S.cand]; return { P: T.profile(S.muni.s, cods), official: cods.reduce((a, c) => a + ((S.muni.off[c] || [0])[0]), 0), cods, label: cods.map(c => S.cands[c] || c).join(' + '), useAgg: S.useAgg, all: S.fall, cmp: S.fsub === 'comparacion' ? cmpData() : null }; }
-
-// ---- Valores del mapa: Fortaleza, peso y comparación salen de js/territorio.js (los mismos números que las tablas)
+function targetCods() { if (dxOn() && (S.mode === 'pct' || isDx(S.mode))) return [S.dx.cod]; if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' ? [...S.sel] : [S.cand]; }
 // ---- Evolución entre convocatorias (js/evolucion.js): variación por sección solo donde la sección es comparable
 const DIV = ['#b35806', '#f1a340', '#f7f7f7', '#998ec3', '#542788'], LVCOL = { C: '#1a9850', P: '#fdae61', N: '#e0e0e0' };
 const evoLabel = id => (S.els.find(e => e.id === id) || { label: id }).label;
@@ -57,10 +46,14 @@ function dxResult() {
   if (dxCache.key !== key) dxCache = { key, R: DG.diagnose({ m: S.muni, cands: S.cands, cod: S.dx.cod, groupOf: s => S.store.groupOf(s), groups: S.store.groups(), rival: S.dx.rival, thr: S.dx.thr, secLabel: U.secLabel }) };
   return dxCache.R;
 }
+const EVCOL = (k, n) => n ? ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'][Math.round(k / n * 4)] : '#e0e0e0';
 function computeDx() {
   const R = dxResult(), vals = {}, v = { vals, cods: [S.dx.cod], label: S.cands[S.dx.cod] || '' };
   if (!R || R.na) { v.legend = { title: 'Diagnóstico', items: [] }; return v; }
-  if (S.mode === 'dx:cat') {
+  if (S.mode === 'dx:sec') {
+    const Dd = S.evd; v.n = Dd ? Dd.others : 0; for (const id of Object.keys(S.muni.s)) vals[id] = Dd ? Dd.secN[id] ?? 0 : null;
+    v.legend = { title: 'Evolución · convocatorias con sección equivalente fiable<br><span class="mut">(IoU ≥ 0,95; la seleccionada, con borde rojo)</span>', items: !Dd ? [{ color: '#e0e0e0', label: 'Cargando…' }] : Array.from({ length: v.n + 1 }, (_, k) => ({ color: EVCOL(k, v.n), label: k === v.n ? `${k} de ${v.n} (serie completa)` : `${k} de ${v.n}` })) };
+  } else if (S.mode === 'dx:cat') {
     for (const r of R.SX.rows) vals[r.id] = r;
     v.legend = { title: `Fortalezas y debilidades: ${U.esc(v.label)}<br><span class="mut">Media municipal ${U.p2(R.SX.pm)} % · desviación típica ${U.p2(R.SX.sd)} p.</span>`, items: DV.CAT_ORDER.map(k => ({ color: DV.DXCOL[k], label: DG.CATS[k] })).concat([{ color: '#d9d9d9', label: 'Sin votos válidos' }]) };
   } else {
@@ -74,27 +67,19 @@ function computeDx() {
 function compute() {
   if (isEvo(S.mode)) return computeEvo();
   if (isDx(S.mode)) return computeDx();
-  const secs = S.muni.s, cods = targetCods(), vals = {}, prof = ['fortaleza', 'peso'].includes(S.mode) ? T.profile(secs, cods) : null, cmp = S.mode === 'comp' ? cmpData() : null;
-  const rowOf = cmp && !cmp.data.na ? Object.fromEntries(cmp.data.rows.map(r => [r.id, r])) : {};
+  const secs = S.muni.s, cods = targetCods(), vals = {};
   for (const [id, s] of Object.entries(secs)) {
-    const t = C.totals(s), vs = C.votesOf(s, cods), pr = prof && prof.byId[id];
+    const t = C.totals(s), vs = C.votesOf(s, cods);
     if (S.mode === 'participacion') vals[id] = t.part;
     else if (S.mode === 'votos') vals[id] = vs;
-    else if (S.mode === 'fortaleza') vals[id] = pr ? { cat: pr.cat, idx: pr.idx } : { cat: 'sin', idx: null };   // sección sin votos válidos: sin clasificar (no es un 0)
-    else if (S.mode === 'peso') vals[id] = pr ? pr.peso : null;
-    else if (S.mode === 'comp') vals[id] = rowOf[id] ? T.compCat(rowOf[id], S.cmp.map) : null;
     else vals[id] = C.pct(vs, t.validos);
   }
   const label = isG(S.mode) ? groupName(S.mode.slice(2)) : cods.map(c => S.cands[c] || c).join(' + ');
-  const v = { vals, P: prof, cmp, rowOf, cods, label, V: prof ? prof.V : C.votesOf(S.base, cods), BV: prof ? prof.BV : S.base[3] + S.base[1] };
-  if (S.mode === 'fortaleza') v.legend = { title: 'Fortaleza', items: [['fuerte', 'Fuerte · índice > 1,5'], ['medio', 'Medio · 0,5 – 1,5'], ['debil', 'Débil · índice < 0,5'], ['sin', v.V === 0 ? 'No aplicable' : 'Sin clasificar']].map(([k, l]) => ({ color: CATCOL[k], label: l })) };
-  else if (S.mode === 'comp') {
-    const nm = cmp.names, e = U.esc, its = S.cmp.map === 'fuerte' ? [['ambas', 'Ambas con presencia elevada'], ['A', 'Solo ' + e(nm.A)], ['B', 'Solo ' + e(nm.B)], ['ninguna', 'Ninguna']] : [['A', 'Mayor índice: ' + e(nm.A)], ['B', 'Mayor índice: ' + e(nm.B)], ['igual', 'Igual']];
-    v.legend = { title: S.cmp.map === 'fuerte' ? 'Comparación · presencia elevada (índice > 1,5)' : 'Comparación · quién tiene mayor índice', items: cmp.data.na ? [{ color: '#d9d9d9', label: 'No aplicable (una candidatura sin votos)' }] : its.map(([k, l]) => ({ color: COMPCOL[k], label: l })) };
-  } else {
-    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], f = S.mode === 'votos' ? U.n0 : S.mode === 'peso' ? (x => U.p2(x) + ' %') : U.p1;
+  const v = { vals, cods, label };
+  {
+    const br = C.breaks(Object.values(vals)), ramp = isG(S.mode) ? GRAMP[S.mode.slice(2)] || GREYS : RAMP[S.mode], f = S.mode === 'votos' ? U.n0 : U.p1;
     v.br = br; v.ramp = ramp;
-    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label, peso: 'Peso de la sección en el voto de ' + v.label }[S.mode];
+    const title = isG(S.mode) ? `${v.label}: % s/ válidos` : { participacion: 'Participación (%)', votos: 'Votos: ' + v.label, pct: '% s/ válidos: ' + v.label, agregado: 'Suma (% s/ válidos): ' + v.label }[S.mode];
     v.legend = { title, items: br.length < 2 ? [] : br.slice(0, -1).map((b, i) => ({ color: ramp[Math.min(i, 4)], label: `${f(b)} – ${f(br[i + 1])}` })) };
   }
   return v;
@@ -108,22 +93,19 @@ const styleFn = id => {
     const fill = S.mode === 'comparab' ? LVCOL[x.lvl] : x.d == null ? '#e0e0e0' : DIV[Math.min(C.classIndex(x.d, v.br), 4)];
     return x.lvl === 'P' ? { ...base, fillColor: fill, color: '#d98b00', weight: 2, dashArray: '5 3' } : { ...base, fillColor: fill };
   }
+  if (S.mode === 'dx:sec') return id === S.ev.sec ? { ...base, fillColor: x == null ? '#e0e0e0' : EVCOL(x, v.n), color: '#d6001c', weight: 3.5, fillOpacity: .9 } : { ...base, fillColor: x == null ? '#e0e0e0' : EVCOL(x, v.n) };
   if (S.mode === 'dx:cat') return { ...base, fillColor: x ? DV.DXCOL[x.cat] || '#d9d9d9' : '#d9d9d9' };
   if (S.mode === 'dx:riv') return { ...base, fillColor: x && v.br && v.br.length > 1 ? DIV[Math.min(C.classIndex(x.d, v.br), 4)] : '#d9d9d9' };
-  if (S.mode === 'fortaleza') return { ...base, fillColor: CATCOL[x.cat] };
-  if (S.mode === 'comp') return { ...base, fillColor: x == null ? '#d9d9d9' : COMPCOL[x] };
   return { ...base, fillColor: x == null ? '#d9d9d9' : v.ramp[Math.min(C.classIndex(x, v.br), 4)] };
 };
 const evoText = x => x.lvl === 'N' ? 'no comparable: datos no disponibles' : S.mode === 'comparab' ? E.LEVELS[x.lvl].toLowerCase() + ' (IoU ' + U.p2(x.iou) + ')'
   : (x.d == null ? 'sin dato' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos') + (x.lvl === 'P' ? ' · con cautela' : '');
 const valText = id => {
-  const x = S.view.vals[id], nm = S.view.cmp && S.view.cmp.names;
+  const x = S.view.vals[id];
   if (isEvo(S.mode)) return evoText(x);
+  if (S.mode === 'dx:sec') return x == null ? 'cargando' : `sección equivalente fiable en ${x} de ${S.view.n} convocatorias`;
   if (S.mode === 'dx:cat') return x ? `${U.p1(x.pct)} · ${DG.CATS[x.cat]}` : 'sin votos válidos';
   if (S.mode === 'dx:riv') return x ? `${U.p1(x.pc)} frente a ${U.p1(x.pr)} (${x.d > 0 ? '+' : ''}${U.p2(x.d)} p.)` : 'sin votos válidos';
-  if (S.mode === 'fortaleza') return U.CAT_TXT[x.cat] + (x.idx != null ? ' · índice ' + U.p2(x.idx) : '');
-  if (S.mode === 'comp') return x == null ? 'sin datos' : ({ ambas: 'ambas con presencia elevada', A: S.cmp.map === 'fuerte' ? 'destaca ' + nm.A : 'mayor índice: ' + nm.A, B: S.cmp.map === 'fuerte' ? 'destaca ' + nm.B : 'mayor índice: ' + nm.B, ninguna: 'ninguna destaca', igual: 'igual índice' })[x];
-  if (S.mode === 'peso') return x == null ? 'sin datos' : U.p2(x) + ' % del voto de la candidatura';
   return x == null ? 'sin datos' : S.mode === 'votos' ? U.n0(x) + ' votos' : U.p1(x);
 };
 const popFn = id => {
@@ -137,6 +119,7 @@ const popFn = id => {
         ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`; }
     return U.popup(S, id, s, extra);
   }
+  if (S.mode === 'dx:sec') return U.popup(S, id, s, `<p class="tgt">Sección equivalente fiable en <b>${v.vals[id] ?? '—'} de ${v.n}</b> convocatorias.<br><button class="link" data-evpick="${id}">Ver la evolución de esta sección</button></p>`);
   if (S.mode === 'dx:cat' || S.mode === 'dx:riv') {
     const x = v.vals[id], nm = U.esc(v.label);
     extra = !x ? '<p class="tgt">Sección sin votos válidos: no se clasifica.</p>' : S.mode === 'dx:cat'
@@ -144,18 +127,8 @@ const popFn = id => {
       : `<p class="tgt"><b>${nm}</b> ${U.p2(x.pc)} % · <b>${U.esc(v.rival)}</b> ${U.p2(x.pr)} %<br>Diferencia: <b>${x.d > 0 ? '+' : ''}${U.p2(x.d)} puntos</b>${x.near ? ' · resultados próximos' : ''}</p>`;
     return U.popup(S, id, s, extra);
   }
-  if (S.mode === 'comp') {
-    const r = v.rowOf[id], nm = v.cmp.names, line = (n, q) => `<b>${U.esc(n)}</b>: ${U.p2(q.pct)} % · índice ${U.p2(q.idx)} (${U.CAT_TXT[q.cat]})`;
-    extra = r ? `<p class="tgt">${line(nm.A, r.a)}<br>${line(nm.B, r.b)}</p>` : '<p class="tgt">Comparación no disponible (sección sin votos válidos o candidatura sin votos).</p>';
-    return U.popup(S, id, s, extra);
-  }
   const vs = C.votesOf(s, v.cods);
   if (S.mode !== 'participacion') extra = `<p class="tgt"><b>${U.esc(v.label)}</b>: ${U.n0(vs)} votos · ${U.p2(C.pct(vs, t.validos))} %`;
-  if (S.mode === 'fortaleza' || S.mode === 'peso') {
-    const pr = v.P.byId[id];
-    if (!pr) extra += '<br>Sección sin votos válidos: sin clasificar';
-    else extra += v.V === 0 ? '<br>Fortaleza: no aplicable (0 votos en el municipio)' : `<br>Media municipal: ${U.p2(v.P.pctMuni)} %<br>Índice de fortaleza: <b>${U.p2(pr.idx)}</b> → <b>${U.CAT_TXT[pr.cat]}</b><br>Peso en el voto de la candidatura: <b>${U.p2(pr.peso)} %</b>`;
-  }
   return U.popup(S, id, s, extra + (extra ? '</p>' : ''));
 };
 
@@ -171,13 +144,13 @@ function render() {
 function renderTools() {
   const body = $('#toolbody'), top = body.scrollTop; $('#toolnav').innerHTML = U.toolNav(S);
   if (!S.tool) { body.hidden = true; body.innerHTML = ''; }
-  else { body.innerHTML = U.toolPanel(S, S.store, !S.muni || S.muni.small ? '' : S.tool === 'fortaleza' ? FV.html(S, fortCtx()) : ''); body.hidden = false; body.scrollTop = top; }
+  else { body.innerHTML = U.toolPanel(S, S.store); body.hidden = false; body.scrollTop = top; }
   M.resize();
 }
 function openTool(id) {
   if (S.tool === id) { S.tool = null; render(); return; }   // pulsar de nuevo la herramienta activa la cierra
   S.tool = id;
-  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : id === 'suma' ? 'agregado' : 'fortaleza'; $('#mode').value = S.mode; refresh(false); } else render();
+  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : 'agregado'; $('#mode').value = S.mode; refresh(false); } else render();
 }
 function refresh(redraw) {
   if (!S.muni || S.muni.small) { render(); return; }
@@ -197,7 +170,7 @@ async function selectMuni0(cumun) {
   S.base = C.sumSections(S.muni.s);
   const rows = C.resultRows(S.muni, S.cands); S.cand = rows[0]?.cod; S.sel = new Set(S.cand ? [S.cand] : []);
   $('#cand').innerHTML = rows.map(r => `<option value="${r.cod}">${U.esc(r.siglas)} (${U.n0(r.votos)})</option>`).join('');
-  S.dh = { cod: S.cand, extra: 0 }; initDx(rows); initCx(); initCmp(); await loadEvo(); S.tab = 'resultados'; refresh(true);
+  S.dh = { cod: S.cand, extra: 0 }; initDx(rows); initCx(); await loadEvo(); S.tab = 'resultados'; refresh(true);
 }
 // Carga la convocatoria de comparación (solo resultados) y la tabla de comparabilidad de la pareja; la selección de candidaturas empieza vacía
 async function loadEvo() {
@@ -251,8 +224,39 @@ function renderDxNav() {
   const nav = $('#dxnav'); if (!dxOn()) { nav.hidden = true; return; } nav.hidden = false;
   nav.innerHTML = DV.nav(S, S.muni && S.muni.off && !S.muni.small ? C.resultRows(S.muni, S.cands) : []);
 }
+// ---- Diagnóstico › Evolución: datos de todas las convocatorias (los mismos ficheros y tablas que el Histórico; caché de js/data.js)
+async function loadEv() {
+  const key = S.election + '|' + S.cumun, V = S.ev; if (V.key === key && V.raw) return; if (V.loading && V.loading.key === key) return V.loading.p;
+  const p = (async () => {
+    const prov = S.cumun.slice(0, 2), raw = {};
+    await Promise.all(S.els.map(async e => { const [res, table] = await Promise.all([e.id === S.election ? Promise.resolve({ muni: { [S.cumun]: S.muni }, cands: S.cands, names: S.names }) : D.results(e.id, prov).catch(() => null),
+      e.id === S.election ? null : D.comparability(...E.pairOf(S.election, e.id), prov)]);
+      raw[e.id] = { res, idx: e.id === S.election ? null : EVD.corrIndex(S.election, e.id, table) }; }));
+    if (S.election + '|' + S.cumun !== key) return;
+    V.raw = raw; V.key = key; V.sec = '';
+    for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
+      V.inc[e.id] = V.inc[e.id] ?? true;
+      const hit = sig && m && m.off ? Object.keys(m.off).find(c => cands[c] === sig) : null;   // memoria por siglas SOLO dentro de la misma convocatoria
+      V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : ''); }
+  })();
+  V.loading = { key, p }; await p; V.loading = null; buildEvd();
+}
+function buildEvd() {
+  const V = S.ev; if (!V.raw || V.key !== S.election + '|' + S.cumun) { S.evd = null; return; }
+  const all = [...S.els].sort((a, b) => E.yearOf(a.id) - E.yearOf(b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
+    const list = m && m.off && !m.small ? C.resultRows(m, cands).map(x => ({ ...x, name: names[x.cod] || '' })) : [];
+    return { id: e.id, label: e.label, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
+  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election);
+  const muniPts = inc.map(EVD.muniPoint), secPts = V.sec ? inc.map(e => EVD.sectionPoint(e, V.sec, S.election, S.muni, e.idx)) : [];
+  const secList = Object.keys(S.muni.s || {}).sort(), secN = Object.fromEntries(secList.map(id => [id, S.muni.al ? 0 : EVD.corrCount(id, others.filter(o => !(o.muni && o.muni.al)))]));
+  S.evd = { entries: all, muniPts, secPts, secList, secN, others: others.length, viewLabel: evoLabel(S.election),
+    muniRead: EVD.interpret(muniPts, 'Municipio', V.metric), secRead: V.sec ? EVD.interpret(secPts, U.secLabel(V.sec), V.metric) : null };
+}
 function renderDx() {
   if (!dxMap()) return; const box = $('#dx'), top = box.scrollTop;
+  if (S.dx.sub === 'evolucion' && S.muni && S.muni.off && !S.muni.small) {
+    if (S.ev.key !== S.election + '|' + S.cumun) { S.evd = null; loadEv().then(() => { if (S.dx.sub === 'evolucion' && dxMap()) refresh(false); }); } else buildEvd();
+  }
   S.elLabel = evoLabel(S.election); box.innerHTML = DV.html(S, dxResult()); box.scrollTop = top;
 }
 // Localizar una sección de las tablas en el mapa (en pantallas estrechas el mapa queda arriba: se desplaza hasta él)
@@ -284,14 +288,14 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v13';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v14';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
   $('#q').oninput = e => search(e.target.value);
   $('#q').onkeydown = e => { if (e.key === 'Enter') { const li = $('#results li[data-m]'); if (li) selectMuni(li.dataset.m); } };
   $('#results').onclick = e => { const li = e.target.closest('li[data-m]'); if (li) selectMuni(li.dataset.m); };
-  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; if (S.mode === 'peso') S.fsub = 'concentracion'; if (S.mode === 'comp') S.fsub = 'comparacion'; refresh(false); $('#panel').scrollTop = 0; };
+  $('#mode').onchange = e => { S.mode = e.target.value; S.tab = S.mode === 'participacion' ? 'resumen' : 'resultados'; const t = TOOL_ID(S.mode); if (t) S.tool = t; refresh(false); $('#panel').scrollTop = 0; };
   $('#cand').onchange = e => { S.cand = e.target.value; refresh(false); };
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   $('#cx').onchange = e => { const d = e.target.dataset;
@@ -310,12 +314,10 @@ async function init() {
   $('#cx').onmouseout = () => { $('#cxTip').hidden = true; };
   $('#toolnav').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); };
   $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = b.dataset.tab; render(); $('#panel').scrollTop = 0; } };
-  $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const fs = e.target.closest('[data-fsub]'); if (fs) { S.fsub = fs.dataset.fsub; render(); } if (e.target.closest('[data-fall]')) { S.fall = !S.fall; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
+  $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
   $('#panel').onchange = $('#toolbody').onchange = $('#hx').onchange = e => {
     if (e.target.dataset.cod) { e.target.checked ? S.sel.add(e.target.dataset.cod) : S.sel.delete(e.target.dataset.cod); S.mode = 'agregado'; $('#mode').value = 'agregado'; refresh(false); }
     if (e.target.dataset.sig) { S.store.set(e.target.dataset.sig, e.target.checked ? e.target.dataset.g : null); isG(S.mode) ? refresh(false) : render(); }
-    if (e.target.dataset.cmp) { S.cmp[e.target.dataset.cmp] = e.target.value; S.mode === 'comp' ? refresh(false) : render(); }
-    if (e.target.id === 'useAgg') { S.useAgg = e.target.checked; refresh(false); }
     if (e.target.dataset.evoc) { const set = e.target.dataset.evoc === 'cur' ? S.evo.selCur : S.evo.selRef; e.target.checked ? set.add(e.target.dataset.cod) : set.delete(e.target.dataset.cod); if (!isEvo(S.mode) || S.mode === 'comparab') { S.mode = 'evo'; $('#mode').value = 'evo'; } refresh(false); }
     if (e.target.dataset.evo === 'ref') { S.evo.ref = e.target.value; loadEvo().then(() => refresh(false)); }
   };
@@ -327,14 +329,23 @@ async function init() {
   $('#dxnav').onchange = e => { if (e.target.id !== 'dxCand') return; S.dx.cod = e.target.value; S.dx.sigBy[S.election] = S.cands[S.dx.cod]; S.dx.rival = null; S.dx.cat = ''; S.dx.all = false;
     renderDxNav(); if (dxCruces()) { initCx(); renderCx(); } else refresh(false); };
   $('#dx').onclick = e => { const c = s => e.target.closest(s), inf = c('[data-dxinfo]'), so = c('[data-dxsort]'), sec = c('[data-dxsec]'), go = c('[data-dxgo]'), mp = c('[data-dxmap]');
-    if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
+    const em = c('[data-evmet]');
+    if (em) { S.ev.metric = em.dataset.evmet; renderDx(); } else if (c('[data-evall]')) { for (const k of Object.keys(S.ev.inc)) S.ev.inc[k] = true; renderDx(); }
+    else if (c('[data-evclear]')) { for (const k of Object.keys(S.ev.sel)) S.ev.sel[k] = ''; S.ev.sigBy = {}; renderDx(); }
+    else if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
     else if (so) { const k = so.dataset.dxsort, F = S.dx.sort; S.dx.sort = { k, dir: F.k === k ? -F.dir : (k === 'id' || k === 'dist' || k === 'cat' ? 1 : -1) }; renderDx(); }
     else if (c('[data-dxall]')) { S.dx.all = !S.dx.all; renderDx(); }
     else if (go) setDxSub(go.dataset.dxgo);
     else if (mp) { S.mode = mp.dataset.dxmap; S.dx.mapMode[S.dx.sub] = S.mode; refresh(false); }
     else if (sec) dxFocus(sec.dataset.dxsec); };
+  const evPick = id => { S.ev.sec = id; if (S.dx.sub !== 'evolucion') setDxSub('evolucion'); else refresh(false); };
+  $('#map').onclick = e => { const b = e.target.closest && e.target.closest('[data-evpick]'); if (b) evPick(b.dataset.evpick); };
   $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
-  $('#dx').onchange = e => { const k = e.target.dataset.dxf; if (!k) return;
+  $('#dx').onchange = e => { const t = e.target, ds = t.dataset;
+    if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; renderDx(); return; }
+    if (ds.evsel) { S.ev.sel[ds.evsel] = t.value; const r = S.ev.raw[ds.evsel].res; if (t.value && r) S.ev.sigBy[ds.evsel] = r.cands[t.value]; else delete S.ev.sigBy[ds.evsel]; renderDx(); return; }
+    if ('evsec' in ds) { S.ev.sec = t.value; refresh(false); if (t.value) dxFocus(t.value); return; }
+    const k = ds.dxf; if (!k) return;
     if (k === 'thr') { const v = +String(e.target.value).replace(',', '.'); if (!(v > 0)) return; S.dx.thr = v; } else S.dx[k] = e.target.value;
     if (k === 'cat' || k === 'dist') S.dx.all = false;
     if (k === 'rival' || k === 'thr') refresh(false); else renderDx(); };

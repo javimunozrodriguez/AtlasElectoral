@@ -29,12 +29,13 @@ assert.ok(!/Población/i.test(pop) && pop.includes('Censo electoral'), 'sin pobl
 const sec = bur.s[id0], emit = sec[1] + sec[2] + sec[3]; assert.ok(pop.includes(p2(emit / sec[0] * 100).replace(/\.00$/, '')) || pop.includes((emit / sec[0] * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 })), 'participación = votantes/censo');
 console.log('OK participación por defecto |', tip, '| popup sin Población');
 
-// ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Fortaleza, Suma) =====
+// ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Suma; «Fortaleza» retirada en v14) =====
 const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
 assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
 assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
-assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior, en ese orden');
+assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Suma'], 'menú inferior: Ideología y Suma (sin Fortaleza)');
+assert.ok(!/value="(fortaleza|peso|comp)"/.test(idx) && !fs.existsSync('js/fortaleza_view.js') && !/fortaleza_view/.test(fs.readFileSync('js/main.js', 'utf8')), 'sin modos de mapa ni interfaz propios de Fortaleza');
 const iFoot = idx.indexOf('id="toolbar"'); assert.ok(iFoot > idx.indexOf('</main>') && !/<aside>[\s\S]*id="toolbar"[\s\S]*<\/aside>/.test(idx), 'franja inferior fuera del <main> y del <aside>: ocupa todo el ancho');
 let rp = els['#panel'].innerHTML; assert.ok(rp.includes('Resultados por candidatura') && !/id="tool-|data-info|data-sig|Ideología|Fortaleza|>Suma</.test(rp), 'Resultados ya no contiene las herramientas');
 assert.equal(els['#toolbody'].hidden, true, 'menú inferior cerrado por defecto');
@@ -43,7 +44,7 @@ const openTool = id => click('#toolnav', '[data-tool]', id), info = id => click(
 const body = () => els['#toolbody'].innerHTML, sect = id => body().match(new RegExp(`<section class="tool" id="tool-${id}">([\\s\\S]*?)</section>`))[1];
 // cada opción abre su herramienta en la franja inferior y es accesible desde cualquier pestaña lateral
 for (const t of ['resultados', 'resumen']) { tab(t);
-  for (const [id, mark] of [['ideologia', 'data-sig="PSOE"'], ['fortaleza', 'Índice = % del partido'], ['suma', 'data-cod=']]) { openTool(id); assert.equal(els['#toolbody'].hidden, false); assert.ok(sect(id).includes(mark), `${t}: ${id} abre su herramienta`); } }
+  for (const [id, mark] of [['ideologia', 'data-sig="PSOE"'], ['suma', 'data-cod=']]) { openTool(id); assert.equal(els['#toolbody'].hidden, false); assert.ok(sect(id).includes(mark), `${t}: ${id} abre su herramienta`); } }
 assert.ok(!/id="tool-/.test(els['#panel'].innerHTML), 'el panel lateral no contiene herramientas');
 tab('resumen'); assert.equal(els['#toolbody'].hidden, false, 'el menú inferior persiste al cambiar de pestaña lateral'); assert.ok(sect('suma').includes('data-cod='));
 openTool('suma'); assert.equal(els['#toolbody'].hidden, true, 'pulsar de nuevo la herramienta activa la cierra');
@@ -51,16 +52,15 @@ openTool('suma'); assert.equal(els['#toolbody'].hidden, true, 'pulsar de nuevo l
 const checkInfo = (id, ...txt) => { openTool(id); assert.ok(/<div class="info" hidden>/.test(sect(id))); info(id); assert.ok(!/<div class="info" hidden>/.test(sect(id))); for (const t of txt) assert.ok(sect(id).includes(t), id + ': ' + t); info(id); assert.ok(/<div class="info" hidden>/.test(sect(id))); };
 checkInfo('ideologia', 'izquierdas', 'derechas', 'no alineadas', 'configurables por cada usuario', 'no representan una clasificación ideológica oficial');
 checkInfo('suma', 'sumar sus votos', 'votos válidos del municipio', 'sumar porcentajes calculados sobre bases distintas');
-checkInfo('fortaleza', 'Índice de fortaleza', 'porcentaje de voto de la candidatura en la sección', 'superior a 1,5', '150 %', 'entre 0,5 y 1,5', 'inferior a 0,5', 'no como una media aritmética de los porcentajes de las secciones');
-// la lógica no está duplicada: Fortaleza calcula con fstats() aunque el mapa muestre otra variable
-els['#mode'].onchange({ target: { value: 'participacion' } }); openTool('fortaleza'); assert.equal(els['#toolbody'].hidden, true); openTool('fortaleza');   // cerrar y volver a abrir con el mapa en Participación
-assert.ok(sect('fortaleza').includes('<td class="r">143</td>') && sect('fortaleza').includes('en el mapa'), 'Fortaleza: PSOE 143 secciones medias; el mapa pasa a Fortaleza al abrirla');
+// el mapa sigue funcionando con cada modalidad restante del selector
+for (const m of ['participacion', 'votos', 'pct', 'agregado', 'g:izq']) { els['#mode'].onchange({ target: { value: m } }); assert.equal(rec.layers.length, 147); assert.ok(rec.legend.innerHTML.length > 20 && rec.layers.every(l => l.style.fillColor), 'mapa: ' + m); }
+click('#toolbody', '[data-closetool]', '1'); els['#mode'].onchange({ target: { value: 'participacion' } }); openTool('ideologia'); assert.ok(rec.legend.innerHTML.includes('Izquierdas'), 'Ideología pinta el mapa');
 els['#toolbody'].scrollTop = 321; chSig('PSOE', 'izq'); assert.equal(els['#toolbody'].scrollTop, 321, 'el repintado conserva el desplazamiento del menú inferior');
 els['#mode'].onchange({ target: { value: 'agregado' } }); assert.ok(body().includes('id="tool-suma"'), 'elegir Suma en el selector abre su herramienta');
 click('#toolbody', '[data-closetool]', '1'); assert.equal(els['#toolbody'].hidden, true, 'botón de cerrar');
 await pick('03014'); tab('resumen'); assert.ok(els['#panel'].innerHTML.includes('se muestran en gris') && /Distrito \d\d - Sección \d{3}/.test(els['#panel'].innerHTML), 'avisos internos de datos intactos');
 await pick('09059'); els['#mode'].onchange({ target: { value: 'participacion' } }); tab('resultados');
-console.log('OK navegación: principal [Mapa, Concejales, Análisis] · lateral [Resultados, Resumen] · inferior [Ideología, Fortaleza, Suma]');
+console.log('OK navegación: principal [Mapa, Concejales, Diagnóstico, Histórico] · lateral [Resultados, Resumen] · inferior [Ideología, Suma]; mapa intacto');
 
 // 1) agrupaciones (menú inferior)
 openTool('ideologia'); assert.ok(body().includes('data-sig="PSOE"'));
@@ -130,10 +130,10 @@ cxClick('[data-swap]', {}); page('mapa'); assert.equal(els['main'].hidden, false
 console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
 
 // ===== Diagnóstico (sección principal): Situación, Fortalezas y debilidades, Competitividad, Cruces y Síntesis =====
-{ const DG = await import('../js/diagnostico.js?v=13'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
+{ const DG = await import('../js/diagnostico.js?v=14'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
   page('mapa'); page('diagnostico'); dxSub('situacion');   // al volver se recuerda el último subapartado (aquí, Cruces)
   assert.equal(els['#dxnav'].hidden, false); assert.equal(els['main'].hidden, false, 'Diagnóstico usa el mapa'); assert.equal(els['#dx'].hidden, false); for (const k of ['#hx', '#cx', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Diagnóstico');
-  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Síntesis'], 'subapartados del Diagnóstico');
+  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
   assert.ok(dx().includes('Situación electoral') && dx().includes('Lectura automática') && dx().includes('Diferencias con las demás candidaturas'), 'ficha de situación');
   assert.ok(!/D'Hondt|escaño|barrera/.test(dx()), 'sin D\'Hondt en Situación'); assert.ok(rec.legend.innerHTML.includes('% s/ válidos: PSOE'), 'mapa: % de voto de la candidatura del Diagnóstico');
   // candidatura propia del Diagnóstico (no cambia la del Mapa) y recordada por siglas al cambiar de municipio en la misma convocatoria
@@ -153,13 +153,41 @@ console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, I
   els['#dx'].onchange({ target: { dataset: { dxf: 'thr' }, value: '2,5' } }); assert.ok(dx().includes('a ≤ 2,5 p.'), 'margen de proximidad con coma decimal');
   // Síntesis
   dxSub('sintesis'); assert.ok(dx().includes('¿Cuál es la posición electoral de la candidatura?') && dx().includes('¿Qué aspectos merecen un análisis más detallado?') && dx().includes('tag-obs') && dx().includes('tag-it'));
+  // Evolución: una candidatura distinta por convocatoria, elegida por el usuario; independiente del Histórico
+  dxSub('evolucion'); await tick(400); const ev = dx(), R7 = y => JSON.parse(fs.readFileSync(`data/municipales-${y}/res/09.json`)), pick7 = (y, re) => { const r = R7(y), m = r.muni['09059']; return Object.keys(m.off).find(c => re.test(r.cands[c])); };
+  assert.ok(ev.includes('1 · Convocatorias y candidaturas') && ['2007', '2011', '2015', '2019', '2023'].every(y => ev.includes(`data-evsel="municipales-${y}"`)), 'un selector por convocatoria');
+  assert.ok(new RegExp(`data-evsel="municipales-2023"[^>]*>[\\s\\S]*?<option value="${iu}" selected`).test(ev), 'la convocatoria vista parte de la candidatura del Diagnóstico');
+  assert.ok(!/data-evsel="municipales-2019"[^>]*>[\s\S]*?<\/select>/.exec(ev)[0].includes('selected'), 'las demás convocatorias empiezan sin selección (sin equivalencias automáticas)');
+  const ch = (y, re) => { const c = pick7(y, re); els['#dx'].onchange({ target: { dataset: { evsel: 'municipales-' + y }, value: c } }); return c; };
+  const c07 = ch(2007, /^IU/), c11 = ch(2011, /^IU/), c19 = ch(2019, /^PODEMOS$/);
+  const muniPct = (y, c) => { const m = R7(y).muni['09059']; let v = 0, w = 0; for (const s of Object.values(m.s)) { v += s[4][c] || 0; w += s[3] + s[1]; } return v / w * 100; };
+  const pts = () => [...dx().matchAll(/<g class="ev-pt[^"]*" data-tip="([^"]+)"/g)].map(m => m[1]);
+  const mun = pts().filter(t => !/IoU/.test(t)); assert.equal(mun.length, 4, '2007, 2011, 2019 y 2023 con dato; 2015 sin selección');
+  for (const [y, c] of [[2007, c07], [2011, c11], [2019, c19], [2023, iu]]) assert.ok(mun.some(t => t.startsWith('Municipales ' + y) && t.includes(p2(muniPct(y, c)) + ' %')), 'porcentaje municipal ' + y);
+  assert.ok(dx().includes('n/d') && /Municipales 2015<\/td><td>—<\/td><td colspan="3"><b>Datos no disponibles<\/b>/.test(dx()), '2015 sin dato: n/d, no 0');
+  assert.ok(dx().includes('La serie une candidaturas con denominaciones distintas') && !/porque|debido a/.test(dx()), 'lectura automática sin causas');
+  els['#dx'].onchange({ target: { dataset: { evinc: 'municipales-2011' }, checked: false } }); assert.equal(pts().filter(t => !/IoU/.test(t)).length, 3, 'excluir una convocatoria'); els['#dx'].onchange({ target: { dataset: { evinc: 'municipales-2011' }, checked: true } });
+  dxClick('[data-evmet]', { evmet: 'votos' }); assert.ok(pts().some(t => t.startsWith('Municipales 2023') && t.includes(n0(R.SX.P.V))), 'métrica de votos'); dxClick('[data-evmet]', { evmet: 'pct' });
+  // sección: comparabilidad territorial respetada (tablas del proyecto); no comparable = n/d
+  const T07 = JSON.parse(fs.readFileSync('data/comparabilidad/municipales-2007__municipales-2023/09.json')), inv = {}; for (const [k, [o, iou, l]] of Object.entries(T07)) if (o && l !== 'N') inv[o] = [k, l, iou];
+  const sC = Object.keys(bur.s).find(id => inv[id] && inv[id][1] === 'P'), sN = Object.keys(bur.s).find(id => !inv[id]);
+  els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sC } }); let sp = pts().filter(t => /IoU|\(PODEMOS-IU-AV/.test(t));
+  const s07 = R7(2007).muni['09059'].s[inv[sC][0]]; assert.ok(sp.some(t => t.startsWith('Municipales 2007') && t.includes(p2(s07[4][c07] / (s07[3] + s07[1]) * 100)) && t.includes('Con cautela')), 'sección con cautela (IoU 0,95–0,98) identificada');
+  assert.ok(/class="ev-pt caut"/.test(dx()) && dx().includes('lv lv-P'), 'cautela distinguible visualmente');
+  assert.ok(rec.legend.innerHTML.includes('Evolución') && rec.layers.find(l => l.f.properties.id === sC).style.color === '#d6001c', 'mapa: sección elegida resaltada');
+  els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sN } }); assert.ok(/Municipales 2007<\/td><td>[^<]*<\/td><td colspan="3"><b>Datos no disponibles/.test(dx()) && dx().includes('lv lv-N'), 'sección sin equivalente: no disponible, no cero');
+  // el Histórico no cambia con las selecciones de Evolución
+  page('historico'); await tick(200); assert.ok(!/data-evoc="cur"[^>]*checked/.test(els['#hx'].innerHTML) && !/data-evoc="ref"[^>]*checked/.test(els['#hx'].innerHTML), 'Histórico sin selecciones heredadas');
+  els['#hx'].onchange({ target: { dataset: { evoc: 'cur', cod: cod('PSOE') }, checked: true } }); page('diagnostico'); dxSub('evolucion'); await tick(100);
+  assert.ok(new RegExp(`data-evsel="municipales-2023"[^>]*>[\\s\\S]*?<option value="${iu}" selected`).test(dx()), 'Evolución conserva su selección aunque cambie el Histórico');
+  page('historico'); els['#hx'].onchange({ target: { dataset: { evoc: 'cur', cod: cod('PSOE') }, checked: false } }); page('diagnostico');
   // Cruces dentro del Diagnóstico y vuelta
   dxSub('cruces'); assert.equal(els['main'].hidden, true); assert.equal(els['#cx'].hidden, false); assert.ok(els['#cx'].innerHTML.includes('Cruces sugeridos:'));
   dxSub('situacion'); assert.equal(els['main'].hidden, false); assert.equal(els['#cx'].hidden, true);
   // Mapa intacto al volver; la candidatura del Diagnóstico se recuerda en otro municipio (por siglas, misma convocatoria)
   page('mapa'); assert.ok(rec.legend.innerHTML.includes('Participación'), 'al volver a Mapa se sale de los modos del Diagnóstico'); assert.equal(els['#dxnav'].hidden, true);
   await pick('28079'); page('diagnostico'); assert.ok(dx().includes('<b>PODEMOS-IU-AV</b>'), 'misma candidatura (por siglas) en Madrid'); page('mapa'); await pick('09059'); page('mapa');
-  console.log('OK Diagnóstico: navegación, cinco subapartados, mapa = tabla, localizar sección, orden y filtros, rival y margen, Cruces dentro');
+  console.log('OK Diagnóstico: navegación, seis subapartados (con Evolución), mapa = tabla, localizar sección, orden y filtros, rival y margen, Cruces dentro');
 }
 
 // 5) D'Hondt: independiente del módulo (implementación ingenua)
@@ -196,32 +224,10 @@ console.log('OK Concejales: resumen, competitividad, coste, mayorías, tramos y 
 
 // discrepancia entre la suma de secciones y el total oficial: se informa, no se oculta
 let disc = null; for (const f of fs.readdirSync('data/municipales-2023/res')) { const j = JSON.parse(fs.readFileSync('data/municipales-2023/res/' + f)); for (const [mun, x] of Object.entries(j.muni)) { if (!x.off || x.small) continue; const sums = {}; for (const s of Object.values(x.s)) for (const [c, v] of Object.entries(s[4])) sums[c] = (sums[c] || 0) + v; const bad = Object.entries(x.off).find(([c, [v]]) => (sums[c] || 0) !== v); if (bad) { disc = { mun, cod: bad[0], sum: sums[bad[0]] || 0, off: bad[1][0] }; break; } } if (disc) break; }
-assert.ok(disc, 'existe al menos una discrepancia en los datos de origen'); await pick(disc.mun); els['#cand'].onchange({ target: { value: disc.cod } }); if (els['#toolbody'].hidden === false) click('#toolbody', '[data-closetool]', '1'); openTool('fortaleza');
-assert.ok(els['#toolbody'].innerHTML.includes('Discrepancia en los datos de origen') && els['#toolbody'].innerHTML.includes(`${n0(disc.sum)} votos y el total oficial del municipio ${n0(disc.off)}`), 'aviso de discrepancia suma de secciones vs oficial'); click('#toolbody', '[data-closetool]', '1');
+assert.ok(disc, 'existe al menos una discrepancia en los datos de origen'); await pick(disc.mun); page('diagnostico'); dxSub('situacion'); els['#dxnav'].onchange({ target: { id: 'dxCand', value: disc.cod } });
+assert.ok(els['#dx'].innerHTML.includes(`<b>En este municipio difieren:</b> ${n0(disc.off)} votos oficiales frente a ${n0(disc.sum)} en la suma de secciones`), 'aviso de discrepancia suma de secciones vs oficial (Diagnóstico)'); page('mapa');
 console.log(`OK discrepancia informada (${disc.mun}: secciones ${disc.sum} vs oficial ${disc.off})`);
-// ===== Fortaleza ampliada: indicadores, concentración (HHI) y comparación; el mapa y las tablas dan lo mismo =====
-await pick('09059'); els['#mode'].onchange({ target: { value: 'participacion' } }); if (els['#toolbody'].hidden === false) click('#toolbody', '[data-closetool]', '1'); openTool('fortaleza');
-const tb = () => els['#toolbody'].innerHTML, fsub = k => click('#toolbody', '[data-fsub]', k), pcs = v => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %', f4 = v => v.toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-const psoe = cod('PSOE'), Vp = SEC.reduce((a, s) => a + (s[4][psoe] || 0), 0), BVp = SEC.reduce((a, s) => a + valid(s), 0), top5 = SEC.map(s => s[4][psoe] || 0).sort((a, b) => b - a).slice(0, 5).reduce((a, b) => a + b, 0) / Vp * 100;
-assert.ok(tb().includes('Secciones con datos válidos') && tb().includes(`<dd>${n0(Vp)}</dd>`) && tb().includes(pcs(Vp / BVp * 100)), 'votos totales y % municipal');
-assert.ok(tb().includes(`<dt>Secciones por encima de su media municipal</dt><dd>${SEC.filter(s => (s[4][psoe] || 0) * BVp > valid(s) * Vp).length}</dd>`) && tb().includes('<td class="r">143</td>') && tb().includes(pcs(top5)), 'indicadores de fortaleza y top 5');
-fsub('concentracion'); const hhi = SEC.reduce((a, s) => a + ((s[4][psoe] || 0) / Vp) ** 2, 0); assert.ok(tb().includes(`<b>${f4(hhi)}</b>`) && tb().includes('No mide la concentración del voto entre candidaturas'), 'HHI = Σ (votos sección / votos candidatura)²');
-const topId = Object.entries(bur.s).sort((a, b) => (b[1][4][psoe] || 0) - (a[1][4][psoe] || 0))[0][0], pesoTop = (bur.s[topId][4][psoe] / Vp * 100);
-assert.equal((tb().match(/<tr><td>Distrito/g) || []).length, 15, 'las 15 mayores'); click('#toolbody', '[data-fall]', '1'); assert.equal((tb().match(/<tr><td>Distrito/g) || []).length, 147, 'todas las secciones'); click('#toolbody', '[data-fall]', '1');
-click('#toolbody', '[data-viewmode]', 'peso'); assert.ok(rec.legend.innerHTML.includes('Peso de la sección en el voto de PSOE'), 'leyenda del mapa de peso');
-const lt = rec.layers.find(l => l.f.properties.id === topId); assert.ok(lt.tip().includes(p2(pesoTop)) && lt.pop().includes(`Peso en el voto de la candidatura: <b>${p2(pesoTop)} %</b>`) && lt.pop().includes('Distrito') && tb().includes(`<td class="r">${p2(pesoTop)}</td>`), 'mapa y tabla: mismo peso en la sección de más votos');
-// comparación PSOE (A) y PP (B): recuentos independientes = tabla = mapa
-fsub('comparacion'); const pp = cod('PP'), Vq = SEC.reduce((a, s) => a + (s[4][pp] || 0), 0), strong = (v, s, V) => v * BVp * 2 > 3 * valid(s) * V;
-let both = 0, onlyA = 0, onlyB = 0, neither = 0, aHi = 0; for (const s of SEC) { const a = strong(s[4][psoe] || 0, s, Vp), b = strong(s[4][pp] || 0, s, Vq); a && b ? both++ : a ? onlyA++ : b ? onlyB++ : neither++; if ((s[4][psoe] || 0) * valid(s) * Vq > (s[4][pp] || 0) * valid(s) * Vp) aHi++; }
-const cnt = l => +tb().match(new RegExp(`<dt>${l}</dt><dd>(\\d+)</dd>`))[1];
-assert.equal(cnt('Ambas con presencia elevada'), both); assert.equal(cnt('Solo PSOE con presencia elevada'), onlyA); assert.equal(cnt('Solo PP con presencia elevada'), onlyB); assert.equal(cnt('Ninguna de las dos'), neither); assert.equal(cnt('Mayor índice de PSOE'), aHi);
-click('#toolbody', '[data-viewmode]', 'comp'); const col = c => rec.layers.filter(l => l.style.fillColor === c).length; assert.equal(col('#7b3294'), both); assert.equal(col('#1f77b4'), onlyA); assert.equal(col('#ff7f0e'), onlyB); assert.ok(rec.legend.innerHTML.includes('Comparación'), 'mapa de comparación = tabla');
-assert.ok(rec.layers[0].tip().startsWith('Distrito') && rec.layers[0].pop().includes('índice'), 'comparación: tooltip y popup');
-els['#toolbody'].onchange({ target: { dataset: { cmp: 'b' }, value: 'g:der' } }); assert.ok(tb().includes('Derechas') && tb().includes('Ideología: Derechas'), 'comparar con una agrupación de Ideología');
-els['#toolbody'].onchange({ target: { dataset: { cmp: 'map' }, value: 'mayor' } }); assert.ok(rec.legend.innerHTML.includes('quién tiene mayor índice'));
-info('fortaleza'); for (const t of ['HHI', 'Mismo porcentaje, distinta implantación', 'Concentración del voto', 'un valor mayor indica más concentración territorial', 'No mide la concentración del voto entre candidaturas']) assert.ok(sect('fortaleza').includes(t), 'explicación: ' + t);
-click('#toolbody', '[data-closetool]', '1'); els['#mode'].onchange({ target: { value: 'participacion' } });
-console.log('OK Fortaleza: indicadores, HHI, top 5, peso, comparación y explicaciones; mapa = tabla');
+await pick('09059'); els['#mode'].onchange({ target: { value: 'participacion' } });
 
 // 10) rutas relativas
 assert.ok(raw.length >= 5 && raw.every(u => !/^(\/|https?:)/.test(u)), 'todas las rutas de datos son relativas: ' + raw.slice(0, 3));

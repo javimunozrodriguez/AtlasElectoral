@@ -21,10 +21,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ['CHROME']) if os.environ.get('CHROME') else p.chromium.launch()
     # ---------- escritorio
     pg = setup(b, 1366, 820); pick(pg, 'Burgos', '09059'); pg.screenshot(path=f'{out}/01_mapa_escritorio.png')
-    ok(pg.inner_text('.ver') == 'v13', 'versión v13 visible junto al título')
+    ok(pg.inner_text('.ver') == 'v14', 'versión v14 visible junto al título')
     ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico'], 'pestañas principales: Mapa, Concejales, Diagnóstico, Histórico')
     ok(pg.eval_on_selector_all('#tabs button', 'e=>e.map(x=>x.textContent)') == ['Resultados', 'Resumen'], 'menú lateral: Resultados, Resumen')
-    ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior: Ideología, Fortaleza, Suma')
+    ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Suma'], 'menú inferior: Ideología y Suma (sin Fortaleza)')
     # triángulo invertido (base arriba, vértice abajo) medido sobre el SVG renderizado
     tri = pg.evaluate("""()=>{const p=document.querySelector('.brand .tri polygon').points; const v=[...Array(p.numberOfItems)].map((_,i)=>p.getItem(i)); return v.map(q=>[q.x,q.y])}""")
     ok(tri[0][1] == tri[1][1] and tri[2][1] > tri[0][1] and tri[0][0] < tri[2][0] < tri[1][0], f'triángulo invertido (base arriba, vértice abajo): {tri}')
@@ -40,8 +40,8 @@ with sync_playwright() as p:
     ok(lg and m['l'] <= lg['l'] and lg['b'] <= m['b'] + .5 and lg['t'] >= m['t'], 'la leyenda queda dentro del contenedor del mapa')
     ok(at and at['b'] <= m['b'] + .5 and at['r'] <= m['r'] + .5 and at['w'] > 0, 'la atribución (OpenStreetMap) queda visible dentro del mapa')
     ok(tb['t'] >= m['b'] - .5, f'el menú inferior ocupa su propio espacio bajo el mapa (mapa termina en {m["b"]:.0f}, franja empieza en {tb["t"]:.0f})')
-    # menú inferior abierto: Fortaleza
-    pg.click('#toolnav [data-tool=fortaleza]'); pg.wait_for_selector('#toolbody:not([hidden])'); pg.wait_for_timeout(400); pg.screenshot(path=f'{out}/02_fortaleza_abierta.png')
+    # menú inferior abierto: Suma
+    pg.click('#toolnav [data-tool=suma]'); pg.wait_for_selector('#toolbody:not([hidden])'); pg.wait_for_timeout(400); pg.screenshot(path=f'{out}/02_suma_abierta.png')
     m2, lg2, at2, tb2 = rect(pg, '#map'), rect(pg, '#map .legend'), rect(pg, '#map .leaflet-control-attribution'), rect(pg, '#toolbar')
     ok(lg2['b'] <= m2['b'] + .5 and at2['b'] <= m2['b'] + .5 and tb2['t'] >= m2['b'] - .5, 'con el menú inferior abierto: leyenda y atribución siguen dentro del mapa y sin solaparse con la franja')
     pg.click('#toolnav [data-tool=ideologia]'); pg.wait_for_timeout(300); pg.screenshot(path=f'{out}/03_ideologia.png')
@@ -54,7 +54,7 @@ with sync_playwright() as p:
     # Diagnóstico: los cinco subapartados con el mapa a la izquierda (Cruces a todo el ancho)
     pg.click('.main-nav [data-view=diagnostico]'); pg.wait_for_selector('#dx .dx-head'); pg.select_option('#dxCand', label=re.compile(r'^PODEMOS-IU-AV')) if False else pg.evaluate("()=>{const s=document.querySelector('#dxCand'); const o=[...s.options].find(o=>o.text.startsWith('PODEMOS-IU-AV')); s.value=o.value; s.dispatchEvent(new Event('change',{bubbles:true}))}")
     pg.wait_for_timeout(400); pg.screenshot(path=f'{out}/10_diag_situacion.png')
-    ok(pg.eval_on_selector_all('#dxnav [data-dxsub]', 'e=>e.map(x=>x.textContent)') == ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Síntesis'], 'Diagnóstico: cinco pestañas internas')
+    ok(pg.eval_on_selector_all('#dxnav [data-dxsub]', 'e=>e.map(x=>x.textContent)') == ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Evolución', 'Síntesis'], 'Diagnóstico: seis pestañas internas')
     ok(pg.is_visible('#map') and pg.is_visible('#dx') and pg.is_hidden('#toolbar'), 'Diagnóstico: mapa a la izquierda, panel a la derecha, sin menú inferior')
     act = pg.evaluate("getComputedStyle(document.querySelector('.main-nav [data-view=diagnostico]')).backgroundColor"); ok(act == 'rgb(214, 0, 28)', f'pestaña Diagnóstico activa en rojo ({act})')
     pg.click('#dxnav [data-dxsub=fortalezas]'); pg.wait_for_timeout(500); pg.screenshot(path=f'{out}/11_diag_fortalezas.png')
@@ -65,6 +65,14 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelectorAll('.leaflet-popup').forEach(x=>x.remove())")
     pg.click('#dxnav [data-dxsub=competitividad]'); pg.wait_for_timeout(500); pg.screenshot(path=f'{out}/14_diag_competitividad.png')
     pg.evaluate("document.querySelector('#dx [data-dxf=rival]').scrollIntoView()"); pg.wait_for_timeout(200); pg.screenshot(path=f'{out}/14b_diag_competencia_territorial.png')
+    pg.click('#dxnav [data-dxsub=evolucion]'); pg.wait_for_selector('#dx [data-evsel]'); pg.wait_for_timeout(300)
+    for y, pat in [('2007', '^IU'), ('2011', '^IU'), ('2019', '^PODEMOS$')]:
+        pg.evaluate("([y,p])=>{const s=document.querySelector(`#dx [data-evsel=municipales-${y}]`); const o=[...s.options].find(o=>new RegExp(p).test(o.text.split(' (')[0])); s.value=o.value; s.dispatchEvent(new Event('change',{bubbles:true}))}", [y, pat]); pg.wait_for_timeout(250)
+    pg.screenshot(path=f'{out}/16_diag_evolucion.png'); ok(pg.locator('#dx .ev-svg .ev-pt').count() == 4 and pg.locator('#dx .ev-svg .ev-na').count() == 1, 'Evolución: 4 puntos con dato y 2015 como n/d')
+    pg.evaluate("document.querySelector('#dx .ev-chart').scrollIntoView()"); pg.wait_for_timeout(150); pg.screenshot(path=f'{out}/16b_diag_evolucion_grafico.png')
+    pg.evaluate("()=>{const s=document.querySelector('#dx [data-evsec]'); const o=[...s.options].find(o=>/· 4 de 4/.test(o.text)); s.value=o.value; s.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelectorAll('.leaflet-popup').forEach(x=>x.remove())"); pg.evaluate("document.querySelectorAll('#dx .ev-chart')[1].scrollIntoView()"); pg.wait_for_timeout(150); pg.screenshot(path=f'{out}/17_diag_evolucion_seccion.png')
+    ok(pg.locator('#dx .ev-chart').count() == 2, 'Evolución: gráfico de la sección elegida')
     pg.click('#dxnav [data-dxsub=sintesis]'); pg.wait_for_timeout(500); pg.screenshot(path=f'{out}/15_diag_sintesis.png')
     ok(pg.evaluate("document.documentElement.scrollWidth") <= 1367, 'Diagnóstico sin desplazamiento horizontal')
     # Cruces (antes Análisis) + desplegables en navegador real
@@ -83,7 +91,7 @@ with sync_playwright() as p:
         sw = pg2.evaluate("document.documentElement.scrollWidth"); ok(sw <= w + 1, f'{name} ({w}px): sin desplazamiento horizontal (ancho de página {sw})')
         mm, ll, aa, tt = rect(pg2, '#map'), rect(pg2, '#map .legend'), rect(pg2, '#map .leaflet-control-attribution'), rect(pg2, '#toolbar')
         ok(ll['b'] <= mm['b'] + .5 and aa['b'] <= mm['b'] + .5 and tt['t'] >= mm['b'] - .5, f'{name}: leyenda y atribución dentro del mapa; franja inferior por debajo')
-        ok(all(rect(pg2, f'#toolnav button:nth-child({i})')['w'] > 60 for i in (1, 2, 3)), f'{name}: las tres opciones del menú inferior son accesibles')
+        ok(all(rect(pg2, f'#toolnav button:nth-child({i})')['w'] > 60 for i in (1, 2)), f'{name}: las dos opciones del menú inferior son accesibles')
         pg2.click('.main-nav [data-view=diagnostico]'); pg2.wait_for_selector('#dx .dx-head'); pg2.click('#dxnav [data-dxsub=fortalezas]'); pg2.wait_for_timeout(400); pg2.screenshot(path=f'{out}/09_diagnostico_{name}.png', full_page=True)
         ok(pg2.evaluate("document.documentElement.scrollWidth") <= w + 1, f'{name}: Diagnóstico sin desplazamiento horizontal')
         pg2.click('#dxnav [data-dxsub=cruces]'); pg2.wait_for_selector('#cx svg.cx-svg'); pg2.wait_for_timeout(300); pg2.screenshot(path=f'{out}/08_cruces_{name}.png', full_page=True)

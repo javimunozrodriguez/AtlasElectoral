@@ -22,6 +22,7 @@ js/dhondt.js     Reparto D'Hondt con barrera del 5 %, votos necesarios y simulac
 js/dhondt_view.js  Apartado D'Hondt
 js/diagnostico.js       Diagnóstico: cálculos puros (situación, fortalezas y debilidades, implantación, competitividad, síntesis)
 js/diagnostico_view.js  Diagnóstico: interfaz (subapartados registrados en SUBS)
+js/diag_evolucion.js    Diagnóstico › Evolución: series por convocatoria (reutiliza js/evolucion.js y las tablas de comparabilidad)
 js/main.js       Estado y orquestación
 config/municipales_2023.json   Posiciones de campos de los .DAT y del shapefile (por elección)
 pipeline/build_data.py         Lee DAT + shapefile -> data/ (agrega mesas a secciones, reproyecta, valida)
@@ -154,3 +155,10 @@ Salida: `data/comparabilidad/<antigua>__<reciente>/<prov>.json` (`{sección anti
 - Competitividad: diferencias de votos y puntos; competidoras directas por sección (justo por delante o por detrás); con una candidatura elegida, secciones a ≤ margen (5 p. por defecto, ajustable) y secciones donde su ventaja supera la habitual en ≥ 1 desviación típica. La proximidad no se interpreta como transferencia de votos.
 - Síntesis: reglas fijas; cada respuesta separa dato observado, indicador e interpretación; sin afirmaciones causales. Asociación con la participación: r de Pearson (|r| ≥ 0,3 moderada, ≥ 0,5 fuerte).
 **Añadir un indicador:** una función pura en `js/diagnostico.js` (incluida en `diagnose()`), su presentación en `js/diagnostico_view.js` y, si es un subapartado nuevo, una entrada en `SUBS` y en `DXMODE` (`js/main.js`).
+
+## v14: «Fortaleza» sale del menú inferior y «Evolución» entra en Diagnóstico
+- **Menú inferior:** Ideología y Suma. Se retiran la herramienta Fortaleza (`js/fortaleza_view.js`) y sus modalidades de mapa (Fortaleza, Peso, Comparación territorial); su función la cubre Diagnóstico › Fortalezas y debilidades. Se conservan los cálculos (`js/territorio.js`, `js/strength.js`), que usan el Diagnóstico y Cruces (índice de fortaleza y peso siguen disponibles como variables y columnas).
+- **Diagnóstico › Evolución** (`js/diag_evolucion.js`): el usuario marca las convocatorias de la serie y elige en cada una la candidatura (selector por convocatoria; sin equivalencias automáticas; la memoria por siglas solo actúa dentro de la misma convocatoria). Estado propio (`S.ev`), independiente del Histórico (`S.evo`).
+  - Municipio: % = votos ÷ válidos con la suma de mesas en todas las convocatorias (misma función `muniRow` que el Histórico). Gráfico de líneas (% por defecto, o votos).
+  - Sección: correspondencia directa entre la convocatoria vista y cada una de las demás con las tablas de `data/comparabilidad` (C comparable, P con cautela: punto hueco ámbar y línea discontinua; N o sin tabla: n/d). Sin interpolar: la línea solo une convocatorias consecutivas de la serie con dato. El mapa colorea cuántas convocatorias tienen sección equivalente fiable; su ficha permite elegir la sección.
+  - Lectura automática separada para municipio y sección: estabilidad (< 1 p. entre la primera y la última), crecimiento o retroceso, cambios importantes (≥ 3 p. entre convocatorias consecutivas de la serie), recuperación tras una caída. Umbrales en `ECRIT`.

@@ -7,9 +7,9 @@
 //    (ponderadas por los votos válidos de cada sección). Destacada = al menos CRIT.z desviaciones típicas.
 //  · Nada de concejales, D'Hondt ni barreras: eso vive solo en «Concejales».
 //  · Proximidad electoral = cercanía de porcentajes. No se interpreta como transferencia de votos.
-import { totals, pct, votesOf, resultRows } from './calc.js?v=13';
-import { profile } from './territorio.js?v=13';
-import { regression } from './cruce.js?v=13';
+import { totals, pct, votesOf, resultRows } from './calc.js?v=14';
+import { profile } from './territorio.js?v=14';
+import { regression } from './cruce.js?v=14';
 
 // Umbrales y convenciones (un único lugar). z: desviaciones típicas; thr: puntos porcentuales (ajustable por el usuario);
 // rMod / rFuerte: convención de Cohen para |r|; minSecs: por debajo, los indicadores territoriales se marcan como poco fiables.
