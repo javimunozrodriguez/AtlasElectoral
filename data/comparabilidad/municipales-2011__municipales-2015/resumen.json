@@ -1,0 +1,51 @@
+{
+ "par": [
+  "municipales-2011",
+  "municipales-2015"
+ ],
+ "umbrales": {
+  "comparable": 0.98,
+  "cautela": 0.95
+ },
+ "secciones_a": 35961,
+ "secciones_b": 36229,
+ "comparables": 29192,
+ "cautela": 1211,
+ "no_comparables": 5558,
+ "pct_comparables": 81.18,
+ "misma_seccion_con_otro_codigo": 200,
+ "mismo_codigo_otro_territorio": 5317,
+ "b_sin_pareja": 5826,
+ "claves_repetidas": {
+  "a": [],
+  "b": []
+ },
+ "registros_sin_clave": {
+  "a": 0,
+  "b": 0
+ },
+ "entradas": {
+  "a": {
+   "shp": "1a1dfd26772fedf0eb7eb733f7766215b9154cdc92293cf68949bb2a216f09bc",
+   "dbf": "572c161056d32f66c6452f955dda742671fedfda53a41fa578da6c65d061d7d1",
+   "prj": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]"
+  },
+  "b": {
+   "shp": "9140d54dc782e2a06f6d80a540fe41e576cadcd178227f0a8e623caa36cef76c",
+   "dbf": "9ce2b2173e236621e22815f60a8803460e549304c821ee62802cf3162e7eedf3",
+   "prj": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]"
+  }
+ },
+ "calculo": {
+  "pares_evaluados_green": 10675,
+  "pares_recalculados_por_barrido": 2453,
+  "hueco_max_m": 809.0765,
+  "verificacion_por_barrido": {
+   "criterio": "pareja elegida con 0.9 ≤ IoU < 1; si difiere más de 0.002, se usa el barrido",
+   "verificados": 7234,
+   "corregidos": 0,
+   "dif_max": 0.0003
+  }
+ },
+ "metodo": "IoU exacto (teorema de Green, pipeline/overlay.py) sobre coordenadas ETRS89/UTM30 originales; si el contorno de la intersección no cierra o el resultado es imposible, se recalcula por barrido de líneas"
+}
