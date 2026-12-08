@@ -226,6 +226,18 @@ header #mode{max-width:215px;text-overflow:ellipsis}header #cand{max-width:170px
 .evo-c label{align-items:flex-start}.evo-c label>span:first-of-type{flex:1;line-height:1.25}.evo-c .mut{font-size:11px}
 .evo-t td,.evo-t th{white-space:nowrap}
 .lv{display:inline-block;padding:1px 7px;border-radius:8px;font-size:12px}.lv-C{background:#d9f0d3}.lv-P{background:#fee0b6}.lv-N{background:#eee;border:1px dashed var(--red)}
-/* Histórico (v9): sección principal; mapa arriba y panel propio debajo, con el mismo aspecto que la franja de herramientas */
-#hx{flex:none;max-height:min(42vh,380px);overflow:auto;padding:8px 18px 14px;border-top:3px solid var(--red);background:var(--card)}#hx[hidden]{display:none}#hx .tool{border:0;padding:0;margin:0}
-@media (max-width:900px){#hx{max-height:none;padding:8px 10px 12px}.evo-cols{grid-template-columns:1fr}}
+/* Histórico (v11): dos columnas de igual anchura. Izquierda, el mapa; derecha, el panel del histórico (sustituye a Resultados y Resumen solo aquí) */
+body[data-view=historico] main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body[data-view=historico] aside{display:none}
+#hx{min-width:0;min-height:0;overflow:auto;padding:14px 20px 20px;background:var(--card);border-left:1px solid var(--line)}#hx[hidden]{display:none}
+#hx .tool{border:0;padding:0;margin:0}#hx .tool-t{font-size:21px;font-weight:800;letter-spacing:-.015em;text-decoration:none}
+#hx .tool-t::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--red);margin-right:9px;vertical-align:3px}
+.hx-step{border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px 12px;margin:12px 0;background:var(--card)}
+.hx-step h3{margin:10px 0 8px;color:var(--ink-2)}.hx-step>label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hx-step .seg{display:flex;flex-wrap:wrap;gap:6px;border:0;overflow:visible}.hx-step .seg button{border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+.hx-step .checks{max-height:260px}
+@media (max-width:900px){
+  body[data-view=historico] main{grid-template-columns:1fr;grid-template-rows:minmax(280px,46vh) auto}
+  #hx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}.evo-cols{grid-template-columns:1fr}
+  body[data-view=historico] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}   /* títulos largos: la leyenda queda por encima de la atribución */
+}

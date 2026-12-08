@@ -21,7 +21,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # ---------- escritorio
     pg = setup(b, 1366, 820); pick(pg, 'Burgos', '09059'); pg.screenshot(path=f'{out}/01_mapa_escritorio.png')
-    ok(pg.inner_text('.ver') == 'v10', 'versión v10 visible junto al título')
+    ok(pg.inner_text('.ver') == 'v11', 'versión v11 visible junto al título')
     ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Análisis', 'Histórico'], 'pestañas principales: Mapa, Concejales, Análisis, Histórico')
     ok(pg.eval_on_selector_all('#tabs button', 'e=>e.map(x=>x.textContent)') == ['Resultados', 'Resumen'], 'menú lateral: Resultados, Resumen')
     ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior: Ideología, Fortaleza, Suma')

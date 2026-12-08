@@ -1,5 +1,5 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=10'; import * as C from './calc.js?v=10'; import { classify } from './strength.js?v=10'; import * as M from './map.js?v=10'; import * as U from './ui.js?v=10'; import { createStore } from './store.js?v=10'; import * as H from './dhondt_view.js?v=10'; import * as T from './territorio.js?v=10'; import * as FV from './fortaleza_view.js?v=10'; import * as X from './cruce.js?v=10'; import * as XV from './cruce_view.js?v=10'; import * as E from './evolucion.js?v=10'; import * as EV from './evolucion_view.js?v=10';
+import * as D from './data.js?v=11'; import * as C from './calc.js?v=11'; import { classify } from './strength.js?v=11'; import * as M from './map.js?v=11'; import * as U from './ui.js?v=11'; import { createStore } from './store.js?v=11'; import * as H from './dhondt_view.js?v=11'; import * as T from './territorio.js?v=11'; import * as FV from './fortaleza_view.js?v=11'; import * as X from './cruce.js?v=11'; import * as XV from './cruce_view.js?v=11'; import * as E from './evolucion.js?v=11'; import * as EV from './evolucion_view.js?v=11';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
@@ -217,7 +217,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v10';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v11';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
