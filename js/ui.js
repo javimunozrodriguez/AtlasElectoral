@@ -1,6 +1,6 @@
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
-import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=11';
-import { CATS } from './strength.js?v=11';
+import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=12';
+import { CATS } from './strength.js?v=12';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 export const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -12,6 +12,8 @@ const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).joi
 export const TABS = [['resultados', 'Resultados'], ['resumen', 'Resumen']];   // menú lateral
 export const tabsHtml = cur => TABS.map(([k, l]) => `<button data-tab="${k}" class="${k === cur ? 'on' : ''}">${l}</button>`).join('');
 
+// Alerta de alineación territorial (2007): resultados consultables; fuera de las comparaciones históricas (criterio del usuario)
+export const alerta = S => S.muni && S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial.</b> La cartografía de esta convocatoria no coincide con la de 2011 en este municipio (IoU municipal &lt; 0,95). Los resultados se pueden consultar, pero el municipio queda fuera de las comparaciones del Histórico.</p>' : '';
 export function warnings(S) {
   const m = S.muni, v = S.val, w = [];
   if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y la fortaleza usan la suma de secciones.');
@@ -22,7 +24,7 @@ export function warnings(S) {
 }
 export function resumen(S) {
   const m = S.muni, t = totals([m.t[0], m.t[1], m.t[2], m.t[3]]), nsec = Object.keys(m.s || {}).length;
-  const note = m.small ? '<p class="warn">Municipio de menos de 250 habitantes: hay una única sección y el fichero no incluye resultados por sección. Se muestran solo los indicadores de participación; sin mapa ni tabla de candidaturas.</p>' : warnings(S);
+  const note = alerta(S) + (m.small ? '<p class="warn">Municipio de menos de 250 habitantes: hay una única sección y el fichero no incluye resultados por sección. Se muestran solo los indicadores de participación; sin mapa ni tabla de candidaturas.</p>' : warnings(S));
   return `<h2>${esc(m.n)}</h2><p class="sub">${esc(S.provName)}</p>${note}
   <h3>Información general</h3>${kv([['Población (derecho)', n0(m.pob)], ['Secciones censales', m.small ? '1' : `${nsec} con resultados`], ['Censo electoral (escrutinio)', n0(t.censo)]])}
   <h3>Participación electoral</h3>${kv([['Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)], ['<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
@@ -30,7 +32,7 @@ export function resumen(S) {
 }
 export function resultados(S) {
   const rows = resultRows(S.muni, S.cands), abs = S.tabs === 'abs';
-  return `<h2>${esc(S.muni.n)}</h2><p class="sub">${esc(S.provName)}</p><h3>Resultados por candidatura</h3><div class="seg"><button data-tm="abs" class="${abs ? 'on' : ''}">Votos</button><button data-tm="pct" class="${abs ? '' : 'on'}">% s/ válidos</button></div>
+  return `<h2>${esc(S.muni.n)}</h2><p class="sub">${esc(S.provName)}</p>${alerta(S)}<h3>Resultados por candidatura</h3><div class="seg"><button data-tm="abs" class="${abs ? 'on' : ''}">Votos</button><button data-tm="pct" class="${abs ? '' : 'on'}">% s/ válidos</button></div>
   <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th><th class="r">Conc.</th></tr>${rows.map(r => `<tr><td>${esc(r.siglas)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td><td class="r">${r.conc || '·'}</td></tr>`).join('')}
   <tr class="tot"><td>Blancos</td><td class="r">${abs ? n0(S.muni.t[1]) : p2(pct(S.muni.t[1], S.muni.t[3] + S.muni.t[1]))}</td><td></td></tr></table>
   <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>`;

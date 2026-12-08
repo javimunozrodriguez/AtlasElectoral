@@ -6,7 +6,7 @@ Uso: python3 pipeline/build_comparability.py --shp-a <dir> --config-a config/mun
 Criterios (fijados por el usuario): IoU ≥ 0,98 comparable (C); 0,95 ≤ IoU < 0,98 con cautela (P); IoU < 0,95 no comparable (N).
 La correspondencia se busca por geometría, no por código: una sección puede conservar el código y no ser el mismo territorio,
 o cambiar de código siendo el mismo. No se reparten votos ni se estiman correspondencias: si no hay pareja con IoU ≥ 0,95 → N.
-Salida: data/comparabilidad/<idA>__<idB>/<prov>.json  {secA: [secB|null, iou|null, nivel]}  (+ resumen.json)
+Salida: data/comparabilidad/<idA>__<idB>/<prov>.json  {secA: [secB|null, iou|null, nivel(, "A" si el municipio tiene alerta de alineación)]}  (+ resumen.json)
 Solo requiere numpy."""
 import argparse, json, glob, os, hashlib, collections, sys
 import numpy as np
@@ -41,7 +41,17 @@ def sha(path):
     h = hashlib.sha256(); h.update(open(path, 'rb').read()); return h.hexdigest()
 
 def load(shpdir, cfg):
-    sh = cfg['shapefile']; base = glob.glob(os.path.join(shpdir, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
+    sh = cfg['shapefile']
+    if sh.get('format') == 'gpkg':   # 2007: cartografía depurada (GeoPackage en ETRS89 / UTM 30N)
+        import gpkg
+        src = glob.glob(os.path.join(shpdir, '**', sh['name'] + '.gpkg'), recursive=True)[0]
+        at, g, srs, _ = gpkg.read_gpkg(src, sh['layer'])
+        if srs != 25830: sys.exit(f'{src}: la capa {sh["layer"]} no está en EPSG:25830. Detente y revisa la proyección.')
+        keys = [a[sh['key']] for a in at]; dup = [k for k, n in collections.Counter(keys).items() if n > 1]
+        G = {k: O.rings_ccw(r) for k, r in zip(keys, g) if k and k not in dup}
+        ALERTA.update(a[sh['muni']] for a in at if sh.get('alerta') and int(a.get(sh['alerta']) or 0))
+        return G, {'gpkg': sha(src), 'capa': sh['layer'], 'srs': srs}, dup, sum(1 for k in keys if not k)
+    base = glob.glob(os.path.join(shpdir, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
     prj = open(base + '.prj').read()
     if 'UTM_Zone_30N' not in prj and 'UTM zone 30N' not in prj: sys.exit(f'{base}.prj no es ETRS89 / UTM 30N: {prj[:120]}… Detente y revisa la proyección.')
     at = read_dbf(base + '.dbf'); g = read_shp(base + '.shp'); keys = [a[sh['key']] for a in at]
@@ -54,6 +64,7 @@ def load(shpdir, cfg):
 def r4(x): return None if x is None else int(x * 10000) / 10000   # truncar (no redondear): 0,94996 no debe mostrarse como 0,95
 
 VERIF_MIN, VERIF_TOL = 0.90, 0.002
+ALERTA = set()   # municipios con alerta de alineación territorial (2007): sus secciones no se comparan (nivel N, motivo «A»)
 VER = {'verificados': 0, 'corregidos': 0, 'dif_max': 0.0}
 def level(i): return 'C' if i >= T_OK else 'P' if i >= T_WARN else 'N'
 
@@ -82,7 +93,9 @@ def main():
             v2 = O.iou_scan(ra, B[best[0]]); VER['verificados'] += 1; d = abs(v2 - best[1]); VER['dif_max'] = max(VER['dif_max'], d)
             if d > VERIF_TOL: VER['corregidos'] += 1; best = (best[0], v2)
             if best[0] == k: same = best[1]
-        if best[1] >= T_WARN:
+        if k[:5] in ALERTA:   # condición fijada por el usuario: no se usan en comparaciones históricas; se conserva el IoU como información
+            res[k] = [best[0] if best[1] >= T_WARN else None, r4(best[1] if best[1] >= T_WARN else same), 'N', 'A']
+        elif best[1] >= T_WARN:
             res[k] = [best[0], r4(best[1]), level(best[1])]; used.setdefault(best[0], []).append(k)
         else:
             res[k] = [None, r4(same), 'N']
@@ -101,6 +114,7 @@ def main():
             "pct_comparables": round(100 * cnt['C'] / len(A), 2), "misma_seccion_con_otro_codigo": renum,
             "mismo_codigo_otro_territorio": same_code_not_same,
             "b_sin_pareja": len(set(B) - set(used)),
+            "alerta_alineacion": {"municipios": len(ALERTA), "secciones_excluidas": sum(1 for v in res.values() if len(v) > 3)},
             "claves_repetidas": {"a": dupA, "b": dupB}, "registros_sin_clave": {"a": nokA, "b": nokB},
             "entradas": {"a": ha, "b": hb}, "calculo": {"pares_evaluados_green": O.STATS['green'], "pares_recalculados_por_barrido": O.STATS['barrido'], "hueco_max_m": round(max([g for g, _ in O.GAPS], default=0), 4),
             "verificacion_por_barrido": {"criterio": f"pareja elegida con {VERIF_MIN} ≤ IoU < 1; si difiere más de {VERIF_TOL}, se usa el barrido", "verificados": VER['verificados'], "corregidos": VER['corregidos'], "dif_max": round(VER['dif_max'], 4)}}, "metodo": "IoU exacto (teorema de Green, pipeline/overlay.py) sobre coordenadas ETRS89/UTM30 originales; si el contorno de la intersección no cierra o el resultado es imposible, se recalcula por barrido de líneas"}

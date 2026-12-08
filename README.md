@@ -109,11 +109,14 @@ python3 pipeline/build_single.py --out dist/index.html
 La pestaña «Cruce» pasó a llamarse **Análisis** (solo presentación). Los identificadores internos conservan el nombre antiguo (`data-view="cruce"`, `js/cruce.js`, `js/cruce_view.js`, `#cx`) para no tocar el código innecesariamente.
 
 ## Perspectiva histórica (v9): fase 2019
-Convocatorias cargadas: **2023**, **2019**, **2015** y **2011**. 2007 espera su integración con la cartografía depurada.
+Convocatorias cargadas: **2023**, **2019**, **2015**, **2011** y **2007**.
 
 **2015:** el `.dbf` de la cartografía viene en latin-1 (sin `.cpg`), indicado con `shapefile.encoding` en `config/municipales_2015.json`. Tres municipios segregados después del 1 de enero de 2015 (Montecorto, Serrato y Pueblonuevo de Miramontes) tienen resultados pero no cartografía: quedan registrados en `validation.json` y no aparecen en la app de 2015. Tablas de comparabilidad: 2015→2019, 2015→2023 y 2019→2023.
 
 **2011:** cartografía `SECC_CE_20110101_03_R_INE` (UTF-8). 32 municipios (3 de Burgos y 29 de Navarra) tienen polígono pero no aparecen en ningún fichero de resultados (ni 05 ni 11): se muestran como «sin resultados». 541 municipios con diferencias entre el fichero 05 y la suma de mesas (registradas, sin corregir). Tablas de comparabilidad: 2011→2015, 2011→2019 y 2011→2023.
+
+**2007:** la cartografía es la **depurada** en la fase de 2007 (`cartografia_2007_depurada.gpkg`, capa `secciones_2007_etrs89_utm30`, ya en ETRS89 / UTM 30N; ver su `INFORME_depuracion_cartografia_2007.md`). El pipeline la lee con `pipeline/gpkg.py` (SQLite + WKB, sin librerías nuevas); la configuración lo indica con `shapefile.format = "gpkg"`. El GeoPackage no trae nombres: el del municipio sale de los ficheros 05/11 de 2007 y, si no figura, de la cartografía de 2011, igual que el de la provincia. 184 secciones con resultados no tienen geometría fiable (Datos no disponibles: cuentan en los totales, no se ven en el mapa); 16 municipios con resultados no tienen ningún polígono y no aparecen en el mapa de 2007.
+**Alerta de alineación (2007):** 114 municipios (3.040 secciones) cuyo contorno no coincide con el de 2011 (IoU municipal < 0,95) llevan `al: 1`. Criterio del usuario: sus resultados se consultan con una advertencia visible, pero quedan **fuera de las comparaciones del Histórico** (sin variación municipal ni por sección). En las tablas de comparabilidad sus secciones figuran con nivel N y un cuarto campo `"A"`.
 
 **Precisión del IoU:** los límites que se repiten entre convocatorias pueden diferir en micras o milímetros. `pipeline/overlay.py` calcula en coordenadas centradas y usa una tolerancia de **1 cm** para tramos coincidentes (fase 2015: 1 mm; en 2011 apareció un caso con 2–3 mm de separación que dejaba abierto el contorno de la intersección). Además comprueba que el contorno calculado cierra (los vectores de sus tramos suman cero) y anota en `resumen.json` (`contornos_sin_cerrar`) los pares que no cierran.
 
