@@ -1,6 +1,6 @@
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-import { esc, n0, p1, p2 } from './ui.js?v=9';
-import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=9';
+import { esc, n0, p1, p2 } from './ui.js?v=10';
+import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=10';
 
 const sgn = (x, f) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
 function candList(side, d, sel) {

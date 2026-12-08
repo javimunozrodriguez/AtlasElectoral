@@ -153,7 +153,7 @@ input[type=checkbox]{accent-color:var(--red)}
 .main-nav{gap:6px;padding:10px 20px 0;background:var(--page);border-bottom:1px solid var(--line)}
 .main-nav button{padding:9px 26px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;margin-bottom:-1px}
 .main-nav button:hover{background:var(--bg-2);color:var(--ink)}
-body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main-nav [data-view=concejales],body[data-view=cruce] .main-nav [data-view=cruce]{background:var(--red);border-color:var(--red);color:#fff}
+body[data-view=mapa] .main-nav [data-view=mapa],body[data-view=concejales] .main-nav [data-view=concejales],body[data-view=cruce] .main-nav [data-view=cruce],body[data-view=historico] .main-nav [data-view=historico]{background:var(--red);border-color:var(--red);color:#fff}
 
 /* --- menú lateral: Resultados · Resumen --- */
 aside{background:var(--card);border-left:1px solid var(--line)}
@@ -232,9 +232,12 @@ header #mode{max-width:215px;text-overflow:ellipsis}header #cand{max-width:170px
 .evo-c label{align-items:flex-start}.evo-c label>span:first-of-type{flex:1;line-height:1.25}.evo-c .mut{font-size:11px}
 .evo-t td,.evo-t th{white-space:nowrap}
 .lv{display:inline-block;padding:1px 7px;border-radius:8px;font-size:12px}.lv-C{background:#d9f0d3}.lv-P{background:#fee0b6}.lv-N{background:#eee;border:1px dashed var(--red)}
+/* Histórico (v9): sección principal; mapa arriba y panel propio debajo, con el mismo aspecto que la franja de herramientas */
+#hx{flex:none;max-height:min(42vh,380px);overflow:auto;padding:8px 18px 14px;border-top:3px solid var(--red);background:var(--card)}#hx[hidden]{display:none}#hx .tool{border:0;padding:0;margin:0}
+@media (max-width:900px){#hx{max-height:none;padding:8px 10px 12px}.evo-cols{grid-template-columns:1fr}}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v9» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v10» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -248,13 +251,13 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
     <option value="pct">% de voto de una candidatura</option><option value="agregado">Suma</option><option value="fortaleza">Fortaleza</option>
     <option value="peso">Peso de la sección en el voto de la candidatura</option><option value="comp">Comparación territorial (Fortaleza)</option>
     <optgroup label="Ideología (los grupos los defines tú)"><option value="g:izq">Izquierdas</option><option value="g:der">Derechas</option><option value="g:na">No alineadas</option></optgroup>
-    <optgroup label="Evolución entre convocatorias"><option value="evo">Variación de la selección (puntos)</option><option value="evopart">Variación de la participación (puntos)</option><option value="comparab">Comparabilidad de secciones</option></optgroup>
   </select>
   <select id="cand" title="Candidatura"></select>
   <label class="chk"><input type="checkbox" id="base" checked> Mapa base</label>
 </header>
-<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Análisis</button></nav>
+<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Análisis</button><button data-view="historico">Histórico</button></nav>
 <main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside></main>
+<section id="hx" hidden></section>
 <section id="dh" hidden></section>
 <section id="cx" hidden></section>
 <footer id="toolbar"><nav id="toolnav" aria-label="Herramientas de análisis territorial"></nav><div id="toolbody" hidden></div></footer>
@@ -584,27 +587,32 @@ const INFO = {
     <p>El resultado municipal se calcula como los <b>votos de la candidatura divididos entre los votos válidos del municipio</b>, no como una media aritmética de los porcentajes de las secciones.</p>
     <p><b>Concentración del voto.</b> Indica si los votos de una candidatura proceden de pocas secciones (voto concentrado) o están repartidos por todo el municipio. El <b>peso</b> de una sección es la parte del voto total de la candidatura que aporta esa sección. El <b>índice HHI</b> es la suma de los cuadrados de esos pesos (como proporciones): un valor mayor indica más concentración territorial y uno menor, una distribución más repartida. Como las secciones no son todas del mismo tamaño, se compara con una referencia: el HHI de todos los votos válidos. No mide la concentración del voto entre candidaturas.</p>
     <p><b>Mismo porcentaje, distinta implantación.</b> Imagina un municipio con dos secciones iguales. Una candidatura con un 20 % en ambas y otra con un 40 % en una y un 0 % en la otra suman el mismo 20 % municipal. Pero la primera tiene fortaleza media en las dos, mientras que la segunda es fuerte (índice 2,0) en una y débil (índice 0) en la otra, con todo su voto concentrado en una sola sección.</p>`,
-  evolucion: `<p>Compara el municipio entre <b>dos convocatorias</b>: participación, votos, porcentaje y concejales de las candidaturas que elijas, y en el mapa la variación por sección.</p>
+  historico: `<p>Compara el municipio entre <b>dos convocatorias</b>: participación, votos, porcentaje y concejales de las candidaturas que elijas, y en el mapa la variación por sección.</p>
     <p><b>Candidaturas:</b> cada convocatoria tiene sus propias candidaturas. La aplicación <b>no supone equivalencias</b> entre años aunque compartan siglas: tú marcas qué candidaturas de cada año quieres comparar. Las siglas, la denominación y la cabecera nacional se muestran solo como ayuda.</p>
     <p><b>Secciones:</b> el seccionado cambia con el tiempo. Una sección solo se compara si su territorio es prácticamente el mismo en las dos convocatorias, medido con el <b>IoU</b> (superficie común ÷ superficie total de las dos versiones): <b>≥ 0,98</b> comparable; <b>entre 0,95 y 0,98</b> comparable con cautela (borde discontinuo ámbar); <b>< 0,95</b> no comparable: se muestran sus resultados de cada año, pero <b>no se calcula variación</b> y aparece como «Datos no disponibles» (gris con borde rojo discontinuo: ruptura de la serie). Nunca se reparten votos entre secciones divididas o fusionadas.</p>
     <p><b>Fuentes:</b> votos y porcentajes salen de la suma de las mesas; los concejales, del reparto oficial. Los municipios de menos de 250 habitantes quedan fuera del histórico (no tienen resultados por sección).</p>`,
 };
-const TOOL_OF = m => ['evo', 'evopart', 'comparab'].includes(m) ? 'evolucion' : m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_OF = m => m.startsWith('g:') ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
 function tool(S, id, title, body) {
   const open = !!S.info[id];
   return `<section class="tool" id="tool-${id}"><div class="tool-h"><button class="tool-t" data-info="${id}" aria-expanded="${open}" title="Qué es ${title}">${title}</button><button class="ibtn" data-info="${id}" aria-expanded="${open}" aria-label="Información sobre ${title}">ⓘ</button>${TOOL_OF(S.mode) === id ? '<span class="badge">en el mapa</span>' : ''}<button class="x" data-closetool aria-label="Cerrar herramienta">✕</button></div><div class="info"${open ? '' : ' hidden'}>${INFO[id]}</div>${body}</section>`;
 }
 
 // ---- Menú inferior (independiente del menú lateral): Ideología, Fortaleza, Suma. Reutiliza grupos()/fortaleza()/agregacion().
-const TOOLS = [['ideologia', 'Ideología'], ['fortaleza', 'Fortaleza'], ['suma', 'Suma'], ['evolucion', 'Evolución']];
+// ---- Histórico: sección principal (menú superior). Mismo contenido que generaba la antigua herramienta «Evolución» (js/evolucion_view.js)
+function historico(S, body) {
+  const open = !!S.info.historico;
+  return `<section class="tool hx-sec"><div class="tool-h"><button class="tool-t" data-info="historico" aria-expanded="${open}" title="Qué es Histórico">Histórico</button><button class="ibtn" data-info="historico" aria-expanded="${open}" aria-label="Información sobre Histórico">ⓘ</button></div><div class="info"${open ? '' : ' hidden'}>${INFO.historico}</div>${body}</section>`;
+}
+const TOOLS = [['ideologia', 'Ideología'], ['fortaleza', 'Fortaleza'], ['suma', 'Suma']];
 const toolNav = S => TOOLS.map(([id, l]) => `<button data-tool="${id}" class="${S.tool === id ? 'on' : ''}" aria-pressed="${S.tool === id}">${l}</button>`).join('');
 function toolPanel(S, store, f) {
   const title = TOOLS.find(t => t[0] === S.tool)[1];
-  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => f, suma: () => agregacion(S), evolucion: () => f }[S.tool]();
+  const body = !S.muni || S.muni.small ? '<p class="mut">Elige un municipio con mapa para usar esta herramienta.</p>' : { ideologia: () => grupos(S, store), fortaleza: () => f, suma: () => agregacion(S) }[S.tool]();
   return tool(S, S.tool, title, body);
 }
 
-return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, warnings, resumen, resultados, agregacion, popup, CAT_TXT, grupos, INFO, tool, TOOLS, toolNav, toolPanel};
+return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, warnings, resumen, resultados, agregacion, popup, CAT_TXT, grupos, INFO, tool, historico, TOOLS, toolNav, toolPanel};
 })();
 const NS_dhondt_view = (() => {
 // Apartado Concejales: reparto D'Hondt, competitividad, coste del siguiente concejal, simulador, mayorías y tabla de cocientes.
@@ -1075,7 +1083,7 @@ const CATCOL = { fuerte: '#0b4f9c', medio: '#7fb2de', debil: '#dbe9f6', sin: '#d
 const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' } };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m);
-const TOOL_ID = m => isEvo(m) ? 'evolucion' : isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
+const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
 const groupName = g => S.store.groups().find(x => x.id === g)?.name || g;
 
@@ -1099,13 +1107,13 @@ function computeEvo() {
   for (const id of ids) vals[id] = S.mode === 'comparab' ? E.matchOf(ctx.idx, id) : E.sectionDelta(id, ctx, S.mode === 'evopart' ? 'part' : 'sel');
   const v = { vals, cods: [], label: '' }, pair = `<br><span class="mut">${U.esc(evoLabel(old))} → ${U.esc(evoLabel(nw))}</span>`;
   const brk = { color: 'transparent;border:2px dashed #d6001c', label: 'No comparable: datos no disponibles' };
-  if (!V.ref) v.legend = { title: 'Evolución', items: [{ color: '#e0e0e0', label: 'Solo hay una convocatoria cargada' }] };
+  if (!V.ref) v.legend = { title: 'Histórico', items: [{ color: '#e0e0e0', label: 'Solo hay una convocatoria cargada' }] };
   else if (S.mode === 'comparab') v.legend = { title: 'Comparabilidad de secciones' + pair, items: [['C', 'Comparable (IoU ≥ 0,98)'], ['P', 'Con cautela (IoU 0,95 – 0,98)']].map(([k, l]) => ({ color: LVCOL[k], label: l })).concat([brk]) };
   else {
     const br = E.divBreaks(Object.values(vals).map(x => x.d)); v.br = br;
     const title = S.mode === 'evopart' ? 'Variación de la participación (puntos)' + pair : 'Variación de la selección (puntos de % s/ válidos)' + pair;
     const none = S.mode === 'evo' && (!V.selCur.size || !V.selRef.size);
-    v.legend = { title, items: (none ? [{ color: '#e0e0e0', label: 'Marca candidaturas de ambas convocatorias en «Evolución»' }] : br.slice(0, -1).map((b, i) => ({ color: DIV[i], label: `${U.p2(b)} – ${U.p2(br[i + 1])}` })))
+    v.legend = { title, items: (none ? [{ color: '#e0e0e0', label: 'Marca candidaturas de ambas convocatorias en el panel inferior' }] : br.slice(0, -1).map((b, i) => ({ color: DIV[i], label: `${U.p2(b)} – ${U.p2(br[i + 1])}` })))
       .concat([{ color: 'transparent;border:2px dashed #d98b00', label: 'Con cautela (IoU 0,95 – 0,98)' }, brk]) };
   }
   return v;
@@ -1192,19 +1200,19 @@ function render() {
   else if (S.muni.small || S.tab === 'resumen') p.innerHTML = U.resumen(S);
   else p.innerHTML = U.resultados(S);
   p.scrollTop = top;   // al repintar no se pierde la posición de desplazamiento
-  renderTools();
+  renderTools(); renderHx();
 }
 // Menú inferior: independiente de la pestaña lateral (misma lógica de cálculo, solo cambia dónde se monta)
 function renderTools() {
   const body = $('#toolbody'), top = body.scrollTop; $('#toolnav').innerHTML = U.toolNav(S);
   if (!S.tool) { body.hidden = true; body.innerHTML = ''; }
-  else { body.innerHTML = U.toolPanel(S, S.store, !S.muni || S.muni.small ? '' : S.tool === 'fortaleza' ? FV.html(S, fortCtx()) : S.tool === 'evolucion' ? EV.html(S, { ...S.evo, label: evoLabel }) : ''); body.hidden = false; body.scrollTop = top; }
+  else { body.innerHTML = U.toolPanel(S, S.store, !S.muni || S.muni.small ? '' : S.tool === 'fortaleza' ? FV.html(S, fortCtx()) : ''); body.hidden = false; body.scrollTop = top; }
   M.resize();
 }
 function openTool(id) {
   if (S.tool === id) { S.tool = null; render(); return; }   // pulsar de nuevo la herramienta activa la cierra
   S.tool = id;
-  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : id === 'suma' ? 'agregado' : id === 'evolucion' ? (isEvo(S.mode) ? S.mode : 'comparab') : 'fortaleza'; $('#mode').value = S.mode; refresh(false); } else render();
+  if (S.muni && !S.muni.small) { S.mode = id === 'ideologia' ? (isG(S.mode) ? S.mode : 'g:izq') : id === 'suma' ? 'agregado' : 'fortaleza'; $('#mode').value = S.mode; refresh(false); } else render();
 }
 function refresh(redraw) {
   if (!S.muni || S.muni.small) { render(); return; }
@@ -1262,7 +1270,20 @@ function renderCx() {
   box.scrollTop = top; if (keep) box.querySelector(keep)?.focus();   // tras repintar (p. ej. al elegir una variable) se devuelve el foco al mismo selector
 }
 function renderDh() { if (S.page === 'concejales') $('#dh').innerHTML = H.html(S); }
-function setPage(p) { S.page = p; $('main').hidden = p !== 'mapa'; $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = p !== 'cruce'; $('#toolbar').hidden = p !== 'mapa'; document.body.dataset.view = p; if (p === 'mapa') { M.resize(); if (S.muni && !S.muni.small) refresh(true); } else { renderDh(); renderCx(); } }
+// ---- Histórico (sección principal): usa el mismo mapa que «Mapa», con sus tres modos propios; el menú inferior no se muestra
+function renderHx() {
+  if (S.page !== 'historico') return; const box = $('#hx'), top = box.scrollTop;
+  const body = !S.muni ? '<p class="mut">Busca un municipio en el buscador superior para ver su evolución entre convocatorias.</p>'
+    : S.muni.small ? '<p class="mut">Municipio de menos de 250 habitantes: excluido del histórico (no tiene resultados por sección).</p>' : EV.html(S, { ...S.evo, label: evoLabel });
+  box.innerHTML = U.historico(S, body); box.scrollTop = top;
+}
+function setPage(p) {
+  const map = p === 'mapa' || p === 'historico';
+  if (p === 'historico' && !isEvo(S.mode)) S.mode = 'comparab';                                   // los modos del histórico solo viven en esta sección
+  if (p === 'mapa' && isEvo(S.mode)) { S.mode = 'participacion'; $('#mode').value = S.mode; }
+  S.page = p; $('main').hidden = !map; $('#hx').hidden = p !== 'historico'; $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = p !== 'cruce'; $('#toolbar').hidden = p !== 'mapa'; document.body.dataset.view = p;
+  if (map) { M.resize(); if (S.muni && !S.muni.small) refresh(true); else render(); } else { renderDh(); renderCx(); }
+}
 async function loadElection(id) {
   const keep = S.cumun; S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.store.setElection(id); S.muni = null; S.cumun = null; M.clear();
   if (isEvo(S.mode) && S.evo.ref === id) S.evo.ref = null;   // la de comparación pasa a ser otra
@@ -1270,7 +1291,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v9';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v10';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
@@ -1296,8 +1317,8 @@ async function init() {
   $('#cx').onmouseout = () => { $('#cxTip').hidden = true; };
   $('#toolnav').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); };
   $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = b.dataset.tab; render(); $('#panel').scrollTop = 0; } };
-  $('#panel').onclick = $('#toolbody').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const fs = e.target.closest('[data-fsub]'); if (fs) { S.fsub = fs.dataset.fsub; render(); } if (e.target.closest('[data-fall]')) { S.fall = !S.fall; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
-  $('#panel').onchange = $('#toolbody').onchange = e => {
+  $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const fs = e.target.closest('[data-fsub]'); if (fs) { S.fsub = fs.dataset.fsub; render(); } if (e.target.closest('[data-fall]')) { S.fall = !S.fall; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
+  $('#panel').onchange = $('#toolbody').onchange = $('#hx').onchange = e => {
     if (e.target.dataset.cod) { e.target.checked ? S.sel.add(e.target.dataset.cod) : S.sel.delete(e.target.dataset.cod); S.mode = 'agregado'; $('#mode').value = 'agregado'; refresh(false); }
     if (e.target.dataset.sig) { S.store.set(e.target.dataset.sig, e.target.checked ? e.target.dataset.g : null); isG(S.mode) ? refresh(false) : render(); }
     if (e.target.dataset.cmp) { S.cmp[e.target.dataset.cmp] = e.target.value; S.mode === 'comp' ? refresh(false) : render(); }
