@@ -8,11 +8,11 @@ globalThis.localStorage = mkLS(); globalThis.location = { protocol: 'https:', hr
 globalThis.fetch = async u => { raw.push(u); const url = new URL(u, location.href); assert.ok(url.pathname.startsWith('/atlas/'), 'ruta fuera de la subruta: ' + u); const f = url.pathname.slice(7), ok = fs.existsSync(f); return { ok, status: ok ? 200 : 404, json: async () => JSON.parse(fs.readFileSync(f)) }; };
 globalThis.document = { querySelector: s => el(s), getElementById: s => el('#' + s), body: { dataset: {} } }; globalThis.window = { addEventListener() {} };
 globalThis.L = { map: () => ({ setView() { return this; }, fitBounds() {}, removeLayer() {}, invalidateSize() { rec.inval = (rec.inval || 0) + 1; } }), tileLayer: () => ({ addTo() { return this; } }), control: () => ({ addTo() { this.onAdd(); return this; } }), DomUtil: { create: () => rec.legend },
-  geoJSON: (fc, o) => { const ls = fc.features.map(f => { const l = { f, bindTooltip(fn) { this.tip = fn; }, bindPopup(fn) { this.pop = fn; }, on() {}, setStyle() {} }; o.onEachFeature(f, l); l.style = o.style(f); return l; }); rec.layers = ls; return { addTo() { return this; }, getBounds() {}, resetStyle() {}, setStyle(fn) { ls.forEach(l => l.style = fn(l.f)); } }; } };
+  geoJSON: (fc, o) => { const ls = fc.features.map(f => { const l = { f, feature: f, bindTooltip(fn) { this.tip = fn; }, bindPopup(fn) { this.pop = fn; }, on() {}, setStyle() {}, getBounds() { return f.properties.id; }, openPopup() { rec.opened = f.properties.id; } }; o.onEachFeature(f, l); l.style = o.style(f); return l; }); rec.layers = ls; return { addTo() { return this; }, getBounds() {}, resetStyle() {}, eachLayer(fn) { ls.forEach(fn); }, setStyle(fn) { ls.forEach(l => l.style = fn(l.f)); } }; } };
 for (const k of ['#panel', '#toolbody']) { const pn = el(k); let h = ''; Object.defineProperty(pn, 'innerHTML', { get: () => h, set: v => { h = v; pn.scrollTop = 0; } }); }
 const chSig = (sig, g, checked = true) => els['#toolbody'].onchange({ target: { dataset: { sig, g }, checked, id: '' } });
 const tick = (ms = 500) => new Promise(r => setTimeout(r, ms)), pick = m => { els['#results'].onclick({ target: { closest: () => ({ dataset: { m } }) } }); return tick(); };
-const tab = t => els['#tabs'].onclick({ target: { closest: () => ({ dataset: { tab: t } }) } }), page = v => els['.main-nav'].onclick({ target: { closest: () => ({ dataset: { view: v } }) } });
+const tab = t => els['#tabs'].onclick({ target: { closest: () => ({ dataset: { tab: t } }) } }), page = v => els['.main-nav'].onclick({ target: { closest: () => ({ dataset: { view: v } }) } }), dxSub = k => els['#dxnav'].onclick({ target: { closest: () => ({ dataset: { dxsub: k } }) } }), cruces = () => { page('diagnostico'); dxSub('cruces'); };
 const n0 = v => Math.round(v).toLocaleString('es-ES'), p2 = v => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const ROs = [], ROobs = []; globalThis.ResizeObserver = class { constructor(cb) { ROs.push(cb); } observe(e) { ROobs.push(e); } };
 await import('../js/main.js'); await tick();
@@ -31,7 +31,7 @@ console.log('OK participación por defecto |', tip, '| popup sin Población');
 
 // ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Fortaleza, Suma) =====
 const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
-assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis', 'Histórico']);
+assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
 assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
 assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior, en ese orden');
@@ -82,25 +82,25 @@ assert.ok(/#map\{[^}]*isolation:isolate[^}]*overflow:hidden/.test(css), '#map ai
 assert.ok(!/position:\s*(sticky|fixed)/.test(css), 'sin posiciones sticky ni fixed');
 assert.ok(/<main>\s*<div id="map"><\/div>/.test(idx) && idx.indexOf('id="toolbar"') > idx.indexOf('</main>'), 'franja inferior en su propio espacio del flujo, tras el contenedor del mapa');
 assert.equal(ROs.length, 1); assert.equal(ROobs[0], els['#map']); const inv0 = rec.inval; ROs[0](); assert.ok(rec.inval > inv0, 'el mapa se actualiza al cambiar de tamaño');
-const inv1 = rec.inval; page('concejales'); page('cruce'); page('mapa'); assert.ok(rec.inval > inv1, 'se actualiza al volver a la pestaña Mapa');
+const inv1 = rec.inval; page('concejales'); cruces(); page('mapa'); assert.ok(rec.inval > inv1, 'se actualiza al volver a la pestaña Mapa');
 console.log('OK mapa: contenedor aislado, sin posiciones fijas, se redimensiona solo');
 
 // ===== Histórico (pestaña principal): mismo mapa, panel propio, sin menú inferior =====
 page('historico'); await new Promise(r => setTimeout(r, 50));
-assert.equal(els['#hx'].hidden, false); assert.equal(els['main'].hidden, false, 'Histórico usa el mapa'); for (const k of ['#dh', '#cx', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Histórico');
+assert.equal(els['#hx'].hidden, false); assert.equal(els['main'].hidden, false, 'Histórico usa el mapa'); for (const k of ['#dh', '#cx', '#toolbar', '#dx', '#dxnav']) assert.equal(els[k].hidden, true, k + ' oculto en Histórico');
 assert.ok(els['#hx'].innerHTML.includes('Histórico') && els['#hx'].innerHTML.includes('Municipales 2019') && els['#hx'].innerHTML.includes('Comparabilidad territorial'), 'Histórico muestra la comparación con 2019');
 assert.ok(rec.legend.innerHTML.includes('Comparabilidad de secciones'), 'el mapa pasa a comparabilidad al entrar en Histórico');
 page('mapa'); assert.equal(els['#hx'].hidden, true); assert.equal(els['#toolbar'].hidden, false); assert.ok(!rec.legend.innerHTML.includes('Comparabilidad'), 'al volver a Mapa se sale de los modos del histórico');
 console.log('OK Histórico como sección principal');
 
-// ===== Parte 3: Cruce (pestaña principal) =====
+// ===== Parte 3: Cruces (Diagnóstico › Cruces; antes la pestaña principal «Análisis») =====
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≉ ${b}`);
-page('cruce'); assert.equal(els['#cx'].hidden, false); for (const k of ['main', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Cruce');
+cruces(); assert.equal(els['#cx'].hidden, false); assert.equal(els['#dxnav'].hidden, false, 'barra del Diagnóstico visible en Cruces'); for (const k of ['main', '#dh', '#toolbar', '#dx']) assert.equal(els[k].hidden, true, k + ' oculto en Cruces');
 const cxh = () => els['#cx'].innerHTML, stat = k => +cxh().match(new RegExp(`data-stat="${k}" data-v="([^"]+)"`))[1], cxClick = (k, d) => els['#cx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } }), cxSet = (ax, f, value) => els['#cx'].onchange({ target: { dataset: { ax, f }, value } });
 assert.ok(cxh().includes('Los datos representan secciones censales, no personas individuales') && cxh().includes('Debe evitarse la falacia ecológica'), 'advertencia metodológica');
 assert.ok(Object.keys(bur.s).every(k => !cxh().includes(k)), 'ningún código de sección (CUSEC) aparece en la interfaz de Cruce');
-assert.ok(!/Cruce/.test(cxh()) && !/Cruce/.test(idx), 'ninguna etiqueta visible dice Cruce'); assert.ok(cxh().includes('Análisis ·') && cxh().includes('Análisis sugeridos:'), 'títulos y rótulos del apartado: Análisis');
-{ const small = JSON.parse(fs.readFileSync('data/municipales-2023/index.json')).find(x => x[3] === 1)[0]; await pick(small); assert.ok(els['#cx'].innerHTML.includes('usar el Análisis') && !/Cruce/.test(els['#cx'].innerHTML), 'mensaje sin datos: Análisis'); await pick('09059'); }
+assert.ok(!/\bCruce\b/.test(cxh()) && !/\bCruce\b/.test(idx) && !/>Análisis</.test(idx), 'ninguna etiqueta visible dice Cruce ni Análisis'); assert.ok(cxh().includes('Diagnóstico › Cruces ·') && cxh().includes('Cruces sugeridos:'), 'títulos y rótulos del apartado: Cruces');
+{ const small = JSON.parse(fs.readFileSync('data/municipales-2023/index.json')).find(x => x[3] === 1)[0]; await pick(small); assert.ok(els['#cx'].innerHTML.includes('usar Cruces'), 'mensaje sin datos: Cruces'); await pick('09059'); }
 const tips = () => [...cxh().matchAll(/<circle[^>]*data-tip="([^"]*)"/g)].map(m => m[1]); assert.equal(tips().length, 147); assert.ok(tips().every(t => /^Distrito \d\d - Sección \d{3}\n/.test(t)), 'puntos identificados como Distrito XX - Sección XXX');
 const naiveReg = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; }); return { slope: sxy / sxx, r: sxy / Math.sqrt(sxx * syy), n }; };
 const SEC = Object.values(bur.s), part = s => (s[1] + s[2] + s[3]) / s[0] * 100, valid = s => s[3] + s[1], vo = (s, cs) => cs.reduce((a, c) => a + (s[4][c] || 0), 0);
@@ -127,7 +127,40 @@ cxClick('[data-preset]', { preset: 'peso-pct' }); assert.ok(cxh().includes('Peso
 // información emergente
 const tp = tips()[0]; els['#cx'].onmouseover({ target: { closest: () => ({ dataset: { tip: tp } }) }, clientX: 50, clientY: 60 }); assert.equal(els['#cxTip'].textContent, tp); assert.equal(els['#cxTip'].hidden, false); els['#cx'].onmouseout(); assert.equal(els['#cxTip'].hidden, true);
 cxClick('[data-swap]', {}); page('mapa'); assert.equal(els['main'].hidden, false); assert.equal(els['#toolbar'].hidden, false); assert.equal(els['#cx'].hidden, true);
-console.log('OK Análisis: tres pestañas principales, variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
+console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
+
+// ===== Diagnóstico (sección principal): Situación, Fortalezas y debilidades, Competitividad, Cruces y Síntesis =====
+{ const DG = await import('../js/diagnostico.js?v=13'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
+  page('mapa'); page('diagnostico'); dxSub('situacion');   // al volver se recuerda el último subapartado (aquí, Cruces)
+  assert.equal(els['#dxnav'].hidden, false); assert.equal(els['main'].hidden, false, 'Diagnóstico usa el mapa'); assert.equal(els['#dx'].hidden, false); for (const k of ['#hx', '#cx', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Diagnóstico');
+  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Síntesis'], 'subapartados del Diagnóstico');
+  assert.ok(dx().includes('Situación electoral') && dx().includes('Lectura automática') && dx().includes('Diferencias con las demás candidaturas'), 'ficha de situación');
+  assert.ok(!/D'Hondt|escaño|barrera/.test(dx()), 'sin D\'Hondt en Situación'); assert.ok(rec.legend.innerHTML.includes('% s/ válidos: PSOE'), 'mapa: % de voto de la candidatura del Diagnóstico');
+  // candidatura propia del Diagnóstico (no cambia la del Mapa) y recordada por siglas al cambiar de municipio en la misma convocatoria
+  const iu = cod('PODEMOS-IU-AV'); els['#dxnav'].onchange({ target: { id: 'dxCand', value: iu } }); assert.ok(dx().includes('<b>PODEMOS-IU-AV</b>') && rec.legend.innerHTML.includes('PODEMOS-IU-AV'));
+  const R = DG.diagnose({ m: bur, cands: res09.cands, cod: iu, groupOf: () => null, groups: [], secLabel: id => id });
+  // Fortalezas: mapa = tabla
+  dxSub('fortalezas'); assert.ok(rec.legend.innerHTML.includes('Fortalezas y debilidades') && dx().includes('A · Secciones fuertes') && dx().includes('D · Tabla de secciones'));
+  const COL = { fd: '#542788', dd: '#b35806' }; for (const k of ['fd', 'dd']) assert.equal(rec.layers.filter(l => l.style.fillColor === COL[k]).length, R.SX.counts[k], 'mapa = clasificación ' + k);
+  const sid = dx().match(/data-dxsec="(\d+)"/)[1]; dxClick('[data-dxsec]', { dxsec: sid }); assert.equal(rec.opened, sid, 'pulsar una fila localiza la sección en el mapa');
+  const p0 = rec.layers.find(l => l.f.properties.id === sid).pop(); assert.ok(p0.includes('Diferencia con su media municipal') && p0.includes('Clasificación'), 'ficha de la sección en el mapa');
+  dxClick('[data-dxsort]', { dxsort: 'v' }); assert.ok(/data-dxsort="v"[^>]*>Votos ▼/.test(dx()), 'tabla ordenable'); els['#dx'].onchange({ target: { dataset: { dxf: 'cat' }, value: 'dd' } }); assert.ok(dx().includes(`${R.SX.counts.dd} secciones ·`), 'tabla filtrable');
+  dxClick('[data-dxinfo]', { dxinfo: 'dx-crit' }); assert.ok(dx().includes('Por qué este criterio'), 'ayuda contextual');
+  // Competitividad: rival y margen ajustables; mapa de diferencias
+  dxSub('competitividad'); assert.ok(dx().includes('Proximidad no es transferencia') && dx().includes('A · Distancia') && dx().includes('B · Competencia territorial'));
+  assert.ok(rec.legend.innerHTML.includes('PODEMOS-IU-AV − DCD'), 'mapa: diferencia con la candidatura más próxima');
+  els['#dx'].onchange({ target: { dataset: { dxf: 'rival' }, value: cod('PSOE') } }); assert.ok(rec.legend.innerHTML.includes('− PSOE'));
+  els['#dx'].onchange({ target: { dataset: { dxf: 'thr' }, value: '2,5' } }); assert.ok(dx().includes('a ≤ 2,5 p.'), 'margen de proximidad con coma decimal');
+  // Síntesis
+  dxSub('sintesis'); assert.ok(dx().includes('¿Cuál es la posición electoral de la candidatura?') && dx().includes('¿Qué aspectos merecen un análisis más detallado?') && dx().includes('tag-obs') && dx().includes('tag-it'));
+  // Cruces dentro del Diagnóstico y vuelta
+  dxSub('cruces'); assert.equal(els['main'].hidden, true); assert.equal(els['#cx'].hidden, false); assert.ok(els['#cx'].innerHTML.includes('Cruces sugeridos:'));
+  dxSub('situacion'); assert.equal(els['main'].hidden, false); assert.equal(els['#cx'].hidden, true);
+  // Mapa intacto al volver; la candidatura del Diagnóstico se recuerda en otro municipio (por siglas, misma convocatoria)
+  page('mapa'); assert.ok(rec.legend.innerHTML.includes('Participación'), 'al volver a Mapa se sale de los modos del Diagnóstico'); assert.equal(els['#dxnav'].hidden, true);
+  await pick('28079'); page('diagnostico'); assert.ok(dx().includes('<b>PODEMOS-IU-AV</b>'), 'misma candidatura (por siglas) en Madrid'); page('mapa'); await pick('09059'); page('mapa');
+  console.log('OK Diagnóstico: navegación, cinco subapartados, mapa = tabla, localizar sección, orden y filtros, rival y margen, Cruces dentro');
+}
 
 // 5) D'Hondt: independiente del módulo (implementación ingenua)
 // Implementación ingenua con enteros exactos. `against`: en empates absolutos (mismo cociente y votos) se desfavorece a esa candidatura.

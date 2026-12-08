@@ -23,14 +23,14 @@
     const layer = { _paths: [], addTo(map) { this._map = map; map._layers.push(this); map._b = bounds;
       const svg = map._svg; svg.innerHTML = ''; const c = map._c;
       feats.forEach(f => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', f.geometry.coordinates.map(poly => poly.map(r => 'M' + r.map(([x, y]) => P(x, y).map(v => v.toFixed(1)).join(',')).join('L') + 'Z').join('')).join('')); p.setAttribute('fill-rule', 'evenodd'); svg.appendChild(p); this._paths.push(p);
-        const l = { f, _tip: null, _pop: null, setStyle(s) { setSt(p, s); }, bindTooltip(fn) { l._tip = fn; }, bindPopup(fn) { l._pop = fn; }, on() {} }; all.push(l); opts.onEachFeature(f, l); setSt(p, opts.style(f));
+        const l = { f, feature: f, _tip: null, _pop: null, setStyle(s) { setSt(p, s); }, bindTooltip(fn) { l._tip = fn; }, bindPopup(fn) { l._pop = fn; }, on() {}, getBounds() { const q = p.getBBox(); return { x: q.x, y: q.y, w: q.width, h: q.height }; }, openPopup() { const r = p.getBoundingClientRect(); p.dispatchEvent(new MouseEvent('click', { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true })); } }; all.push(l); opts.onEachFeature(f, l); setSt(p, opts.style(f));
         const tip = () => c.querySelector('.leaflet-tooltip'); p.addEventListener('mouseover', e => { let t = tip() || el('div', 'leaflet-tooltip', c); t.textContent = l._tip ? l._tip() : ''; });
         p.addEventListener('mousemove', e => { const t = tip(), r = c.getBoundingClientRect(); if (t) { t.style.left = (e.clientX - r.left + 12) + 'px'; t.style.top = (e.clientY - r.top + 12) + 'px'; } });
         p.addEventListener('mouseout', () => { const t = tip(); if (t) t.remove(); });
         p.addEventListener('click', e => { c.querySelectorAll('.leaflet-popup').forEach(x => x.remove()); const r = c.getBoundingClientRect(), pp = el('div', 'leaflet-popup', c); pp.style.left = Math.min(e.clientX - r.left - 150, r.width - 340) + 'px'; pp.style.top = Math.max(10, e.clientY - r.top - 250) + 'px';
           const w = el('div', 'leaflet-popup-content-wrapper', pp), ct = el('div', 'leaflet-popup-content', w); ct.innerHTML = l._pop ? l._pop() : ''; const x = el('a', 'leaflet-popup-close-button', pp); x.textContent = '×'; x.onclick = () => pp.remove(); el('div', 'leaflet-popup-tip-container', pp).appendChild(el('div', 'leaflet-popup-tip')); }); });
       map.fitBounds(bounds); return this; },
-      getBounds() { return bounds; }, resetStyle(l) { l.setStyle(opts.style(l.f)); }, setStyle(fn) { all.forEach(l => l.setStyle(fn(l.f))); } };
+      getBounds() { return bounds; }, eachLayer(fn) { all.forEach(fn); }, resetStyle(l) { l.setStyle(opts.style(l.f)); }, setStyle(fn) { all.forEach(l => l.setStyle(fn(l.f))); } };
     function setSt(p, s) { p.setAttribute('fill', s.fillColor || '#ccc'); p.setAttribute('fill-opacity', s.fillOpacity ?? .8); p.setAttribute('stroke', s.color || '#555'); p.setAttribute('stroke-width', (s.weight ?? 1) * 0.9 + ''); if (s.dashArray) p.setAttribute('stroke-dasharray', '3'); else p.removeAttribute('stroke-dasharray'); p.style.vectorEffect = 'non-scaling-stroke'; }
     return layer;
   };

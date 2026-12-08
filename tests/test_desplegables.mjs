@@ -12,7 +12,7 @@ const page = v => els['.main-nav'].onclick({ target: { closest: () => ({ dataset
 await import('../js/main.js'); await tick();
 // contador de repintados del apartado Análisis
 const cx = el('#cx'); let sets = 0, h = ''; Object.defineProperty(cx, 'innerHTML', { configurable: true, get: () => h, set: v => { h = v; sets++; } });
-await pick('09059'); page('cruce'); assert.ok(h.includes('data-ax="x" data-f="kind"') && h.includes('data-ax="y" data-f="kind"'), 'el apartado se pinta con los dos desplegables');
+await pick('09059'); page('diagnostico'); els['#dxnav'].onclick({ target: { closest: () => ({ dataset: { dxsub: 'cruces' } }) } }); assert.ok(h.includes('data-ax="x" data-f="kind"') && h.includes('data-ax="y" data-f="kind"'), 'el apartado se pinta con los dos desplegables');
 const none = { closest: () => null, matches: () => false, dataset: {} }, clickOn = t => cx.onclick({ target: t }), setSel = (ax, f, value) => cx.onchange({ target: { dataset: { ax, f }, value } });
 // 1) un clic (mousedown + mouseup + click) sobre cualquiera de los desplegables o sobre una zona sin acción NO repinta
 const n0 = sets; for (const t of [none, { ...none, dataset: { ax: 'x', f: 'kind' } }, { ...none, dataset: { ax: 'y', f: 'kind' } }, { ...none, dataset: { ax: 'y', f: 'cod' } }]) clickOn(t); assert.equal(sets, n0, 'un clic sobre un desplegable no repinta la página (si lo hiciera, el desplegable abierto se destruiría)');
@@ -29,6 +29,6 @@ setSel('y', 'kind', 'blancos'); assert.deepEqual(labels(), ['Censo electoral', '
 // 6) la lista completa está disponible (el desplazamiento lo hace el propio desplegable)
 const opts = (ax, f) => (h.match(new RegExp(`data-ax="${ax}" data-f="${f}"[^>]*>([\\s\\S]*?)</select>`))[1].match(/<option/g) || []).length;
 assert.equal(opts('x', 'kind'), 11); setSel('y', 'kind', 'cand'); const res = JSON.parse(fs.readFileSync('data/municipales-2023/res/09.json')); assert.equal(opts('y', 'cod'), Object.keys(res.muni['09059'].off).length);
-await pick('28079'); page('cruce'); setSel('y', 'kind', 'cand'); const rm = JSON.parse(fs.readFileSync('data/municipales-2023/res/28.json')); assert.equal(opts('y', 'cod'), Object.keys(rm.muni['28079'].off).length, 'Madrid: todas las candidaturas en la lista');
+await pick('28079'); page('diagnostico'); els['#dxnav'].onclick({ target: { closest: () => ({ dataset: { dxsub: 'cruces' } }) } }); setSel('y', 'kind', 'cand'); const rm = JSON.parse(fs.readFileSync('data/municipales-2023/res/28.json')); assert.equal(opts('y', 'cod'), Object.keys(rm.muni['28079'].off).length, 'Madrid: todas las candidaturas en la lista');
 assert.ok(!/\.axis[^{]*\{[^}]*overflow:\s*hidden/.test(fs.readFileSync('css/app.css', 'utf8')), 'ningún contenedor recorta el desplegable');
 console.log('OK desplegables de Análisis: un clic no repinta, el foco se conserva, ejes independientes, lista completa');

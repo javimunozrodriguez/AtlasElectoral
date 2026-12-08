@@ -247,9 +247,53 @@ body[data-view=historico] aside{display:none}
   #hx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}.evo-cols{grid-template-columns:1fr}
   body[data-view=historico] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}   /* títulos largos: la leyenda queda por encima de la atribución */
 }
+
+/* Diagnóstico (v13): barra secundaria propia; mapa a la izquierda y panel a la derecha (como Histórico). Cruces ocupa todo el ancho, sin mapa. */
+body[data-view=diagnostico] .main-nav [data-view=diagnostico]{background:var(--red);border-color:var(--red);color:#fff}
+.dx-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 20px;background:var(--page);border-bottom:1px solid var(--line);flex:none}.dx-nav[hidden]{display:none}
+.dx-tabs{display:flex;flex-wrap:wrap;gap:4px}.dx-tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:999px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.dx-tabs button:hover{background:var(--bg-2);color:var(--ink)}.dx-tabs button.on{background:var(--red-tint);border-color:var(--red);color:var(--red-dark)}
+.dx-cand{display:flex;gap:8px;align-items:center;margin-left:auto;color:var(--mut);font-size:13px}.dx-cand select{max-width:260px}
+body[data-view=diagnostico] main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+body[data-view=diagnostico] aside{display:none}
+#dx{min-width:0;min-height:0;overflow:auto;padding:14px 20px 24px;background:var(--card);border-left:1px solid var(--line)}#dx[hidden]{display:none}
+#dx .card{margin:12px 0;padding:10px 16px 14px}#dx h3{margin:6px 0 8px;color:var(--ink-2)}#dx h4{margin:12px 0 4px;font-size:13px;color:var(--ink-2)}
+.dx-head h2::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--red);margin-right:9px;vertical-align:2px}
+#dx .stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}#dx .stat b{font-size:19px}
+.dx-read{list-style:none;padding:0;margin:4px 0}.dx-read li{padding:5px 0;border-bottom:1px dashed var(--line);line-height:1.4}.dx-read li:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.tag-obs{background:#e8eef7;color:#1d3f6e}.tag-ind{background:#efe9f7;color:#4a2b78}.tag-it{background:var(--red-tint);color:var(--red-dark)}
+.dx-help{margin:6px 0 0}.ibtn-t{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-size:12.5px;padding:2px 0}.ibtn-t:hover{text-decoration:underline}
+.dx-help .info ul{padding-left:18px;margin:4px 0}.dx-help .info li{margin:3px 0}
+.dx-bars{display:flex;flex-direction:column;gap:3px}.dx-bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 70px;gap:8px;align-items:center;font-size:12.5px}
+.dx-bar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dx-bar .b{background:var(--bg);border-radius:4px;height:12px;overflow:hidden}.dx-bar .b i{display:block;height:100%;background:#9aa6b6}
+.dx-bar.me .l,.dx-bar.me .v{font-weight:700;color:var(--red-dark)}.dx-bar.me .b i{background:var(--red)}.dx-bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.dx-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0 4px}.dx-stack span{display:block;height:100%;background:#9aa6b6;border-right:1px solid #fff}.dx-stack span.me{background:var(--red)}
+.dx-stack.cats span{border-right:0}
+.dx-t{font-size:12.5px}.dx-t tr.me td{background:var(--red-tint)}.dx-t tr.me2 td{background:#f6f3fb}.dx-t td.pos{color:#1a7f37}.dx-t td.neg{color:#b42318}
+.dx-t tr[data-dxsec]{cursor:pointer}.dx-t tr[data-dxsec]:hover td,.dx-t tr[data-dxsec]:focus td{background:var(--bg-2);outline:none}
+.dx-t .badge{margin-left:4px;vertical-align:1px}.dx-t .badge.g{background:var(--ink-2)}
+.dx-div-h{min-width:140px;text-align:center}.dx-div{position:relative;min-width:140px}.dx-div span{position:absolute;top:30%;height:40%;border-radius:2px}
+.dx-div::before{content:"";position:absolute;left:50%;top:15%;bottom:15%;border-left:1px solid var(--line-strong)}
+.dx-div span.p{left:50%;background:#1a7f37}.dx-div span.n{right:50%;background:#b42318}
+.dx-flt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 8px}.dx-flt label{display:flex;gap:6px;align-items:center;font-size:13px}.dx-flt input[type=number]{width:70px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px}
+.dx-flt button,#dx .seg button{border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--card);padding:5px 10px;cursor:pointer;font:inherit;color:var(--ink-2)}
+#dx .seg{display:flex;flex-wrap:wrap;gap:6px;border:0;overflow:visible;margin:8px 0}
+.dx-big{max-height:460px;overflow:auto}.dx-sec th{white-space:nowrap}.dx-sec td{white-space:nowrap}
+.dx-sec th button.sort{border:0;background:none;font:inherit;font-size:11px;color:var(--mut);cursor:pointer;padding:0}.dx-sec th button.sort.on{color:var(--red-dark);font-weight:700}
+.dx-att{padding-left:18px;margin:4px 0}.dx-att li{margin:5px 0;line-height:1.4}
+#dx .tcols{gap:4px 20px}
+@media (max-width:900px){
+  .dx-nav{padding:8px 10px}.dx-cand{margin-left:0}
+  body[data-view=diagnostico] main{grid-template-columns:1fr;grid-template-rows:minmax(280px,46vh) auto}
+  #dx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}
+  body[data-view=diagnostico] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}
+}
+.dx-t td.r{white-space:nowrap}
+.dx-t td:first-child{white-space:nowrap}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v12» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v13» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -267,8 +311,9 @@ setTimeout(function(){var v=document.querySelector('.ver');if(!v||!v.textContent
   <select id="cand" title="Candidatura"></select>
   <label class="chk"><input type="checkbox" id="base" checked> Mapa base</label>
 </header>
-<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="cruce">Análisis</button><button data-view="historico">Histórico</button></nav>
-<main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside><section id="hx" hidden></section></main>
+<nav class="main-nav" aria-label="Secciones principales"><button data-view="mapa">Mapa</button><button data-view="concejales">Concejales</button><button data-view="diagnostico">Diagnóstico</button><button data-view="historico">Histórico</button></nav>
+<nav id="dxnav" class="dx-nav" aria-label="Subapartados del Diagnóstico" hidden></nav>
+<main><div id="map"></div><aside><nav id="tabs"></nav><div id="panel"></div></aside><section id="hx" hidden></section><section id="dx" hidden></section></main>
 <section id="dh" hidden></section>
 <section id="cx" hidden></section>
 <footer id="toolbar"><nav id="toolnav" aria-label="Herramientas de análisis territorial"></nav><div id="toolbody" hidden></div></footer>
@@ -506,6 +551,11 @@ function draw(features, styleFn, tipFn, popFn, onClick) {
   }).addTo(map);
   if (features.length) map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
+// Localiza una sección: encuadra su polígono y abre su ficha (desde las tablas del Diagnóstico)
+function focus(id) {
+  if (!layer || !layer.eachLayer) return false; let hit = null; layer.eachLayer(l => { if (l.feature && l.feature.properties.id === id) hit = l; });
+  if (!hit) return false; map.invalidateSize(); map.fitBounds(hit.getBounds(), { padding: [40, 40], maxZoom: 16 }); hit.openPopup(); return true;
+}
 function restyle(styleFn) { if (layer) layer.setStyle(f => styleFn(f.properties.id)); }
 function clear() { if (layer) { map.removeLayer(layer); layer = null; } showLegend(null); }
 function showLegend(spec) {
@@ -514,7 +564,7 @@ function showLegend(spec) {
 }
 const resize = () => map && map.invalidateSize();
 
-return {init, toggleBase, draw, restyle, clear, showLegend, resize};
+return {init, toggleBase, draw, focus, restyle, clear, showLegend, resize};
 })();
 const NS_ui = (() => {
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
@@ -904,7 +954,7 @@ function presets(ctx, c1) {
 return {WIN_NONE, KINDS, MEASURES, hasMeasure, makeCtx, axis, winnerOf, leaderGroup, ranks, regression, spearman, dataset, presets};
 })();
 const NS_cruce_view = (() => {
-// Apartado Análisis (antes «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
+// Diagnóstico › Cruces (antes «Análisis» y, antes, «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
 const { KINDS, MEASURES, hasMeasure, WIN_NONE } = NS_cruce;
 const { esc, n0, secLabel } = NS_ui;
 const f = (v, d = 2) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), sig = v => v.toLocaleString('es-ES', { maximumSignificantDigits: 5 });
@@ -943,8 +993,8 @@ function html(S, ctx, D, cx) {
   const grp = [...ctx.groups.map(g => [g.id, g.name]), [WIN_NONE, 'Sin agrupación líder']].filter(([k]) => D.grpCounts.has(k) || k !== WIN_NONE);
   const warns = [D.ax.note, D.ay.note, cx.note, r.warn, sp.warn, r.caution ? 'Con menos de 10 secciones, los indicadores son poco fiables.' : '', D.mayor100 ? `${D.mayor100} sección(es) tienen más votantes que censo en los datos originales (participación > 100 %); se mantienen tal cual.` : ''].filter(Boolean);
   const stat = (k, v, txt) => `<dt>${k}</dt><dd><b data-stat="${k}" data-v="${v}">${txt}</b></dd>`;
-  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Análisis · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
-  <div class="cx-presets"><span class="mut">Análisis sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
+  return `<div class="cx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">Diagnóstico › Cruces · relaciones entre variables de las secciones censales · ${esc(S.provName)}</p></div>
+  <div class="cx-presets"><span class="mut">Cruces sugeridos:</span>${ctx.presetList.map(p => `<button class="chip" data-preset="${p.id}">${p.label}</button>`).join('')}</div>
   <div class="cx-grid"><div class="cx-main">
     <section class="card cx-axes">${axisCtl('x', cx.x, ctx, S)}<button class="swap" data-swap title="Intercambiar ejes" aria-label="Intercambiar ejes">⇄</button>${axisCtl('y', cx.y, ctx, S)}</section>
     <section class="card cx-chart" id="cxChart">${chart(D, color)}<div id="cxTip" class="cxtip" hidden></div>
@@ -1089,23 +1139,389 @@ function html(S, E) {
 
 return {html};
 })();
+const NS_diagnostico = (() => {
+// Diagnóstico: cálculos puros (sin DOM). Un único cálculo alimenta las tablas, el mapa y la síntesis.
+// Criterios (todos explícitos y documentados en la interfaz):
+//  · Situación municipal = totales oficiales del municipio (ficheros 05/06), igual que la tabla de Resultados.
+//  · Análisis territorial = suma de las mesas por sección (igual que el mapa, Fortaleza y Cruces). % siempre sobre votos válidos.
+//  · Las secciones sin votos válidos se excluyen (nunca cuentan como 0 votos).
+//  · Fortalezas y debilidades: desviación de cada sección respecto a la media municipal, medida en desviaciones típicas
+//    (ponderadas por los votos válidos de cada sección). Destacada = al menos CRIT.z desviaciones típicas.
+//  · Nada de concejales, D'Hondt ni barreras: eso vive solo en «Concejales».
+//  · Proximidad electoral = cercanía de porcentajes. No se interpreta como transferencia de votos.
+const { totals, pct, votesOf, resultRows } = NS_calc;
+const { profile } = NS_territorio;
+const { regression } = NS_cruce;
+
+// Umbrales y convenciones (un único lugar). z: desviaciones típicas; thr: puntos porcentuales (ajustable por el usuario);
+// rMod / rFuerte: convención de Cohen para |r|; minSecs: por debajo, los indicadores territoriales se marcan como poco fiables.
+const CRIT = { z: 1, thr: 5, rMod: 0.3, rFuerte: 0.5, minSecs: 10 };
+const CATS = { fd: 'Fortaleza destacada', enc: 'Por encima de la media', med: 'En la media', deb: 'Por debajo de la media', dd: 'Debilidad destacada' };
+const distOf = id => id.slice(5, 7);
+const sq = x => x * x;
+
+// ---------------------------------------------------------------- 1 · Situación electoral (totales oficiales)
+// groupOf(siglas) -> id de agrupación o null (Ideología del usuario); groups: [{id, name}]
+function situacion(m, cands, cod, groupOf, groups) {
+  const rows = resultRows(m, cands), validos = m.t[3] + m.t[1], i = rows.findIndex(r => r.cod === cod);
+  if (i < 0) return { na: true };
+  const sel = rows[i], others = rows.filter(r => r.cod !== cod).map(r => ({ ...r, dv: sel.votos - r.votos, dp: sel.pct - r.pct }));
+  const rank = rows.filter(r => r.votos > sel.votos).length + 1, tied = rows.filter(r => r.cod !== cod && r.votos === sel.votos).length;
+  const blocks = groups.map(g => { const ms = rows.filter(r => groupOf(r.siglas) === g.id); const v = ms.reduce((a, r) => a + r.votos, 0); return { id: g.id, name: g.name, n: ms.length, votos: v, pct: pct(v, validos), members: ms }; });
+  const gid = groupOf(sel.siglas), b = gid ? blocks.find(x => x.id === gid) : null;
+  const bloque = b ? { ...b, share: b.votos > 0 ? sel.votos / b.votos * 100 : null, rank: b.members.filter(r => r.votos > sel.votos).length + 1 } : null;
+  return { na: false, rows, sel, rank, tied, n: rows.length, validos, above: i > 0 ? others.find(r => r.cod === rows[i - 1].cod) : null,
+    below: i < rows.length - 1 ? others.find(r => r.cod === rows[i + 1].cod) : null, others, blocks, bloque, assigned: blocks.some(x => x.n > 0) };
+}
+
+// ---------------------------------------------------------------- 2 · Fortalezas y debilidades (secciones)
+// Media municipal pm = V/BV (votos de la candidatura ÷ válidos, suma de secciones) = media de los % de sección ponderada por sus válidos.
+// sd = desviación típica ponderada de los % de sección alrededor de pm. z = (p − pm) / sd.
+function secciones(secs, cods, crit = CRIT) {
+  const P = profile(secs, cods), pm = P.pctMuni, rows = [];
+  if (!P.n) return { P, pm, sd: null, cv: null, rows, n: 0, counts: {}, na: 'No hay secciones con votos válidos.' };
+  const sd = P.BV > 0 ? Math.sqrt(P.rows.reduce((a, r) => a + r.validos * sq(r.pct - pm), 0) / P.BV) : null;
+  const counts = { fd: 0, enc: 0, med: 0, deb: 0, dd: 0 };
+  for (const r of P.rows) {
+    const cmp = r.v * P.BV - r.validos * P.V;   // signo exacto con enteros: > 0 por encima de la media
+    const d = r.pct - pm, z = sd > 0 ? d / sd : 0;
+    const cat = P.V === 0 ? null : cmp === 0 || sd === 0 ? 'med' : cmp > 0 ? (z >= crit.z ? 'fd' : 'enc') : (z <= -crit.z ? 'dd' : 'deb');
+    if (cat) counts[cat]++;
+    rows.push({ id: r.id, dist: distOf(r.id), v: r.v, validos: r.validos, pct: r.pct, d, z, idx: r.idx, peso: r.peso, cat, elect: r.validos / P.BV * 100 });
+  }
+  const byPct = (a, b) => b.pct - a.pct || (a.id < b.id ? -1 : 1);
+  return { P, pm, sd, cv: pm > 0 ? sd / pm : null, rows, n: rows.length, counts, na: P.V === 0 ? 'La candidatura no obtiene votos en las secciones del municipio.' : null,
+    fuertes: rows.filter(r => r.cat === 'fd').sort(byPct), debiles: rows.filter(r => r.cat === 'dd').sort((a, b) => -byPct(a, b)),
+    encima: rows.filter(r => r.cat === 'fd' || r.cat === 'enc').length, debajo: rows.filter(r => r.cat === 'dd' || r.cat === 'deb').length, caution: rows.length < crit.minSecs };
+}
+
+// ---------------------------------------------------------------- 3 · Implantación territorial
+// Número mínimo de secciones que reúnen al menos la mitad de una cantidad (ordenadas de mayor a menor)
+function halfCount(values) {
+  const v = values.filter(x => x > 0).sort((a, b) => b - a), T = v.reduce((a, b) => a + b, 0); if (!T) return null;
+  let acc = 0; for (let i = 0; i < v.length; i++) { acc += v[i]; if (acc * 2 >= T) return i + 1; } return v.length;
+}
+const cvOf = (secs, cods) => { const P = profile(secs, cods); if (!P.V || !P.BV) return null; const pm = P.pctMuni; return Math.sqrt(P.rows.reduce((a, r) => a + r.validos * sq(r.pct - pm), 0) / P.BV) / pm; };
+function implantacion(secs, offCods, cod, SX) {
+  const P = SX.P, rows = SX.rows; if (!P.V) return { na: true };
+  // Homogeneidad (porcentajes): coeficiente de variación de la candidatura frente al de las demás del municipio
+  const cvs = offCods.map(c => ({ cod: c, cv: c === cod ? SX.cv : cvOf(secs, [c]) })).filter(x => x.cv != null);
+  const moreHomog = cvs.filter(x => x.cod !== cod && x.cv > SX.cv).length;   // candidaturas con un voto MENOS homogéneo
+  // Volumen: secciones que reúnen la mitad de sus votos frente a las que reúnen la mitad de los votos válidos
+  const half = halfCount(rows.map(r => r.v)), halfRef = halfCount(rows.map(r => r.validos));
+  // Distritos (agregación de secciones por el código de distrito; suma de votos, nunca de porcentajes)
+  const dm = new Map(); for (const r of rows) { const d = dm.get(r.dist) || { dist: r.dist, v: 0, validos: 0, n: 0 }; d.v += r.v; d.validos += r.validos; d.n++; dm.set(r.dist, d); }
+  const dists = [...dm.values()].map(d => ({ ...d, pct: d.v / d.validos * 100, d: d.v / d.validos * 100 - SX.pm, peso: d.v / P.V * 100, elect: d.validos / P.BV * 100 })).sort((a, b) => a.dist < b.dist ? -1 : 1);
+  const topVol = [...rows].sort((a, b) => b.v - a.v || (a.id < b.id ? -1 : 1)).slice(0, 5), topPct = [...rows].sort((a, b) => b.pct - a.pct || (a.id < b.id ? -1 : 1)).slice(0, 5);
+  const overlap = topVol.filter(r => topPct.some(q => q.id === r.id)).length;
+  return { na: false, cv: SX.cv, nCands: cvs.length, moreHomog, lessHomog: cvs.length - 1 - moreHomog, half, halfRef, n: rows.length, hhi: P.hhi, hhiRef: P.hhiRef, hhiRel: P.hhiRel, top5: P.top5, dists, topVol, topPct, overlap };
+}
+
+// ---------------------------------------------------------------- 4 · Competitividad electoral (sin concejales)
+// Posición de la candidatura en cada sección (1 = la más votada; los empates comparten puesto)
+function sectionRanks(secs, offCods, cod) {
+  const out = {}, dist = {};
+  for (const [id, s] of Object.entries(secs)) {
+    if (totals(s).validos <= 0) continue; const v = s[4][cod] || 0;
+    const rk = offCods.filter(c => c !== cod && (s[4][c] || 0) > v).length + 1; out[id] = rk; dist[rk] = (dist[rk] || 0) + 1;
+  }
+  return { byId: out, dist };
+}
+// Diferencias por sección entre la candidatura y otra (puntos de % s/ válidos). thr = margen de proximidad (puntos).
+function rivalRows(secs, cod, rival, crit = CRIT, thr = crit.thr) {
+  const rows = []; let V = 0, R = 0, BV = 0;
+  for (const [id, s] of Object.entries(secs)) {
+    const t = totals(s); if (t.validos <= 0) continue; const a = s[4][cod] || 0, b = s[4][rival] || 0; V += a; R += b; BV += t.validos;
+    rows.push({ id, dist: distOf(id), validos: t.validos, pc: a / t.validos * 100, pr: b / t.validos * 100, d: (a - b) / t.validos * 100 });
+  }
+  const dm = BV > 0 ? (V - R) / BV * 100 : null, sd = BV > 0 ? Math.sqrt(rows.reduce((a, r) => a + r.validos * sq(r.d - dm), 0) / BV) : null;
+  for (const r of rows) { r.z = sd > 0 ? (r.d - dm) / sd : 0; r.near = Math.abs(r.d) <= thr; r.rivalMuchAhead = r.d < 0 && r.z <= -crit.z; }
+  const byAbs = (a, b) => Math.abs(a.d) - Math.abs(b.d) || (a.id < b.id ? -1 : 1);
+  return { rows, dm, sd, n: rows.length, ahead: rows.filter(r => r.d > 0).length, behind: rows.filter(r => r.d < 0).length, tie: rows.filter(r => r.d === 0).length,
+    near: rows.filter(r => r.near).sort(byAbs), muchAhead: rows.filter(r => r.rivalMuchAhead).sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1)) };
+}
+function competencia(secs, m, cands, cod, SIT, rival, thr = CRIT.thr, crit = CRIT) {
+  const offCods = Object.keys(m.off || {}).filter(c => c !== cod);
+  const dist = [...SIT.others].sort((a, b) => Math.abs(a.dp) - Math.abs(b.dp) || b.votos - a.votos);
+  // Proximidad territorial: en cuántas secciones cada candidatura queda inmediatamente por delante o por detrás (competidora directa en la sección)
+  const adj = Object.fromEntries(offCods.map(c => [c, { cod: c, siglas: cands[c] || c, above: 0, below: 0, gapA: 0, gapB: 0 }])); let nSec = 0;
+  for (const s of Object.values(secs)) {
+    const t = totals(s); if (t.validos <= 0) continue; nSec++; const own = s[4][cod] || 0; let up = Infinity, dn = -1;
+    for (const c of offCods) { const v = s[4][c] || 0; if (v > own && v < up) up = v; if (v < own && v > dn) dn = v; }
+    for (const c of offCods) { const v = s[4][c] || 0; if (v === up) { adj[c].above++; adj[c].gapA += (v - own) / t.validos * 100; } if (v === dn) { adj[c].below++; adj[c].gapB += (own - v) / t.validos * 100; } }
+  }
+  const terr = Object.values(adj).map(a => ({ ...a, adj: a.above + a.below, n: nSec, gapA: a.above ? a.gapA / a.above : null, gapB: a.below ? a.gapB / a.below : null }))
+    .filter(a => a.adj > 0).sort((a, b) => b.adj - a.adj || (a.siglas < b.siglas ? -1 : 1));
+  const rv = rival && offCods.includes(rival) ? rival : dist[0]?.cod || null;
+  const ranks = sectionRanks(secs, Object.keys(m.off || {}), cod);
+  // Secciones donde la candidatura queda más lejos de la más votada (otra candidatura)
+  const lead = [];
+  for (const [id, s] of Object.entries(secs)) {
+    const t = totals(s); if (t.validos <= 0) continue; let best = null, bv = -1;
+    for (const c of offCods) { const v = s[4][c] || 0; if (v > bv) { bv = v; best = c; } }
+    const own = s[4][cod] || 0; if (best && bv > own) lead.push({ id, leader: best, siglas: cands[best] || best, gap: (bv - own) / t.validos * 100, pl: bv / t.validos * 100, pc: own / t.validos * 100 });
+  }
+  lead.sort((a, b) => b.gap - a.gap || (a.id < b.id ? -1 : 1));
+  return { dist, nearest: dist[0] || null, closeMuni: [SIT.above, SIT.below].filter(r => r && Math.abs(r.dp) <= thr), terr, rival: rv, R: rv ? rivalRows(secs, cod, rv, crit, thr) : null, ranks, lead, thr };
+}
+
+// ---------------------------------------------------------------- 5 · Participación y % de voto (para la síntesis; mismo cálculo que Cruces)
+function partAssoc(secs, cods) {
+  const xs = [], ys = [];
+  for (const s of Object.values(secs)) { const t = totals(s); if (t.censo <= 0 || t.validos <= 0) continue; xs.push(t.part); ys.push(votesOf(s, cods) / t.validos * 100); }
+  return regression(xs, ys);
+}
+const strength = (r, crit = CRIT) => r == null ? null : Math.abs(r) >= crit.rFuerte ? 'fuerte' : Math.abs(r) >= crit.rMod ? 'moderada' : Math.abs(r) >= 0.1 ? 'débil' : 'prácticamente nula';
+
+// ---------------------------------------------------------------- 6 · Síntesis: reglas transparentes. Cada bloque separa datos observados, indicadores e interpretación.
+const fp = (v, d = 1) => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fn = v => Math.round(v).toLocaleString('es-ES');
+const ord = n => n + '.ª';
+function sintesis(D, crit = CRIT) {
+  const { SIT, SX, IMP, COMP, PA, m, secLabel, name } = D, out = [], att = [];
+  if (SIT.na) return { items: [], att: [] };
+  const s = SIT.sel;
+  // ¿Posición?
+  { const obs = [`${fn(s.votos)} votos (${fp(s.pct, 2)} % de los votos válidos). Candidaturas en el municipio: ${SIT.n}.`], ind = [`Posición: ${ord(SIT.rank)} de ${SIT.n}${SIT.tied ? ' (empatada en votos)' : ''}.`], it = [];
+    if (SIT.above) ind.push(`Distancia a la candidatura inmediatamente superior (${SIT.above.siglas}): ${fp(-SIT.above.dp, 2)} puntos (${fn(-SIT.above.dv)} votos).`);
+    if (SIT.below) ind.push(`Ventaja sobre la inmediatamente inferior (${SIT.below.siglas}): ${fp(SIT.below.dp, 2)} puntos (${fn(SIT.below.dv)} votos).`);
+    it.push(SIT.rank === 1 ? `Es la candidatura más votada del municipio${SIT.below ? `, con ${fp(SIT.below.dp, 2)} puntos de ventaja sobre la segunda` : ''}.` : `Es la ${ord(SIT.rank)} fuerza en votos; para alcanzar a ${SIT.above.siglas} le faltan ${fp(-SIT.above.dp, 2)} puntos.`);
+    if (SIT.bloque) { ind.push(`Peso en su bloque (${SIT.bloque.name}): ${fp(SIT.bloque.share, 1)} % de los votos del bloque; ${ord(SIT.bloque.rank)} de ${SIT.bloque.n}.`);
+      it.push(SIT.bloque.rank === 1 ? `Es la candidatura principal de su bloque según tu clasificación de Ideología.` : `Dentro de su bloque, según tu clasificación de Ideología, no es la candidatura principal.`); }
+    out.push({ id: 'posicion', q: '¿Cuál es la posición electoral de la candidatura?', obs, ind, it });
+  }
+  if (SX.na || !SX.n) { att.push(SX.na || 'Sin secciones con datos.'); return { items: out, att }; }
+  // ¿Fortalezas?
+  const top = (list, k) => list.slice(0, k).map(r => `${secLabel(r.id)} (${fp(r.pct)} %)`).join('; ');
+  out.push({ id: 'fortalezas', q: '¿Dónde presenta sus principales fortalezas?', obs: [`Media municipal (suma de secciones): ${fp(SX.pm, 2)} %. Rango por sección: ${fp(Math.min(...SX.rows.map(r => r.pct)))} % – ${fp(Math.max(...SX.rows.map(r => r.pct)))} %.`],
+    ind: [`Fortaleza destacada (≥ +${crit.z} desviación típica, ${fp(SX.sd, 2)} puntos): ${SX.counts.fd} de ${SX.n} secciones.`, `Por encima de su media: ${SX.encima} secciones.`],
+    it: [SX.fuertes.length ? `Sus resultados más destacados por arriba se dan en: ${top(SX.fuertes, 5)}${SX.fuertes.length > 5 ? ` y ${SX.fuertes.length - 5} más` : ''}.` : 'Ninguna sección se separa de la media al menos una desviación típica por arriba: no hay fortalezas destacadas.'] });
+  // ¿Debilidades?
+  out.push({ id: 'debilidades', q: '¿Dónde tiene sus principales debilidades?', obs: [`Secciones por debajo de su media municipal: ${SX.debajo} de ${SX.n}.`],
+    ind: [`Debilidad destacada (≤ −${crit.z} desviación típica): ${SX.counts.dd} secciones.`],
+    it: [SX.debiles.length ? `Sus resultados más destacados por abajo se dan en: ${top(SX.debiles, 5)}${SX.debiles.length > 5 ? ` y ${SX.debiles.length - 5} más` : ''}.` : 'Ninguna sección se separa de la media al menos una desviación típica por abajo: no hay debilidades destacadas.'] });
+  // ¿Distribución?
+  if (!IMP.na) {
+    const it = [`En porcentaje, su voto es ${IMP.lessHomog === 0 && IMP.nCands > 1 ? 'el más homogéneo' : IMP.moreHomog === 0 && IMP.nCands > 1 ? 'el menos homogéneo' : `más homogéneo que el de ${IMP.moreHomog} de las otras ${IMP.nCands - 1} candidaturas`} del municipio.`];
+    if (IMP.half != null && IMP.halfRef != null) it.push(IMP.half < IMP.halfRef ? `En volumen, sus votos están más concentrados que el conjunto del electorado: la mitad de sus votos procede de ${IMP.half} secciones, cuando la mitad de los votos válidos procede de ${IMP.halfRef}.` : IMP.half > IMP.halfRef ? `En volumen, sus votos están más repartidos que el conjunto del electorado: la mitad de sus votos procede de ${IMP.half} secciones (${IMP.halfRef} para el conjunto de votos válidos).` : `En volumen, sus votos se reparten como el conjunto del electorado (la mitad procede de ${IMP.half} secciones en ambos casos).`);
+    out.push({ id: 'distribucion', q: '¿Cómo está distribuido territorialmente su voto?', obs: [`Secciones analizadas: ${IMP.n}. Distritos: ${IMP.dists.length}.`],
+      ind: [`Coeficiente de variación de su % por sección: ${fp(IMP.cv, 2)}.`, `HHI relativo (concentración del volumen frente al electorado): ${fp(IMP.hhiRel, 2)}.`, `Secciones que reúnen la mitad de sus votos: ${IMP.half ?? '—'} (referencia, votos válidos: ${IMP.halfRef ?? '—'}).`], it });
+  }
+  // ¿Proximidad?
+  if (COMP && COMP.nearest) {
+    const n = COMP.nearest, t = COMP.terr[0];
+    out.push({ id: 'proximidad', q: '¿Con qué candidaturas presenta mayor proximidad electoral?', obs: [`Candidatura con el porcentaje municipal más cercano: ${n.siglas} (${fp(n.pct, 2)} % frente a ${fp(s.pct, 2)} %).`],
+      ind: [`Diferencia municipal con ${n.siglas}: ${fp(Math.abs(n.dp), 2)} puntos (${fn(Math.abs(n.dv))} votos).`, t ? `Competidora directa más frecuente en las secciones (inmediatamente por delante o por detrás): ${t.siglas}, en ${t.adj} de ${t.n} secciones.` : ''].filter(Boolean),
+      it: [`${COMP.closeMuni.length ? `De las candidaturas inmediatamente por delante y por detrás en el municipio, ${COMP.closeMuni.map(r => r.siglas).join(' y ')} ${COMP.closeMuni.length > 1 ? 'están' : 'está'} a ${fp(COMP.thr, 0)} puntos o menos.` : `Las candidaturas inmediatamente por delante y por detrás están a más de ${fp(COMP.thr, 0)} puntos a escala municipal.`} Proximidad de porcentajes no significa intercambio de votos: los datos agregados no permiten conocer el comportamiento individual.`] });
+  }
+  // ¿Qué mirar con más detalle?
+  if (m.diff) att.push('Los totales oficiales del municipio (fichero 05) no coinciden con la suma de sus mesas: la situación municipal usa los oficiales y el análisis territorial, la suma de mesas.');
+  if (m.al) att.push('Advertencia de alineación territorial (2007): la cartografía de este municipio no coincide con la de 2011.');
+  if (SX.caution) att.push(`Solo hay ${SX.n} secciones con datos: los indicadores territoriales son poco fiables con menos de ${crit.minSecs}.`);
+  const nSec = SX.n, fdLow = SX.rows.filter(r => r.cat === 'fd' && r.elect < 100 / nSec), ddBig = SX.rows.filter(r => r.cat === 'dd' && r.elect > 100 / nSec);
+  if (fdLow.length) att.push(`${fdLow.length} de sus ${SX.counts.fd} secciones con fortaleza destacada tienen menos votos válidos que la sección media: su peso en el total es limitado (aportan el ${fp(fdLow.reduce((a, r) => a + r.peso, 0))} % de sus votos).`);
+  if (ddBig.length) att.push(`${ddBig.length} secciones con debilidad destacada tienen más votos válidos que la sección media y reúnen el ${fp(ddBig.reduce((a, r) => a + r.elect, 0))} % de los votos válidos del municipio.`);
+  if (COMP && COMP.closeMuni.length) att.push(`Diferencia municipal de ${fp(COMP.thr, 0)} puntos o menos con la candidatura inmediatamente por delante o por detrás: ${COMP.closeMuni.map(r => `${r.siglas} (${fp(Math.abs(r.dp), 2)} p.)`).join(', ')}. Conviene revisar su distribución por secciones en Competitividad.`);
+  if (PA && PA.ok && PA.r != null && Math.abs(PA.r) >= crit.rMod) att.push(`Asociación ${strength(PA.r, crit)} entre participación y % de voto en las secciones (r = ${fp(PA.r, 2)}). Puede explorarse en Cruces; es una relación entre secciones, no entre personas, y no indica causa.`);
+  if (SIT.assigned && !SIT.bloque) att.push(`${name} no está asignada a ningún bloque en Ideología: su peso dentro de un bloque no se puede calcular.`);
+  return { items: out, att };
+}
+
+// ---------------------------------------------------------------- Todo el diagnóstico de una candidatura (lo usa la interfaz y la síntesis)
+function diagnose({ m, cands, cod, groupOf, groups, rival = null, thr = CRIT.thr, secLabel = id => id, crit = CRIT }) {
+  const SIT = situacion(m, cands, cod, groupOf, groups);
+  if (SIT.na) return { SIT, na: true };
+  const secs = m.s || {}, offCods = Object.keys(m.off || {}), SX = secciones(secs, [cod], crit), IMP = SX.na ? { na: true } : implantacion(secs, offCods, cod, SX);
+  const COMP = competencia(secs, m, cands, cod, SIT, rival, thr, crit), PA = SX.na ? null : partAssoc(secs, [cod]);
+  const SYN = sintesis({ SIT, SX, IMP, COMP, PA, m, secLabel, name: cands[cod] || cod }, crit);
+  return { na: false, SIT, SX, IMP, COMP, PA, SYN, cod, name: cands[cod] || cod };
+}
+
+return {CRIT, CATS, distOf, situacion, secciones, halfCount, implantacion, sectionRanks, rivalRows, competencia, partAssoc, strength, sintesis, diagnose};
+})();
+const NS_diagnostico_view = (() => {
+// Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
+// Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
+const { esc, n0, p2, secLabel } = NS_ui;
+const { CATS, CRIT, strength } = NS_diagnostico;
+
+const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['sintesis', 'Síntesis']];
+const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
+const CAT_ORDER = ['fd', 'enc', 'med', 'deb', 'dd'];
+const f = (v, d = 2) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pc = (v, d = 2) => v == null ? '—' : f(v, d) + ' %';
+const sg = (v, d = 2) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v), d);
+const sgn0 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + n0(Math.abs(v));
+const ord = n => n + '.ª';
+const stat = (l, v, t = '') => `<div class="stat"${t ? ` title="${esc(t)}"` : ''}><b>${v}</b><span>${l}</span></div>`;
+const sw = k => `<i class="sw" style="background:${DXCOL[k]};${k === 'med' ? 'border:1px solid #bbb' : ''}"></i>`;
+
+// Ayuda contextual: «ⓘ Cómo se calcula», abierta o cerrada según S.info (se conserva al repintar)
+const help = (S, id, body, label = 'Cómo se calcula') => { const k = 'dx-' + id, open = !!S.info[k];
+  return `<div class="dx-help"><button class="ibtn-t" data-dxinfo="${k}" aria-expanded="${open}">ⓘ ${label}</button><div class="info"${open ? '' : ' hidden'}>${body}</div></div>`; };
+// Lectura automática: separa siempre dato observado, indicador calculado e interpretación
+const READ = { obs: 'Dato observado', ind: 'Indicador', it: 'Interpretación' };
+const reading = it => `<ul class="dx-read">${['obs', 'ind', 'it'].flatMap(k => (it[k] || []).map(t => `<li><span class="tag tag-${k}">${READ[k]}</span> ${esc(t)}</li>`)).join('')}</ul>`;
+const secRow = (r, cells) => `<tr data-dxsec="${r.id}" tabindex="0" title="Localizar en el mapa">${cells}</tr>`;
+const head = (S, R, sub) => `<div class="dx-head"><h2>${esc(S.muni.n)}</h2><p class="sub">${esc(sub)} · <b>${esc(R.name)}</b> · ${esc(S.elLabel)} · ${esc(S.provName)}</p></div>`;
+const sources = R => `<p class="mut">Situación municipal: totales oficiales del municipio (ficheros 05/06), igual que la tabla de Resultados. Análisis por sección: suma de las mesas, igual que el mapa. Porcentajes sobre votos válidos (candidaturas + blancos).${R.SX.P && R.SIT.sel.votos !== R.SX.P.V ? ` <b>En este municipio difieren:</b> ${n0(R.SIT.sel.votos)} votos oficiales frente a ${n0(R.SX.P.V)} en la suma de secciones.` : ''}</p>`;
+
+// ------------------------------------------------------------------ Situación electoral
+function situacion(S, R) {
+  const T = R.SIT, s = T.sel, X = R.SX, max = Math.max(...T.rows.map(r => r.pct || 0)) || 1, syn = R.SYN.items.find(i => i.id === 'posicion');
+  const bars = `<div class="dx-bars">${T.rows.map((r, i) => `<div class="dx-bar${r.cod === s.cod ? ' me' : ''}"><span class="l">${i + 1}. ${esc(r.siglas)}</span><span class="b"><i style="width:${(r.pct || 0) / max * 100}%"></i></span><span class="v">${pc(r.pct)}</span></div>`).join('')}</div>`;
+  const diffs = `<table class="dx-t"><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">% s/ válidos</th><th class="r">Diferencia en votos</th><th class="r">Diferencia en puntos</th></tr>
+    ${T.rows.map(r => r.cod === s.cod ? `<tr class="me"><td><b>${esc(r.siglas)}</b></td><td class="r"><b>${n0(r.votos)}</b></td><td class="r"><b>${pc(r.pct)}</b></td><td class="r" colspan="2">candidatura analizada</td></tr>`
+      : (o => `<tr><td>${esc(r.siglas)}</td><td class="r">${n0(r.votos)}</td><td class="r">${pc(r.pct)}</td><td class="r ${o.dv >= 0 ? 'pos' : 'neg'}">${sgn0(o.dv)}</td><td class="r ${o.dp >= 0 ? 'pos' : 'neg'}">${sg(o.dp)}</td></tr>`)(T.others.find(o => o.cod === r.cod))).join('')}</table>
+    <p class="mut">Diferencia = ${esc(s.siglas)} menos la otra candidatura: positiva si ${esc(s.siglas)} tiene más votos (verde) y negativa si tiene menos (rojo).</p>`;
+  const B = T.bloque, blocks = !T.assigned ? `<p class="mut">No has asignado candidaturas a bloques ideológicos en esta convocatoria. Puedes hacerlo en <b>Mapa → Ideología</b> (las clasificaciones son tuyas y no oficiales). Mientras tanto, este indicador no se calcula.</p>`
+    : `<table class="dx-t"><tr><th>Bloque (tu clasificación)</th><th class="r">Candidaturas</th><th class="r">Votos</th><th class="r">% s/ válidos</th></tr>${T.blocks.map(b => `<tr${B && b.id === B.id ? ' class="me"' : ''}><td>${esc(b.name)}</td><td class="r">${b.n}</td><td class="r">${n0(b.votos)}</td><td class="r">${pc(b.pct)}</td></tr>`).join('')}</table>
+      ${B ? `<p>${esc(s.siglas)} aporta el <b>${pc(B.share, 1)}</b> de los votos del bloque <b>${esc(B.name)}</b> y es la <b>${ord(B.rank)}</b> de sus ${B.n} candidaturas.</p>
+        <div class="dx-stack">${B.members.map(r => `<span class="${r.cod === s.cod ? 'me' : ''}" style="width:${B.votos ? r.votos / B.votos * 100 : 0}%" title="${esc(r.siglas)}: ${n0(r.votos)} votos"></span>`).join('')}</div>
+        <p class="mut">Barra: reparto de los votos del bloque; en rojo, ${esc(s.siglas)}.</p>`
+      : `<p class="warn">${esc(s.siglas)} no está asignada a ningún bloque: su peso dentro de un bloque no se calcula. Asígnala en Mapa → Ideología.</p>`}`;
+  const terr = X.na ? `<p class="warn">${esc(X.na)}</p>` : `<div class="stats">${stat('media municipal (suma de secciones)', pc(X.pm))}${stat('rango por sección', `${f(Math.min(...X.rows.map(r => r.pct)), 1)} – ${f(Math.max(...X.rows.map(r => r.pct)), 1)} %`)}${stat('secciones en las que es la más votada', `${R.COMP.ranks.dist[1] || 0} de ${X.n}`)}${stat('secciones por encima de su media', `${X.encima} de ${X.n}`)}</div>
+    ${catBar(X)}<p class="seg"><button data-dxgo="fortalezas">Ver fortalezas y debilidades</button><button data-dxmap="pct">Ver el % de voto en el mapa</button><button data-dxmap="dx:cat">Ver la clasificación en el mapa</button></p>`;
+  return `${head(S, R, 'Situación electoral')}
+    <div class="stats">${stat('votos', n0(s.votos))}${stat('de los votos válidos', pc(s.pct))}${stat('posición en votos', `${ord(T.rank)} de ${T.n}`)}${T.above ? stat('distancia a ' + esc(T.above.siglas), sg(T.above.dp) + ' p.', `${sgn0(T.above.dv)} votos`) : ''}${T.below ? stat('ventaja sobre ' + esc(T.below.siglas), sg(T.below.dp) + ' p.', `${sgn0(T.below.dv)} votos`) : ''}</div>
+    <section class="card"><h3>Lectura automática</h3>${reading(syn)}${help(S, 'sit-read', `<p>Las frases se generan con reglas fijas a partir de los datos: posición = número de candidaturas con más votos + 1; distancia = diferencia de porcentajes sobre votos válidos (y de votos). No se valoran como «buenos» o «malos» resultados ni se hacen afirmaciones sobre causas. Aquí no aparecen concejales: están en el apartado Concejales.</p>`)}</section>
+    <section class="card"><h3>Porcentaje de voto de cada candidatura</h3>${bars}</section>
+    <section class="card"><h3>Diferencias con las demás candidaturas</h3><div class="scroll-x">${diffs}</div></section>
+    <section class="card"><h3>Peso en los bloques ideológicos</h3>${blocks}${help(S, 'sit-blq', '<p>Los bloques son los grupos que defines en la herramienta Ideología (Mapa, menú inferior), por separado para cada convocatoria. Peso en el bloque = votos de la candidatura ÷ votos de todas las candidaturas del bloque. No hay clasificación previa ni oficial.</p>')}</section>
+    <section class="card"><h3>Distribución territorial de sus resultados</h3>${terr}</section>${sources(R)}`;
+}
+function catBar(X) {
+  return `<div class="dx-stack cats">${CAT_ORDER.map(k => X.counts[k] ? `<span style="width:${X.counts[k] / X.n * 100}%;background:${DXCOL[k]}" title="${CATS[k]}: ${X.counts[k]}"></span>` : '').join('')}</div>
+    <p class="leg">${CAT_ORDER.map(k => `${sw(k)}${CATS[k]} <b>${X.counts[k] || 0}</b>`).join(' &nbsp; ')}</p>`;
+}
+
+// ------------------------------------------------------------------ Fortalezas y debilidades
+const CRIT_HELP = (X, crit) => `<p><b>Criterio.</b> Para cada sección se calcula su porcentaje de voto (votos ÷ votos válidos de la sección) y su diferencia con la <b>media municipal</b> (${pc(X.pm)}: votos de la candidatura ÷ votos válidos del municipio, sumando las secciones).</p>
+  <p>Esa diferencia se mide en <b>desviaciones típicas</b> (z). La desviación típica (${f(X.sd)} puntos en este municipio) resume cuánto varían habitualmente los resultados de la candidatura entre secciones; se pondera por los votos válidos para que las secciones pequeñas no pesen más que las grandes.</p>
+  <ul><li>${sw('fd')}<b>Fortaleza destacada</b>: z ≥ +${crit.z} (al menos ${f(crit.z * X.sd)} puntos por encima de la media).</li><li>${sw('enc')}<b>Por encima de la media</b>: entre la media y +${crit.z}.</li><li>${sw('deb')}<b>Por debajo de la media</b>: entre −${crit.z} y la media.</li><li>${sw('dd')}<b>Debilidad destacada</b>: z ≤ −${crit.z}.</li></ul>
+  <p><b>Por qué este criterio.</b> Se adapta a cada candidatura y municipio: lo «destacado» depende de cuánto varían de verdad sus resultados, no de un porcentaje fijo. Así se evitan etiquetas arbitrarias.</p>
+  <p><b>Límites.</b> No es una prueba de significación estadística (los resultados son recuentos completos, no muestras). Las secciones con pocos votos válidos pueden tener porcentajes extremos por puro tamaño: revisa la columna «Válidos». Con menos de ${crit.minSecs} secciones la clasificación es poco fiable. El índice de fortaleza de la herramienta Fortaleza (% sección ÷ % municipio, umbrales 0,5 y 1,5) se muestra como columna de referencia.</p>`;
+const COLS = [['id', 'Sección'], ['dist', 'Distrito'], ['v', 'Votos'], ['validos', 'Válidos'], ['pct', '% voto'], ['d', 'Dif. con la media (p.)'], ['z', 'z (desv. típicas)'], ['idx', 'Índice de fortaleza'], ['peso', 'Peso en su voto (%)'], ['cat', 'Clasificación']];
+function fortalezas(S, R) {
+  const X = R.SX, I = R.IMP, F = S.dx; if (X.na) return head(S, R, 'Fortalezas y debilidades') + `<p class="warn">${esc(X.na)}</p>`;
+  const short = (rs, k) => rs.length ? `<table class="dx-t"><tr><th>Sección</th><th class="r">% voto</th><th class="r">Dif. (p.)</th><th class="r">z</th><th class="r">Votos</th></tr>${rs.slice(0, k).map(r => secRow(r, `<td>${secLabel(r.id)}</td><td class="r">${pc(r.pct)}</td><td class="r">${sg(r.d)}</td><td class="r">${sg(r.z)}</td><td class="r">${n0(r.v)}</td>`)).join('')}</table>${rs.length > k ? `<p class="mut">Se muestran ${k} de ${rs.length}. Todas en la tabla de secciones (filtro «Clasificación»).</p>` : ''}` : '<p class="mut">Ninguna sección cumple el criterio.</p>';
+  const syn = id => R.SYN.items.find(i => i.id === id);
+  // C · implantación territorial
+  const dists = I.dists.length > 1 ? `<h4>Por distritos</h4><div class="scroll-x"><table class="dx-t"><tr><th>Distrito</th><th class="r">Secciones</th><th class="r">Votos</th><th class="r">% voto</th><th class="r">Dif. con la media (p.)</th><th class="r">Peso en su voto</th><th class="r">Peso en el electorado</th></tr>
+    ${I.dists.map(d => `<tr><td>Distrito ${d.dist}</td><td class="r">${d.n}</td><td class="r">${n0(d.v)}</td><td class="r">${pc(d.pct)}</td><td class="r ${d.d >= 0 ? 'pos' : 'neg'}">${sg(d.d)}</td><td class="r">${pc(d.peso, 1)}</td><td class="r">${pc(d.elect, 1)}</td></tr>`).join('')}</table></div>
+    <p class="mut">Un distrito con «peso en su voto» mayor que su «peso en el electorado» aporta a la candidatura más de lo que le correspondería por tamaño.</p>` : '<p class="mut">El municipio tiene un solo distrito: no hay desglose por distritos.</p>';
+  const two = `<div class="tcols"><div><h4>Más votos (volumen)</h4><table class="dx-t">${I.topVol.map(r => secRow(r, `<td>${secLabel(r.id)}</td><td class="r">${n0(r.v)} votos</td><td class="r">${pc(r.pct, 1)}</td>`)).join('')}</table></div>
+    <div><h4>Mayor porcentaje</h4><table class="dx-t">${I.topPct.map(r => secRow(r, `<td>${secLabel(r.id)}</td><td class="r">${pc(r.pct, 1)}</td><td class="r">${n0(r.v)} votos</td>`)).join('')}</table></div></div>
+    <p>Coinciden <b>${I.overlap} de 5</b> secciones. ${I.overlap <= 2 ? 'Donde más votos obtiene no es donde mayor porcentaje alcanza: el volumen depende también del tamaño de la sección.' : 'Sus secciones con más votos son en buena parte las de mayor porcentaje.'}</p>`;
+  const impl = I.na ? '' : `<div class="stats">${stat('coeficiente de variación del % por sección', f(I.cv), 'Desviación típica ÷ media municipal')}${stat('candidaturas con voto menos homogéneo', `${I.moreHomog} de ${I.nCands - 1}`)}${stat('secciones que reúnen la mitad de sus votos', `${I.half ?? '—'} de ${I.n}`)}${stat('ídem, todos los votos válidos (referencia)', I.halfRef ?? '—')}${stat('HHI relativo', f(I.hhiRel), 'HHI de la candidatura ÷ HHI de todos los votos válidos')}</div>
+    ${reading(syn('distribucion'))}
+    ${help(S, 'impl', `<p><b>Porcentaje (homogeneidad).</b> Coeficiente de variación = desviación típica de su % por sección ÷ su media municipal. Cuanto menor, más parecido es su porcentaje en todas las secciones. Se compara con el de las demás candidaturas del mismo municipio. Las candidaturas muy pequeñas suelen tener coeficientes altos simplemente por tener pocos votos.</p>
+      <p><b>Volumen (concentración).</b> «Secciones que reúnen la mitad de sus votos»: ordenando las secciones de más a menos votos, cuántas hacen falta para sumar el 50 %. Se compara con el mismo cálculo para todos los votos válidos: si a la candidatura le bastan menos secciones, su voto está más concentrado que el electorado. El HHI relativo (herramienta Fortaleza) mide lo mismo: mayor que 1, más concentrado; menor que 1, más repartido.</p>
+      <p><b>Volumen frente a porcentaje.</b> Una sección grande puede aportar muchos votos con un porcentaje discreto, y una pequeña un porcentaje alto con pocos votos. Por eso se muestran por separado.</p>`)}
+    ${dists}<h4>Volumen y porcentaje no son lo mismo</h4>${two}`;
+  // D · tabla
+  const rows = X.rows.filter(r => (!F.cat || r.cat === F.cat) && (!F.dist || r.dist === F.dist)), k = F.sort.k, dir = F.sort.dir;
+  const key = k === 'cat' ? (r => CAT_ORDER.indexOf(r.cat)) : k === 'id' || k === 'dist' ? (r => r.id) : (r => r[k] ?? -Infinity);
+  rows.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.id < b.id ? -1 : 1); });
+  const lim = F.all ? rows.length : 200, distList = [...new Set(X.rows.map(r => r.dist))].sort();
+  const th = ([c, l]) => `<th class="${c === 'id' || c === 'dist' || c === 'cat' ? '' : 'r'}"><button class="sort${c === k ? ' on' : ''}" data-dxsort="${c}" aria-label="Ordenar por ${l}">${l}${c === k ? (dir < 0 ? ' ▼' : ' ▲') : ''}</button></th>`;
+  const table = `<div class="dx-flt"><label>Clasificación <select data-dxf="cat"><option value="">Todas (${X.n})</option>${CAT_ORDER.map(c => `<option value="${c}" ${F.cat === c ? 'selected' : ''}>${CATS[c]} (${X.counts[c] || 0})</option>`).join('')}</select></label>
+    ${distList.length > 1 ? `<label>Distrito <select data-dxf="dist"><option value="">Todos</option>${distList.map(d => `<option value="${d}" ${F.dist === d ? 'selected' : ''}>Distrito ${d}</option>`).join('')}</select></label>` : ''}<span class="mut">${rows.length} secciones · pulsa una fila para localizarla en el mapa · pulsa un encabezado para ordenar</span></div>
+    <div class="scroll-x dx-big"><table class="dx-t dx-sec"><tr>${COLS.map(th).join('')}</tr>${rows.slice(0, lim).map(r => secRow(r, `<td>${secLabel(r.id)}</td><td>${r.dist}</td><td class="r">${n0(r.v)}</td><td class="r">${n0(r.validos)}</td><td class="r">${pc(r.pct)}</td><td class="r ${r.d >= 0 ? 'pos' : 'neg'}">${sg(r.d)}</td><td class="r">${sg(r.z)}</td><td class="r">${f(r.idx)}</td><td class="r">${f(r.peso)}</td><td>${sw(r.cat)}${CATS[r.cat]}</td>`)).join('')}</table></div>
+    ${rows.length > 200 ? `<button class="link" data-dxall>${F.all ? 'Mostrar solo 200' : `Mostrar las ${rows.length}`}</button>` : ''}`;
+  return `${head(S, R, 'Fortalezas y debilidades')}
+    <div class="stats">${stat('media municipal', pc(X.pm))}${stat('desviación típica', f(X.sd) + ' p.')}${stat('fortaleza destacada', `${X.counts.fd} secc.`)}${stat('debilidad destacada', `${X.counts.dd} secc.`)}${stat('secciones analizadas', n0(X.n))}</div>
+    ${catBar(X)}${X.caution ? `<p class="warn">⚠ Solo hay ${X.n} secciones con datos: la clasificación es poco fiable con menos de ${CRIT.minSecs}.</p>` : ''}${help(S, 'crit', CRIT_HELP(X, CRIT), 'Criterio estadístico: cómo se clasifican las secciones')}
+    <p class="seg"><button data-dxmap="dx:cat">Ver la clasificación en el mapa</button><button data-dxmap="pct">Ver el % de voto</button></p>
+    <section class="card"><h3>A · Secciones fuertes</h3><p class="mut">Fortaleza destacada: al menos ${CRIT.z} desviación típica por encima de su media municipal. Ordenadas de mayor a menor porcentaje.</p>${short(X.fuertes, 10)}</section>
+    <section class="card"><h3>B · Secciones débiles</h3><p class="mut">Por debajo de su media municipal: <b>${X.debajo}</b> secciones; con debilidad destacada (al menos ${CRIT.z} desviación típica por debajo): <b>${X.counts.dd}</b>. Ordenadas de menor a mayor porcentaje.</p>${short(X.debiles, 10)}</section>
+    <section class="card"><h3>C · Implantación territorial</h3>${impl}</section>
+    <section class="card"><h3>D · Tabla de secciones</h3>${table}</section>${sources(R)}`;
+}
+
+// ------------------------------------------------------------------ Competitividad electoral
+function competitividad(S, R) {
+  const C = R.COMP, T = R.SIT, s = T.sel, X = R.SX, F = S.dx, M = C.R; if (X.na) return head(S, R, 'Competitividad electoral') + `<p class="warn">${esc(X.na)}</p>`;
+  const mx = Math.max(...C.dist.map(r => Math.abs(r.dp))) || 1, rvName = M ? (C.dist.find(r => r.cod === C.rival) || { siglas: C.rival }).siglas : '—';
+  const dist = `<table class="dx-t"><tr><th>Candidatura</th><th class="r">% s/ válidos</th><th class="r">Dif. en votos</th><th class="r">Dif. en puntos</th><th class="dx-div-h">${esc(s.siglas)} por detrás · por delante</th></tr>
+    ${C.dist.map(r => `<tr${r.cod === C.nearest.cod ? ' class="me2"' : ''}><td>${esc(r.siglas)}${r.cod === C.nearest.cod ? ' <span class="badge">más próxima</span>' : ''}${T.above && r.cod === T.above.cod ? ' <span class="badge g">inmediatamente por delante</span>' : ''}${T.below && r.cod === T.below.cod ? ' <span class="badge g">inmediatamente por detrás</span>' : ''}</td>
+      <td class="r">${pc(r.pct)}</td><td class="r ${r.dv >= 0 ? 'pos' : 'neg'}">${sgn0(r.dv)}</td><td class="r ${r.dp >= 0 ? 'pos' : 'neg'}">${sg(r.dp)}</td><td class="dx-div"><span class="${r.dp >= 0 ? 'p' : 'n'}" style="width:${Math.abs(r.dp) / mx * 50}%"></span></td></tr>`).join('')}</table>
+    <p class="mut">Ordenadas de menor a mayor distancia en puntos. Diferencia = ${esc(s.siglas)} menos la otra candidatura (totales oficiales).</p>`;
+  const rk = C.ranks.dist, nR = Object.values(rk).reduce((a, b) => a + b, 0), rkKeys = Object.keys(rk).map(Number).sort((a, b) => a - b);
+  const pos = `<div class="dx-bars">${rkKeys.map(k => `<div class="dx-bar"><span class="l">${ord(k)} posición</span><span class="b"><i style="width:${rk[k] / nR * 100}%"></i></span><span class="v">${rk[k]} secc.</span></div>`).join('')}</div>`;
+  const terr = C.terr.length ? `<table class="dx-t"><tr><th>Candidatura</th><th class="r">Secciones en que va justo por delante</th><th class="r">Distancia media (p.)</th><th class="r">Secciones en que va justo por detrás</th><th class="r">Distancia media (p.)</th></tr>
+    ${C.terr.slice(0, 8).map(a => `<tr><td>${esc(a.siglas)}</td><td class="r">${a.above}</td><td class="r">${f(a.gapA)}</td><td class="r">${a.below}</td><td class="r">${f(a.gapB)}</td></tr>`).join('')}</table>` : '<p class="mut">Sin datos.</p>';
+  const opts = C.dist.map(r => `<option value="${r.cod}" ${r.cod === C.rival ? 'selected' : ''}>${esc(r.siglas)}</option>`).join('');
+  const list = (rs, cols, k = 12, hd = '') => rs.length ? `<div class="scroll-x"><table class="dx-t">${hd}${rs.slice(0, k).map(r => secRow(r, cols(r))).join('')}</table></div>${rs.length > k ? `<p class="mut">${k} de ${rs.length}.</p>` : ''}` : '<p class="mut">Ninguna.</p>';
+  const pairH = `<tr><th>Sección</th><th class="r">${esc(s.siglas)}</th><th class="r">${esc(rvName)}</th><th class="r">Diferencia</th></tr>`;
+  const pair = [r => `<td>${secLabel(r.id)}</td><td class="r">${pc(r.pc, 1)}</td><td class="r">${pc(r.pr, 1)}</td><td class="r ${r.d >= 0 ? 'pos' : 'neg'}">${sg(r.d)} p.</td>`, 12, pairH];
+  const rv = !M ? '<p class="mut">No hay otras candidaturas.</p>' : `<div class="dx-flt"><label>Comparar con <select data-dxf="rival">${opts}</select></label><label>Margen de proximidad <input type="number" min="0.5" max="50" step="0.5" value="${F.thr}" data-dxf="thr" aria-label="Margen de proximidad en puntos"> puntos</label><button data-dxmap="dx:riv">Ver la diferencia en el mapa</button></div>
+    <div class="stats">${stat('diferencia municipal (suma de secciones)', sg(M.dm) + ' p.')}${stat(`secciones con más % que ${esc(rvName)}`, `${M.ahead} de ${M.n}`)}${stat(`secciones con menos % que ${esc(rvName)}`, `${M.behind} de ${M.n}`)}${stat(`secciones a ≤ ${f(F.thr, 1)} p.`, `${M.near.length} de ${M.n}`)}</div>
+    <h4>Secciones con resultados próximos (diferencia ≤ ${f(F.thr, 1)} p.)</h4><p class="mut">Ordenadas de menor a mayor diferencia.</p>${list(M.near, ...pair)}
+    <h4>Secciones donde ${esc(rvName)} tiene una ventaja especialmente superior</h4><p class="mut">Su ventaja supera la habitual en al menos ${CRIT.z} desviación típica (${f(M.sd)} p.). Ordenadas de mayor a menor ventaja.</p>${list(M.muchAhead, ...pair)}`;
+  const lead = list(C.lead, r => `<td>${secLabel(r.id)}</td><td>${esc(r.siglas)}</td><td class="r">${pc(r.pl, 1)}</td><td class="r">${pc(r.pc, 1)}</td><td class="r neg">−${f(r.gap)} p.</td>`, 10, `<tr><th>Sección</th><th>Más votada</th><th class="r">% más votada</th><th class="r">% ${esc(s.siglas)}</th><th class="r">Distancia</th></tr>`);
+  return `${head(S, R, 'Competitividad electoral')}
+    <p class="warn">⚠ <b>Proximidad no es transferencia.</b> Que dos candidaturas tengan porcentajes parecidos no indica que compartan votantes ni que puedan intercambiarlos: los resultados agregados no permiten conocer el comportamiento individual de los electores. Este apartado no calcula concejales (están en «Concejales»).</p>
+    <section class="card"><h3>A · Distancia respecto a las demás candidaturas</h3>${reading(R.SYN.items.find(i => i.id === 'proximidad') || {})}<div class="scroll-x">${dist}</div></section>
+    <section class="card"><h3>Posición de ${esc(s.siglas)} en las secciones</h3>${pos}<p class="mut">Número de secciones en que ocupa cada puesto (1.ª = la más votada en la sección).</p></section>
+    <section class="card"><h3>Competidoras directas por sección</h3>${terr}${help(S, 'adj', '<p>En cada sección se ordenan las candidaturas por votos y se anota cuál va justo por delante y cuál justo por detrás de la candidatura analizada. La tabla cuenta en cuántas secciones ocurre con cada candidatura y la distancia media en puntos. Identifica con quién compite más a menudo por la misma posición; no indica intercambio de votos.</p>')}</section>
+    <section class="card"><h3>B · Competencia territorial con otra candidatura</h3>${rv}${help(S, 'rival', `<p>Diferencia por sección = % de ${esc(s.siglas)} − % de la otra candidatura (puntos, sobre votos válidos de la sección). «Próxima» = diferencia, en valor absoluto, igual o menor que el margen elegido (5 puntos por defecto; puedes cambiarlo). «Ventaja especialmente superior» = secciones en que la otra candidatura va por delante y la diferencia se aleja de la diferencia municipal al menos ${CRIT.z} desviación típica (ponderada por votos válidos), es decir, mucho más de lo habitual en el municipio.</p>`)}</section>
+    <section class="card"><h3>Secciones donde queda más lejos de la candidatura más votada</h3>${lead}</section>${sources(R)}`;
+}
+
+// ------------------------------------------------------------------ Síntesis
+function sintesis(S, R) {
+  const Y = R.SYN, PA = R.PA;
+  return `${head(S, R, 'Síntesis del diagnóstico')}
+    <p class="mut">Informe generado automáticamente con reglas fijas. Cada respuesta separa los <span class="tag tag-obs">datos observados</span>, los <span class="tag tag-ind">indicadores</span> calculados con ellos y la <span class="tag tag-it">interpretación</span> que se deriva de esos indicadores. No se hacen afirmaciones causales.</p>
+    ${Y.items.map(it => `<section class="card"><h3>${esc(it.q)}</h3>${reading(it)}</section>`).join('')}
+    <section class="card"><h3>¿Qué aspectos merecen un análisis más detallado?</h3>${Y.att.length ? `<ul class="dx-att">${Y.att.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '<p class="mut">Las reglas no señalan ningún aspecto especial.</p>'}
+      ${PA && PA.ok && PA.r != null ? `<p class="mut">Asociación entre participación y % de voto por sección: r = ${f(PA.r)} (${strength(PA.r)}; n = ${PA.n}).</p>` : ''}</section>
+    <section class="card"><h3>Reglas utilizadas</h3><ul class="dx-att">
+      <li>Fortaleza o debilidad destacada: la sección se separa de la media municipal al menos ${CRIT.z} desviación típica (ponderada por votos válidos).</li>
+      <li>Homogeneidad: coeficiente de variación del % por sección, comparado con el de las demás candidaturas del municipio.</li>
+      <li>Concentración del volumen: secciones que reúnen la mitad de sus votos, comparadas con las que reúnen la mitad de los votos válidos.</li>
+      <li>Proximidad: diferencia de porcentajes a escala municipal y candidaturas que van justo por delante o por detrás en cada sección. Margen de proximidad: ${f(S.dx.thr, 1)} puntos (ajustable en Competitividad).</li>
+      <li>Asociación con la participación: r de Pearson entre secciones; |r| ≥ ${CRIT.rMod} moderada y ≥ ${CRIT.rFuerte} fuerte (convención de Cohen). Una correlación entre secciones no permite conclusiones sobre electores individuales (falacia ecológica).</li>
+      <li>Aspectos señalados: discrepancias de origen, pocas secciones, fortalezas con poco volumen, debilidades en secciones con mucho electorado, distancia corta con la candidatura inmediatamente anterior o posterior y asociación con la participación.</li></ul></section>${sources(R)}`;
+}
+
+const VIEWS = { situacion, fortalezas, competitividad, sintesis };
+function html(S, R) {
+  if (!S.muni) return '<p class="mut">Busca un municipio en el buscador superior para ver su diagnóstico.</p>';
+  if (S.muni.small || !S.muni.off) return `<h2>${esc(S.muni.n)}</h2><p class="warn">Municipio de menos de 250 habitantes: los datos no incluyen resultados por candidatura ni por sección, así que no se puede hacer el diagnóstico.</p>`;
+  if (!R || R.na) return '<p class="warn">La candidatura seleccionada no figura en este municipio.</p>';
+  return (S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial (2007).</b> La cartografía de este municipio no coincide con la de 2011. Los resultados por sección se pueden consultar, pero interprétalos con cautela.</p>' : '') + VIEWS[S.dx.sub](S, R);
+}
+// Barra secundaria: pestañas del Diagnóstico + selector de candidatura
+function nav(S, cands) {
+  return `<div class="dx-tabs" role="tablist">${SUBS.map(([k, l]) => `<button data-dxsub="${k}" role="tab" aria-selected="${S.dx.sub === k}" class="${S.dx.sub === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${cands.length ? `<label class="dx-cand">Candidatura <select id="dxCand">${cands.map(r => `<option value="${r.cod}" ${r.cod === S.dx.cod ? 'selected' : ''}>${esc(r.siglas)} (${n0(r.votos)})</option>`).join('')}</select></label>` : ''}`;
+}
+
+return {SUBS, DXCOL, CAT_ORDER, help, reading, html, nav};
+})();
 const NS_main = (() => {
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-const D = NS_data; const C = NS_calc; const { classify } = NS_strength; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const T = NS_territorio; const FV = NS_fortaleza_view; const X = NS_cruce; const XV = NS_cruce_view; const E = NS_evolucion; const EV = NS_evolucion_view;
+const D = NS_data; const C = NS_calc; const { classify } = NS_strength; const M = NS_map; const U = NS_ui; const { createStore } = NS_store; const H = NS_dhondt_view; const T = NS_territorio; const FV = NS_fortaleza_view; const X = NS_cruce; const XV = NS_cruce_view; const E = NS_evolucion; const EV = NS_evolucion_view; const DG = NS_diagnostico; const DV = NS_diagnostico_view;
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
 const ORANGES = ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'];
 const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES, peso: ORANGES };
 const CATCOL = { fuerte: '#0b4f9c', medio: '#7fb2de', debil: '#dbe9f6', sin: '#d9d9d9', na: '#d9d9d9' };
-const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' } };
+const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, fsub: 'indicadores', fall: false, cmp: { a: null, b: null, map: 'fuerte' }, useAgg: false, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
+  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} } };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m);
+const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:');
+// Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
+const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', sintesis: 'dx:cat' };
+const dxOn = () => S.page === 'diagnostico', dxCruces = () => dxOn() && S.dx.sub === 'cruces', dxMap = () => dxOn() && !dxCruces();
 const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : ['fortaleza', 'peso', 'comp'].includes(m) ? 'fortaleza' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
 const groupName = g => S.store.groups().find(x => x.id === g)?.name || g;
 
-function targetCods() { if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || ((S.mode === 'fortaleza' || S.mode === 'peso') && S.useAgg) ? [...S.sel] : [S.cand]; }
+function targetCods() { if (dxOn() && (S.mode === 'pct' || isDx(S.mode))) return [S.dx.cod]; if (isG(S.mode)) return groupCods(S.mode.slice(2)); return S.mode === 'agregado' || ((S.mode === 'fortaleza' || S.mode === 'peso') && S.useAgg) ? [...S.sel] : [S.cand]; }
 const COMPCOL = { ambas: '#7b3294', A: '#1f77b4', B: '#ff7f0e', ninguna: '#e0e0e0', igual: '#e0e0e0' };
 // ---- Comparación territorial (Fortaleza): A y B pueden ser una candidatura o una agrupación de Ideología
 const cmpCods = k => !k ? [] : k.startsWith('g:') ? groupCods(k.slice(2)) : [k.slice(2)];
@@ -1136,8 +1552,32 @@ function computeEvo() {
   }
   return v;
 }
+// ---- Diagnóstico (js/diagnostico.js): un único cálculo, en caché, alimenta panel, mapa y síntesis
+let dxCache = { key: null, R: null };
+function dxResult() {
+  if (!S.muni || S.muni.small || !S.muni.off || !S.dx.cod) return null;
+  const sigs = Object.keys(S.muni.off).map(c => S.cands[c] + ':' + (S.store.groupOf(S.cands[c]) || '')).join('|');
+  const key = [S.election, S.cumun, S.dx.cod, S.dx.rival, S.dx.thr, sigs].join('#');
+  if (dxCache.key !== key) dxCache = { key, R: DG.diagnose({ m: S.muni, cands: S.cands, cod: S.dx.cod, groupOf: s => S.store.groupOf(s), groups: S.store.groups(), rival: S.dx.rival, thr: S.dx.thr, secLabel: U.secLabel }) };
+  return dxCache.R;
+}
+function computeDx() {
+  const R = dxResult(), vals = {}, v = { vals, cods: [S.dx.cod], label: S.cands[S.dx.cod] || '' };
+  if (!R || R.na) { v.legend = { title: 'Diagnóstico', items: [] }; return v; }
+  if (S.mode === 'dx:cat') {
+    for (const r of R.SX.rows) vals[r.id] = r;
+    v.legend = { title: `Fortalezas y debilidades: ${U.esc(v.label)}<br><span class="mut">Media municipal ${U.p2(R.SX.pm)} % · desviación típica ${U.p2(R.SX.sd)} p.</span>`, items: DV.CAT_ORDER.map(k => ({ color: DV.DXCOL[k], label: DG.CATS[k] })).concat([{ color: '#d9d9d9', label: 'Sin votos válidos' }]) };
+  } else {
+    const M = R.COMP.R; if (M) for (const r of M.rows) vals[r.id] = r;
+    const rv = M ? (R.COMP.dist.find(o => o.cod === R.COMP.rival) || {}).siglas : '';
+    const br = E.divBreaks(Object.values(vals).map(x => x.d)); v.br = br; v.rival = rv;
+    v.legend = { title: `${U.esc(v.label)} − ${U.esc(rv || '—')} (puntos de % s/ válidos)`, items: br.slice(0, -1).map((b, i) => ({ color: DIV[i], label: `${U.p2(b)} – ${U.p2(br[i + 1])}` })).concat([{ color: '#d9d9d9', label: 'Sin votos válidos' }]) };
+  }
+  return v;
+}
 function compute() {
   if (isEvo(S.mode)) return computeEvo();
+  if (isDx(S.mode)) return computeDx();
   const secs = S.muni.s, cods = targetCods(), vals = {}, prof = ['fortaleza', 'peso'].includes(S.mode) ? T.profile(secs, cods) : null, cmp = S.mode === 'comp' ? cmpData() : null;
   const rowOf = cmp && !cmp.data.na ? Object.fromEntries(cmp.data.rows.map(r => [r.id, r])) : {};
   for (const [id, s] of Object.entries(secs)) {
@@ -1172,6 +1612,8 @@ const styleFn = id => {
     const fill = S.mode === 'comparab' ? LVCOL[x.lvl] : x.d == null ? '#e0e0e0' : DIV[Math.min(C.classIndex(x.d, v.br), 4)];
     return x.lvl === 'P' ? { ...base, fillColor: fill, color: '#d98b00', weight: 2, dashArray: '5 3' } : { ...base, fillColor: fill };
   }
+  if (S.mode === 'dx:cat') return { ...base, fillColor: x ? DV.DXCOL[x.cat] || '#d9d9d9' : '#d9d9d9' };
+  if (S.mode === 'dx:riv') return { ...base, fillColor: x && v.br && v.br.length > 1 ? DIV[Math.min(C.classIndex(x.d, v.br), 4)] : '#d9d9d9' };
   if (S.mode === 'fortaleza') return { ...base, fillColor: CATCOL[x.cat] };
   if (S.mode === 'comp') return { ...base, fillColor: x == null ? '#d9d9d9' : COMPCOL[x] };
   return { ...base, fillColor: x == null ? '#d9d9d9' : v.ramp[Math.min(C.classIndex(x, v.br), 4)] };
@@ -1181,6 +1623,8 @@ const evoText = x => x.lvl === 'N' ? 'no comparable: datos no disponibles' : S.m
 const valText = id => {
   const x = S.view.vals[id], nm = S.view.cmp && S.view.cmp.names;
   if (isEvo(S.mode)) return evoText(x);
+  if (S.mode === 'dx:cat') return x ? `${U.p1(x.pct)} · ${DG.CATS[x.cat]}` : 'sin votos válidos';
+  if (S.mode === 'dx:riv') return x ? `${U.p1(x.pc)} frente a ${U.p1(x.pr)} (${x.d > 0 ? '+' : ''}${U.p2(x.d)} p.)` : 'sin votos válidos';
   if (S.mode === 'fortaleza') return U.CAT_TXT[x.cat] + (x.idx != null ? ' · índice ' + U.p2(x.idx) : '');
   if (S.mode === 'comp') return x == null ? 'sin datos' : ({ ambas: 'ambas con presencia elevada', A: S.cmp.map === 'fuerte' ? 'destaca ' + nm.A : 'mayor índice: ' + nm.A, B: S.cmp.map === 'fuerte' ? 'destaca ' + nm.B : 'mayor índice: ' + nm.B, ninguna: 'ninguna destaca', igual: 'igual índice' })[x];
   if (S.mode === 'peso') return x == null ? 'sin datos' : U.p2(x) + ' % del voto de la candidatura';
@@ -1195,6 +1639,13 @@ const popFn = id => {
     else { const f = S.mode === 'comparab' ? null : (S.mode === 'evopart' ? 'Participación' : 'Selección (% s/ válidos)');
       extra = `<p class="tgt"><b>${E.LEVELS[x.lvl]}</b> con ${U.esc(ref)} (IoU ${U.p2(x.iou)})${x.other !== id ? `<br>En ${U.esc(ref)} es la ${U.secLabel(x.other)} (cambió de código)` : ''}${x.lvl === 'P' ? '<br>⚠ Límites ligeramente distintos: interpreta la variación con cautela.' : ''}
         ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`; }
+    return U.popup(S, id, s, extra);
+  }
+  if (S.mode === 'dx:cat' || S.mode === 'dx:riv') {
+    const x = v.vals[id], nm = U.esc(v.label);
+    extra = !x ? '<p class="tgt">Sección sin votos válidos: no se clasifica.</p>' : S.mode === 'dx:cat'
+      ? `<p class="tgt"><b>${nm}</b>: ${U.n0(x.v)} votos · ${U.p2(x.pct)} %<br>Diferencia con su media municipal: <b>${x.d > 0 ? '+' : ''}${U.p2(x.d)} puntos</b> (z = ${U.p2(x.z)})<br>Clasificación: <b>${DG.CATS[x.cat]}</b></p>`
+      : `<p class="tgt"><b>${nm}</b> ${U.p2(x.pc)} % · <b>${U.esc(v.rival)}</b> ${U.p2(x.pr)} %<br>Diferencia: <b>${x.d > 0 ? '+' : ''}${U.p2(x.d)} puntos</b>${x.near ? ' · resultados próximos' : ''}</p>`;
     return U.popup(S, id, s, extra);
   }
   if (S.mode === 'comp') {
@@ -1218,7 +1669,7 @@ function render() {
   else if (S.muni.small || S.tab === 'resumen') p.innerHTML = U.resumen(S);
   else p.innerHTML = U.resultados(S);
   p.scrollTop = top;   // al repintar no se pierde la posición de desplazamiento
-  renderTools(); renderHx();
+  renderTools(); renderHx(); renderDx();
 }
 // Menú inferior: independiente de la pestaña lateral (misma lógica de cálculo, solo cambia dónde se monta)
 function renderTools() {
@@ -1238,7 +1689,7 @@ function refresh(redraw) {
   if (redraw) M.draw(S.geo, styleFn, id => U.secLabel(id) + ' · ' + (S.geoNr.has(id) ? 'sin resultados' : valText(id)), popFn); else M.restyle(styleFn);
   render();
 }
-async function selectMuni(cumun) { await selectMuni0(cumun); renderDh(); renderCx(); }
+async function selectMuni(cumun) { await selectMuni0(cumun); renderDh(); renderCx(); renderDx(); }
 async function selectMuni0(cumun) {
   const e = S.index.find(x => x[0] === cumun); S.cumun = cumun; S.provName = e[2]; $('#q').value = e[1] + ' (' + e[2] + ')'; $('#results').hidden = true;
   S.muni = null; S.geo = []; M.clear();
@@ -1250,7 +1701,7 @@ async function selectMuni0(cumun) {
   S.base = C.sumSections(S.muni.s);
   const rows = C.resultRows(S.muni, S.cands); S.cand = rows[0]?.cod; S.sel = new Set(S.cand ? [S.cand] : []);
   $('#cand').innerHTML = rows.map(r => `<option value="${r.cod}">${U.esc(r.siglas)} (${U.n0(r.votos)})</option>`).join('');
-  S.dh = { cod: S.cand, extra: 0 }; initCx(); initCmp(); await loadEvo(); S.tab = 'resultados'; refresh(true);
+  S.dh = { cod: S.cand, extra: 0 }; initDx(rows); initCx(); initCmp(); await loadEvo(); S.tab = 'resultados'; refresh(true);
 }
 // Carga la convocatoria de comparación (solo resultados) y la tabla de comparabilidad de la pareja; la selección de candidaturas empieza vacía
 async function loadEvo() {
@@ -1268,23 +1719,23 @@ function search(q) {
   const hits = S.index.filter(x => norm(x[1]).startsWith(n)).concat(S.index.filter(x => !norm(x[1]).startsWith(n) && norm(x[1]).includes(n))).slice(0, 12);
   box.innerHTML = hits.map(x => `<li data-m="${x[0]}">${U.esc(x[1])} <span>${U.esc(x[2])}${x[3] === 1 ? ' · sin mapa (<250 hab.)' : x[3] === 0 ? ' · sin resultados' : ''}</span></li>`).join('') || '<li class="mut">Sin coincidencias</li>'; box.hidden = false;
 }
-// ---- Análisis (antes «Cruce»; los identificadores internos, p. ej. data-view="cruce", se conservan)
+// ---- Cruces (Diagnóstico › Cruces; antes «Análisis» y «Cruce»). Los identificadores internos (#cx, js/cruce.js) se conservan
 function cxCtx() { return X.makeCtx({ secs: S.muni.s, cands: S.cands, off: S.muni.off, sel: S.sel, groupOf: s => S.store.groupOf(s), groups: S.store.groups() }); }
 function initCx() {
   S.cx = { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' };
-  if (S.muni && S.muni.off) { const p = X.presets(cxCtx(), S.cand)[0]; if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; } }
+  if (S.muni && S.muni.off) { const p = X.presets(cxCtx(), S.dx.cod || S.cand)[0]; if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; } }
 }
 function cxFix(sp) {   // valores por defecto coherentes al cambiar de variable
   const cm = X.hasMeasure(sp.kind);
-  if (sp.kind === 'cand' && !S.muni.off[sp.cod]) sp.cod = S.cand; if (sp.kind === 'grupo' && !sp.group) sp.group = 'izq';
+  if (sp.kind === 'cand' && !S.muni.off[sp.cod]) sp.cod = S.dx.cod || S.cand; if (sp.kind === 'grupo' && !sp.group) sp.group = 'izq';
   if (cm) { if (!X.MEASURES[cm].some(m => m[0] === sp.measure)) sp.measure = cm === 'bn' ? 'abs' : 'pct'; } else delete sp.measure;
 }
 function toggleSet(cur, all, key) { const s = new Set(cur || all); s.has(key) ? s.delete(key) : s.add(key); return s.size === all.length ? null : s; }
 function renderCx() {
-  if (S.page !== 'cruce') return; const box = $('#cx'), top = box.scrollTop, a = document.activeElement;
+  if (!dxCruces()) return; const box = $('#cx'), top = box.scrollTop, a = document.activeElement;
   const keep = a && box.contains?.(a) && a.dataset ? (a.dataset.ax ? `[data-ax="${a.dataset.ax}"][data-f="${a.dataset.f}"]` : a.dataset.flt ? `[data-flt="${a.dataset.flt}"]` : null) : null;
-  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar el Análisis.</p>';
-  else { const ctx = cxCtx(); ctx.presetList = X.presets(ctx, S.cand); box.innerHTML = XV.html(S, ctx, X.dataset(ctx, S.cx), S.cx); }
+  if (!S.muni || S.muni.small || !S.muni.off) box.innerHTML = '<p class="mut">Busca un municipio con resultados por sección para usar Cruces.</p>';
+  else { const ctx = cxCtx(); ctx.presetList = X.presets(ctx, S.dx.cod || S.cand); box.innerHTML = XV.html(S, ctx, X.dataset(ctx, S.cx), S.cx); }
   box.scrollTop = top; if (keep) box.querySelector(keep)?.focus();   // tras repintar (p. ej. al elegir una variable) se devuelve el foco al mismo selector
 }
 function renderDh() { if (S.page === 'concejales') $('#dh').innerHTML = H.html(S); }
@@ -1295,11 +1746,39 @@ function renderHx() {
     : S.muni.small ? '<p class="mut">Municipio de menos de 250 habitantes: excluido del histórico (no tiene resultados por sección).</p>' : EV.html(S, { ...S.evo, label: evoLabel });
   box.innerHTML = U.historico(S, body); box.scrollTop = top;
 }
+// ---- Diagnóstico: candidatura propia (se recuerda por siglas dentro de la convocatoria, como Ideología; nunca entre años)
+function initDx(rows) {
+  const D = S.dx, sig = D.sigBy[S.election], hit = sig && rows.find(r => r.siglas === sig);
+  D.cod = hit ? hit.cod : rows[0]?.cod || null; D.rival = null; D.cat = ''; D.dist = ''; D.all = false;
+}
+function renderDxNav() {
+  const nav = $('#dxnav'); if (!dxOn()) { nav.hidden = true; return; } nav.hidden = false;
+  nav.innerHTML = DV.nav(S, S.muni && S.muni.off && !S.muni.small ? C.resultRows(S.muni, S.cands) : []);
+}
+function renderDx() {
+  if (!dxMap()) return; const box = $('#dx'), top = box.scrollTop;
+  S.elLabel = evoLabel(S.election); box.innerHTML = DV.html(S, dxResult()); box.scrollTop = top;
+}
+// Localizar una sección de las tablas en el mapa (en pantallas estrechas el mapa queda arriba: se desplaza hasta él)
+function dxFocus(id) { if (M.focus(id) && window.innerWidth && window.innerWidth <= 900) $('#map').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); }
+function setDxSub(sub) {
+  const was = dxCruces(); S.dx.sub = sub;
+  if (sub !== 'cruces') { S.mode = S.dx.mapMode[sub] || DXMODE[sub]; }
+  if (was !== dxCruces()) { setPage('diagnostico'); return; }
+  layout(); renderDxNav(); if (dxCruces()) renderCx(); else { $('#dx').scrollTop = 0; refresh(false); }
+}
+function layout() {
+  const p = S.page, map = p === 'mapa' || p === 'historico' || dxMap();
+  $('main').hidden = !map; $('#hx').hidden = p !== 'historico'; $('#dx').hidden = !dxMap(); $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = !dxCruces(); $('#toolbar').hidden = p !== 'mapa';
+  document.body.dataset.view = p; document.body.dataset.dxsub = dxOn() ? S.dx.sub : '';
+  return map;
+}
 function setPage(p) {
-  const map = p === 'mapa' || p === 'historico';
+  if (p === 'cruce') { S.dx.sub = 'cruces'; p = 'diagnostico'; }                                   // compatibilidad: el antiguo «Análisis» vive ahora en Diagnóstico › Cruces
   if (p === 'historico' && !isEvo(S.mode)) S.mode = 'comparab';                                   // los modos del histórico solo viven en esta sección
-  if (p === 'mapa' && isEvo(S.mode)) { S.mode = 'participacion'; $('#mode').value = S.mode; }
-  S.page = p; $('main').hidden = !map; $('#hx').hidden = p !== 'historico'; $('#dh').hidden = p !== 'concejales'; $('#cx').hidden = p !== 'cruce'; $('#toolbar').hidden = p !== 'mapa'; document.body.dataset.view = p;
+  if (p === 'diagnostico' && S.dx.sub !== 'cruces') S.mode = S.dx.mapMode[S.dx.sub] || DXMODE[S.dx.sub];   // y los del diagnóstico, en la suya
+  if (p === 'mapa' && (isEvo(S.mode) || isDx(S.mode) || S.page === 'diagnostico')) { S.mode = 'participacion'; $('#mode').value = S.mode; }   // al volver a Mapa se parte de la participación
+  S.page = p; const map = layout(); renderDxNav();
   if (map) { M.resize(); if (S.muni && !S.muni.small) refresh(true); else render(); } else { renderDh(); renderCx(); }
 }
 async function loadElection(id) {
@@ -1309,7 +1788,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v12';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v13';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
@@ -1324,7 +1803,7 @@ async function init() {
   $('#cx').onclick = e => { const c = e.target.closest.bind(e.target), pr = c('[data-preset]'), w = c('[data-win]'), g = c('[data-grp]'), sw = c('[data-swap]'), rs = c('[data-resetf]');
     if (!(pr || w || g || sw || rs)) return;   // un clic sobre un desplegable (o cualquier zona sin acción) NO repinta: repintar destruiría el <select> recién abierto
     const ctx = cxCtx();
-    if (pr) { const p = X.presets(ctx, S.cand).find(q => q.id === pr.dataset.preset); if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; S.cx.note = p.warn || ''; } }
+    if (pr) { const p = X.presets(ctx, S.dx.cod || S.cand).find(q => q.id === pr.dataset.preset); if (p) { S.cx.x = { ...p.x }; S.cx.y = { ...p.y }; S.cx.note = p.warn || ''; } }
     if (w) S.cx.win = toggleSet(S.cx.win, [...X.dataset(ctx, S.cx).winCounts.keys()], w.dataset.win);
     if (g) S.cx.grp = toggleSet(S.cx.grp, [...ctx.groups.map(q => q.id), X.WIN_NONE], g.dataset.grp);
     if (sw) [S.cx.x, S.cx.y] = [S.cx.y, S.cx.x];
@@ -1347,6 +1826,22 @@ async function init() {
   document.querySelector('.main-nav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) setPage(b.dataset.view); };
   $('#dh').onchange = e => { if (e.target.id === 'dhCand') { S.dh.cod = e.target.value; S.dh.extra = 0; } if (e.target.id === 'dhExtra') S.dh.extra = Math.max(0, Math.floor(+e.target.value || 0)); renderDh(); };
   $('#dh').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; S.dh.extra = b.dataset.act === 'need' ? H.needed(S) : 0; renderDh(); };
+  // Diagnóstico: pestañas, candidatura, filtros y tablas. Un clic sobre un desplegable NO repinta (solo los botones con acción).
+  $('#dxnav').onclick = e => { const b = e.target.closest('[data-dxsub]'); if (b && b.dataset.dxsub !== S.dx.sub) setDxSub(b.dataset.dxsub); };
+  $('#dxnav').onchange = e => { if (e.target.id !== 'dxCand') return; S.dx.cod = e.target.value; S.dx.sigBy[S.election] = S.cands[S.dx.cod]; S.dx.rival = null; S.dx.cat = ''; S.dx.all = false;
+    renderDxNav(); if (dxCruces()) { initCx(); renderCx(); } else refresh(false); };
+  $('#dx').onclick = e => { const c = s => e.target.closest(s), inf = c('[data-dxinfo]'), so = c('[data-dxsort]'), sec = c('[data-dxsec]'), go = c('[data-dxgo]'), mp = c('[data-dxmap]');
+    if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
+    else if (so) { const k = so.dataset.dxsort, F = S.dx.sort; S.dx.sort = { k, dir: F.k === k ? -F.dir : (k === 'id' || k === 'dist' || k === 'cat' ? 1 : -1) }; renderDx(); }
+    else if (c('[data-dxall]')) { S.dx.all = !S.dx.all; renderDx(); }
+    else if (go) setDxSub(go.dataset.dxgo);
+    else if (mp) { S.mode = mp.dataset.dxmap; S.dx.mapMode[S.dx.sub] = S.mode; refresh(false); }
+    else if (sec) dxFocus(sec.dataset.dxsec); };
+  $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
+  $('#dx').onchange = e => { const k = e.target.dataset.dxf; if (!k) return;
+    if (k === 'thr') { const v = +String(e.target.value).replace(',', '.'); if (!(v > 0)) return; S.dx.thr = v; } else S.dx[k] = e.target.value;
+    if (k === 'cat' || k === 'dist') S.dx.all = false;
+    if (k === 'rival' || k === 'thr') refresh(false); else renderDx(); };
   window.addEventListener('resize', M.resize);
 }
 init().catch(err => { $('#panel').innerHTML = `<p class="warn">No se pudieron cargar los datos: ${U.esc(err.message)}. Ejecuta pipeline/build_data.py y sirve la carpeta con un servidor local.</p>`; });

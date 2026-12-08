@@ -21,6 +21,6 @@ assert.ok(/icon" href="data:image\/svg\+xml;utf8,<svg[^>]*><polygon points='1,1 
 assert.ok(idx.includes('<span>Análisis electoral municipal</span>') && idx.includes('<strong>Atlas electoral</strong>'), 'nombre y subtítulo en la cabecera');
 // estructura de navegación intacta
 const labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
-assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis', 'Histórico']); assert.ok(idx.indexOf('id="toolbar"') > idx.indexOf('</main>'), 'menú inferior fuera del <main>');
+assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico']); assert.ok(idx.indexOf('id="toolbar"') > idx.indexOf('</main>'), 'menú inferior fuera del <main>');
 assert.ok(/<section id="dh" hidden>/.test(idx) && /<section id="cx" hidden>/.test(idx) && /id="tabs"/.test(idx) && /id="toolnav"/.test(idx));
 console.log('OK diseño: paleta centralizada, tema blanco, triángulo invertido, sin degradados ni fondos rojos extensos, navegación intacta');
