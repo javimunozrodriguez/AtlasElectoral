@@ -1,6 +1,6 @@
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-import { esc, n0, p1, p2 } from './ui.js?v=11';
-import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=11';
+import { esc, n0, p1, p2 } from './ui.js?v=12';
+import { muniRow, muniDelta, levelCounts, yearOf } from './evolucion.js?v=12';
 
 const sgn = (x, f) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
 function candList(side, d, sel) {
@@ -14,9 +14,10 @@ export function html(S, E) {
   if (!E.others.length) return '<p class="mut">Solo hay una convocatoria cargada: no hay con qué comparar.</p>';
   if (E.loading) return '<p class="mut">Cargando la convocatoria de comparación…</p>';
   const cur = { id: S.election, label: E.label(S.election), muni: S.muni, cods: [...E.selCur] }, ref = { id: E.ref, label: E.label(E.ref), muni: E.refMuni, cods: [...E.selRef] };
-  const rows = [muniRow(cur), muniRow(ref)].sort((a, b) => yearOf(a.id) - yearOf(b.id)), dl = muniDelta(rows[0], rows[1]);
+  const al = [cur, ref].find(e => e.muni && e.muni.al);   // alerta de alineación (2007): sin variación municipal ni por sección
+  const rows = [muniRow(cur), muniRow(ref)].sort((a, b) => yearOf(a.id) - yearOf(b.id)), dl = al ? null : muniDelta(rows[0], rows[1]);
   const sel = `<label>Comparar ${esc(cur.label)} con <select data-evo="ref">${E.others.map(o => `<option value="${o.id}" ${o.id === E.ref ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
-  const notes = [];
+  const notes = [], top = al ? `<p class="warn">⚠ ${esc(`${al.label}: advertencia de alineación territorial. La cartografía de este municipio no coincide con la de 2011 (IoU municipal < 0,95), así que el municipio queda fuera de las comparaciones históricas: no se calcula la variación municipal ni por sección (Datos no disponibles). Los resultados de cada convocatoria se muestran solo como consulta.`)}</p>` : '';
   for (const r of rows) {
     if (r.na) notes.push(`${r.label}: ${r.na}`);
     else { if (r.diff05) notes.push(`${r.label}: el total oficial del municipio (fichero 05) no coincide con la suma de sus mesas. Aquí se usa la suma de mesas.`);
@@ -32,7 +33,7 @@ export function html(S, E) {
     : `<p>Secciones de ${esc(cur.label)} con resultados: <b>${ids.length}</b> · <span class="lv lv-C">${lc.C} comparables</span> · <span class="lv lv-P">${lc.P} con cautela</span> · <span class="lv lv-N">${lc.N} no comparables</span></p>
       <p class="mut">Elige qué muestra el mapa:</p>
       <p class="seg"><button data-viewmode="comparab"${on('comparab')}>Comparabilidad</button><button data-viewmode="evo"${on('evo')}>Variación de la selección</button><button data-viewmode="evopart"${on('evopart')}>Variación de la participación</button></p>`;
-  return `<div class="hx-steps">
+  return `${top}<div class="hx-steps">
     <div class="hx-step"><h3>1 · Convocatorias</h3>${sel}</div>
     <div class="hx-step"><h3>2 · Candidaturas</h3>
     <p class="mut">Marca en cada convocatoria las candidaturas que quieras comparar. No hay equivalencias automáticas: aunque compartan siglas, cada año es una candidatura distinta. La cabecera nacional es solo información auxiliar.</p>

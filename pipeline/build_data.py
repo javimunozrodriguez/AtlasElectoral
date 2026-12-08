@@ -77,8 +77,26 @@ def main():
     fpath = lambda k: os.path.join(a.dat, cfg['files'][k] + cfg['suffix'] + '.DAT')
     R = {k: read_fixed(fpath(k), cfg['encoding'][k], cfg['fields'][k]) for k in cfg['files']}
     I = lambda s: int(s) if s.strip() else 0
-    sh = cfg['shapefile']; base = glob.glob(os.path.join(a.shp, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
-    attrs = read_dbf(base+'.dbf', sh.get('encoding', 'utf-8')); shapes = read_shp(base+'.shp'); TD = cfg['totalDistrict']
+    sh = cfg['shapefile']; TD = cfg['totalDistrict']
+    if sh.get('format') == 'gpkg':   # 2007: cartografía depurada entregada como GeoPackage (ya en ETRS89 / UTM 30N)
+        import gpkg
+        src = glob.glob(os.path.join(a.shp, '**', sh['name'] + '.gpkg'), recursive=True)[0]
+        attrs, shapes, srs, _ = gpkg.read_gpkg(src, sh['layer'])
+        if srs != 25830: raise SystemExit(f'{src}: la capa {sh["layer"]} no está en EPSG:25830 (ETRS89 / UTM 30N). Detente y revisa la proyección.')
+        inputs = [src]; prj = f'EPSG:{srs} (GeoPackage, capa {sh["layer"]})'
+        # El GeoPackage no trae nombres: municipio = nombre oficial de esta convocatoria (ficheros 05 y 11);
+        # si no figura en ellos, el de la cartografía de referencia indicada en la configuración. Provincia: de esa referencia.
+        nm = {r['pro']+r['mun']: r['nombre'].strip() for r in R['small']}
+        nm.update({r['pro']+r['mun']: r['nombre'].strip() for r in R['muni'] if r['dis'] == TD})
+        ref = json.load(open(sh['nombres_referencia'])); refn = {x[0]: x[1] for x in ref}; prov = {x[0][:2]: x[2] for x in ref}
+        for at in attrs:
+            m = at[sh['muni']]; at['_nmun'] = nm.get(m) or refn.get(m, m); at['_cpro'] = m[:2]; at['_npro'] = prov.get(m[:2], m[:2])
+    else:
+        base = glob.glob(os.path.join(a.shp, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
+        attrs = read_dbf(base+'.dbf', sh.get('encoding', 'utf-8')); shapes = read_shp(base+'.shp')
+        inputs = [base + x for x in ('.shp', '.dbf', '.prj')]; prj = open(base+'.prj').read().strip()
+    # Municipios con alerta de alineación territorial (solo 2007): se conservan y se marcan; no se corrige nada
+    alert = sorted({at[sh['muni']] for at in attrs if sh.get('alerta') and int(at.get(sh['alerta']) or 0)})
     cands = {c['cod']: c['siglas'].strip() for c in R['cands']}; names = {c['cod']: c['nombre'].strip() for c in R['cands']}
     # cabecera nacional (código de otra candidatura del fichero 03 de la MISMA convocatoria): solo información auxiliar, nunca equivalencia entre años
     nac = {c['cod']: c['nac'] for c in R['cands'] if c.get('nac', '').strip() and c['nac'] != c['cod'] and c['nac'] in cands}
@@ -124,6 +142,7 @@ def main():
     for p in sorted({m[:2] for m in cart_muni}):
         feats = []; res = {"cands": {}, "names": {}, "muni": {}}
         for m in [m for m in cart_muni if m[:2] == p]:
+            if m in alert: (muni.get(m) or small.get(m) or {})['al'] = 1
             if m in muni:
                 d = muni[m]; d['s'] = byp[p].get(m, {}); res['muni'][m] = d
                 for c in list(d.get('off', {})) + [c for s in d['s'].values() for c in s[4]]:
@@ -149,7 +168,8 @@ def main():
            "resultados_sin_poligono": unmatched_res, "poligonos_sin_resultados_en_municipios_con_mesas": unmatched_poly,
            "poligonos_municipios_menores_250": sum(1 for at, _ in A.values() if at[sh['muni']] in small),
            "municipios_sin_resultados": missing, "municipios_diferencia_oficial_vs_secciones": diffs,
-           "pares_municipio_candidatura_06_vs_10_distintos": d06, "secciones_participacion_mayor_100": over100}
+           "pares_municipio_candidatura_06_vs_10_distintos": d06, "secciones_participacion_mayor_100": over100,
+           "municipios_alerta_alineacion": [{"muni": m, "nombre": cart_muni[m][0]} for m in alert]}
     json.dump(val, open(os.path.join(a.out, eid, 'validation.json'), 'w'), ensure_ascii=False, indent=1)
     # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app)
     ep = os.path.join(a.out, 'elections.json'); els = json.load(open(ep))['elections'] if os.path.exists(ep) else []
@@ -164,9 +184,9 @@ def main():
     # Registro reproducible de la transformación: huellas de las entradas y parámetros
     import hashlib
     hs = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
-    log = {"eleccion": eid, "config": cfg, "tolerancia_simplificacion_m": a.tol, "proyeccion_entrada": open(base+'.prj').read().strip(),
+    log = {"eleccion": eid, "config": cfg, "tolerancia_simplificacion_m": a.tol, "proyeccion_entrada": prj,
            "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
-           "entradas_sha256": {**{os.path.basename(fpath(k)): hs(fpath(k)) for k in cfg['files']}, **{os.path.basename(base)+x: hs(base+x) for x in ('.shp', '.dbf', '.prj')}},
+           "entradas_sha256": {**{os.path.basename(fpath(k)): hs(fpath(k)) for k in cfg['files']}, **{os.path.basename(f): hs(f) for f in inputs}},
            "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"}
     json.dump(log, open(os.path.join(a.out, eid, 'build_log.json'), 'w'), ensure_ascii=False, indent=1)
     print({k: (len(v) if isinstance(v, list) else v) for k, v in val.items()})
