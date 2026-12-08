@@ -34,7 +34,7 @@ const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(
 assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
 assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
-assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior, en ese orden');
+assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma', 'Evolución'], 'menú inferior, en ese orden');
 const iFoot = idx.indexOf('id="toolbar"'); assert.ok(iFoot > idx.indexOf('</main>') && !/<aside>[\s\S]*id="toolbar"[\s\S]*<\/aside>/.test(idx), 'franja inferior fuera del <main> y del <aside>: ocupa todo el ancho');
 let rp = els['#panel'].innerHTML; assert.ok(rp.includes('Resultados por candidatura') && !/id="tool-|data-info|data-sig|Ideología|Fortaleza|>Suma</.test(rp), 'Resultados ya no contiene las herramientas');
 assert.equal(els['#toolbody'].hidden, true, 'menú inferior cerrado por defecto');
@@ -71,7 +71,7 @@ assert.ok(body().includes(n0(vIzq)) && body().includes(p2(vIzq / validos * 100))
 const pp1 = L0.pop(); assert.ok(pp1.includes(n0(izq.reduce((a, c) => a + (bur.s[id0][4][c] || 0), 0))), 'agregado por sección');
 ch('PP', 'izq'); assert.ok(body().includes('data-sig="PP" data-g="izq" checked') && !body().includes('data-sig="PP" data-g="der" checked')); ch('PP', 'der');
 console.log('OK agrupaciones |', `izq=${n0(vIzq)} votos (${p2(vIzq / validos * 100)} %)`);
-const saved = JSON.parse(localStorage._m.get(KEY)); assert.equal(saved.assign.PSOE, 'izq'); assert.equal(saved.assign.PP, 'der');
+const saved = JSON.parse(localStorage._m.get(KEY)).byElection['municipales-2023']; assert.equal(saved.PSOE, 'izq'); assert.equal(saved.PP, 'der');   // v9: por convocatoria
 assert.equal(createStore(localStorage).groupOf('PSOE'), 'izq', 'sobrevive a recargar'); assert.equal(createStore(mkLS()).groupOf('PSOE'), null, 'otro navegador: independiente');
 await pick('28079'); openTool('ideologia'); if (els['#toolbody'].hidden) openTool('ideologia'); assert.ok(body().includes('data-sig="PSOE" data-g="izq" checked'), 'se conserva en otro municipio');
 await pick('09059'); console.log('OK persistencia: localStorage por navegador y por siglas');

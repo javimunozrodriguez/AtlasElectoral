@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Verificación independiente: recalcula desde los .DAT originales (otro código que el pipeline) y compara con data/.
-Uso: python3 tests/verify_data.py <dir DAT> <dir data/municipales-2023>"""
+Uso: python3 tests/verify_data.py <dir DAT> <dir data/municipales-AAAA> [sufijo, p. ej. 041905 para 2019; por defecto 042305]"""
 import sys, json, glob, collections
-dat, out = sys.argv[1], sys.argv[2]
-rd = lambda f, enc='utf-8': open(f'{dat}/{f}042305.DAT', 'rb').read().decode(enc).splitlines()
+dat, out = sys.argv[1], sys.argv[2]; suf = sys.argv[3] if len(sys.argv) > 3 else '042305'
+rd = lambda f, enc='utf-8': open(f'{dat}/{f}{suf}.DAT', 'rb').read().decode(enc).splitlines()
 secs = collections.defaultdict(lambda: [0, 0, 0, 0]); votes = collections.defaultdict(int)
 for l in rd('09'):
     k = l[11:13]+l[13:16]+l[16:18]+l[18:21]; s = secs[k]
