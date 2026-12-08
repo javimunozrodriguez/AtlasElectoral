@@ -1,0 +1,49 @@
+municipio;nombre;campo;oficial_05;suma_mesas;diferencia
+11020;Jerez de la Frontera;blancos;783;793;10
+11020;Jerez de la Frontera;nulos;608;610;2
+11020;Jerez de la Frontera;votos_candidaturas;85765;86538;773
+14052;Peñarroya-Pueblonuevo;blancos;65;52;-13
+14052;Peñarroya-Pueblonuevo;nulos;58;60;2
+23902;Bedmar y Garcíez;blancos;18;22;4
+23902;Bedmar y Garcíez;nulos;35;45;10
+23902;Bedmar y Garcíez;votos_candidaturas;1779;1762;-17
+50088;Cosuenda;censo_escrutinio;298;297;-1
+07011;Calvià;censo_escrutinio;32601;31957;-644
+07040;Palma;censo_escrutinio;293840;292911;-929
+35016;Palmas de Gran Canaria, Las;blancos;1600;1602;2
+35016;Palmas de Gran Canaria, Las;nulos;1198;1200;2
+35016;Palmas de Gran Canaria, Las;votos_candidaturas;151209;151568;359
+35017;Puerto del Rosario;blancos;175;178;3
+35017;Puerto del Rosario;nulos;323;335;12
+35017;Puerto del Rosario;votos_candidaturas;14100;14379;279
+16244;Villagarcía del Llano;censo_escrutinio;710;709;-1
+45101;Miguel Esteban;nulos;105;110;5
+45101;Miguel Esteban;votos_candidaturas;2757;2752;-5
+09056;Briviesca;censo_escrutinio;4893;4902;9
+09238;Oña;censo_escrutinio;941;945;4
+24008;Astorga;nulos;60;61;1
+24008;Astorga;votos_candidaturas;6014;6013;-1
+24187;Valdevimbre;votos_candidaturas;636;579;-57
+40193;Sebúlcor;nulos;6;4;-2
+40193;Sebúlcor;votos_candidaturas;164;166;2
+08015;Badalona;censo_escrutinio;156831;156821;-10
+08205;Sant Cugat del Vallès;censo_escrutinio;62610;62594;-16
+08298;Vic;censo_escrutinio;27228;27211;-17
+06038;Cordobilla de Lácara;blancos;1;9;8
+06038;Cordobilla de Lácara;nulos;1;7;6
+06038;Cordobilla de Lácara;votos_candidaturas;626;630;4
+06063;Herrera del Duque;nulos;55;56;1
+06063;Herrera del Duque;votos_candidaturas;2185;2184;-1
+27902;Burela;blancos;35;36;1
+27902;Burela;nulos;58;61;3
+27902;Burela;votos_candidaturas;4356;4458;102
+36006;Cambados;nulos;122;125;3
+36006;Cambados;votos_candidaturas;8362;8359;-3
+31107;Funes;blancos;210;161;-49
+31107;Funes;nulos;141;96;-45
+03050;Campello, el;blancos;79;80;1
+03050;Campello, el;nulos;66;70;4
+03050;Campello, el;votos_candidaturas;11054;11427;373
+46137;Granja de la Costera, la;blancos;0;5;5
+46137;Granja de la Costera, la;nulos;11;9;-2
+46137;Granja de la Costera, la;votos_candidaturas;223;213;-10

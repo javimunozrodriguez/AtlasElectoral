@@ -27,13 +27,14 @@ assert.equal(votesNeeded(bc, bu.t[3] + bu.t[1], bu.t[4], pp).x, 2073); assert.ok
 for (const cod of ['A', 'B', 'C', 'D']) { const b = distribute(cs, V, N), c = cs.find(x => x.cod === cod), f = formulaX(c, b.seats[cod] || 0, b.last), s = votesNeeded(cs, V, N, cod); if (f != null && s) assert.equal(f, s.x, cod); }
 // simulación respeta barrera con nuevo total: D (700/10600=6,6 %) cae por debajo del 5 % si C suma muchos votos
 const sim = simulate(cs, V, N, 'C', 5000); assert.ok(sim.excluded.some(c => c.cod === 'D') && sim.validos === V + 5000);
-// --- reparto oficial: todos los municipios con mesas
+// --- reparto oficial: todos los municipios con mesas (otra elección: ELEC=municipales-2019 node tests/test_dhondt.mjs)
+const ELEC = process.env.ELEC || 'municipales-2023';
 let ok = 0, bad = []; let tot = 0;
-for (const f of fs.readdirSync('data/municipales-2023/res')) { const j = JSON.parse(fs.readFileSync('data/municipales-2023/res/' + f));
+for (const f of fs.readdirSync(`data/${ELEC}/res`)) { const j = JSON.parse(fs.readFileSync(`data/${ELEC}/res/` + f));
   for (const [m, x] of Object.entries(j.muni)) { if (x.small || !x.off) continue; tot++; const cands = Object.entries(x.off).map(([cod, [v]]) => ({ cod, votos: v })); const d = distribute(cands, x.t[3] + x.t[1], x.t[4]);
     const diff = Object.entries(x.off).filter(([c, [, conc]]) => (d.seats[c] || 0) !== conc);
     diff.length ? bad.push({ m, n: x.n, N: x.t[4], diff: diff.map(([c, [v, k]]) => `${j.cands[c]} oficial ${k} calc ${d.seats[c] || 0}`), tie: !!d.tie, diffcand: x.t[3] - cands.reduce((a, c) => a + c.votos, 0) }) : ok++; } }
-console.log(`municipios: ${tot} | reparto idéntico al oficial: ${ok} | discrepancias: ${bad.length}`); if (bad.length) console.log(JSON.stringify(bad.slice(0, 12)));
+console.log(`${ELEC} · municipios: ${tot} | reparto idéntico al oficial: ${ok} | discrepancias: ${bad.length}`); if (bad.length) console.log(JSON.stringify(bad.slice(0, 12)));
 fs.writeFileSync('/tmp/dhondt_bad.json', JSON.stringify(bad));
 console.log('OK pruebas D\'Hondt (casos de libro)');
 

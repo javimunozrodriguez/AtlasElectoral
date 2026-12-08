@@ -1,5 +1,5 @@
 // Panel de Fortaleza (menú inferior): indicadores, concentración territorial y comparación. Solo presenta datos de js/territorio.js.
-import { esc, n0, p2, secLabel } from './ui.js?v=8';
+import { esc, n0, p2, secLabel } from './ui.js?v=9';
 const f = (v, d = 2) => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), pc = v => v == null ? '—' : f(v, 2) + ' %';
 const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const SUBS = [['indicadores', 'Indicadores'], ['concentracion', 'Concentración'], ['comparacion', 'Comparación']];

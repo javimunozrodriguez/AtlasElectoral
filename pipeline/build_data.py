@@ -28,17 +28,21 @@ def read_shp(path):
         out.append([pts[parts[i]:parts[i+1]] for i in range(npart)])
     return out
 
-def utm30_to_wgs84(xy):  # ETRS89 / UTM 30N -> lon, lat (GRS80)
-    a = 6378137.0; f = 1/298.257222101; e2 = f*(2-f); ep2 = e2/(1-e2); k0 = 0.9996
-    x = xy[:, 0]-500000.0; M = xy[:, 1]/k0
-    mu = M/(a*(1-e2/4-3*e2**2/64-5*e2**3/256)); e1 = (1-np.sqrt(1-e2))/(1+np.sqrt(1-e2))
-    p = (mu+(3*e1/2-27*e1**3/32)*np.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*np.sin(4*mu)
-         +(151*e1**3/96)*np.sin(6*mu)+(1097*e1**4/512)*np.sin(8*mu))
-    C1 = ep2*np.cos(p)**2; T1 = np.tan(p)**2; s2 = np.sin(p)**2
-    N1 = a/np.sqrt(1-e2*s2); R1 = a*(1-e2)/(1-e2*s2)**1.5; D = x/(N1*k0)
-    lat = p-(N1*np.tan(p)/R1)*(D**2/2-(5+3*T1+10*C1-4*C1**2-9*ep2)*D**4/24+(61+90*T1+298*C1+45*T1**2-252*ep2-3*C1**2)*D**6/720)
-    lon = np.radians(-3.0)+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1**2+8*ep2+24*T1**2)*D**5/120)/np.cos(p)
-    return np.degrees(lon), np.degrees(lat)
+def utm30_to_wgs84(xy):  # ETRS89 / UTM 30N -> lon, lat (GRS80). Serie de Krüger de 6.º orden (Karney 2011):
+    # error < 1 mm incluso a 1.500 km del meridiano central, necesario para Canarias, que el INE entrega en zona 30 ampliada.
+    # (La serie de Snyder usada hasta v8 desplazaba Canarias entre 7 y 20 m; en la península el cambio es < 0,3 m.)
+    a = 6378137.0; f = 1/298.257222101; n = f/(2-f); k0 = 0.9996
+    A = a/(1+n)*(1+n**2/4+n**4/64+n**6/256)
+    b = [n/2-2*n**2/3+37*n**3/96-n**4/360-81*n**5/512, n**2/48+n**3/15-437*n**4/1440+46*n**5/105,
+         17*n**3/480-37*n**4/840-209*n**5/4480, 4397*n**4/161280-11*n**5/504, 4583*n**5/161280]
+    xi = xy[:, 1]/(k0*A); eta = (xy[:, 0]-500000.0)/(k0*A); xp = xi.copy(); ep = eta.copy()
+    for j, bj in enumerate(b, 1): xp -= bj*np.sin(2*j*xi)*np.cosh(2*j*eta); ep -= bj*np.cos(2*j*xi)*np.sinh(2*j*eta)
+    chi = np.arcsin(np.sin(xp)/np.cosh(ep)); lam = np.arctan2(np.sinh(ep), np.cos(xp))
+    e = np.sqrt(f*(2-f)); tau = np.tan(chi); t = tau.copy()
+    for _ in range(6):   # latitud conforme -> geodésica (Newton)
+        s = np.sinh(e*np.arctanh(e*t/np.sqrt(1+t**2))); tp = t*np.sqrt(1+s**2)-s*np.sqrt(1+t**2)
+        t += (tau-tp)/np.sqrt(1+tp**2)*(1+(1-e**2)*t**2)/((1-e**2)*np.sqrt(1+t**2))
+    return np.degrees(lam)-3.0, np.degrees(np.arctan(t))
 
 def dp(pts, tol):  # Douglas-Peucker iterativo sobre anillo cerrado
     n = len(pts)
@@ -76,6 +80,8 @@ def main():
     sh = cfg['shapefile']; base = glob.glob(os.path.join(a.shp, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
     attrs = read_dbf(base+'.dbf'); shapes = read_shp(base+'.shp'); TD = cfg['totalDistrict']
     cands = {c['cod']: c['siglas'].strip() for c in R['cands']}; names = {c['cod']: c['nombre'].strip() for c in R['cands']}
+    # cabecera nacional (código de otra candidatura del fichero 03 de la MISMA convocatoria): solo información auxiliar, nunca equivalencia entre años
+    nac = {c['cod']: c['nac'] for c in R['cands'] if c.get('nac', '').strip() and c['nac'] != c['cod'] and c['nac'] in cands}
     # mesas -> secciones: suma de votos originales
     secs = {}; mesa_keys = set(); dup = 0; mesa_inc = []
     mc = collections.defaultdict(lambda: collections.defaultdict(int))
@@ -120,7 +126,9 @@ def main():
         for m in [m for m in cart_muni if m[:2] == p]:
             if m in muni:
                 d = muni[m]; d['s'] = byp[p].get(m, {}); res['muni'][m] = d
-                for c in list(d.get('off', {})) + [c for s in d['s'].values() for c in s[4]]: res['cands'][c] = cands.get(c, '?'); res['names'][c] = names.get(c, '')
+                for c in list(d.get('off', {})) + [c for s in d['s'].values() for c in s[4]]:
+                    res['cands'][c] = cands.get(c, '?'); res['names'][c] = names.get(c, '')
+                    if c in nac: res.setdefault('nac', {})[c] = [cands[nac[c]], names[nac[c]]]
                 for k in sorted(kk for kk in cart_keys if kk.startswith(m)):
                     if k in res_keys: feats.append({"type": "Feature", "properties": {"id": k}, "geometry": geom(A[k][1], a.tol)})
                     else:
@@ -143,6 +151,23 @@ def main():
            "municipios_sin_resultados": missing, "municipios_diferencia_oficial_vs_secciones": diffs,
            "pares_municipio_candidatura_06_vs_10_distintos": d06, "secciones_participacion_mayor_100": over100}
     json.dump(val, open(os.path.join(a.out, eid, 'validation.json'), 'w'), ensure_ascii=False, indent=1)
-    json.dump({"elections": [{"id": eid, "label": cfg['label']}]}, open(os.path.join(a.out, 'elections.json'), 'w'))
+    # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app)
+    ep = os.path.join(a.out, 'elections.json'); els = json.load(open(ep))['elections'] if os.path.exists(ep) else []
+    els = [e for e in els if e['id'] != eid] + [{"id": eid, "label": cfg['label']}]; els.sort(key=lambda e: e['id'], reverse=True)
+    json.dump({"elections": els}, open(ep, 'w'))
+    # Registro de incidencias 05 (total municipal oficial) vs suma de mesas: CSV legible y reproducible
+    with open(os.path.join(a.out, eid, 'incidencias_05_vs_mesas.csv'), 'w', encoding='utf-8') as fh:
+        fh.write('municipio;nombre;campo;oficial_05;suma_mesas;diferencia\n')
+        for d in diffs:
+            for i, c in enumerate(['censo_escrutinio', 'blancos', 'nulos', 'votos_candidaturas']):
+                if d['oficial'][i] != d['suma_secciones'][i]: fh.write(f"{d['muni']};{d['nombre']};{c};{d['oficial'][i]};{d['suma_secciones'][i]};{d['suma_secciones'][i]-d['oficial'][i]}\n")
+    # Registro reproducible de la transformación: huellas de las entradas y parámetros
+    import hashlib
+    hs = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+    log = {"eleccion": eid, "config": cfg, "tolerancia_simplificacion_m": a.tol, "proyeccion_entrada": open(base+'.prj').read().strip(),
+           "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+           "entradas_sha256": {**{os.path.basename(fpath(k)): hs(fpath(k)) for k in cfg['files']}, **{os.path.basename(base)+x: hs(base+x) for x in ('.shp', '.dbf', '.prj')}},
+           "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"}
+    json.dump(log, open(os.path.join(a.out, eid, 'build_log.json'), 'w'), ensure_ascii=False, indent=1)
     print({k: (len(v) if isinstance(v, list) else v) for k, v in val.items()})
 main()

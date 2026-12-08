@@ -107,3 +107,27 @@ python3 pipeline/build_single.py --out dist/index.html
 
 ## Nota sobre el nombre «Análisis»
 La pestaña «Cruce» pasó a llamarse **Análisis** (solo presentación). Los identificadores internos conservan el nombre antiguo (`data-view="cruce"`, `js/cruce.js`, `js/cruce_view.js`, `#cx`) para no tocar el código innecesariamente.
+
+## Perspectiva histórica (v9): fase 2019
+Convocatorias cargadas: **2023** y **2019**. 2015 y 2011 se añadirán con el mismo procedimiento; 2007 espera su cartografía depurada.
+
+**Generar una convocatoria** (mismo parser, parametrizado por `config/municipales_<año>.json`; solo cambian `id`, `label`, `suffix` y el nombre del shapefile):
+```
+python3 pipeline/build_data.py --dat <DAT 2019> --shp <SHP 2019> --config config/municipales_2019.json --out data
+python3 tests/verify_data.py <DAT 2019> data/municipales-2019 041905          # contraste independiente desde los .DAT
+ELEC=municipales-2019 node tests/test_dhondt.mjs                             # reparto calculado vs concejales oficiales
+```
+`data/elections.json` ahora se **amplía** (antes se sobrescribía). Cada convocatoria deja `validation.json`, `incidencias_05_vs_mesas.csv` (discrepancias entre el total municipal oficial y la suma de mesas, sin corregir) y `build_log.json` (huellas SHA-256 de las entradas, configuración y parámetros).
+
+**Comparabilidad territorial** (por pareja de convocatorias, con la cartografía ORIGINAL en ETRS89/UTM30):
+```
+python3 pipeline/build_comparability.py --shp-a <SHP 2019> --config-a config/municipales_2019.json \
+        --shp-b <SHP 2023> --config-b config/municipales_2023.json --out data
+```
+Salida: `data/comparabilidad/<antigua>__<reciente>/<prov>.json` (`{sección antigua: [sección reciente|null, IoU, nivel]}`) y `resumen.json`. IoU exacto calculado con `pipeline/overlay.py` (teorema de Green, solo numpy). Niveles: **C** IoU ≥ 0,98; **P** 0,95–0,98 (cautela); **N** < 0,95 (no comparable: «Datos no disponibles», sin variación). La correspondencia se busca por geometría, no por código. No se reparten votos.
+
+**Criterios del histórico:** fuente de referencia = suma de mesas; concejales = oficiales (fichero 06); municipios < 250 hab. excluidos; sin equivalencias automáticas de candidaturas (selección manual por convocatoria; siglas, denominación y cabecera nacional solo como ayuda).
+
+**Interfaz:** el selector superior cambia de convocatoria conservando el municipio. Nueva herramienta inferior **Evolución** y tres modos de mapa: variación de la selección, variación de la participación y comparabilidad de secciones. Las agrupaciones de Ideología se guardan **por convocatoria** (las de 2023 se migran solas). Pruebas: `node tests/test_evolucion.mjs`.
+
+**Canarias:** la conversión UTM30→WGS84 usa ahora la serie de Krüger (error < 1 mm). La fórmula anterior desplazaba Canarias 7–20 m; la geometría de 2023 se regeneró con la fórmula exacta y se validó antes de sustituir la anterior con `python3 tests/compare_geo_versions.py <publicada> <corregida> data/municipales-2019 data/comparabilidad/municipales-2019__municipales-2023`: resultados, claves, índice y validación idénticos; solo se mueve Canarias (mediana 7,9 m, máximo 20 m) y su desfase con 2019 en secciones idénticas pasa de 5,6 m a 0.

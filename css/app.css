@@ -220,3 +220,9 @@ button{font-family:inherit}
   #panel h2::before,.dh-head h2::before,.cx-head h2::before{border-left-width:5px;border-right-width:5px;border-top-width:8px}
 }
 header #mode{max-width:215px;text-overflow:ellipsis}header #cand{max-width:170px;text-overflow:ellipsis}header #elec{max-width:170px}
+
+/* Evolución entre convocatorias (v9) */
+.evo-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.evo-cols h4{margin:6px 0 4px;font-size:13px}
+.evo-c label{align-items:flex-start}.evo-c label>span:first-of-type{flex:1;line-height:1.25}.evo-c .mut{font-size:11px}
+.evo-t td,.evo-t th{white-space:nowrap}
+.lv{display:inline-block;padding:1px 7px;border-radius:8px;font-size:12px}.lv-C{background:#d9f0d3}.lv-P{background:#fee0b6}.lv-N{background:#eee;border:1px dashed var(--red)}

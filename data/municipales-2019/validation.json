@@ -1,0 +1,616 @@
+{
+ "eleccion": "municipales-2019",
+ "mesas": 57188,
+ "mesas_duplicadas": 0,
+ "mesas_inconsistentes_09_10": [],
+ "secciones_con_resultados": 33461,
+ "poligonos": 36317,
+ "municipios_con_mesas": 5291,
+ "municipios_menores_250": 2830,
+ "resultados_sin_poligono": [
+  {
+   "seccion": "0820801005",
+   "censo": 745,
+   "votos_cand": 352
+  },
+  {
+   "seccion": "1402102045",
+   "censo": 876,
+   "votos_cand": 453
+  },
+  {
+   "seccion": "1501101010",
+   "censo": 805,
+   "votos_cand": 511
+  },
+  {
+   "seccion": "1503007044",
+   "censo": 633,
+   "votos_cand": 419
+  },
+  {
+   "seccion": "1503009007",
+   "censo": 1427,
+   "votos_cand": 963
+  },
+  {
+   "seccion": "1504101012",
+   "censo": 1199,
+   "votos_cand": 848
+  },
+  {
+   "seccion": "3501605035",
+   "censo": 1430,
+   "votos_cand": 516
+  },
+  {
+   "seccion": "5029704073",
+   "censo": 722,
+   "votos_cand": 491
+  },
+  {
+   "seccion": "5029709029",
+   "censo": 1131,
+   "votos_cand": 842
+  }
+ ],
+ "poligonos_sin_resultados_en_municipios_con_mesas": [
+  {
+   "seccion": "0824501008",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824505010",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824505017",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506001",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506006",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506007",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506010",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506013",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506015",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506016",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "0824506017",
+   "muni": "Santa Coloma de Gramenet"
+  },
+  {
+   "seccion": "1405204001",
+   "muni": "Peñarroya-Pueblonuevo"
+  },
+  {
+   "seccion": "1500601005",
+   "muni": "Arzúa"
+  },
+  {
+   "seccion": "1501402003",
+   "muni": "Cabana de Bergantiños"
+  },
+  {
+   "seccion": "1501701010",
+   "muni": "Cambre"
+  },
+  {
+   "seccion": "1504101007",
+   "muni": "Laracha, A"
+  },
+  {
+   "seccion": "1504601006",
+   "muni": "Melide"
+  },
+  {
+   "seccion": "1505001002",
+   "muni": "Monfero"
+  },
+  {
+   "seccion": "1506101003",
+   "muni": "Ortigueira"
+  },
+  {
+   "seccion": "1506603002",
+   "muni": "Pino, O"
+  },
+  {
+   "seccion": "1508501002",
+   "muni": "Touro"
+  },
+  {
+   "seccion": "1590203002",
+   "muni": "Oza-Cesuras"
+  },
+  {
+   "seccion": "1509302002",
+   "muni": "Zas"
+  },
+  {
+   "seccion": "2225401002",
+   "muni": "Zaidín"
+  },
+  {
+   "seccion": "2906707064",
+   "muni": "Málaga"
+  }
+ ],
+ "poligonos_municipios_menores_250": 2830,
+ "municipios_sin_resultados": [
+  {
+   "muni": "31021",
+   "nombre": "Aranarache/Aranaratxe",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31047",
+   "nombre": "Bargota",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31059",
+   "nombre": "Burgui/Burgi",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31094",
+   "nombre": "Eslava",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31130",
+   "nombre": "Iturmendi",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31133",
+   "nombre": "Izalzu/Itzaltzu",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31177",
+   "nombre": "Murieta",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31237",
+   "nombre": "Unciti",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31248",
+   "nombre": "Luzaide/Valcarlos",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31252",
+   "nombre": "Vidángoz/Bidankoze",
+   "provincia": "Navarra"
+  }
+ ],
+ "municipios_diferencia_oficial_vs_secciones": [
+  {
+   "muni": "11020",
+   "nombre": "Jerez de la Frontera",
+   "oficial": [
+    166825,
+    783,
+    608,
+    85765
+   ],
+   "suma_secciones": [
+    166825,
+    793,
+    610,
+    86538
+   ]
+  },
+  {
+   "muni": "14052",
+   "nombre": "Peñarroya-Pueblonuevo",
+   "oficial": [
+    9069,
+    65,
+    58,
+    5381
+   ],
+   "suma_secciones": [
+    9069,
+    52,
+    60,
+    5381
+   ]
+  },
+  {
+   "muni": "23902",
+   "nombre": "Bedmar y Garcíez",
+   "oficial": [
+    2226,
+    18,
+    35,
+    1779
+   ],
+   "suma_secciones": [
+    2226,
+    22,
+    45,
+    1762
+   ]
+  },
+  {
+   "muni": "50088",
+   "nombre": "Cosuenda",
+   "oficial": [
+    298,
+    3,
+    7,
+    257
+   ],
+   "suma_secciones": [
+    297,
+    3,
+    7,
+    257
+   ]
+  },
+  {
+   "muni": "07011",
+   "nombre": "Calvià",
+   "oficial": [
+    32601,
+    93,
+    103,
+    16295
+   ],
+   "suma_secciones": [
+    31957,
+    93,
+    103,
+    16295
+   ]
+  },
+  {
+   "muni": "07040",
+   "nombre": "Palma",
+   "oficial": [
+    293840,
+    1045,
+    935,
+    145646
+   ],
+   "suma_secciones": [
+    292911,
+    1045,
+    935,
+    145646
+   ]
+  },
+  {
+   "muni": "35016",
+   "nombre": "Palmas de Gran Canaria, Las",
+   "oficial": [
+    303712,
+    1600,
+    1198,
+    151209
+   ],
+   "suma_secciones": [
+    303712,
+    1602,
+    1200,
+    151568
+   ]
+  },
+  {
+   "muni": "35017",
+   "nombre": "Puerto del Rosario",
+   "oficial": [
+    27712,
+    175,
+    323,
+    14100
+   ],
+   "suma_secciones": [
+    27712,
+    178,
+    335,
+    14379
+   ]
+  },
+  {
+   "muni": "16244",
+   "nombre": "Villagarcía del Llano",
+   "oficial": [
+    710,
+    6,
+    17,
+    634
+   ],
+   "suma_secciones": [
+    709,
+    6,
+    17,
+    634
+   ]
+  },
+  {
+   "muni": "45101",
+   "nombre": "Miguel Esteban",
+   "oficial": [
+    3727,
+    60,
+    105,
+    2757
+   ],
+   "suma_secciones": [
+    3727,
+    60,
+    110,
+    2752
+   ]
+  },
+  {
+   "muni": "09056",
+   "nombre": "Briviesca",
+   "oficial": [
+    4893,
+    46,
+    39,
+    3232
+   ],
+   "suma_secciones": [
+    4902,
+    46,
+    39,
+    3232
+   ]
+  },
+  {
+   "muni": "09238",
+   "nombre": "Oña",
+   "oficial": [
+    941,
+    15,
+    12,
+    553
+   ],
+   "suma_secciones": [
+    945,
+    15,
+    12,
+    553
+   ]
+  },
+  {
+   "muni": "24008",
+   "nombre": "Astorga",
+   "oficial": [
+    9085,
+    81,
+    60,
+    6014
+   ],
+   "suma_secciones": [
+    9085,
+    81,
+    61,
+    6013
+   ]
+  },
+  {
+   "muni": "24187",
+   "nombre": "Valdevimbre",
+   "oficial": [
+    855,
+    6,
+    9,
+    636
+   ],
+   "suma_secciones": [
+    855,
+    6,
+    9,
+    579
+   ]
+  },
+  {
+   "muni": "40193",
+   "nombre": "Sebúlcor",
+   "oficial": [
+    223,
+    5,
+    6,
+    164
+   ],
+   "suma_secciones": [
+    223,
+    5,
+    4,
+    166
+   ]
+  },
+  {
+   "muni": "08015",
+   "nombre": "Badalona",
+   "oficial": [
+    156831,
+    526,
+    272,
+    99329
+   ],
+   "suma_secciones": [
+    156821,
+    526,
+    272,
+    99329
+   ]
+  },
+  {
+   "muni": "08205",
+   "nombre": "Sant Cugat del Vallès",
+   "oficial": [
+    62610,
+    297,
+    70,
+    43830
+   ],
+   "suma_secciones": [
+    62594,
+    297,
+    70,
+    43830
+   ]
+  },
+  {
+   "muni": "08298",
+   "nombre": "Vic",
+   "oficial": [
+    27228,
+    207,
+    70,
+    17728
+   ],
+   "suma_secciones": [
+    27211,
+    207,
+    70,
+    17728
+   ]
+  },
+  {
+   "muni": "06038",
+   "nombre": "Cordobilla de Lácara",
+   "oficial": [
+    787,
+    1,
+    1,
+    626
+   ],
+   "suma_secciones": [
+    787,
+    9,
+    7,
+    630
+   ]
+  },
+  {
+   "muni": "06063",
+   "nombre": "Herrera del Duque",
+   "oficial": [
+    2939,
+    36,
+    55,
+    2185
+   ],
+   "suma_secciones": [
+    2939,
+    36,
+    56,
+    2184
+   ]
+  },
+  {
+   "muni": "27902",
+   "nombre": "Burela",
+   "oficial": [
+    7173,
+    35,
+    58,
+    4356
+   ],
+   "suma_secciones": [
+    7173,
+    36,
+    61,
+    4458
+   ]
+  },
+  {
+   "muni": "36006",
+   "nombre": "Cambados",
+   "oficial": [
+    11495,
+    63,
+    122,
+    8362
+   ],
+   "suma_secciones": [
+    11495,
+    63,
+    125,
+    8359
+   ]
+  },
+  {
+   "muni": "31107",
+   "nombre": "Funes",
+   "oficial": [
+    1679,
+    210,
+    141,
+    863
+   ],
+   "suma_secciones": [
+    1679,
+    161,
+    96,
+    863
+   ]
+  },
+  {
+   "muni": "03050",
+   "nombre": "Campello, el",
+   "oficial": [
+    20170,
+    79,
+    66,
+    11054
+   ],
+   "suma_secciones": [
+    20170,
+    80,
+    70,
+    11427
+   ]
+  },
+  {
+   "muni": "46137",
+   "nombre": "Granja de la Costera, la",
+   "oficial": [
+    247,
+    0,
+    11,
+    223
+   ],
+   "suma_secciones": [
+    247,
+    5,
+    9,
+    213
+   ]
+  }
+ ],
+ "pares_municipio_candidatura_06_vs_10_distintos": 78,
+ "secciones_participacion_mayor_100": []
+}

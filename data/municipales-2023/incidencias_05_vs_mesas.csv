@@ -1,0 +1,51 @@
+municipio;nombre;campo;oficial_05;suma_mesas;diferencia
+04045;Fiñana;blancos;9;10;1
+04045;Fiñana;nulos;7;10;3
+04045;Fiñana;votos_candidaturas;1390;1358;-32
+04049;Garrucha;votos_candidaturas;4127;4007;-120
+50067;Calatayud;votos_candidaturas;8785;8784;-1
+39044;Miengo;votos_candidaturas;2781;2739;-42
+19046;Azuqueca de Henares;nulos;236;237;1
+19046;Azuqueca de Henares;votos_candidaturas;14274;14273;-1
+19130;Guadalajara;nulos;529;530;1
+19130;Guadalajara;votos_candidaturas;41280;41279;-1
+24056;Cistierna;votos_candidaturas;1828;1830;2
+34004;Aguilar de Campoo;censo_escrutinio;5368;5364;-4
+40219;Vallelado;nulos;8;9;1
+40219;Vallelado;votos_candidaturas;375;374;-1
+47054;Cogeces del Monte;nulos;10;38;28
+47054;Cogeces del Monte;votos_candidaturas;423;395;-28
+49023;Bermillo de Sayago;blancos;3;2;-1
+49023;Bermillo de Sayago;votos_candidaturas;651;650;-1
+49095;La Hiniesta;censo_escrutinio;272;274;2
+49127;Morales del Vino;blancos;28;32;4
+49127;Morales del Vino;nulos;31;27;-4
+49275;Zamora;censo_escrutinio;49353;49361;8
+49275;Zamora;votos_candidaturas;29091;29088;-3
+10159;Robledollano;nulos;5;4;-1
+10159;Robledollano;votos_candidaturas;280;281;1
+15066;O Pino;votos_candidaturas;2873;2880;7
+32023;Castro Caldelas;censo_escrutinio;1122;1123;1
+32023;Castro Caldelas;blancos;3;7;4
+32023;Castro Caldelas;nulos;16;19;3
+32023;Castro Caldelas;votos_candidaturas;885;808;-77
+48071;Muskiz;nulos;58;59;1
+48071;Muskiz;votos_candidaturas;4002;4001;-1
+48082;Santurtzi;nulos;320;322;2
+48082;Santurtzi;votos_candidaturas;20755;20753;-2
+30018;Ceutí;blancos;56;59;3
+30018;Ceutí;nulos;146;161;15
+30018;Ceutí;votos_candidaturas;5990;5995;5
+30024;Lorca;nulos;398;409;11
+30024;Lorca;votos_candidaturas;40224;40213;-11
+03019;Aspe;votos_candidaturas;11096;11093;-3
+46116;L'Eliana;nulos;79;78;-1
+46116;L'Eliana;votos_candidaturas;10370;10371;1
+51001;Ceuta;censo_escrutinio;63301;60342;-2959
+51001;Ceuta;blancos;394;393;-1
+51001;Ceuta;nulos;403;385;-18
+51001;Ceuta;votos_candidaturas;33888;33753;-135
+52001;Melilla;censo_escrutinio;61138;55198;-5940
+52001;Melilla;blancos;394;392;-2
+52001;Melilla;nulos;486;469;-17
+52001;Melilla;votos_candidaturas;29359;29148;-211
