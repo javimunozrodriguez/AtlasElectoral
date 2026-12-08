@@ -8,13 +8,13 @@ import numpy as np
 def read_fixed(path, enc, fields):
     return [{k: l[a-1:b] for k, (a, b) in fields.items()} for l in open(path, 'rb').read().decode(enc).splitlines()]
 
-def read_dbf(path):
+def read_dbf(path, enc='utf-8'):  # 2015 y anteriores: el .dbf del INE viene en latin-1 (sin .cpg); se indica en config shapefile.encoding
     f = open(path, 'rb').read(); n, hl, rl = struct.unpack('<IHH', f[4:12]); fl = []; p = 32
     while f[p] != 0x0D: fl.append((f[p:p+11].split(b'\0')[0].decode(), f[p+16])); p += 32
     rows = []
     for i in range(n):
         rec = f[hl+i*rl+1: hl+(i+1)*rl]; q = 0; r = {}
-        for nm, ln in fl: r[nm] = rec[q:q+ln].decode('utf-8', 'replace').strip(); q += ln
+        for nm, ln in fl: r[nm] = rec[q:q+ln].decode(enc, 'replace').strip(); q += ln
         rows.append(r)
     return rows
 
@@ -78,7 +78,7 @@ def main():
     R = {k: read_fixed(fpath(k), cfg['encoding'][k], cfg['fields'][k]) for k in cfg['files']}
     I = lambda s: int(s) if s.strip() else 0
     sh = cfg['shapefile']; base = glob.glob(os.path.join(a.shp, '**', sh['name'] + '.shp'), recursive=True)[0][:-4]
-    attrs = read_dbf(base+'.dbf'); shapes = read_shp(base+'.shp'); TD = cfg['totalDistrict']
+    attrs = read_dbf(base+'.dbf', sh.get('encoding', 'utf-8')); shapes = read_shp(base+'.shp'); TD = cfg['totalDistrict']
     cands = {c['cod']: c['siglas'].strip() for c in R['cands']}; names = {c['cod']: c['nombre'].strip() for c in R['cands']}
     # cabecera nacional (código de otra candidatura del fichero 03 de la MISMA convocatoria): solo información auxiliar, nunca equivalencia entre años
     nac = {c['cod']: c['nac'] for c in R['cands'] if c.get('nac', '').strip() and c['nac'] != c['cod'] and c['nac'] in cands}

@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'; import fs from 'node:fs';
 import * as E from '../js/evolucion.js'; import { totals, pct, votesOf, sumSections } from '../js/calc.js';
 const J = p => JSON.parse(fs.readFileSync(p)), P = 'data/comparabilidad/municipales-2019__municipales-2023';
 assert.deepEqual(E.pairOf('municipales-2023', 'municipales-2019'), ['municipales-2019', 'municipales-2023'], 'pareja: antigua → reciente');
-// 1) tabla: niveles coherentes con los umbrales; una sección reciente no puede tener dos parejas
-let n = 0, used = new Set();
-for (const f of fs.readdirSync(P).filter(f => /^\d\d\.json$/.test(f))) for (const [k, [o, iou, lv]] of Object.entries(J(`${P}/${f}`))) { n++;
-  if (lv === 'C') assert.ok(iou >= 0.98 && o); else if (lv === 'P') assert.ok(iou >= 0.95 && iou < 0.98 && o); else assert.ok(o === null && (iou === null || iou < 0.95), k);
-  if (o) { assert.ok(!used.has(o), 'pareja única ' + o); used.add(o); } }
-const R = J(`${P}/resumen.json`); assert.equal(n, R.secciones_a); assert.equal(R.comparables + R.cautela + R.no_comparables, n);
+// 1) todas las tablas: niveles coherentes con los umbrales; una sección reciente no puede tener dos parejas
+let n = 0;
+for (const pair of fs.readdirSync('data/comparabilidad')) { const PP = 'data/comparabilidad/' + pair; let m = 0; const used = new Set();
+  for (const f of fs.readdirSync(PP).filter(f => /^\d\d\.json$/.test(f))) for (const [k, [o, iou, lv]] of Object.entries(J(`${PP}/${f}`))) { m++;
+    if (lv === 'C') assert.ok(iou >= 0.98 && o); else if (lv === 'P') assert.ok(iou >= 0.95 && iou < 0.98 && o); else assert.ok(o === null && (iou === null || iou < 0.95), k);
+    if (o) { assert.ok(!used.has(o), 'pareja única ' + o); used.add(o); } }
+  const R = J(`${PP}/resumen.json`); assert.equal(m, R.secciones_a, pair); assert.equal(R.comparables + R.cautela + R.no_comparables, m); if (pair === 'municipales-2019__municipales-2023') n = m; }
 // 2) índice en ambos sentidos
 const t09 = J(`${P}/09.json`), iOld = E.matchIndex(t09, true), iNew = E.matchIndex(t09, false);
 for (const [k, m] of Object.entries(iOld)) if (m.lvl !== 'N') assert.equal(iNew[m.other].other, k, 'inversa');

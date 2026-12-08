@@ -1,0 +1,179 @@
+municipio;nombre;campo;oficial_05;suma_mesas;diferencia
+11012;Cádiz;blancos;557;561;4
+11012;Cádiz;nulos;402;405;3
+11012;Cádiz;votos_candidaturas;64771;65220;449
+21041;Huelva;blancos;729;732;3
+21041;Huelva;nulos;475;477;2
+21041;Huelva;votos_candidaturas;57902;58160;258
+21053;Niebla;blancos;12;20;8
+21053;Niebla;nulos;37;67;30
+21053;Niebla;votos_candidaturas;1495;2639;1144
+21054;La Palma del Condado;blancos;39;41;2
+21054;La Palma del Condado;nulos;95;103;8
+21054;La Palma del Condado;votos_candidaturas;5277;5769;492
+21055;Palos de la Frontera;blancos;51;53;2
+21055;Palos de la Frontera;nulos;55;70;15
+21055;Palos de la Frontera;votos_candidaturas;4925;5526;601
+23034;Fuensanta de Martos;blancos;19;22;3
+23034;Fuensanta de Martos;nulos;26;29;3
+23034;Fuensanta de Martos;votos_candidaturas;1638;2010;372
+29067;Málaga;blancos;2368;2378;10
+29067;Málaga;nulos;1311;1312;1
+29067;Málaga;votos_candidaturas;226193;227574;1381
+29084;Ronda;blancos;292;307;15
+29084;Ronda;nulos;245;261;16
+29084;Ronda;votos_candidaturas;14397;14864;467
+41091;Sevilla;blancos;3622;3631;9
+41091;Sevilla;nulos;2525;2527;2
+41091;Sevilla;votos_candidaturas;317584;317874;290
+41095;Utrera;blancos;361;370;9
+41095;Utrera;nulos;220;225;5
+41095;Utrera;votos_candidaturas;22804;23056;252
+33026;Grado;blancos;146;152;6
+33026;Grado;votos_candidaturas;4705;4915;210
+07040;Palma de Mallorca;blancos;2790;2802;12
+07040;Palma de Mallorca;nulos;1985;2000;15
+07040;Palma de Mallorca;votos_candidaturas;148567;149567;1000
+35009;Gáldar;blancos;117;121;4
+35009;Gáldar;nulos;286;293;7
+35009;Gáldar;votos_candidaturas;13957;14208;251
+35012;Mogán;blancos;59;68;9
+35012;Mogán;nulos;62;65;3
+35012;Mogán;votos_candidaturas;6674;7234;560
+35016;Las Palmas de Gran Canaria;blancos;2879;2889;10
+35016;Las Palmas de Gran Canaria;nulos;2333;2339;6
+35016;Las Palmas de Gran Canaria;votos_candidaturas;165272;165897;625
+35018;San Bartolomé;blancos;157;170;13
+35018;San Bartolomé;nulos;137;143;6
+35018;San Bartolomé;votos_candidaturas;6232;6603;371
+35019;San Bartolomé de Tirajana;blancos;231;247;16
+35019;San Bartolomé de Tirajana;nulos;269;276;7
+35019;San Bartolomé de Tirajana;votos_candidaturas;18064;18767;703
+35034;Yaiza;blancos;66;68;2
+35034;Yaiza;nulos;65;72;7
+35034;Yaiza;votos_candidaturas;3792;4001;209
+38038;Santa Cruz de Tenerife;blancos;1511;1525;14
+38038;Santa Cruz de Tenerife;nulos;1268;1273;5
+38038;Santa Cruz de Tenerife;votos_candidaturas;86599;86996;397
+38051;La Victoria de Acentejo;blancos;51;58;7
+38051;La Victoria de Acentejo;nulos;65;77;12
+38051;La Victoria de Acentejo;votos_candidaturas;5307;5591;284
+13034;Ciudad Real;blancos;1033;1066;33
+13034;Ciudad Real;nulos;731;771;40
+13034;Ciudad Real;votos_candidaturas;35798;37037;1239
+16045;Canalejas del Arroyo;blancos;0;5;5
+16045;Canalejas del Arroyo;nulos;0;6;6
+16045;Canalejas del Arroyo;votos_candidaturas;0;203;203
+16078;Cuenca;blancos;682;689;7
+16078;Cuenca;nulos;605;613;8
+16078;Cuenca;votos_candidaturas;26651;27195;544
+16279;Zarza de Tajo;blancos;0;2;2
+16279;Zarza de Tajo;nulos;0;1;1
+16279;Zarza de Tajo;votos_candidaturas;0;177;177
+34004;Aguilar de Campoo;blancos;90;104;14
+34004;Aguilar de Campoo;nulos;74;99;25
+34004;Aguilar de Campoo;votos_candidaturas;3207;3753;546
+34080;Guardo;blancos;66;82;16
+34080;Guardo;nulos;106;135;29
+34080;Guardo;votos_candidaturas;2927;3651;724
+47124;Pozaldez;blancos;0;7;7
+47124;Pozaldez;nulos;0;9;9
+47124;Pozaldez;votos_candidaturas;0;395;395
+47186;Valladolid;blancos;2678;2686;8
+47186;Valladolid;nulos;1952;1961;9
+47186;Valladolid;votos_candidaturas;163551;163947;396
+08019;Barcelona;blancos;6332;6348;16
+08019;Barcelona;nulos;3239;3245;6
+08019;Barcelona;votos_candidaturas;693121;694304;1183
+17095;Lloret de Mar;blancos;185;187;2
+17095;Lloret de Mar;nulos;95;98;3
+17095;Lloret de Mar;votos_candidaturas;10188;10541;353
+17103;Maçanet de la Selva;blancos;40;52;12
+17103;Maçanet de la Selva;nulos;31;32;1
+17103;Maçanet de la Selva;votos_candidaturas;2203;2576;373
+17233;Vilobí d'Onyar;blancos;24;36;12
+17233;Vilobí d'Onyar;nulos;9;19;10
+17233;Vilobí d'Onyar;votos_candidaturas;1115;1655;540
+25245;Vilaller;votos_candidaturas;298;336;38
+43148;Tarragona;nulos;353;354;1
+43148;Tarragona;votos_candidaturas;49983;50266;283
+15022;Cedeira;blancos;76;83;7
+15022;Cedeira;nulos;92;98;6
+15022;Cedeira;votos_candidaturas;3436;3715;279
+15036;Ferrol;blancos;773;778;5
+15036;Ferrol;nulos;598;600;2
+15036;Ferrol;votos_candidaturas;31723;32079;356
+15058;Oleiros;blancos;512;529;17
+15058;Oleiros;nulos;237;246;9
+15058;Oleiros;votos_candidaturas;14919;15669;750
+15059;Ordes;blancos;115;127;12
+15059;Ordes;nulos;153;174;21
+15059;Ordes;votos_candidaturas;7047;7719;672
+15078;Santiago de Compostela;blancos;991;1012;21
+15078;Santiago de Compostela;nulos;738;748;10
+15078;Santiago de Compostela;votos_candidaturas;46229;47107;878
+27016;Chantada;blancos;100;114;14
+27016;Chantada;nulos;64;74;10
+27016;Chantada;votos_candidaturas;4751;5179;428
+27030;Mondoñedo;blancos;20;33;13
+27030;Mondoñedo;nulos;49;62;13
+27030;Mondoñedo;votos_candidaturas;1695;2385;690
+32042;Lobios;blancos;7;16;9
+32042;Lobios;nulos;24;37;13
+32042;Lobios;votos_candidaturas;749;1260;511
+32054;Ourense;blancos;1001;1014;13
+32054;Ourense;nulos;929;939;10
+32054;Ourense;votos_candidaturas;51846;52568;722
+36017;A Estrada;blancos;168;177;9
+36017;A Estrada;nulos;239;251;12
+36017;A Estrada;votos_candidaturas;12351;12933;582
+36027;Meaño;blancos;26;29;3
+36027;Meaño;nulos;24;30;6
+36027;Meaño;votos_candidaturas;3058;3392;334
+36055;Tui;blancos;135;136;1
+36055;Tui;nulos;218;228;10
+36055;Tui;votos_candidaturas;9268;9628;360
+36057;Vigo;blancos;2381;2384;3
+36057;Vigo;nulos;1718;1727;9
+36057;Vigo;votos_candidaturas;138696;139490;794
+31020;Araitz;blancos;0;4;4
+31020;Araitz;votos_candidaturas;0;241;241
+31029;Los Arcos;blancos;5;12;7
+31029;Los Arcos;nulos;5;13;8
+31029;Los Arcos;votos_candidaturas;313;698;385
+31072;Cintruénigo;blancos;44;45;1
+31072;Cintruénigo;nulos;74;80;6
+31072;Cintruénigo;votos_candidaturas;3352;3791;439
+31166;Mendaza;blancos;0;34;34
+31166;Mendaza;nulos;0;6;6
+31166;Mendaza;votos_candidaturas;0;110;110
+31201;Pamplona / Iruña;blancos;1674;1679;5
+31201;Pamplona / Iruña;nulos;775;779;4
+31201;Pamplona / Iruña;votos_candidaturas;100467;100781;314
+48073;Ondarroa;blancos;95;112;17
+48073;Ondarroa;nulos;79;95;16
+48073;Ondarroa;votos_candidaturas;3248;4003;755
+30016;Cartagena;blancos;1158;1175;17
+30016;Cartagena;nulos;1323;1341;18
+30016;Cartagena;votos_candidaturas;84479;85739;1260
+30024;Lorca;blancos;551;554;3
+30024;Lorca;nulos;631;641;10
+30024;Lorca;votos_candidaturas;35587;36088;501
+30030;Murcia;blancos;3168;3198;30
+30030;Murcia;nulos;2907;2920;13
+30030;Murcia;votos_candidaturas;196970;198715;1745
+46007;Albal;blancos;69;76;7
+46007;Albal;nulos;92;101;9
+46007;Albal;votos_candidaturas;7537;8043;506
+46013;Alboraya;blancos;255;274;19
+46013;Alboraya;nulos;168;172;4
+46013;Alboraya;votos_candidaturas;11615;12304;689
+46105;Cullera;blancos;113;122;9
+46105;Cullera;nulos;159;169;10
+46105;Cullera;votos_candidaturas;10739;11401;662
+46212;Real;blancos;4;13;9
+46212;Real;nulos;18;46;28
+46212;Real;votos_candidaturas;568;1149;581
+46250;Valencia;blancos;4515;4566;51
+46250;Valencia;nulos;3569;3612;43
+46250;Valencia;votos_candidaturas;407637;412149;4512
