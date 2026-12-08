@@ -21,10 +21,10 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # ---------- escritorio
     pg = setup(b, 1366, 820); pick(pg, 'Burgos', '09059'); pg.screenshot(path=f'{out}/01_mapa_escritorio.png')
-    ok(pg.inner_text('.ver') == 'v9', 'versión v9 visible junto al título')
-    ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Análisis'], 'pestañas principales: Mapa, Concejales, Análisis')
+    ok(pg.inner_text('.ver') == 'v10', 'versión v10 visible junto al título')
+    ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Análisis', 'Histórico'], 'pestañas principales: Mapa, Concejales, Análisis, Histórico')
     ok(pg.eval_on_selector_all('#tabs button', 'e=>e.map(x=>x.textContent)') == ['Resultados', 'Resumen'], 'menú lateral: Resultados, Resumen')
-    ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Fortaleza', 'Suma', 'Evolución'], 'menú inferior: Ideología, Fortaleza, Suma, Evolución')
+    ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior: Ideología, Fortaleza, Suma')
     # triángulo invertido (base arriba, vértice abajo) medido sobre el SVG renderizado
     tri = pg.evaluate("""()=>{const p=document.querySelector('.brand .tri polygon').points; const v=[...Array(p.numberOfItems)].map((_,i)=>p.getItem(i)); return v.map(q=>[q.x,q.y])}""")
     ok(tri[0][1] == tri[1][1] and tri[2][1] > tri[0][1] and tri[0][0] < tri[2][0] < tri[1][0], f'triángulo invertido (base arriba, vértice abajo): {tri}')

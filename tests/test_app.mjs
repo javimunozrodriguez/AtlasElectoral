@@ -31,10 +31,10 @@ console.log('OK participación por defecto |', tip, '| popup sin Población');
 
 // ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Fortaleza, Suma) =====
 const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
-assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis']);
+assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Análisis', 'Histórico']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
 assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
-assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma', 'Evolución'], 'menú inferior, en ese orden');
+assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Fortaleza', 'Suma'], 'menú inferior, en ese orden');
 const iFoot = idx.indexOf('id="toolbar"'); assert.ok(iFoot > idx.indexOf('</main>') && !/<aside>[\s\S]*id="toolbar"[\s\S]*<\/aside>/.test(idx), 'franja inferior fuera del <main> y del <aside>: ocupa todo el ancho');
 let rp = els['#panel'].innerHTML; assert.ok(rp.includes('Resultados por candidatura') && !/id="tool-|data-info|data-sig|Ideología|Fortaleza|>Suma</.test(rp), 'Resultados ya no contiene las herramientas');
 assert.equal(els['#toolbody'].hidden, true, 'menú inferior cerrado por defecto');
@@ -84,6 +84,14 @@ assert.ok(/<main>\s*<div id="map"><\/div>/.test(idx) && idx.indexOf('id="toolbar
 assert.equal(ROs.length, 1); assert.equal(ROobs[0], els['#map']); const inv0 = rec.inval; ROs[0](); assert.ok(rec.inval > inv0, 'el mapa se actualiza al cambiar de tamaño');
 const inv1 = rec.inval; page('concejales'); page('cruce'); page('mapa'); assert.ok(rec.inval > inv1, 'se actualiza al volver a la pestaña Mapa');
 console.log('OK mapa: contenedor aislado, sin posiciones fijas, se redimensiona solo');
+
+// ===== Histórico (pestaña principal): mismo mapa, panel propio, sin menú inferior =====
+page('historico'); await new Promise(r => setTimeout(r, 50));
+assert.equal(els['#hx'].hidden, false); assert.equal(els['main'].hidden, false, 'Histórico usa el mapa'); for (const k of ['#dh', '#cx', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Histórico');
+assert.ok(els['#hx'].innerHTML.includes('Histórico') && els['#hx'].innerHTML.includes('Municipales 2019') && els['#hx'].innerHTML.includes('Comparabilidad territorial'), 'Histórico muestra la comparación con 2019');
+assert.ok(rec.legend.innerHTML.includes('Comparabilidad de secciones'), 'el mapa pasa a comparabilidad al entrar en Histórico');
+page('mapa'); assert.equal(els['#hx'].hidden, true); assert.equal(els['#toolbar'].hidden, false); assert.ok(!rec.legend.innerHTML.includes('Comparabilidad'), 'al volver a Mapa se sale de los modos del histórico');
+console.log('OK Histórico como sección principal');
 
 // ===== Parte 3: Cruce (pestaña principal) =====
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≉ ${b}`);
