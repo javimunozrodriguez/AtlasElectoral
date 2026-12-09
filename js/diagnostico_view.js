@@ -1,8 +1,8 @@
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
-import { esc, n0, p2, secLabel } from './ui.js?v=16';
-import { CATS, CRIT, strength } from './diagnostico.js?v=16';
-import { ECRIT, LV } from './diag_evolucion.js?v=16';
+import { esc, n0, p2, secLabel } from './ui.js?v=17';
+import { CATS, CRIT, strength } from './diagnostico.js?v=17';
+import { ECRIT, LV } from './diag_evolucion.js?v=17';
 
 export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 export const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };

@@ -1,0 +1,9011 @@
+{
+ "eleccion": "generales-2019-04",
+ "mesas": 60038,
+ "mesas_duplicadas": 0,
+ "mesas_inconsistentes_09_10": [],
+ "secciones_con_resultados": 36317,
+ "poligonos": 36317,
+ "municipios_con_mesas": 8131,
+ "municipios_menores_250": 0,
+ "resultados_sin_poligono": [],
+ "poligonos_sin_resultados_en_municipios_con_mesas": [],
+ "poligonos_municipios_menores_250": 0,
+ "municipios_sin_resultados": [],
+ "municipios_diferencia_oficial_vs_secciones": [
+  {
+   "muni": "04013",
+   "nombre": "Almería",
+   "oficial": [
+    143323,
+    750,
+    687,
+    100064
+   ],
+   "suma_secciones": [
+    143327,
+    750,
+    687,
+    100064
+   ]
+  },
+  {
+   "muni": "04029",
+   "nombre": "Berja",
+   "oficial": [
+    8819,
+    45,
+    76,
+    6028
+   ],
+   "suma_secciones": [
+    8821,
+    45,
+    76,
+    6028
+   ]
+  },
+  {
+   "muni": "04032",
+   "nombre": "Carboneras",
+   "oficial": [
+    5699,
+    20,
+    30,
+    4118
+   ],
+   "suma_secciones": [
+    5698,
+    20,
+    30,
+    4118
+   ]
+  },
+  {
+   "muni": "04049",
+   "nombre": "Garrucha",
+   "oficial": [
+    5603,
+    27,
+    50,
+    4027
+   ],
+   "suma_secciones": [
+    5607,
+    27,
+    50,
+    4027
+   ]
+  },
+  {
+   "muni": "04052",
+   "nombre": "Huércal de Almería",
+   "oficial": [
+    12769,
+    90,
+    83,
+    9179
+   ],
+   "suma_secciones": [
+    12771,
+    90,
+    83,
+    9179
+   ]
+  },
+  {
+   "muni": "04079",
+   "nombre": "Roquetas de Mar",
+   "oficial": [
+    54088,
+    239,
+    281,
+    37895
+   ],
+   "suma_secciones": [
+    54089,
+    239,
+    281,
+    37895
+   ]
+  },
+  {
+   "muni": "04102",
+   "nombre": "Vícar",
+   "oficial": [
+    14110,
+    90,
+    106,
+    9675
+   ],
+   "suma_secciones": [
+    14113,
+    90,
+    106,
+    9675
+   ]
+  },
+  {
+   "muni": "04904",
+   "nombre": "Balanegra",
+   "oficial": [
+    1878,
+    4,
+    6,
+    1318
+   ],
+   "suma_secciones": [
+    1879,
+    4,
+    6,
+    1318
+   ]
+  },
+  {
+   "muni": "11001",
+   "nombre": "Alcalá de los Gazules",
+   "oficial": [
+    4342,
+    32,
+    58,
+    2838
+   ],
+   "suma_secciones": [
+    4637,
+    32,
+    58,
+    2838
+   ]
+  },
+  {
+   "muni": "11004",
+   "nombre": "Algeciras",
+   "oficial": [
+    89545,
+    741,
+    733,
+    58582
+   ],
+   "suma_secciones": [
+    89557,
+    741,
+    733,
+    58582
+   ]
+  },
+  {
+   "muni": "11008",
+   "nombre": "Los Barrios",
+   "oficial": [
+    17840,
+    181,
+    198,
+    12055
+   ],
+   "suma_secciones": [
+    17842,
+    181,
+    198,
+    12055
+   ]
+  },
+  {
+   "muni": "11012",
+   "nombre": "Cádiz",
+   "oficial": [
+    97629,
+    715,
+    689,
+    71632
+   ],
+   "suma_secciones": [
+    97634,
+    715,
+    689,
+    71632
+   ]
+  },
+  {
+   "muni": "11015",
+   "nombre": "Chiclana de la Frontera",
+   "oficial": [
+    64074,
+    710,
+    439,
+    42003
+   ],
+   "suma_secciones": [
+    64082,
+    710,
+    439,
+    42003
+   ]
+  },
+  {
+   "muni": "11022",
+   "nombre": "La Línea de la Concepción",
+   "oficial": [
+    48682,
+    294,
+    319,
+    27500
+   ],
+   "suma_secciones": [
+    48683,
+    294,
+    319,
+    27500
+   ]
+  },
+  {
+   "muni": "11025",
+   "nombre": "Paterna de Rivera",
+   "oficial": [
+    4388,
+    30,
+    47,
+    3015
+   ],
+   "suma_secciones": [
+    4389,
+    30,
+    47,
+    3015
+   ]
+  },
+  {
+   "muni": "11028",
+   "nombre": "Puerto Real",
+   "oficial": [
+    32791,
+    279,
+    248,
+    23749
+   ],
+   "suma_secciones": [
+    32801,
+    279,
+    248,
+    23749
+   ]
+  },
+  {
+   "muni": "11031",
+   "nombre": "San Fernando",
+   "oficial": [
+    76294,
+    589,
+    540,
+    52994
+   ],
+   "suma_secciones": [
+    76301,
+    589,
+    540,
+    52994
+   ]
+  },
+  {
+   "muni": "11032",
+   "nombre": "Sanlúcar de Barrameda",
+   "oficial": [
+    54469,
+    461,
+    334,
+    32349
+   ],
+   "suma_secciones": [
+    54470,
+    461,
+    334,
+    32349
+   ]
+  },
+  {
+   "muni": "14009",
+   "nombre": "Belmez",
+   "oficial": [
+    2668,
+    19,
+    19,
+    1825
+   ],
+   "suma_secciones": [
+    2669,
+    19,
+    19,
+    1825
+   ]
+  },
+  {
+   "muni": "14013",
+   "nombre": "Cabra",
+   "oficial": [
+    16604,
+    155,
+    230,
+    12233
+   ],
+   "suma_secciones": [
+    16607,
+    155,
+    230,
+    12233
+   ]
+  },
+  {
+   "muni": "14021",
+   "nombre": "Córdoba",
+   "oficial": [
+    260396,
+    2025,
+    2037,
+    191889
+   ],
+   "suma_secciones": [
+    260418,
+    2025,
+    2037,
+    191889
+   ]
+  },
+  {
+   "muni": "14038",
+   "nombre": "Lucena",
+   "oficial": [
+    32692,
+    213,
+    336,
+    23466
+   ],
+   "suma_secciones": [
+    32693,
+    213,
+    336,
+    23466
+   ]
+  },
+  {
+   "muni": "14055",
+   "nombre": "Priego de Córdoba",
+   "oficial": [
+    18446,
+    148,
+    208,
+    13563
+   ],
+   "suma_secciones": [
+    18447,
+    148,
+    208,
+    13563
+   ]
+  },
+  {
+   "muni": "14057",
+   "nombre": "La Rambla",
+   "oficial": [
+    6139,
+    51,
+    90,
+    4913
+   ],
+   "suma_secciones": [
+    6143,
+    51,
+    90,
+    4913
+   ]
+  },
+  {
+   "muni": "18021",
+   "nombre": "Armilla",
+   "oficial": [
+    17869,
+    110,
+    234,
+    12894
+   ],
+   "suma_secciones": [
+    17870,
+    110,
+    234,
+    12894
+   ]
+  },
+  {
+   "muni": "18045",
+   "nombre": "Castilléjar",
+   "oficial": [
+    1060,
+    10,
+    11,
+    727
+   ],
+   "suma_secciones": [
+    1062,
+    10,
+    11,
+    727
+   ]
+  },
+  {
+   "muni": "18087",
+   "nombre": "Granada",
+   "oficial": [
+    182512,
+    865,
+    1717,
+    138723
+   ],
+   "suma_secciones": [
+    182518,
+    865,
+    1717,
+    138723
+   ]
+  },
+  {
+   "muni": "18089",
+   "nombre": "Guadix",
+   "oficial": [
+    14541,
+    65,
+    142,
+    10518
+   ],
+   "suma_secciones": [
+    14540,
+    65,
+    142,
+    10518
+   ]
+  },
+  {
+   "muni": "18127",
+   "nombre": "Maracena",
+   "oficial": [
+    16822,
+    106,
+    198,
+    12431
+   ],
+   "suma_secciones": [
+    16825,
+    106,
+    198,
+    12431
+   ]
+  },
+  {
+   "muni": "18140",
+   "nombre": "Motril",
+   "oficial": [
+    42374,
+    221,
+    365,
+    28804
+   ],
+   "suma_secciones": [
+    42379,
+    221,
+    365,
+    28804
+   ]
+  },
+  {
+   "muni": "18144",
+   "nombre": "Nívar",
+   "oficial": [
+    803,
+    2,
+    10,
+    638
+   ],
+   "suma_secciones": [
+    804,
+    2,
+    10,
+    638
+   ]
+  },
+  {
+   "muni": "18145",
+   "nombre": "Ogíjares",
+   "oficial": [
+    10870,
+    69,
+    127,
+    8336
+   ],
+   "suma_secciones": [
+    10874,
+    69,
+    127,
+    8336
+   ]
+  },
+  {
+   "muni": "18150",
+   "nombre": "Padul",
+   "oficial": [
+    6903,
+    42,
+    86,
+    5021
+   ],
+   "suma_secciones": [
+    6904,
+    42,
+    86,
+    5021
+   ]
+  },
+  {
+   "muni": "18905",
+   "nombre": "Las Gabias",
+   "oficial": [
+    15549,
+    132,
+    164,
+    11098
+   ],
+   "suma_secciones": [
+    15550,
+    132,
+    164,
+    11098
+   ]
+  },
+  {
+   "muni": "21021",
+   "nombre": "Cartaya",
+   "oficial": [
+    12468,
+    76,
+    141,
+    8021
+   ],
+   "suma_secciones": [
+    12469,
+    76,
+    141,
+    8021
+   ]
+  },
+  {
+   "muni": "21041",
+   "nombre": "Huelva",
+   "oficial": [
+    112810,
+    900,
+    883,
+    75588
+   ],
+   "suma_secciones": [
+    112815,
+    900,
+    883,
+    75588
+   ]
+  },
+  {
+   "muni": "21052",
+   "nombre": "Nerva",
+   "oficial": [
+    4429,
+    19,
+    60,
+    2872
+   ],
+   "suma_secciones": [
+    4430,
+    19,
+    60,
+    2872
+   ]
+  },
+  {
+   "muni": "21053",
+   "nombre": "Niebla",
+   "oficial": [
+    3287,
+    17,
+    53,
+    2305
+   ],
+   "suma_secciones": [
+    3288,
+    17,
+    53,
+    2305
+   ]
+  },
+  {
+   "muni": "21058",
+   "nombre": "Puebla de Guzmán",
+   "oficial": [
+    2558,
+    21,
+    23,
+    1688
+   ],
+   "suma_secciones": [
+    2556,
+    21,
+    23,
+    1688
+   ]
+  },
+  {
+   "muni": "21060",
+   "nombre": "Punta Umbría",
+   "oficial": [
+    12234,
+    93,
+    124,
+    7836
+   ],
+   "suma_secciones": [
+    12236,
+    93,
+    124,
+    7836
+   ]
+  },
+  {
+   "muni": "21062",
+   "nombre": "Rosal de la Frontera",
+   "oficial": [
+    1385,
+    15,
+    8,
+    870
+   ],
+   "suma_secciones": [
+    1386,
+    15,
+    8,
+    870
+   ]
+  },
+  {
+   "muni": "21070",
+   "nombre": "Trigueros",
+   "oficial": [
+    6229,
+    47,
+    91,
+    4275
+   ],
+   "suma_secciones": [
+    6225,
+    47,
+    91,
+    4275
+   ]
+  },
+  {
+   "muni": "21071",
+   "nombre": "Valdelarco",
+   "oficial": [
+    210,
+    3,
+    3,
+    149
+   ],
+   "suma_secciones": [
+    211,
+    3,
+    3,
+    149
+   ]
+  },
+  {
+   "muni": "21072",
+   "nombre": "Valverde del Camino",
+   "oficial": [
+    10225,
+    98,
+    208,
+    7641
+   ],
+   "suma_secciones": [
+    10228,
+    98,
+    208,
+    7641
+   ]
+  },
+  {
+   "muni": "23024",
+   "nombre": "La Carolina",
+   "oficial": [
+    12222,
+    46,
+    257,
+    9283
+   ],
+   "suma_secciones": [
+    12224,
+    46,
+    257,
+    9283
+   ]
+  },
+  {
+   "muni": "23050",
+   "nombre": "Jaén",
+   "oficial": [
+    90596,
+    460,
+    688,
+    68443
+   ],
+   "suma_secciones": [
+    90599,
+    460,
+    688,
+    68443
+   ]
+  },
+  {
+   "muni": "23055",
+   "nombre": "Linares",
+   "oficial": [
+    46341,
+    243,
+    378,
+    32982
+   ],
+   "suma_secciones": [
+    46345,
+    243,
+    378,
+    32982
+   ]
+  },
+  {
+   "muni": "23066",
+   "nombre": "Peal de Becerro",
+   "oficial": [
+    4298,
+    13,
+    58,
+    3532
+   ],
+   "suma_secciones": [
+    4299,
+    13,
+    58,
+    3532
+   ]
+  },
+  {
+   "muni": "29008",
+   "nombre": "Alhaurín el Grande",
+   "oficial": [
+    15183,
+    93,
+    161,
+    10462
+   ],
+   "suma_secciones": [
+    15184,
+    93,
+    161,
+    10462
+   ]
+  },
+  {
+   "muni": "29015",
+   "nombre": "Antequera",
+   "oficial": [
+    32064,
+    213,
+    308,
+    23248
+   ],
+   "suma_secciones": [
+    32065,
+    213,
+    308,
+    23248
+   ]
+  },
+  {
+   "muni": "29046",
+   "nombre": "Cortes de la Frontera",
+   "oficial": [
+    2540,
+    13,
+    41,
+    1842
+   ],
+   "suma_secciones": [
+    2541,
+    13,
+    41,
+    1842
+   ]
+  },
+  {
+   "muni": "29054",
+   "nombre": "Fuengirola",
+   "oficial": [
+    42395,
+    218,
+    219,
+    29890
+   ],
+   "suma_secciones": [
+    42396,
+    218,
+    219,
+    29890
+   ]
+  },
+  {
+   "muni": "29067",
+   "nombre": "Málaga",
+   "oficial": [
+    430671,
+    2768,
+    2823,
+    307226
+   ],
+   "suma_secciones": [
+    430682,
+    2768,
+    2823,
+    307226
+   ]
+  },
+  {
+   "muni": "29069",
+   "nombre": "Marbella",
+   "oficial": [
+    86694,
+    561,
+    736,
+    57566
+   ],
+   "suma_secciones": [
+    86696,
+    561,
+    736,
+    57566
+   ]
+  },
+  {
+   "muni": "29082",
+   "nombre": "Rincón de la Victoria",
+   "oficial": [
+    34113,
+    304,
+    246,
+    25698
+   ],
+   "suma_secciones": [
+    34114,
+    304,
+    246,
+    25698
+   ]
+  },
+  {
+   "muni": "29901",
+   "nombre": "Torremolinos",
+   "oficial": [
+    44578,
+    286,
+    303,
+    31251
+   ],
+   "suma_secciones": [
+    44579,
+    286,
+    303,
+    31251
+   ]
+  },
+  {
+   "muni": "41011",
+   "nombre": "Arahal",
+   "oficial": [
+    15454,
+    160,
+    301,
+    11431
+   ],
+   "suma_secciones": [
+    15455,
+    160,
+    301,
+    11431
+   ]
+  },
+  {
+   "muni": "41012",
+   "nombre": "Aznalcázar",
+   "oficial": [
+    3368,
+    23,
+    55,
+    2338
+   ],
+   "suma_secciones": [
+    3369,
+    23,
+    55,
+    2338
+   ]
+  },
+  {
+   "muni": "41023",
+   "nombre": "Cantillana",
+   "oficial": [
+    7976,
+    51,
+    106,
+    5761
+   ],
+   "suma_secciones": [
+    7975,
+    51,
+    106,
+    5761
+   ]
+  },
+  {
+   "muni": "41029",
+   "nombre": "Castilleja de la Cuesta",
+   "oficial": [
+    13483,
+    120,
+    158,
+    10079
+   ],
+   "suma_secciones": [
+    13485,
+    120,
+    158,
+    10079
+   ]
+  },
+  {
+   "muni": "41034",
+   "nombre": "Coria del Río",
+   "oficial": [
+    23480,
+    230,
+    260,
+    16020
+   ],
+   "suma_secciones": [
+    23481,
+    230,
+    260,
+    16020
+   ]
+  },
+  {
+   "muni": "41038",
+   "nombre": "Dos Hermanas",
+   "oficial": [
+    102177,
+    819,
+    923,
+    74606
+   ],
+   "suma_secciones": [
+    102179,
+    819,
+    923,
+    74606
+   ]
+  },
+  {
+   "muni": "41039",
+   "nombre": "Écija",
+   "oficial": [
+    31499,
+    234,
+    347,
+    23111
+   ],
+   "suma_secciones": [
+    31501,
+    234,
+    347,
+    23111
+   ]
+  },
+  {
+   "muni": "41058",
+   "nombre": "Mairena del Alcor",
+   "oficial": [
+    17860,
+    152,
+    252,
+    12446
+   ],
+   "suma_secciones": [
+    17861,
+    152,
+    252,
+    12446
+   ]
+  },
+  {
+   "muni": "41059",
+   "nombre": "Mairena del Aljarafe",
+   "oficial": [
+    35104,
+    261,
+    309,
+    27211
+   ],
+   "suma_secciones": [
+    35106,
+    261,
+    309,
+    27211
+   ]
+  },
+  {
+   "muni": "41091",
+   "nombre": "Sevilla",
+   "oficial": [
+    539721,
+    3804,
+    4197,
+    404508
+   ],
+   "suma_secciones": [
+    539750,
+    3804,
+    4197,
+    404508
+   ]
+  },
+  {
+   "muni": "41097",
+   "nombre": "Villamanrique de la Condesa",
+   "oficial": [
+    3134,
+    11,
+    47,
+    2297
+   ],
+   "suma_secciones": [
+    3135,
+    11,
+    47,
+    2297
+   ]
+  },
+  {
+   "muni": "41098",
+   "nombre": "Villanueva del Ariscal",
+   "oficial": [
+    5151,
+    24,
+    60,
+    3962
+   ],
+   "suma_secciones": [
+    5156,
+    24,
+    60,
+    3962
+   ]
+  },
+  {
+   "muni": "41102",
+   "nombre": "El Viso del Alcor",
+   "oficial": [
+    14750,
+    110,
+    295,
+    10567
+   ],
+   "suma_secciones": [
+    14751,
+    110,
+    295,
+    10567
+   ]
+  },
+  {
+   "muni": "22076",
+   "nombre": "Canal de Berdún",
+   "oficial": [
+    288,
+    1,
+    2,
+    225
+   ],
+   "suma_secciones": [
+    289,
+    1,
+    2,
+    225
+   ]
+  },
+  {
+   "muni": "22130",
+   "nombre": "Jaca",
+   "oficial": [
+    10128,
+    61,
+    61,
+    7233
+   ],
+   "suma_secciones": [
+    10130,
+    61,
+    61,
+    7233
+   ]
+  },
+  {
+   "muni": "22199",
+   "nombre": "Sabiñánigo",
+   "oficial": [
+    6926,
+    44,
+    62,
+    5007
+   ],
+   "suma_secciones": [
+    6928,
+    44,
+    62,
+    5007
+   ]
+  },
+  {
+   "muni": "22235",
+   "nombre": "Torres de Alcanadre",
+   "oficial": [
+    88,
+    1,
+    0,
+    71
+   ],
+   "suma_secciones": [
+    176,
+    1,
+    0,
+    71
+   ]
+  },
+  {
+   "muni": "22901",
+   "nombre": "Valle de Hecho",
+   "oficial": [
+    714,
+    3,
+    13,
+    505
+   ],
+   "suma_secciones": [
+    715,
+    3,
+    13,
+    505
+   ]
+  },
+  {
+   "muni": "44124",
+   "nombre": "La Hoz de la Vieja",
+   "oficial": [
+    73,
+    0,
+    1,
+    57
+   ],
+   "suma_secciones": [
+    74,
+    0,
+    1,
+    57
+   ]
+  },
+  {
+   "muni": "50067",
+   "nombre": "Calatayud",
+   "oficial": [
+    13786,
+    107,
+    149,
+    10306
+   ],
+   "suma_secciones": [
+    13788,
+    107,
+    149,
+    10306
+   ]
+  },
+  {
+   "muni": "50089",
+   "nombre": "Cuarte de Huerva",
+   "oficial": [
+    8584,
+    34,
+    39,
+    6878
+   ],
+   "suma_secciones": [
+    8585,
+    34,
+    39,
+    6878
+   ]
+  },
+  {
+   "muni": "50095",
+   "nombre": "Ejea de los Caballeros",
+   "oficial": [
+    12135,
+    99,
+    92,
+    8829
+   ],
+   "suma_secciones": [
+    12136,
+    99,
+    92,
+    8829
+   ]
+  },
+  {
+   "muni": "50163",
+   "nombre": "María de Huerva",
+   "oficial": [
+    3790,
+    31,
+    19,
+    2991
+   ],
+   "suma_secciones": [
+    3788,
+    31,
+    19,
+    2991
+   ]
+  },
+  {
+   "muni": "50210",
+   "nombre": "Los Pintanos",
+   "oficial": [
+    37,
+    0,
+    0,
+    29
+   ],
+   "suma_secciones": [
+    36,
+    0,
+    0,
+    29
+   ]
+  },
+  {
+   "muni": "50288",
+   "nombre": "Villanueva de Gállego",
+   "oficial": [
+    3442,
+    24,
+    21,
+    2644
+   ],
+   "suma_secciones": [
+    3444,
+    24,
+    21,
+    2644
+   ]
+  },
+  {
+   "muni": "50297",
+   "nombre": "Zaragoza",
+   "oficial": [
+    502834,
+    3269,
+    3266,
+    388118
+   ],
+   "suma_secciones": [
+    502850,
+    3269,
+    3266,
+    388118
+   ]
+  },
+  {
+   "muni": "07011",
+   "nombre": "Calvià",
+   "oficial": [
+    28644,
+    147,
+    171,
+    19249
+   ],
+   "suma_secciones": [
+    28643,
+    147,
+    171,
+    19249
+   ]
+  },
+  {
+   "muni": "07022",
+   "nombre": "Felanitx",
+   "oficial": [
+    11616,
+    91,
+    121,
+    7843
+   ],
+   "suma_secciones": [
+    11615,
+    91,
+    121,
+    7843
+   ]
+  },
+  {
+   "muni": "07032",
+   "nombre": "Maó-Mahón",
+   "oficial": [
+    20888,
+    108,
+    161,
+    13988
+   ],
+   "suma_secciones": [
+    20889,
+    108,
+    161,
+    13988
+   ]
+  },
+  {
+   "muni": "07033",
+   "nombre": "Manacor",
+   "oficial": [
+    28371,
+    201,
+    200,
+    17483
+   ],
+   "suma_secciones": [
+    28373,
+    201,
+    200,
+    17483
+   ]
+  },
+  {
+   "muni": "07036",
+   "nombre": "Marratxí",
+   "oficial": [
+    27953,
+    154,
+    163,
+    20553
+   ],
+   "suma_secciones": [
+    27951,
+    154,
+    163,
+    20553
+   ]
+  },
+  {
+   "muni": "07040",
+   "nombre": "Palma",
+   "oficial": [
+    288349,
+    1586,
+    1746,
+    189467
+   ],
+   "suma_secciones": [
+    288359,
+    1586,
+    1746,
+    189467
+   ]
+  },
+  {
+   "muni": "07046",
+   "nombre": "Sant Antoni de Portmany",
+   "oficial": [
+    16719,
+    94,
+    104,
+    10375
+   ],
+   "suma_secciones": [
+    16718,
+    94,
+    104,
+    10375
+   ]
+  },
+  {
+   "muni": "07053",
+   "nombre": "Santa Eugènia",
+   "oficial": [
+    1165,
+    4,
+    8,
+    944
+   ],
+   "suma_secciones": [
+    1164,
+    4,
+    8,
+    944
+   ]
+  },
+  {
+   "muni": "35004",
+   "nombre": "Arrecife",
+   "oficial": [
+    41730,
+    219,
+    274,
+    23464
+   ],
+   "suma_secciones": [
+    41728,
+    219,
+    274,
+    23464
+   ]
+  },
+  {
+   "muni": "35016",
+   "nombre": "Las Palmas de Gran Canaria",
+   "oficial": [
+    300501,
+    1598,
+    2230,
+    199642
+   ],
+   "suma_secciones": [
+    300506,
+    1598,
+    2230,
+    199642
+   ]
+  },
+  {
+   "muni": "35019",
+   "nombre": "San Bartolomé de Tirajana",
+   "oficial": [
+    32844,
+    125,
+    286,
+    20725
+   ],
+   "suma_secciones": [
+    32843,
+    125,
+    286,
+    20725
+   ]
+  },
+  {
+   "muni": "35022",
+   "nombre": "Santa Lucía de Tirajana",
+   "oficial": [
+    51302,
+    198,
+    443,
+    32368
+   ],
+   "suma_secciones": [
+    51303,
+    198,
+    443,
+    32368
+   ]
+  },
+  {
+   "muni": "35023",
+   "nombre": "Santa María de Guía de Gran Canaria",
+   "oficial": [
+    11694,
+    67,
+    178,
+    8540
+   ],
+   "suma_secciones": [
+    11696,
+    67,
+    178,
+    8540
+   ]
+  },
+  {
+   "muni": "35031",
+   "nombre": "Valsequillo de Gran Canaria",
+   "oficial": [
+    7412,
+    41,
+    74,
+    5478
+   ],
+   "suma_secciones": [
+    7414,
+    41,
+    74,
+    5478
+   ]
+  },
+  {
+   "muni": "35034",
+   "nombre": "Yaiza",
+   "oficial": [
+    8396,
+    55,
+    53,
+    4491
+   ],
+   "suma_secciones": [
+    8398,
+    55,
+    53,
+    4491
+   ]
+  },
+  {
+   "muni": "38004",
+   "nombre": "Arafo",
+   "oficial": [
+    4490,
+    18,
+    40,
+    3184
+   ],
+   "suma_secciones": [
+    4494,
+    18,
+    40,
+    3184
+   ]
+  },
+  {
+   "muni": "38017",
+   "nombre": "Granadilla de Abona",
+   "oficial": [
+    30649,
+    100,
+    203,
+    18273
+   ],
+   "suma_secciones": [
+    30655,
+    100,
+    203,
+    18273
+   ]
+  },
+  {
+   "muni": "38020",
+   "nombre": "Güímar",
+   "oficial": [
+    15899,
+    90,
+    133,
+    10834
+   ],
+   "suma_secciones": [
+    15900,
+    90,
+    133,
+    10834
+   ]
+  },
+  {
+   "muni": "38023",
+   "nombre": "San Cristóbal de La Laguna",
+   "oficial": [
+    125529,
+    598,
+    867,
+    86858
+   ],
+   "suma_secciones": [
+    125533,
+    598,
+    867,
+    86858
+   ]
+  },
+  {
+   "muni": "38026",
+   "nombre": "La Orotava",
+   "oficial": [
+    33514,
+    191,
+    222,
+    25885
+   ],
+   "suma_secciones": [
+    33519,
+    191,
+    222,
+    25885
+   ]
+  },
+  {
+   "muni": "38028",
+   "nombre": "Puerto de la Cruz",
+   "oficial": [
+    22035,
+    86,
+    162,
+    15436
+   ],
+   "suma_secciones": [
+    22037,
+    86,
+    162,
+    15436
+   ]
+  },
+  {
+   "muni": "38031",
+   "nombre": "Los Realejos",
+   "oficial": [
+    29155,
+    143,
+    273,
+    22455
+   ],
+   "suma_secciones": [
+    29158,
+    143,
+    273,
+    22455
+   ]
+  },
+  {
+   "muni": "38038",
+   "nombre": "Santa Cruz de Tenerife",
+   "oficial": [
+    164470,
+    728,
+    898,
+    110849
+   ],
+   "suma_secciones": [
+    164478,
+    728,
+    898,
+    110849
+   ]
+  },
+  {
+   "muni": "38039",
+   "nombre": "Santa Úrsula",
+   "oficial": [
+    11113,
+    54,
+    72,
+    8107
+   ],
+   "suma_secciones": [
+    11114,
+    54,
+    72,
+    8107
+   ]
+  },
+  {
+   "muni": "38045",
+   "nombre": "Tazacorte",
+   "oficial": [
+    3549,
+    6,
+    40,
+    2103
+   ],
+   "suma_secciones": [
+    3550,
+    6,
+    40,
+    2103
+   ]
+  },
+  {
+   "muni": "38046",
+   "nombre": "Tegueste",
+   "oficial": [
+    9271,
+    53,
+    85,
+    7159
+   ],
+   "suma_secciones": [
+    9272,
+    53,
+    85,
+    7159
+   ]
+  },
+  {
+   "muni": "38051",
+   "nombre": "La Victoria de Acentejo",
+   "oficial": [
+    7327,
+    27,
+    66,
+    5325
+   ],
+   "suma_secciones": [
+    7326,
+    27,
+    66,
+    5325
+   ]
+  },
+  {
+   "muni": "39008",
+   "nombre": "El Astillero",
+   "oficial": [
+    13900,
+    81,
+    128,
+    10686
+   ],
+   "suma_secciones": [
+    13905,
+    81,
+    128,
+    10686
+   ]
+  },
+  {
+   "muni": "39016",
+   "nombre": "Camargo",
+   "oficial": [
+    23868,
+    108,
+    190,
+    18731
+   ],
+   "suma_secciones": [
+    23894,
+    108,
+    190,
+    18731
+   ]
+  },
+  {
+   "muni": "39035",
+   "nombre": "Laredo",
+   "oficial": [
+    9169,
+    40,
+    90,
+    7005
+   ],
+   "suma_secciones": [
+    9171,
+    40,
+    90,
+    7005
+   ]
+  },
+  {
+   "muni": "39040",
+   "nombre": "Marina de Cudeyo",
+   "oficial": [
+    4267,
+    24,
+    43,
+    3361
+   ],
+   "suma_secciones": [
+    4270,
+    24,
+    43,
+    3361
+   ]
+  },
+  {
+   "muni": "39042",
+   "nombre": "Medio Cudeyo",
+   "oficial": [
+    5930,
+    26,
+    46,
+    4650
+   ],
+   "suma_secciones": [
+    5933,
+    26,
+    46,
+    4650
+   ]
+  },
+  {
+   "muni": "39052",
+   "nombre": "Piélagos",
+   "oficial": [
+    18957,
+    106,
+    138,
+    14879
+   ],
+   "suma_secciones": [
+    18964,
+    106,
+    138,
+    14879
+   ]
+  },
+  {
+   "muni": "39059",
+   "nombre": "Reinosa",
+   "oficial": [
+    7577,
+    47,
+    62,
+    5869
+   ],
+   "suma_secciones": [
+    7578,
+    47,
+    62,
+    5869
+   ]
+  },
+  {
+   "muni": "39068",
+   "nombre": "Ruiloba",
+   "oficial": [
+    649,
+    7,
+    6,
+    502
+   ],
+   "suma_secciones": [
+    651,
+    7,
+    6,
+    502
+   ]
+  },
+  {
+   "muni": "39073",
+   "nombre": "Santa Cruz de Bezana",
+   "oficial": [
+    10200,
+    65,
+    80,
+    8085
+   ],
+   "suma_secciones": [
+    10206,
+    65,
+    80,
+    8085
+   ]
+  },
+  {
+   "muni": "39075",
+   "nombre": "Santander",
+   "oficial": [
+    136972,
+    690,
+    871,
+    102797
+   ],
+   "suma_secciones": [
+    137039,
+    690,
+    871,
+    102797
+   ]
+  },
+  {
+   "muni": "39082",
+   "nombre": "Selaya",
+   "oficial": [
+    1621,
+    16,
+    9,
+    1236
+   ],
+   "suma_secciones": [
+    1622,
+    16,
+    9,
+    1236
+   ]
+  },
+  {
+   "muni": "39087",
+   "nombre": "Torrelavega",
+   "oficial": [
+    41381,
+    194,
+    340,
+    31801
+   ],
+   "suma_secciones": [
+    41383,
+    194,
+    340,
+    31801
+   ]
+  },
+  {
+   "muni": "39091",
+   "nombre": "Valdáliga",
+   "oficial": [
+    1885,
+    6,
+    9,
+    1497
+   ],
+   "suma_secciones": [
+    1886,
+    6,
+    9,
+    1497
+   ]
+  },
+  {
+   "muni": "02003",
+   "nombre": "Albacete",
+   "oficial": [
+    133958,
+    786,
+    909,
+    103329
+   ],
+   "suma_secciones": [
+    133970,
+    786,
+    909,
+    103329
+   ]
+  },
+  {
+   "muni": "02012",
+   "nombre": "Balazote",
+   "oficial": [
+    1825,
+    8,
+    32,
+    1501
+   ],
+   "suma_secciones": [
+    1826,
+    8,
+    32,
+    1501
+   ]
+  },
+  {
+   "muni": "02030",
+   "nombre": "Elche de la Sierra",
+   "oficial": [
+    2979,
+    13,
+    42,
+    2302
+   ],
+   "suma_secciones": [
+    2978,
+    13,
+    42,
+    2302
+   ]
+  },
+  {
+   "muni": "02037",
+   "nombre": "Hellín",
+   "oficial": [
+    22952,
+    101,
+    225,
+    15714
+   ],
+   "suma_secciones": [
+    22960,
+    101,
+    225,
+    15714
+   ]
+  },
+  {
+   "muni": "02074",
+   "nombre": "Tobarra",
+   "oficial": [
+    5891,
+    41,
+    60,
+    4334
+   ],
+   "suma_secciones": [
+    5893,
+    41,
+    60,
+    4334
+   ]
+  },
+  {
+   "muni": "02086",
+   "nombre": "Yeste",
+   "oficial": [
+    2426,
+    8,
+    10,
+    1720
+   ],
+   "suma_secciones": [
+    2427,
+    8,
+    10,
+    1720
+   ]
+  },
+  {
+   "muni": "13005",
+   "nombre": "Alcázar de San Juan",
+   "oficial": [
+    23186,
+    174,
+    260,
+    17945
+   ],
+   "suma_secciones": [
+    23191,
+    174,
+    260,
+    17945
+   ]
+  },
+  {
+   "muni": "13023",
+   "nombre": "Bolaños de Calatrava",
+   "oficial": [
+    8950,
+    76,
+    88,
+    6195
+   ],
+   "suma_secciones": [
+    8953,
+    76,
+    88,
+    6195
+   ]
+  },
+  {
+   "muni": "13027",
+   "nombre": "Calzada de Calatrava",
+   "oficial": [
+    3223,
+    22,
+    34,
+    2287
+   ],
+   "suma_secciones": [
+    3224,
+    22,
+    34,
+    2287
+   ]
+  },
+  {
+   "muni": "13034",
+   "nombre": "Ciudad Real",
+   "oficial": [
+    58773,
+    385,
+    432,
+    45200
+   ],
+   "suma_secciones": [
+    58775,
+    385,
+    432,
+    45200
+   ]
+  },
+  {
+   "muni": "13039",
+   "nombre": "Daimiel",
+   "oficial": [
+    14213,
+    107,
+    168,
+    10654
+   ],
+   "suma_secciones": [
+    14215,
+    107,
+    168,
+    10654
+   ]
+  },
+  {
+   "muni": "13071",
+   "nombre": "Puertollano",
+   "oficial": [
+    38130,
+    237,
+    258,
+    26565
+   ],
+   "suma_secciones": [
+    38131,
+    237,
+    258,
+    26565
+   ]
+  },
+  {
+   "muni": "13078",
+   "nombre": "Socuéllamos",
+   "oficial": [
+    8936,
+    46,
+    87,
+    6687
+   ],
+   "suma_secciones": [
+    8937,
+    46,
+    87,
+    6687
+   ]
+  },
+  {
+   "muni": "13082",
+   "nombre": "Tomelloso",
+   "oficial": [
+    25882,
+    101,
+    207,
+    17620
+   ],
+   "suma_secciones": [
+    25883,
+    101,
+    207,
+    17620
+   ]
+  },
+  {
+   "muni": "13087",
+   "nombre": "Valdepeñas",
+   "oficial": [
+    23208,
+    202,
+    289,
+    16830
+   ],
+   "suma_secciones": [
+    23209,
+    202,
+    289,
+    16830
+   ]
+  },
+  {
+   "muni": "16019",
+   "nombre": "Altarejos",
+   "oficial": [
+    185,
+    0,
+    0,
+    147
+   ],
+   "suma_secciones": [
+    186,
+    0,
+    0,
+    147
+   ]
+  },
+  {
+   "muni": "16023",
+   "nombre": "Chillarón de Cuenca",
+   "oficial": [
+    507,
+    2,
+    3,
+    396
+   ],
+   "suma_secciones": [
+    508,
+    2,
+    3,
+    396
+   ]
+  },
+  {
+   "muni": "16045",
+   "nombre": "Canalejas del Arroyo",
+   "oficial": [
+    185,
+    0,
+    1,
+    141
+   ],
+   "suma_secciones": [
+    186,
+    0,
+    1,
+    141
+   ]
+  },
+  {
+   "muni": "16051",
+   "nombre": "Cañaveruelas",
+   "oficial": [
+    126,
+    0,
+    2,
+    100
+   ],
+   "suma_secciones": [
+    128,
+    0,
+    2,
+    100
+   ]
+  },
+  {
+   "muni": "16078",
+   "nombre": "Cuenca",
+   "oficial": [
+    41516,
+    340,
+    324,
+    31146
+   ],
+   "suma_secciones": [
+    41524,
+    340,
+    324,
+    31146
+   ]
+  },
+  {
+   "muni": "16113",
+   "nombre": "Iniesta",
+   "oficial": [
+    3066,
+    15,
+    33,
+    2368
+   ],
+   "suma_secciones": [
+    3067,
+    15,
+    33,
+    2368
+   ]
+  },
+  {
+   "muni": "16216",
+   "nombre": "Tresjuncos",
+   "oficial": [
+    278,
+    0,
+    3,
+    240
+   ],
+   "suma_secciones": [
+    280,
+    0,
+    3,
+    240
+   ]
+  },
+  {
+   "muni": "16251",
+   "nombre": "Villanueva de la Jara",
+   "oficial": [
+    1809,
+    11,
+    26,
+    1432
+   ],
+   "suma_secciones": [
+    1810,
+    11,
+    26,
+    1432
+   ]
+  },
+  {
+   "muni": "16905",
+   "nombre": "Arcas",
+   "oficial": [
+    1278,
+    11,
+    16,
+    1001
+   ],
+   "suma_secciones": [
+    1279,
+    11,
+    16,
+    1001
+   ]
+  },
+  {
+   "muni": "19010",
+   "nombre": "Alcolea de las Peñas",
+   "oficial": [
+    9,
+    0,
+    0,
+    10
+   ],
+   "suma_secciones": [
+    10,
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "muni": "19041",
+   "nombre": "Armuña de Tajuña",
+   "oficial": [
+    167,
+    1,
+    4,
+    128
+   ],
+   "suma_secciones": [
+    168,
+    1,
+    4,
+    128
+   ]
+  },
+  {
+   "muni": "19058",
+   "nombre": "Cabanillas del Campo",
+   "oficial": [
+    7376,
+    34,
+    61,
+    6027
+   ],
+   "suma_secciones": [
+    7375,
+    34,
+    61,
+    6027
+   ]
+  },
+  {
+   "muni": "19105",
+   "nombre": "Chiloeches",
+   "oficial": [
+    2541,
+    13,
+    25,
+    1975
+   ],
+   "suma_secciones": [
+    2540,
+    13,
+    25,
+    1975
+   ]
+  },
+  {
+   "muni": "19130",
+   "nombre": "Guadalajara",
+   "oficial": [
+    61365,
+    383,
+    616,
+    48364
+   ],
+   "suma_secciones": [
+    61366,
+    383,
+    616,
+    48364
+   ]
+  },
+  {
+   "muni": "19245",
+   "nombre": "Sacedón",
+   "oficial": [
+    1144,
+    8,
+    24,
+    872
+   ],
+   "suma_secciones": [
+    1145,
+    8,
+    24,
+    872
+   ]
+  },
+  {
+   "muni": "19257",
+   "nombre": "Sigüenza",
+   "oficial": [
+    3285,
+    21,
+    24,
+    2403
+   ],
+   "suma_secciones": [
+    3283,
+    21,
+    24,
+    2403
+   ]
+  },
+  {
+   "muni": "19319",
+   "nombre": "Villanueva de la Torre",
+   "oficial": [
+    4584,
+    24,
+    55,
+    3561
+   ],
+   "suma_secciones": [
+    4583,
+    24,
+    55,
+    3561
+   ]
+  },
+  {
+   "muni": "45001",
+   "nombre": "Ajofrín",
+   "oficial": [
+    1837,
+    12,
+    31,
+    1328
+   ],
+   "suma_secciones": [
+    1838,
+    12,
+    31,
+    1328
+   ]
+  },
+  {
+   "muni": "45021",
+   "nombre": "Borox",
+   "oficial": [
+    2605,
+    23,
+    37,
+    1927
+   ],
+   "suma_secciones": [
+    2607,
+    23,
+    37,
+    1927
+   ]
+  },
+  {
+   "muni": "45031",
+   "nombre": "Camarena",
+   "oficial": [
+    2825,
+    20,
+    36,
+    2048
+   ],
+   "suma_secciones": [
+    2824,
+    20,
+    36,
+    2048
+   ]
+  },
+  {
+   "muni": "45069",
+   "nombre": "Gerindote",
+   "oficial": [
+    1820,
+    4,
+    22,
+    1434
+   ],
+   "suma_secciones": [
+    1819,
+    4,
+    22,
+    1434
+   ]
+  },
+  {
+   "muni": "45081",
+   "nombre": "Illescas",
+   "oficial": [
+    19140,
+    110,
+    181,
+    14719
+   ],
+   "suma_secciones": [
+    19142,
+    110,
+    181,
+    14719
+   ]
+  },
+  {
+   "muni": "45084",
+   "nombre": "Lillo",
+   "oficial": [
+    2123,
+    16,
+    32,
+    1660
+   ],
+   "suma_secciones": [
+    2122,
+    16,
+    32,
+    1660
+   ]
+  },
+  {
+   "muni": "45085",
+   "nombre": "Lominchar",
+   "oficial": [
+    1510,
+    9,
+    13,
+    1119
+   ],
+   "suma_secciones": [
+    1511,
+    9,
+    13,
+    1119
+   ]
+  },
+  {
+   "muni": "45107",
+   "nombre": "Nambroca",
+   "oficial": [
+    3425,
+    18,
+    36,
+    2752
+   ],
+   "suma_secciones": [
+    3426,
+    18,
+    36,
+    2752
+   ]
+  },
+  {
+   "muni": "45121",
+   "nombre": "Ocaña",
+   "oficial": [
+    7275,
+    27,
+    71,
+    5264
+   ],
+   "suma_secciones": [
+    7274,
+    27,
+    71,
+    5264
+   ]
+  },
+  {
+   "muni": "45122",
+   "nombre": "Olías del Rey",
+   "oficial": [
+    5515,
+    28,
+    50,
+    4533
+   ],
+   "suma_secciones": [
+    5516,
+    28,
+    50,
+    4533
+   ]
+  },
+  {
+   "muni": "45123",
+   "nombre": "Ontígola",
+   "oficial": [
+    3161,
+    16,
+    42,
+    2376
+   ],
+   "suma_secciones": [
+    3160,
+    16,
+    42,
+    2376
+   ]
+  },
+  {
+   "muni": "45127",
+   "nombre": "Palomeque",
+   "oficial": [
+    765,
+    3,
+    5,
+    574
+   ],
+   "suma_secciones": [
+    764,
+    3,
+    5,
+    574
+   ]
+  },
+  {
+   "muni": "45128",
+   "nombre": "Pantoja",
+   "oficial": [
+    2551,
+    9,
+    35,
+    1830
+   ],
+   "suma_secciones": [
+    2552,
+    9,
+    35,
+    1830
+   ]
+  },
+  {
+   "muni": "45132",
+   "nombre": "Pepino",
+   "oficial": [
+    2376,
+    13,
+    7,
+    1895
+   ],
+   "suma_secciones": [
+    2380,
+    13,
+    7,
+    1895
+   ]
+  },
+  {
+   "muni": "45137",
+   "nombre": "La Pueblanueva",
+   "oficial": [
+    1566,
+    11,
+    16,
+    1128
+   ],
+   "suma_secciones": [
+    1567,
+    11,
+    16,
+    1128
+   ]
+  },
+  {
+   "muni": "45141",
+   "nombre": "Quero",
+   "oficial": [
+    852,
+    4,
+    12,
+    661
+   ],
+   "suma_secciones": [
+    851,
+    4,
+    12,
+    661
+   ]
+  },
+  {
+   "muni": "45142",
+   "nombre": "Quintanar de la Orden",
+   "oficial": [
+    7800,
+    67,
+    102,
+    6076
+   ],
+   "suma_secciones": [
+    7801,
+    67,
+    102,
+    6076
+   ]
+  },
+  {
+   "muni": "45150",
+   "nombre": "San Bartolomé de las Abiertas",
+   "oficial": [
+    419,
+    2,
+    6,
+    318
+   ],
+   "suma_secciones": [
+    414,
+    2,
+    6,
+    318
+   ]
+  },
+  {
+   "muni": "45153",
+   "nombre": "San Pablo de los Montes",
+   "oficial": [
+    1562,
+    4,
+    13,
+    1226
+   ],
+   "suma_secciones": [
+    1561,
+    4,
+    13,
+    1226
+   ]
+  },
+  {
+   "muni": "45165",
+   "nombre": "Talavera de la Reina",
+   "oficial": [
+    62596,
+    345,
+    664,
+    46775
+   ],
+   "suma_secciones": [
+    62603,
+    345,
+    664,
+    46775
+   ]
+  },
+  {
+   "muni": "45168",
+   "nombre": "Toledo",
+   "oficial": [
+    62791,
+    359,
+    533,
+    49976
+   ],
+   "suma_secciones": [
+    62792,
+    359,
+    533,
+    49976
+   ]
+  },
+  {
+   "muni": "45182",
+   "nombre": "Las Ventas con Peña Aguilera",
+   "oficial": [
+    992,
+    7,
+    15,
+    793
+   ],
+   "suma_secciones": [
+    990,
+    7,
+    15,
+    793
+   ]
+  },
+  {
+   "muni": "45185",
+   "nombre": "Villacañas",
+   "oficial": [
+    7599,
+    19,
+    95,
+    5980
+   ],
+   "suma_secciones": [
+    7602,
+    19,
+    95,
+    5980
+   ]
+  },
+  {
+   "muni": "45187",
+   "nombre": "Villafranca de los Caballeros",
+   "oficial": [
+    3978,
+    24,
+    57,
+    3284
+   ],
+   "suma_secciones": [
+    3977,
+    24,
+    57,
+    3284
+   ]
+  },
+  {
+   "muni": "45189",
+   "nombre": "Villamiel de Toledo",
+   "oficial": [
+    616,
+    2,
+    8,
+    496
+   ],
+   "suma_secciones": [
+    617,
+    2,
+    8,
+    496
+   ]
+  },
+  {
+   "muni": "45196",
+   "nombre": "Villaseca de la Sagra",
+   "oficial": [
+    1389,
+    6,
+    15,
+    1078
+   ],
+   "suma_secciones": [
+    1387,
+    6,
+    15,
+    1078
+   ]
+  },
+  {
+   "muni": "45200",
+   "nombre": "Los Yébenes",
+   "oficial": [
+    4478,
+    35,
+    101,
+    3530
+   ],
+   "suma_secciones": [
+    4481,
+    35,
+    101,
+    3530
+   ]
+  },
+  {
+   "muni": "05019",
+   "nombre": "Ávila",
+   "oficial": [
+    44838,
+    287,
+    384,
+    35350
+   ],
+   "suma_secciones": [
+    44839,
+    287,
+    384,
+    35350
+   ]
+  },
+  {
+   "muni": "05093",
+   "nombre": "Herradón de Pinares",
+   "oficial": [
+    353,
+    0,
+    6,
+    269
+   ],
+   "suma_secciones": [
+    354,
+    0,
+    6,
+    269
+   ]
+  },
+  {
+   "muni": "05115",
+   "nombre": "Maello",
+   "oficial": [
+    515,
+    3,
+    2,
+    392
+   ],
+   "suma_secciones": [
+    516,
+    3,
+    2,
+    392
+   ]
+  },
+  {
+   "muni": "05136",
+   "nombre": "Muñico",
+   "oficial": [
+    84,
+    2,
+    0,
+    62
+   ],
+   "suma_secciones": [
+    85,
+    2,
+    0,
+    62
+   ]
+  },
+  {
+   "muni": "05163",
+   "nombre": "Navaluenga",
+   "oficial": [
+    1705,
+    4,
+    15,
+    1341
+   ],
+   "suma_secciones": [
+    1706,
+    4,
+    15,
+    1341
+   ]
+  },
+  {
+   "muni": "05186",
+   "nombre": "Piedrahíta",
+   "oficial": [
+    1558,
+    9,
+    8,
+    1238
+   ],
+   "suma_secciones": [
+    1559,
+    9,
+    8,
+    1238
+   ]
+  },
+  {
+   "muni": "05187",
+   "nombre": "Piedralaves",
+   "oficial": [
+    1728,
+    7,
+    30,
+    1357
+   ],
+   "suma_secciones": [
+    1729,
+    7,
+    30,
+    1357
+   ]
+  },
+  {
+   "muni": "05195",
+   "nombre": "Riofrío",
+   "oficial": [
+    206,
+    0,
+    0,
+    157
+   ],
+   "suma_secciones": [
+    207,
+    0,
+    0,
+    157
+   ]
+  },
+  {
+   "muni": "05265",
+   "nombre": "Vita",
+   "oficial": [
+    79,
+    0,
+    0,
+    59
+   ],
+   "suma_secciones": [
+    80,
+    0,
+    0,
+    59
+   ]
+  },
+  {
+   "muni": "09137",
+   "nombre": "Fuentelcésped",
+   "oficial": [
+    180,
+    1,
+    2,
+    146
+   ],
+   "suma_secciones": [
+    181,
+    1,
+    2,
+    146
+   ]
+  },
+  {
+   "muni": "09267",
+   "nombre": "Pineda Trasmonte",
+   "oficial": [
+    113,
+    2,
+    1,
+    99
+   ],
+   "suma_secciones": [
+    114,
+    2,
+    1,
+    99
+   ]
+  },
+  {
+   "muni": "09345",
+   "nombre": "Santa Cruz de la Salceda",
+   "oficial": [
+    117,
+    1,
+    1,
+    94
+   ],
+   "suma_secciones": [
+    118,
+    1,
+    1,
+    94
+   ]
+  },
+  {
+   "muni": "24004",
+   "nombre": "Almanza",
+   "oficial": [
+    494,
+    7,
+    5,
+    396
+   ],
+   "suma_secciones": [
+    495,
+    7,
+    5,
+    396
+   ]
+  },
+  {
+   "muni": "24010",
+   "nombre": "La Bañeza",
+   "oficial": [
+    8268,
+    66,
+    121,
+    5781
+   ],
+   "suma_secciones": [
+    8270,
+    66,
+    121,
+    5781
+   ]
+  },
+  {
+   "muni": "24014",
+   "nombre": "Bembibre",
+   "oficial": [
+    7180,
+    46,
+    92,
+    5051
+   ],
+   "suma_secciones": [
+    7182,
+    46,
+    92,
+    5051
+   ]
+  },
+  {
+   "muni": "24023",
+   "nombre": "Brazuelo",
+   "oficial": [
+    261,
+    3,
+    2,
+    203
+   ],
+   "suma_secciones": [
+    262,
+    3,
+    2,
+    203
+   ]
+  },
+  {
+   "muni": "24064",
+   "nombre": "Cubillos del Sil",
+   "oficial": [
+    1515,
+    11,
+    18,
+    1130
+   ],
+   "suma_secciones": [
+    1516,
+    11,
+    18,
+    1130
+   ]
+  },
+  {
+   "muni": "24070",
+   "nombre": "Fabero",
+   "oficial": [
+    3940,
+    27,
+    60,
+    2920
+   ],
+   "suma_secciones": [
+    3941,
+    27,
+    60,
+    2920
+   ]
+  },
+  {
+   "muni": "24089",
+   "nombre": "León",
+   "oficial": [
+    101355,
+    776,
+    878,
+    76599
+   ],
+   "suma_secciones": [
+    101358,
+    776,
+    878,
+    76599
+   ]
+  },
+  {
+   "muni": "24108",
+   "nombre": "Palacios de la Valduerna",
+   "oficial": [
+    348,
+    2,
+    3,
+    263
+   ],
+   "suma_secciones": [
+    349,
+    2,
+    3,
+    263
+   ]
+  },
+  {
+   "muni": "24115",
+   "nombre": "Ponferrada",
+   "oficial": [
+    53268,
+    433,
+    561,
+    38739
+   ],
+   "suma_secciones": [
+    53273,
+    433,
+    561,
+    38739
+   ]
+  },
+  {
+   "muni": "24152",
+   "nombre": "Santa Colomba de Somoza",
+   "oficial": [
+    441,
+    1,
+    5,
+    295
+   ],
+   "suma_secciones": [
+    447,
+    1,
+    5,
+    295
+   ]
+  },
+  {
+   "muni": "24163",
+   "nombre": "Sariegos",
+   "oficial": [
+    4073,
+    36,
+    38,
+    3195
+   ],
+   "suma_secciones": [
+    4074,
+    36,
+    38,
+    3195
+   ]
+  },
+  {
+   "muni": "24167",
+   "nombre": "Soto y Amío",
+   "oficial": [
+    716,
+    4,
+    11,
+    501
+   ],
+   "suma_secciones": [
+    717,
+    4,
+    11,
+    501
+   ]
+  },
+  {
+   "muni": "24172",
+   "nombre": "Truchas",
+   "oficial": [
+    413,
+    1,
+    3,
+    236
+   ],
+   "suma_secciones": [
+    415,
+    1,
+    3,
+    236
+   ]
+  },
+  {
+   "muni": "24193",
+   "nombre": "La Vecilla",
+   "oficial": [
+    365,
+    0,
+    1,
+    285
+   ],
+   "suma_secciones": [
+    366,
+    0,
+    1,
+    285
+   ]
+  },
+  {
+   "muni": "24199",
+   "nombre": "Vegaquemada",
+   "oficial": [
+    404,
+    3,
+    5,
+    294
+   ],
+   "suma_secciones": [
+    405,
+    3,
+    5,
+    294
+   ]
+  },
+  {
+   "muni": "24210",
+   "nombre": "Villagatón",
+   "oficial": [
+    527,
+    0,
+    1,
+    386
+   ],
+   "suma_secciones": [
+    528,
+    0,
+    1,
+    386
+   ]
+  },
+  {
+   "muni": "24212",
+   "nombre": "Villamañán",
+   "oficial": [
+    1002,
+    7,
+    8,
+    757
+   ],
+   "suma_secciones": [
+    1003,
+    7,
+    8,
+    757
+   ]
+  },
+  {
+   "muni": "24222",
+   "nombre": "Villaquilambre",
+   "oficial": [
+    14431,
+    117,
+    161,
+    11018
+   ],
+   "suma_secciones": [
+    14432,
+    117,
+    161,
+    11018
+   ]
+  },
+  {
+   "muni": "34120",
+   "nombre": "Palencia",
+   "oficial": [
+    63964,
+    471,
+    570,
+    49646
+   ],
+   "suma_secciones": [
+    63965,
+    471,
+    570,
+    49646
+   ]
+  },
+  {
+   "muni": "34225",
+   "nombre": "Villamuriel de Cerrato",
+   "oficial": [
+    5002,
+    48,
+    49,
+    3973
+   ],
+   "suma_secciones": [
+    5001,
+    48,
+    49,
+    3973
+   ]
+  },
+  {
+   "muni": "37027",
+   "nombre": "Almenara de Tormes",
+   "oficial": [
+    236,
+    2,
+    4,
+    182
+   ],
+   "suma_secciones": [
+    235,
+    2,
+    4,
+    182
+   ]
+  },
+  {
+   "muni": "37039",
+   "nombre": "Bañobárez",
+   "oficial": [
+    282,
+    1,
+    0,
+    221
+   ],
+   "suma_secciones": [
+    283,
+    1,
+    0,
+    221
+   ]
+  },
+  {
+   "muni": "37068",
+   "nombre": "Cabrillas",
+   "oficial": [
+    340,
+    3,
+    0,
+    253
+   ],
+   "suma_secciones": [
+    341,
+    3,
+    0,
+    253
+   ]
+  },
+  {
+   "muni": "37098",
+   "nombre": "Cepeda",
+   "oficial": [
+    303,
+    0,
+    4,
+    210
+   ],
+   "suma_secciones": [
+    304,
+    0,
+    4,
+    210
+   ]
+  },
+  {
+   "muni": "37103",
+   "nombre": "Cespedosa de Tormes",
+   "oficial": [
+    414,
+    4,
+    0,
+    305
+   ],
+   "suma_secciones": [
+    415,
+    4,
+    0,
+    305
+   ]
+  },
+  {
+   "muni": "37211",
+   "nombre": "Narros de Matalayegua",
+   "oficial": [
+    212,
+    1,
+    1,
+    162
+   ],
+   "suma_secciones": [
+    213,
+    1,
+    1,
+    162
+   ]
+  },
+  {
+   "muni": "37229",
+   "nombre": "Palencia de Negrilla",
+   "oficial": [
+    139,
+    2,
+    4,
+    104
+   ],
+   "suma_secciones": [
+    140,
+    2,
+    4,
+    104
+   ]
+  },
+  {
+   "muni": "37259",
+   "nombre": "Puebla de San Medel",
+   "oficial": [
+    36,
+    0,
+    0,
+    29
+   ],
+   "suma_secciones": [
+    37,
+    0,
+    0,
+    29
+   ]
+  },
+  {
+   "muni": "37274",
+   "nombre": "Salamanca",
+   "oficial": [
+    118475,
+    811,
+    916,
+    89410
+   ],
+   "suma_secciones": [
+    118482,
+    811,
+    916,
+    89410
+   ]
+  },
+  {
+   "muni": "37284",
+   "nombre": "San Esteban de la Sierra",
+   "oficial": [
+    314,
+    2,
+    4,
+    235
+   ],
+   "suma_secciones": [
+    315,
+    2,
+    4,
+    235
+   ]
+  },
+  {
+   "muni": "37291",
+   "nombre": "San Pedro de Rozados",
+   "oficial": [
+    269,
+    2,
+    3,
+    207
+   ],
+   "suma_secciones": [
+    270,
+    2,
+    3,
+    207
+   ]
+  },
+  {
+   "muni": "37301",
+   "nombre": "Sardón de los Frailes",
+   "oficial": [
+    79,
+    0,
+    2,
+    67
+   ],
+   "suma_secciones": [
+    80,
+    0,
+    2,
+    67
+   ]
+  },
+  {
+   "muni": "37333",
+   "nombre": "Valdelacasa",
+   "oficial": [
+    202,
+    4,
+    1,
+    133
+   ],
+   "suma_secciones": [
+    204,
+    4,
+    1,
+    133
+   ]
+  },
+  {
+   "muni": "37362",
+   "nombre": "Villares de la Reina",
+   "oficial": [
+    4728,
+    36,
+    49,
+    3684
+   ],
+   "suma_secciones": [
+    4729,
+    36,
+    49,
+    3684
+   ]
+  },
+  {
+   "muni": "47011",
+   "nombre": "Ataquines",
+   "oficial": [
+    557,
+    5,
+    2,
+    471
+   ],
+   "suma_secciones": [
+    560,
+    5,
+    2,
+    471
+   ]
+  },
+  {
+   "muni": "47052",
+   "nombre": "Cistérniga",
+   "oficial": [
+    6751,
+    57,
+    76,
+    5532
+   ],
+   "suma_secciones": [
+    6752,
+    57,
+    76,
+    5532
+   ]
+  },
+  {
+   "muni": "47076",
+   "nombre": "Laguna de Duero",
+   "oficial": [
+    17720,
+    134,
+    167,
+    14304
+   ],
+   "suma_secciones": [
+    17722,
+    134,
+    167,
+    14304
+   ]
+  },
+  {
+   "muni": "47085",
+   "nombre": "Medina del Campo",
+   "oficial": [
+    16381,
+    129,
+    157,
+    12411
+   ],
+   "suma_secciones": [
+    16382,
+    129,
+    157,
+    12411
+   ]
+  },
+  {
+   "muni": "47104",
+   "nombre": "Olmedo",
+   "oficial": [
+    2835,
+    23,
+    72,
+    2244
+   ],
+   "suma_secciones": [
+    2836,
+    23,
+    72,
+    2244
+   ]
+  },
+  {
+   "muni": "47175",
+   "nombre": "Tudela de Duero",
+   "oficial": [
+    6704,
+    52,
+    74,
+    5170
+   ],
+   "suma_secciones": [
+    6705,
+    52,
+    74,
+    5170
+   ]
+  },
+  {
+   "muni": "47186",
+   "nombre": "Valladolid",
+   "oficial": [
+    244450,
+    1561,
+    1766,
+    193715
+   ],
+   "suma_secciones": [
+    244461,
+    1561,
+    1766,
+    193715
+   ]
+  },
+  {
+   "muni": "47214",
+   "nombre": "Villalón de Campos",
+   "oficial": [
+    1363,
+    7,
+    38,
+    1067
+   ],
+   "suma_secciones": [
+    1364,
+    7,
+    38,
+    1067
+   ]
+  },
+  {
+   "muni": "47220",
+   "nombre": "Villanueva de los Caballeros",
+   "oficial": [
+    153,
+    1,
+    0,
+    118
+   ],
+   "suma_secciones": [
+    154,
+    1,
+    0,
+    118
+   ]
+  },
+  {
+   "muni": "49021",
+   "nombre": "Benavente",
+   "oficial": [
+    14259,
+    102,
+    127,
+    10104
+   ],
+   "suma_secciones": [
+    14258,
+    102,
+    127,
+    10104
+   ]
+  },
+  {
+   "muni": "49044",
+   "nombre": "Cazurra",
+   "oficial": [
+    78,
+    1,
+    0,
+    63
+   ],
+   "suma_secciones": [
+    79,
+    1,
+    0,
+    63
+   ]
+  },
+  {
+   "muni": "49152",
+   "nombre": "Pereruela",
+   "oficial": [
+    483,
+    2,
+    5,
+    320
+   ],
+   "suma_secciones": [
+    484,
+    2,
+    5,
+    320
+   ]
+  },
+  {
+   "muni": "49252",
+   "nombre": "Villamayor de Campos",
+   "oficial": [
+    305,
+    6,
+    3,
+    235
+   ],
+   "suma_secciones": [
+    304,
+    6,
+    3,
+    235
+   ]
+  },
+  {
+   "muni": "49275",
+   "nombre": "Zamora",
+   "oficial": [
+    51220,
+    388,
+    507,
+    37240
+   ],
+   "suma_secciones": [
+    51221,
+    388,
+    507,
+    37240
+   ]
+  },
+  {
+   "muni": "08033",
+   "nombre": "Caldes de Montbui",
+   "oficial": [
+    13219,
+    50,
+    45,
+    10385
+   ],
+   "suma_secciones": [
+    13218,
+    50,
+    45,
+    10385
+   ]
+  },
+  {
+   "muni": "08056",
+   "nombre": "Castelldefels",
+   "oficial": [
+    42728,
+    220,
+    161,
+    32834
+   ],
+   "suma_secciones": [
+    42727,
+    220,
+    161,
+    32834
+   ]
+  },
+  {
+   "muni": "08113",
+   "nombre": "Manresa",
+   "oficial": [
+    52519,
+    198,
+    158,
+    39394
+   ],
+   "suma_secciones": [
+    52518,
+    198,
+    158,
+    39394
+   ]
+  },
+  {
+   "muni": "08125",
+   "nombre": "Montcada i Reixac",
+   "oficial": [
+    25486,
+    101,
+    92,
+    19526
+   ],
+   "suma_secciones": [
+    25485,
+    101,
+    92,
+    19526
+   ]
+  },
+  {
+   "muni": "08231",
+   "nombre": "Sant Pere de Ribes",
+   "oficial": [
+    21131,
+    75,
+    60,
+    15805
+   ],
+   "suma_secciones": [
+    21132,
+    75,
+    60,
+    15805
+   ]
+  },
+  {
+   "muni": "08240",
+   "nombre": "Sant Sadurní d'Anoia",
+   "oficial": [
+    9454,
+    21,
+    31,
+    7755
+   ],
+   "suma_secciones": [
+    9453,
+    21,
+    31,
+    7755
+   ]
+  },
+  {
+   "muni": "08245",
+   "nombre": "Santa Coloma de Gramenet",
+   "oficial": [
+    77807,
+    313,
+    290,
+    57353
+   ],
+   "suma_secciones": [
+    77806,
+    313,
+    290,
+    57353
+   ]
+  },
+  {
+   "muni": "08274",
+   "nombre": "Súria",
+   "oficial": [
+    4676,
+    12,
+    12,
+    3686
+   ],
+   "suma_secciones": [
+    4675,
+    12,
+    12,
+    3686
+   ]
+  },
+  {
+   "muni": "08284",
+   "nombre": "Tordera",
+   "oficial": [
+    12483,
+    41,
+    72,
+    8846
+   ],
+   "suma_secciones": [
+    12482,
+    41,
+    72,
+    8846
+   ]
+  },
+  {
+   "muni": "25023",
+   "nombre": "Alpicat",
+   "oficial": [
+    4527,
+    23,
+    20,
+    3578
+   ],
+   "suma_secciones": [
+    4528,
+    23,
+    20,
+    3578
+   ]
+  },
+  {
+   "muni": "25194",
+   "nombre": "Sant Ramon",
+   "oficial": [
+    415,
+    3,
+    0,
+    322
+   ],
+   "suma_secciones": [
+    419,
+    3,
+    0,
+    322
+   ]
+  },
+  {
+   "muni": "43037",
+   "nombre": "Calafell",
+   "oficial": [
+    17902,
+    63,
+    92,
+    12632
+   ],
+   "suma_secciones": [
+    17903,
+    63,
+    92,
+    12632
+   ]
+  },
+  {
+   "muni": "43050",
+   "nombre": "Creixell",
+   "oficial": [
+    2634,
+    13,
+    13,
+    1855
+   ],
+   "suma_secciones": [
+    2635,
+    13,
+    13,
+    1855
+   ]
+  },
+  {
+   "muni": "43093",
+   "nombre": "Móra d'Ebre",
+   "oficial": [
+    3884,
+    14,
+    23,
+    2919
+   ],
+   "suma_secciones": [
+    3885,
+    14,
+    23,
+    2919
+   ]
+  },
+  {
+   "muni": "43148",
+   "nombre": "Tarragona",
+   "oficial": [
+    90765,
+    299,
+    333,
+    69124
+   ],
+   "suma_secciones": [
+    90766,
+    299,
+    333,
+    69124
+   ]
+  },
+  {
+   "muni": "43155",
+   "nombre": "Tortosa",
+   "oficial": [
+    22620,
+    101,
+    100,
+    16523
+   ],
+   "suma_secciones": [
+    22619,
+    101,
+    100,
+    16523
+   ]
+  },
+  {
+   "muni": "43161",
+   "nombre": "Valls",
+   "oficial": [
+    17114,
+    64,
+    63,
+    12817
+   ],
+   "suma_secciones": [
+    17113,
+    64,
+    63,
+    12817
+   ]
+  },
+  {
+   "muni": "43162",
+   "nombre": "Vandellòs i l'Hospitalet de l'Infant",
+   "oficial": [
+    4419,
+    20,
+    14,
+    3433
+   ],
+   "suma_secciones": [
+    4420,
+    20,
+    14,
+    3433
+   ]
+  },
+  {
+   "muni": "06011",
+   "nombre": "Almendralejo",
+   "oficial": [
+    24668,
+    178,
+    233,
+    18075
+   ],
+   "suma_secciones": [
+    24669,
+    178,
+    233,
+    18075
+   ]
+  },
+  {
+   "muni": "06015",
+   "nombre": "Badajoz",
+   "oficial": [
+    117940,
+    785,
+    967,
+    85329
+   ],
+   "suma_secciones": [
+    117949,
+    785,
+    967,
+    85329
+   ]
+  },
+  {
+   "muni": "06041",
+   "nombre": "Cristina",
+   "oficial": [
+    457,
+    5,
+    7,
+    369
+   ],
+   "suma_secciones": [
+    459,
+    5,
+    7,
+    369
+   ]
+  },
+  {
+   "muni": "06044",
+   "nombre": "Don Benito",
+   "oficial": [
+    29206,
+    203,
+    286,
+    21289
+   ],
+   "suma_secciones": [
+    29210,
+    203,
+    286,
+    21289
+   ]
+  },
+  {
+   "muni": "06060",
+   "nombre": "Guareña",
+   "oficial": [
+    5722,
+    31,
+    78,
+    4292
+   ],
+   "suma_secciones": [
+    5723,
+    31,
+    78,
+    4292
+   ]
+  },
+  {
+   "muni": "06083",
+   "nombre": "Mérida",
+   "oficial": [
+    46492,
+    270,
+    371,
+    33719
+   ],
+   "suma_secciones": [
+    46493,
+    270,
+    371,
+    33719
+   ]
+  },
+  {
+   "muni": "06103",
+   "nombre": "Puebla de la Calzada",
+   "oficial": [
+    4755,
+    35,
+    58,
+    3563
+   ],
+   "suma_secciones": [
+    4754,
+    35,
+    58,
+    3563
+   ]
+  },
+  {
+   "muni": "06106",
+   "nombre": "Puebla del Prior",
+   "oficial": [
+    414,
+    3,
+    4,
+    260
+   ],
+   "suma_secciones": [
+    413,
+    3,
+    4,
+    260
+   ]
+  },
+  {
+   "muni": "06120",
+   "nombre": "Santa Amalia",
+   "oficial": [
+    3373,
+    10,
+    38,
+    2709
+   ],
+   "suma_secciones": [
+    3375,
+    10,
+    38,
+    2709
+   ]
+  },
+  {
+   "muni": "06149",
+   "nombre": "Villafranca de los Barros",
+   "oficial": [
+    10205,
+    72,
+    143,
+    7979
+   ],
+   "suma_secciones": [
+    10204,
+    72,
+    143,
+    7979
+   ]
+  },
+  {
+   "muni": "06153",
+   "nombre": "Villanueva de la Serena",
+   "oficial": [
+    20245,
+    134,
+    254,
+    15076
+   ],
+   "suma_secciones": [
+    20249,
+    134,
+    254,
+    15076
+   ]
+  },
+  {
+   "muni": "10021",
+   "nombre": "Arroyo de la Luz",
+   "oficial": [
+    5046,
+    32,
+    92,
+    3808
+   ],
+   "suma_secciones": [
+    5045,
+    32,
+    92,
+    3808
+   ]
+  },
+  {
+   "muni": "10037",
+   "nombre": "Cáceres",
+   "oficial": [
+    76861,
+    451,
+    745,
+    59251
+   ],
+   "suma_secciones": [
+    76863,
+    451,
+    745,
+    59251
+   ]
+  },
+  {
+   "muni": "10043",
+   "nombre": "Campo Lugar",
+   "oficial": [
+    753,
+    3,
+    6,
+    569
+   ],
+   "suma_secciones": [
+    754,
+    3,
+    6,
+    569
+   ]
+  },
+  {
+   "muni": "10049",
+   "nombre": "Casar de Cáceres",
+   "oficial": [
+    3760,
+    19,
+    81,
+    3067
+   ],
+   "suma_secciones": [
+    3759,
+    19,
+    81,
+    3067
+   ]
+  },
+  {
+   "muni": "10050",
+   "nombre": "Casar de Palomero",
+   "oficial": [
+    1015,
+    2,
+    8,
+    821
+   ],
+   "suma_secciones": [
+    1016,
+    2,
+    8,
+    821
+   ]
+  },
+  {
+   "muni": "10073",
+   "nombre": "Escurial",
+   "oficial": [
+    723,
+    4,
+    7,
+    542
+   ],
+   "suma_secciones": [
+    724,
+    4,
+    7,
+    542
+   ]
+  },
+  {
+   "muni": "10084",
+   "nombre": "Gata",
+   "oficial": [
+    1294,
+    5,
+    30,
+    864
+   ],
+   "suma_secciones": [
+    1296,
+    5,
+    30,
+    864
+   ]
+  },
+  {
+   "muni": "10091",
+   "nombre": "Guijo de Santa Bárbara",
+   "oficial": [
+    350,
+    1,
+    2,
+    290
+   ],
+   "suma_secciones": [
+    351,
+    1,
+    2,
+    290
+   ]
+  },
+  {
+   "muni": "10104",
+   "nombre": "Jaraíz de la Vera",
+   "oficial": [
+    5154,
+    22,
+    80,
+    3760
+   ],
+   "suma_secciones": [
+    5153,
+    22,
+    80,
+    3760
+   ]
+  },
+  {
+   "muni": "10121",
+   "nombre": "Miajadas",
+   "oficial": [
+    7915,
+    36,
+    115,
+    5773
+   ],
+   "suma_secciones": [
+    7914,
+    36,
+    115,
+    5773
+   ]
+  },
+  {
+   "muni": "10144",
+   "nombre": "La Pesga",
+   "oficial": [
+    921,
+    4,
+    8,
+    719
+   ],
+   "suma_secciones": [
+    920,
+    4,
+    8,
+    719
+   ]
+  },
+  {
+   "muni": "10148",
+   "nombre": "Plasencia",
+   "oficial": [
+    32987,
+    201,
+    398,
+    23388
+   ],
+   "suma_secciones": [
+    32988,
+    201,
+    398,
+    23388
+   ]
+  },
+  {
+   "muni": "10168",
+   "nombre": "Santa Marta de Magasca",
+   "oficial": [
+    319,
+    1,
+    7,
+    201
+   ],
+   "suma_secciones": [
+    320,
+    1,
+    7,
+    201
+   ]
+  },
+  {
+   "muni": "10185",
+   "nombre": "Torrecilla de los Ángeles",
+   "oficial": [
+    573,
+    3,
+    3,
+    457
+   ],
+   "suma_secciones": [
+    574,
+    3,
+    3,
+    457
+   ]
+  },
+  {
+   "muni": "10195",
+   "nombre": "Trujillo",
+   "oficial": [
+    7563,
+    38,
+    99,
+    5653
+   ],
+   "suma_secciones": [
+    7566,
+    38,
+    99,
+    5653
+   ]
+  },
+  {
+   "muni": "10211",
+   "nombre": "Villanueva de la Sierra",
+   "oficial": [
+    447,
+    2,
+    2,
+    341
+   ],
+   "suma_secciones": [
+    448,
+    2,
+    2,
+    341
+   ]
+  },
+  {
+   "muni": "15006",
+   "nombre": "Arzúa",
+   "oficial": [
+    5169,
+    32,
+    91,
+    3404
+   ],
+   "suma_secciones": [
+    5170,
+    32,
+    91,
+    3404
+   ]
+  },
+  {
+   "muni": "15011",
+   "nombre": "Boiro",
+   "oficial": [
+    15481,
+    105,
+    212,
+    10932
+   ],
+   "suma_secciones": [
+    15483,
+    105,
+    212,
+    10932
+   ]
+  },
+  {
+   "muni": "15017",
+   "nombre": "Cambre",
+   "oficial": [
+    19859,
+    204,
+    224,
+    14502
+   ],
+   "suma_secciones": [
+    19860,
+    204,
+    224,
+    14502
+   ]
+  },
+  {
+   "muni": "15022",
+   "nombre": "Cedeira",
+   "oficial": [
+    5574,
+    41,
+    48,
+    3757
+   ],
+   "suma_secciones": [
+    5575,
+    41,
+    48,
+    3757
+   ]
+  },
+  {
+   "muni": "15024",
+   "nombre": "Cerceda",
+   "oficial": [
+    4346,
+    19,
+    59,
+    3132
+   ],
+   "suma_secciones": [
+    4347,
+    19,
+    59,
+    3132
+   ]
+  },
+  {
+   "muni": "15030",
+   "nombre": "A Coruña",
+   "oficial": [
+    199971,
+    1576,
+    1340,
+    148821
+   ],
+   "suma_secciones": [
+    199985,
+    1576,
+    1340,
+    148821
+   ]
+  },
+  {
+   "muni": "15035",
+   "nombre": "Fene",
+   "oficial": [
+    11208,
+    105,
+    107,
+    7963
+   ],
+   "suma_secciones": [
+    11209,
+    105,
+    107,
+    7963
+   ]
+  },
+  {
+   "muni": "15036",
+   "nombre": "Ferrol",
+   "oficial": [
+    56248,
+    508,
+    430,
+    39256
+   ],
+   "suma_secciones": [
+    56256,
+    508,
+    430,
+    39256
+   ]
+  },
+  {
+   "muni": "15046",
+   "nombre": "Melide",
+   "oficial": [
+    6163,
+    49,
+    128,
+    4448
+   ],
+   "suma_secciones": [
+    6166,
+    49,
+    128,
+    4448
+   ]
+  },
+  {
+   "muni": "15048",
+   "nombre": "Miño",
+   "oficial": [
+    5048,
+    38,
+    61,
+    3692
+   ],
+   "suma_secciones": [
+    5049,
+    38,
+    61,
+    3692
+   ]
+  },
+  {
+   "muni": "15052",
+   "nombre": "Muxía",
+   "oficial": [
+    4104,
+    30,
+    50,
+    2848
+   ],
+   "suma_secciones": [
+    4107,
+    30,
+    50,
+    2848
+   ]
+  },
+  {
+   "muni": "15056",
+   "nombre": "Negreira",
+   "oficial": [
+    5648,
+    39,
+    54,
+    3940
+   ],
+   "suma_secciones": [
+    5651,
+    39,
+    54,
+    3940
+   ]
+  },
+  {
+   "muni": "15058",
+   "nombre": "Oleiros",
+   "oficial": [
+    28606,
+    261,
+    181,
+    21761
+   ],
+   "suma_secciones": [
+    28607,
+    261,
+    181,
+    21761
+   ]
+  },
+  {
+   "muni": "15065",
+   "nombre": "Padrón",
+   "oficial": [
+    7152,
+    63,
+    116,
+    5102
+   ],
+   "suma_secciones": [
+    7154,
+    63,
+    116,
+    5102
+   ]
+  },
+  {
+   "muni": "15070",
+   "nombre": "As Pontes de García Rodríguez",
+   "oficial": [
+    8797,
+    108,
+    139,
+    6065
+   ],
+   "suma_secciones": [
+    8798,
+    108,
+    139,
+    6065
+   ]
+  },
+  {
+   "muni": "15073",
+   "nombre": "Ribeira",
+   "oficial": [
+    21760,
+    181,
+    270,
+    14449
+   ],
+   "suma_secciones": [
+    21761,
+    181,
+    270,
+    14449
+   ]
+  },
+  {
+   "muni": "15078",
+   "nombre": "Santiago de Compostela",
+   "oficial": [
+    78678,
+    621,
+    628,
+    59261
+   ],
+   "suma_secciones": [
+    78683,
+    621,
+    628,
+    59261
+   ]
+  },
+  {
+   "muni": "15081",
+   "nombre": "As Somozas",
+   "oficial": [
+    982,
+    11,
+    14,
+    730
+   ],
+   "suma_secciones": [
+    985,
+    11,
+    14,
+    730
+   ]
+  },
+  {
+   "muni": "27001",
+   "nombre": "Abadín",
+   "oficial": [
+    2209,
+    25,
+    39,
+    1226
+   ],
+   "suma_secciones": [
+    2212,
+    25,
+    39,
+    1226
+   ]
+  },
+  {
+   "muni": "27009",
+   "nombre": "Carballedo",
+   "oficial": [
+    2022,
+    17,
+    26,
+    1471
+   ],
+   "suma_secciones": [
+    2023,
+    17,
+    26,
+    1471
+   ]
+  },
+  {
+   "muni": "27015",
+   "nombre": "Cospeito",
+   "oficial": [
+    4020,
+    33,
+    79,
+    2697
+   ],
+   "suma_secciones": [
+    4022,
+    33,
+    79,
+    2697
+   ]
+  },
+  {
+   "muni": "27028",
+   "nombre": "Lugo",
+   "oficial": [
+    78794,
+    629,
+    770,
+    56917
+   ],
+   "suma_secciones": [
+    78802,
+    629,
+    770,
+    56917
+   ]
+  },
+  {
+   "muni": "27032",
+   "nombre": "Monterroso",
+   "oficial": [
+    3193,
+    20,
+    45,
+    2203
+   ],
+   "suma_secciones": [
+    3194,
+    20,
+    45,
+    2203
+   ]
+  },
+  {
+   "muni": "27037",
+   "nombre": "As Nogais",
+   "oficial": [
+    1016,
+    10,
+    11,
+    738
+   ],
+   "suma_secciones": [
+    1017,
+    10,
+    11,
+    738
+   ]
+  },
+  {
+   "muni": "27056",
+   "nombre": "Rábade",
+   "oficial": [
+    1205,
+    9,
+    16,
+    871
+   ],
+   "suma_secciones": [
+    1206,
+    9,
+    16,
+    871
+   ]
+  },
+  {
+   "muni": "27065",
+   "nombre": "Vilalba",
+   "oficial": [
+    12076,
+    128,
+    210,
+    8055
+   ],
+   "suma_secciones": [
+    12078,
+    128,
+    210,
+    8055
+   ]
+  },
+  {
+   "muni": "32019",
+   "nombre": "O Carballiño",
+   "oficial": [
+    11512,
+    96,
+    120,
+    8065
+   ],
+   "suma_secciones": [
+    11513,
+    96,
+    120,
+    8065
+   ]
+  },
+  {
+   "muni": "32024",
+   "nombre": "Celanova",
+   "oficial": [
+    4835,
+    23,
+    45,
+    3416
+   ],
+   "suma_secciones": [
+    4836,
+    23,
+    45,
+    3416
+   ]
+  },
+  {
+   "muni": "32035",
+   "nombre": "O Irixo",
+   "oficial": [
+    1370,
+    5,
+    9,
+    867
+   ],
+   "suma_secciones": [
+    1371,
+    5,
+    9,
+    867
+   ]
+  },
+  {
+   "muni": "32054",
+   "nombre": "Ourense",
+   "oficial": [
+    86475,
+    676,
+    760,
+    63036
+   ],
+   "suma_secciones": [
+    86479,
+    676,
+    760,
+    63036
+   ]
+  },
+  {
+   "muni": "32068",
+   "nombre": "Ramirás",
+   "oficial": [
+    1419,
+    4,
+    11,
+    983
+   ],
+   "suma_secciones": [
+    1420,
+    4,
+    11,
+    983
+   ]
+  },
+  {
+   "muni": "32073",
+   "nombre": "Rubiá",
+   "oficial": [
+    1281,
+    9,
+    9,
+    923
+   ],
+   "suma_secciones": [
+    1283,
+    9,
+    9,
+    923
+   ]
+  },
+  {
+   "muni": "36003",
+   "nombre": "Baiona",
+   "oficial": [
+    10038,
+    79,
+    115,
+    7553
+   ],
+   "suma_secciones": [
+    10044,
+    79,
+    115,
+    7553
+   ]
+  },
+  {
+   "muni": "36009",
+   "nombre": "A Cañiza",
+   "oficial": [
+    4445,
+    26,
+    84,
+    2971
+   ],
+   "suma_secciones": [
+    4447,
+    26,
+    84,
+    2971
+   ]
+  },
+  {
+   "muni": "36020",
+   "nombre": "Agolada",
+   "oficial": [
+    2184,
+    13,
+    22,
+    1586
+   ],
+   "suma_secciones": [
+    2187,
+    13,
+    22,
+    1586
+   ]
+  },
+  {
+   "muni": "36021",
+   "nombre": "Gondomar",
+   "oficial": [
+    12100,
+    85,
+    131,
+    8889
+   ],
+   "suma_secciones": [
+    12101,
+    85,
+    131,
+    8889
+   ]
+  },
+  {
+   "muni": "36023",
+   "nombre": "A Guarda",
+   "oficial": [
+    8279,
+    46,
+    102,
+    6039
+   ],
+   "suma_secciones": [
+    8281,
+    46,
+    102,
+    6039
+   ]
+  },
+  {
+   "muni": "36026",
+   "nombre": "Marín",
+   "oficial": [
+    19925,
+    171,
+    210,
+    13961
+   ],
+   "suma_secciones": [
+    19924,
+    171,
+    210,
+    13961
+   ]
+  },
+  {
+   "muni": "36030",
+   "nombre": "Mondariz",
+   "oficial": [
+    3946,
+    26,
+    37,
+    2784
+   ],
+   "suma_secciones": [
+    3948,
+    26,
+    37,
+    2784
+   ]
+  },
+  {
+   "muni": "36032",
+   "nombre": "Moraña",
+   "oficial": [
+    3537,
+    16,
+    50,
+    2610
+   ],
+   "suma_secciones": [
+    3538,
+    16,
+    50,
+    2610
+   ]
+  },
+  {
+   "muni": "36034",
+   "nombre": "As Neves",
+   "oficial": [
+    3320,
+    16,
+    37,
+    2331
+   ],
+   "suma_secciones": [
+    3319,
+    16,
+    37,
+    2331
+   ]
+  },
+  {
+   "muni": "36035",
+   "nombre": "Nigrán",
+   "oficial": [
+    14570,
+    105,
+    179,
+    10812
+   ],
+   "suma_secciones": [
+    14573,
+    105,
+    179,
+    10812
+   ]
+  },
+  {
+   "muni": "36038",
+   "nombre": "Pontevedra",
+   "oficial": [
+    66806,
+    507,
+    545,
+    49922
+   ],
+   "suma_secciones": [
+    66811,
+    507,
+    545,
+    49922
+   ]
+  },
+  {
+   "muni": "36045",
+   "nombre": "Redondela",
+   "oficial": [
+    24478,
+    157,
+    300,
+    18170
+   ],
+   "suma_secciones": [
+    24482,
+    157,
+    300,
+    18170
+   ]
+  },
+  {
+   "muni": "36051",
+   "nombre": "Sanxenxo",
+   "oficial": [
+    14315,
+    70,
+    173,
+    10153
+   ],
+   "suma_secciones": [
+    14325,
+    70,
+    173,
+    10153
+   ]
+  },
+  {
+   "muni": "36052",
+   "nombre": "Silleda",
+   "oficial": [
+    7234,
+    44,
+    141,
+    5107
+   ],
+   "suma_secciones": [
+    7236,
+    44,
+    141,
+    5107
+   ]
+  },
+  {
+   "muni": "36054",
+   "nombre": "Tomiño",
+   "oficial": [
+    11074,
+    77,
+    159,
+    7796
+   ],
+   "suma_secciones": [
+    11075,
+    77,
+    159,
+    7796
+   ]
+  },
+  {
+   "muni": "36055",
+   "nombre": "Tui",
+   "oficial": [
+    13551,
+    105,
+    226,
+    9577
+   ],
+   "suma_secciones": [
+    13552,
+    105,
+    226,
+    9577
+   ]
+  },
+  {
+   "muni": "36056",
+   "nombre": "Valga",
+   "oficial": [
+    4961,
+    30,
+    84,
+    3605
+   ],
+   "suma_secciones": [
+    4962,
+    30,
+    84,
+    3605
+   ]
+  },
+  {
+   "muni": "36057",
+   "nombre": "Vigo",
+   "oficial": [
+    238170,
+    1636,
+    1861,
+    178394
+   ],
+   "suma_secciones": [
+    238176,
+    1636,
+    1861,
+    178394
+   ]
+  },
+  {
+   "muni": "36060",
+   "nombre": "Vilagarcía de Arousa",
+   "oficial": [
+    30432,
+    199,
+    292,
+    21997
+   ],
+   "suma_secciones": [
+    30434,
+    199,
+    292,
+    21997
+   ]
+  },
+  {
+   "muni": "36061",
+   "nombre": "Vilanova de Arousa",
+   "oficial": [
+    8617,
+    59,
+    107,
+    6332
+   ],
+   "suma_secciones": [
+    8618,
+    59,
+    107,
+    6332
+   ]
+  },
+  {
+   "muni": "36901",
+   "nombre": "A Illa de Arousa",
+   "oficial": [
+    4152,
+    15,
+    62,
+    3323
+   ],
+   "suma_secciones": [
+    4153,
+    15,
+    62,
+    3323
+   ]
+  },
+  {
+   "muni": "28005",
+   "nombre": "Alcalá de Henares",
+   "oficial": [
+    136049,
+    772,
+    951,
+    106544
+   ],
+   "suma_secciones": [
+    136053,
+    772,
+    951,
+    106544
+   ]
+  },
+  {
+   "muni": "28006",
+   "nombre": "Alcobendas",
+   "oficial": [
+    80622,
+    400,
+    422,
+    64083
+   ],
+   "suma_secciones": [
+    80669,
+    400,
+    422,
+    64083
+   ]
+  },
+  {
+   "muni": "28007",
+   "nombre": "Alcorcón",
+   "oficial": [
+    126831,
+    710,
+    906,
+    101492
+   ],
+   "suma_secciones": [
+    126837,
+    710,
+    906,
+    101492
+   ]
+  },
+  {
+   "muni": "28009",
+   "nombre": "Algete",
+   "oficial": [
+    14499,
+    62,
+    92,
+    11502
+   ],
+   "suma_secciones": [
+    14500,
+    62,
+    92,
+    11502
+   ]
+  },
+  {
+   "muni": "28010",
+   "nombre": "Alpedrete",
+   "oficial": [
+    10538,
+    54,
+    73,
+    8581
+   ],
+   "suma_secciones": [
+    10539,
+    54,
+    73,
+    8581
+   ]
+  },
+  {
+   "muni": "28013",
+   "nombre": "Aranjuez",
+   "oficial": [
+    41562,
+    194,
+    331,
+    31499
+   ],
+   "suma_secciones": [
+    41563,
+    194,
+    331,
+    31499
+   ]
+  },
+  {
+   "muni": "28018",
+   "nombre": "Becerril de la Sierra",
+   "oficial": [
+    4068,
+    15,
+    23,
+    3329
+   ],
+   "suma_secciones": [
+    4070,
+    15,
+    23,
+    3329
+   ]
+  },
+  {
+   "muni": "28030",
+   "nombre": "La Cabrera",
+   "oficial": [
+    1818,
+    10,
+    43,
+    1385
+   ],
+   "suma_secciones": [
+    1815,
+    10,
+    43,
+    1385
+   ]
+  },
+  {
+   "muni": "28031",
+   "nombre": "Cadalso de los Vidrios",
+   "oficial": [
+    2139,
+    11,
+    28,
+    1603
+   ],
+   "suma_secciones": [
+    2140,
+    11,
+    28,
+    1603
+   ]
+  },
+  {
+   "muni": "28037",
+   "nombre": "Cenicientos",
+   "oficial": [
+    1577,
+    5,
+    16,
+    1175
+   ],
+   "suma_secciones": [
+    1578,
+    5,
+    16,
+    1175
+   ]
+  },
+  {
+   "muni": "28040",
+   "nombre": "Ciempozuelos",
+   "oficial": [
+    16649,
+    66,
+    158,
+    11485
+   ],
+   "suma_secciones": [
+    16652,
+    66,
+    158,
+    11485
+   ]
+  },
+  {
+   "muni": "28043",
+   "nombre": "Colmenar de Oreja",
+   "oficial": [
+    6167,
+    30,
+    84,
+    4290
+   ],
+   "suma_secciones": [
+    6169,
+    30,
+    84,
+    4290
+   ]
+  },
+  {
+   "muni": "28047",
+   "nombre": "Collado Villalba",
+   "oficial": [
+    42850,
+    216,
+    346,
+    32999
+   ],
+   "suma_secciones": [
+    42849,
+    216,
+    346,
+    32999
+   ]
+  },
+  {
+   "muni": "28049",
+   "nombre": "Coslada",
+   "oficial": [
+    57902,
+    329,
+    415,
+    47232
+   ],
+   "suma_secciones": [
+    57903,
+    329,
+    415,
+    47232
+   ]
+  },
+  {
+   "muni": "28050",
+   "nombre": "Cubas de la Sagra",
+   "oficial": [
+    4367,
+    14,
+    27,
+    3370
+   ],
+   "suma_secciones": [
+    4369,
+    14,
+    27,
+    3370
+   ]
+  },
+  {
+   "muni": "28052",
+   "nombre": "Chinchón",
+   "oficial": [
+    3949,
+    8,
+    72,
+    2810
+   ],
+   "suma_secciones": [
+    3950,
+    8,
+    72,
+    2810
+   ]
+  },
+  {
+   "muni": "28055",
+   "nombre": "Estremera",
+   "oficial": [
+    909,
+    5,
+    5,
+    661
+   ],
+   "suma_secciones": [
+    907,
+    5,
+    5,
+    661
+   ]
+  },
+  {
+   "muni": "28058",
+   "nombre": "Fuenlabrada",
+   "oficial": [
+    141252,
+    778,
+    1251,
+    110645
+   ],
+   "suma_secciones": [
+    141272,
+    778,
+    1251,
+    110645
+   ]
+  },
+  {
+   "muni": "28061",
+   "nombre": "Galapagar",
+   "oficial": [
+    22564,
+    117,
+    181,
+    17947
+   ],
+   "suma_secciones": [
+    22565,
+    117,
+    181,
+    17947
+   ]
+  },
+  {
+   "muni": "28067",
+   "nombre": "Guadalix de la Sierra",
+   "oficial": [
+    4361,
+    14,
+    39,
+    3495
+   ],
+   "suma_secciones": [
+    4362,
+    14,
+    39,
+    3495
+   ]
+  },
+  {
+   "muni": "28072",
+   "nombre": "Hoyo de Manzanares",
+   "oficial": [
+    6087,
+    23,
+    40,
+    4938
+   ],
+   "suma_secciones": [
+    6089,
+    23,
+    40,
+    4938
+   ]
+  },
+  {
+   "muni": "28074",
+   "nombre": "Leganés",
+   "oficial": [
+    140582,
+    776,
+    1234,
+    111713
+   ],
+   "suma_secciones": [
+    140583,
+    776,
+    1234,
+    111713
+   ]
+  },
+  {
+   "muni": "28079",
+   "nombre": "Madrid",
+   "oficial": [
+    2374370,
+    11998,
+    13585,
+    1847096
+   ],
+   "suma_secciones": [
+    2374550,
+    11998,
+    13585,
+    1847096
+   ]
+  },
+  {
+   "muni": "28080",
+   "nombre": "Majadahonda",
+   "oficial": [
+    49802,
+    248,
+    233,
+    41457
+   ],
+   "suma_secciones": [
+    49801,
+    248,
+    233,
+    41457
+   ]
+  },
+  {
+   "muni": "28089",
+   "nombre": "Moraleja de Enmedio",
+   "oficial": [
+    3842,
+    12,
+    39,
+    3036
+   ],
+   "suma_secciones": [
+    3846,
+    12,
+    39,
+    3036
+   ]
+  },
+  {
+   "muni": "28092",
+   "nombre": "Móstoles",
+   "oficial": [
+    153427,
+    807,
+    1300,
+    119404
+   ],
+   "suma_secciones": [
+    153429,
+    807,
+    1300,
+    119404
+   ]
+  },
+  {
+   "muni": "28106",
+   "nombre": "Parla",
+   "oficial": [
+    78431,
+    417,
+    711,
+    58054
+   ],
+   "suma_secciones": [
+    78429,
+    417,
+    711,
+    58054
+   ]
+  },
+  {
+   "muni": "28113",
+   "nombre": "Pinto",
+   "oficial": [
+    36716,
+    224,
+    332,
+    29383
+   ],
+   "suma_secciones": [
+    36719,
+    224,
+    332,
+    29383
+   ]
+  },
+  {
+   "muni": "28115",
+   "nombre": "Pozuelo de Alarcón",
+   "oficial": [
+    62352,
+    268,
+    224,
+    52644
+   ],
+   "suma_secciones": [
+    62354,
+    268,
+    224,
+    52644
+   ]
+  },
+  {
+   "muni": "28123",
+   "nombre": "Rivas-Vaciamadrid",
+   "oficial": [
+    61102,
+    338,
+    345,
+    51494
+   ],
+   "suma_secciones": [
+    61106,
+    338,
+    345,
+    51494
+   ]
+  },
+  {
+   "muni": "28127",
+   "nombre": "Las Rozas de Madrid",
+   "oficial": [
+    66439,
+    327,
+    267,
+    55605
+   ],
+   "suma_secciones": [
+    66445,
+    327,
+    267,
+    55605
+   ]
+  },
+  {
+   "muni": "28129",
+   "nombre": "San Agustín del Guadalix",
+   "oficial": [
+    8577,
+    45,
+    72,
+    6808
+   ],
+   "suma_secciones": [
+    8579,
+    45,
+    72,
+    6808
+   ]
+  },
+  {
+   "muni": "28131",
+   "nombre": "San Lorenzo de El Escorial",
+   "oficial": [
+    13432,
+    81,
+    113,
+    10306
+   ],
+   "suma_secciones": [
+    13434,
+    81,
+    113,
+    10306
+   ]
+  },
+  {
+   "muni": "28132",
+   "nombre": "San Martín de la Vega",
+   "oficial": [
+    12068,
+    63,
+    113,
+    8891
+   ],
+   "suma_secciones": [
+    12070,
+    63,
+    113,
+    8891
+   ]
+  },
+  {
+   "muni": "28134",
+   "nombre": "San Sebastián de los Reyes",
+   "oficial": [
+    63353,
+    336,
+    409,
+    50440
+   ],
+   "suma_secciones": [
+    63355,
+    336,
+    409,
+    50440
+   ]
+  },
+  {
+   "muni": "28141",
+   "nombre": "Sevilla la Nueva",
+   "oficial": [
+    6245,
+    44,
+    53,
+    4846
+   ],
+   "suma_secciones": [
+    6246,
+    44,
+    53,
+    4846
+   ]
+  },
+  {
+   "muni": "28144",
+   "nombre": "Soto del Real",
+   "oficial": [
+    6426,
+    35,
+    52,
+    5187
+   ],
+   "suma_secciones": [
+    6423,
+    35,
+    52,
+    5187
+   ]
+  },
+  {
+   "muni": "28147",
+   "nombre": "Titulcia",
+   "oficial": [
+    991,
+    2,
+    10,
+    767
+   ],
+   "suma_secciones": [
+    990,
+    2,
+    10,
+    767
+   ]
+  },
+  {
+   "muni": "28148",
+   "nombre": "Torrejón de Ardoz",
+   "oficial": [
+    88648,
+    570,
+    672,
+    68976
+   ],
+   "suma_secciones": [
+    88652,
+    570,
+    672,
+    68976
+   ]
+  },
+  {
+   "muni": "28149",
+   "nombre": "Torrejón de la Calzada",
+   "oficial": [
+    6173,
+    31,
+    51,
+    5007
+   ],
+   "suma_secciones": [
+    6172,
+    31,
+    51,
+    5007
+   ]
+  },
+  {
+   "muni": "28152",
+   "nombre": "Torrelodones",
+   "oficial": [
+    16838,
+    87,
+    54,
+    14064
+   ],
+   "suma_secciones": [
+    16839,
+    87,
+    54,
+    14064
+   ]
+  },
+  {
+   "muni": "28176",
+   "nombre": "Villanueva de la Cañada",
+   "oficial": [
+    13837,
+    64,
+    89,
+    11262
+   ],
+   "suma_secciones": [
+    13836,
+    64,
+    89,
+    11262
+   ]
+  },
+  {
+   "muni": "28178",
+   "nombre": "Villanueva de Perales",
+   "oficial": [
+    1135,
+    1,
+    14,
+    934
+   ],
+   "suma_secciones": [
+    1134,
+    1,
+    14,
+    934
+   ]
+  },
+  {
+   "muni": "28181",
+   "nombre": "Villaviciosa de Odón",
+   "oficial": [
+    20669,
+    101,
+    109,
+    17104
+   ],
+   "suma_secciones": [
+    20670,
+    101,
+    109,
+    17104
+   ]
+  },
+  {
+   "muni": "28903",
+   "nombre": "Tres Cantos",
+   "oficial": [
+    35343,
+    201,
+    203,
+    30086
+   ],
+   "suma_secciones": [
+    35346,
+    201,
+    203,
+    30086
+   ]
+  },
+  {
+   "muni": "31019",
+   "nombre": "Aoiz / Agoitz",
+   "oficial": [
+    1808,
+    18,
+    14,
+    1360
+   ],
+   "suma_secciones": [
+    1809,
+    18,
+    14,
+    1360
+   ]
+  },
+  {
+   "muni": "31041",
+   "nombre": "Ayegui / Aiegi",
+   "oficial": [
+    1658,
+    23,
+    17,
+    1205
+   ],
+   "suma_secciones": [
+    1659,
+    23,
+    17,
+    1205
+   ]
+  },
+  {
+   "muni": "31060",
+   "nombre": "Burlada / Burlata",
+   "oficial": [
+    14184,
+    103,
+    97,
+    10382
+   ],
+   "suma_secciones": [
+    14186,
+    103,
+    97,
+    10382
+   ]
+  },
+  {
+   "muni": "31088",
+   "nombre": "Noáin (Valle de Elorz) / Noain (Elortzibar)",
+   "oficial": [
+    5674,
+    59,
+    46,
+    4226
+   ],
+   "suma_secciones": [
+    5675,
+    59,
+    46,
+    4226
+   ]
+  },
+  {
+   "muni": "31125",
+   "nombre": "Igúzquiza",
+   "oficial": [
+    274,
+    7,
+    4,
+    200
+   ],
+   "suma_secciones": [
+    275,
+    7,
+    4,
+    200
+   ]
+  },
+  {
+   "muni": "31139",
+   "nombre": "Lana",
+   "oficial": [
+    156,
+    0,
+    0,
+    105
+   ],
+   "suma_secciones": [
+    155,
+    0,
+    0,
+    105
+   ]
+  },
+  {
+   "muni": "31153",
+   "nombre": "Lesaka",
+   "oficial": [
+    2173,
+    10,
+    11,
+    1570
+   ],
+   "suma_secciones": [
+    2175,
+    10,
+    11,
+    1570
+   ]
+  },
+  {
+   "muni": "31163",
+   "nombre": "Marcilla",
+   "oficial": [
+    2003,
+    14,
+    32,
+    1461
+   ],
+   "suma_secciones": [
+    2002,
+    14,
+    32,
+    1461
+   ]
+  },
+  {
+   "muni": "31175",
+   "nombre": "Mues",
+   "oficial": [
+    64,
+    0,
+    0,
+    50
+   ],
+   "suma_secciones": [
+    65,
+    0,
+    0,
+    50
+   ]
+  },
+  {
+   "muni": "31201",
+   "nombre": "Pamplona / Iruña",
+   "oficial": [
+    151085,
+    1072,
+    865,
+    113438
+   ],
+   "suma_secciones": [
+    151084,
+    1072,
+    865,
+    113438
+   ]
+  },
+  {
+   "muni": "31251",
+   "nombre": "Viana",
+   "oficial": [
+    3152,
+    12,
+    35,
+    2390
+   ],
+   "suma_secciones": [
+    3153,
+    12,
+    35,
+    2390
+   ]
+  },
+  {
+   "muni": "31905",
+   "nombre": "Beriáin",
+   "oficial": [
+    2969,
+    21,
+    17,
+    2215
+   ],
+   "suma_secciones": [
+    2968,
+    21,
+    17,
+    2215
+   ]
+  },
+  {
+   "muni": "01059",
+   "nombre": "Vitoria-Gasteiz",
+   "oficial": [
+    189039,
+    792,
+    1353,
+    130976
+   ],
+   "suma_secciones": [
+    189043,
+    792,
+    1353,
+    130976
+   ]
+  },
+  {
+   "muni": "20030",
+   "nombre": "Eibar",
+   "oficial": [
+    21198,
+    100,
+    80,
+    15554
+   ],
+   "suma_secciones": [
+    21203,
+    100,
+    80,
+    15554
+   ]
+  },
+  {
+   "muni": "20035",
+   "nombre": "Ezkio-Itsaso",
+   "oficial": [
+    483,
+    2,
+    0,
+    382
+   ],
+   "suma_secciones": [
+    484,
+    2,
+    0,
+    382
+   ]
+  },
+  {
+   "muni": "20036",
+   "nombre": "Hondarribia",
+   "oficial": [
+    13193,
+    67,
+    58,
+    9739
+   ],
+   "suma_secciones": [
+    13195,
+    67,
+    58,
+    9739
+   ]
+  },
+  {
+   "muni": "20040",
+   "nombre": "Hernani",
+   "oficial": [
+    15752,
+    69,
+    76,
+    11295
+   ],
+   "suma_secciones": [
+    15753,
+    69,
+    76,
+    11295
+   ]
+  },
+  {
+   "muni": "20067",
+   "nombre": "Errenteria",
+   "oficial": [
+    30618,
+    138,
+    118,
+    21716
+   ],
+   "suma_secciones": [
+    30619,
+    138,
+    118,
+    21716
+   ]
+  },
+  {
+   "muni": "20069",
+   "nombre": "Donostia / San Sebastián",
+   "oficial": [
+    147441,
+    762,
+    504,
+    109836
+   ],
+   "suma_secciones": [
+    147444,
+    762,
+    504,
+    109836
+   ]
+  },
+  {
+   "muni": "20074",
+   "nombre": "Bergara",
+   "oficial": [
+    11502,
+    26,
+    47,
+    8694
+   ],
+   "suma_secciones": [
+    11503,
+    26,
+    47,
+    8694
+   ]
+  },
+  {
+   "muni": "20076",
+   "nombre": "Ordizia",
+   "oficial": [
+    7025,
+    31,
+    26,
+    5206
+   ],
+   "suma_secciones": [
+    7027,
+    31,
+    26,
+    5206
+   ]
+  },
+  {
+   "muni": "48009",
+   "nombre": "Arrankudiaga",
+   "oficial": [
+    771,
+    2,
+    6,
+    620
+   ],
+   "suma_secciones": [
+    772,
+    2,
+    6,
+    620
+   ]
+  },
+  {
+   "muni": "48011",
+   "nombre": "Arrigorriaga",
+   "oficial": [
+    9652,
+    37,
+    42,
+    7214
+   ],
+   "suma_secciones": [
+    9655,
+    37,
+    42,
+    7214
+   ]
+  },
+  {
+   "muni": "48013",
+   "nombre": "Barakaldo",
+   "oficial": [
+    79423,
+    458,
+    470,
+    58172
+   ],
+   "suma_secciones": [
+    79428,
+    458,
+    470,
+    58172
+   ]
+  },
+  {
+   "muni": "48015",
+   "nombre": "Basauri",
+   "oficial": [
+    33109,
+    161,
+    222,
+    24314
+   ],
+   "suma_secciones": [
+    33110,
+    161,
+    222,
+    24314
+   ]
+  },
+  {
+   "muni": "48017",
+   "nombre": "Bermeo",
+   "oficial": [
+    13152,
+    38,
+    42,
+    9466
+   ],
+   "suma_secciones": [
+    13151,
+    38,
+    42,
+    9466
+   ]
+  },
+  {
+   "muni": "48019",
+   "nombre": "Berriz",
+   "oficial": [
+    3462,
+    12,
+    14,
+    2621
+   ],
+   "suma_secciones": [
+    3461,
+    12,
+    14,
+    2621
+   ]
+  },
+  {
+   "muni": "48020",
+   "nombre": "Bilbao",
+   "oficial": [
+    272961,
+    1472,
+    1312,
+    200859
+   ],
+   "suma_secciones": [
+    273041,
+    1472,
+    1312,
+    200859
+   ]
+  },
+  {
+   "muni": "48027",
+   "nombre": "Durango",
+   "oficial": [
+    22670,
+    95,
+    102,
+    17129
+   ],
+   "suma_secciones": [
+    22671,
+    95,
+    102,
+    17129
+   ]
+  },
+  {
+   "muni": "48044",
+   "nombre": "Getxo",
+   "oficial": [
+    62055,
+    373,
+    215,
+    48467
+   ],
+   "suma_secciones": [
+    62059,
+    373,
+    215,
+    48467
+   ]
+  },
+  {
+   "muni": "48054",
+   "nombre": "Leioa",
+   "oficial": [
+    24939,
+    124,
+    132,
+    19073
+   ],
+   "suma_secciones": [
+    24947,
+    124,
+    132,
+    19073
+   ]
+  },
+  {
+   "muni": "48056",
+   "nombre": "Lemoiz",
+   "oficial": [
+    988,
+    4,
+    6,
+    781
+   ],
+   "suma_secciones": [
+    989,
+    4,
+    6,
+    781
+   ]
+  },
+  {
+   "muni": "48057",
+   "nombre": "Lekeitio",
+   "oficial": [
+    5746,
+    13,
+    15,
+    4363
+   ],
+   "suma_secciones": [
+    5745,
+    13,
+    15,
+    4363
+   ]
+  },
+  {
+   "muni": "48061",
+   "nombre": "Maruri-Jatabe",
+   "oficial": [
+    800,
+    2,
+    0,
+    634
+   ],
+   "suma_secciones": [
+    799,
+    2,
+    0,
+    634
+   ]
+  },
+  {
+   "muni": "48065",
+   "nombre": "Ugao-Miraballes",
+   "oficial": [
+    3303,
+    15,
+    17,
+    2509
+   ],
+   "suma_secciones": [
+    3304,
+    15,
+    17,
+    2509
+   ]
+  },
+  {
+   "muni": "48067",
+   "nombre": "Muxika",
+   "oficial": [
+    1133,
+    5,
+    5,
+    867
+   ],
+   "suma_secciones": [
+    1134,
+    5,
+    5,
+    867
+   ]
+  },
+  {
+   "muni": "48069",
+   "nombre": "Mungia",
+   "oficial": [
+    13094,
+    49,
+    67,
+    9905
+   ],
+   "suma_secciones": [
+    13095,
+    49,
+    67,
+    9905
+   ]
+  },
+  {
+   "muni": "48071",
+   "nombre": "Muskiz",
+   "oficial": [
+    6038,
+    27,
+    37,
+    4647
+   ],
+   "suma_secciones": [
+    6042,
+    27,
+    37,
+    4647
+   ]
+  },
+  {
+   "muni": "48082",
+   "nombre": "Santurtzi",
+   "oficial": [
+    37396,
+    172,
+    219,
+    27522
+   ],
+   "suma_secciones": [
+    37402,
+    172,
+    219,
+    27522
+   ]
+  },
+  {
+   "muni": "48083",
+   "nombre": "Ortuella",
+   "oficial": [
+    6946,
+    35,
+    37,
+    5166
+   ],
+   "suma_secciones": [
+    6948,
+    35,
+    37,
+    5166
+   ]
+  },
+  {
+   "muni": "48084",
+   "nombre": "Sestao",
+   "oficial": [
+    21858,
+    116,
+    147,
+    15680
+   ],
+   "suma_secciones": [
+    21860,
+    116,
+    147,
+    15680
+   ]
+  },
+  {
+   "muni": "48085",
+   "nombre": "Sopela",
+   "oficial": [
+    10636,
+    54,
+    47,
+    8169
+   ],
+   "suma_secciones": [
+    10637,
+    54,
+    47,
+    8169
+   ]
+  },
+  {
+   "muni": "48089",
+   "nombre": "Urduliz",
+   "oficial": [
+    3463,
+    10,
+    14,
+    2722
+   ],
+   "suma_secciones": [
+    3465,
+    10,
+    14,
+    2722
+   ]
+  },
+  {
+   "muni": "48096",
+   "nombre": "Zalla",
+   "oficial": [
+    6510,
+    36,
+    62,
+    5149
+   ],
+   "suma_secciones": [
+    6512,
+    36,
+    62,
+    5149
+   ]
+  },
+  {
+   "muni": "48902",
+   "nombre": "Erandio",
+   "oficial": [
+    18971,
+    101,
+    120,
+    13794
+   ],
+   "suma_secciones": [
+    18974,
+    101,
+    120,
+    13794
+   ]
+  },
+  {
+   "muni": "48904",
+   "nombre": "Sondika",
+   "oficial": [
+    3542,
+    27,
+    21,
+    2784
+   ],
+   "suma_secciones": [
+    3543,
+    27,
+    21,
+    2784
+   ]
+  },
+  {
+   "muni": "30016",
+   "nombre": "Cartagena",
+   "oficial": [
+    152708,
+    717,
+    1051,
+    108397
+   ],
+   "suma_secciones": [
+    152721,
+    717,
+    1051,
+    108397
+   ]
+  },
+  {
+   "muni": "30017",
+   "nombre": "Cehegín",
+   "oficial": [
+    11477,
+    62,
+    108,
+    8782
+   ],
+   "suma_secciones": [
+    11479,
+    62,
+    108,
+    8782
+   ]
+  },
+  {
+   "muni": "30024",
+   "nombre": "Lorca",
+   "oficial": [
+    60183,
+    290,
+    421,
+    45027
+   ],
+   "suma_secciones": [
+    60187,
+    290,
+    421,
+    45027
+   ]
+  },
+  {
+   "muni": "30026",
+   "nombre": "Mazarrón",
+   "oficial": [
+    16252,
+    65,
+    165,
+    10912
+   ],
+   "suma_secciones": [
+    16254,
+    65,
+    165,
+    10912
+   ]
+  },
+  {
+   "muni": "30027",
+   "nombre": "Molina de Segura",
+   "oficial": [
+    49767,
+    245,
+    387,
+    38479
+   ],
+   "suma_secciones": [
+    49768,
+    245,
+    387,
+    38479
+   ]
+  },
+  {
+   "muni": "30029",
+   "nombre": "Mula",
+   "oficial": [
+    12055,
+    58,
+    121,
+    8824
+   ],
+   "suma_secciones": [
+    12056,
+    58,
+    121,
+    8824
+   ]
+  },
+  {
+   "muni": "30030",
+   "nombre": "Murcia",
+   "oficial": [
+    320173,
+    1497,
+    2081,
+    246387
+   ],
+   "suma_secciones": [
+    320194,
+    1497,
+    2081,
+    246387
+   ]
+  },
+  {
+   "muni": "30035",
+   "nombre": "San Javier",
+   "oficial": [
+    19268,
+    92,
+    145,
+    14011
+   ],
+   "suma_secciones": [
+    19270,
+    92,
+    145,
+    14011
+   ]
+  },
+  {
+   "muni": "30036",
+   "nombre": "San Pedro del Pinatar",
+   "oficial": [
+    15256,
+    56,
+    181,
+    10647
+   ],
+   "suma_secciones": [
+    15258,
+    56,
+    181,
+    10647
+   ]
+  },
+  {
+   "muni": "30037",
+   "nombre": "Torre-Pacheco",
+   "oficial": [
+    19254,
+    67,
+    199,
+    14150
+   ],
+   "suma_secciones": [
+    19255,
+    67,
+    199,
+    14150
+   ]
+  },
+  {
+   "muni": "30038",
+   "nombre": "Las Torres de Cotillas",
+   "oficial": [
+    15674,
+    59,
+    80,
+    11616
+   ],
+   "suma_secciones": [
+    15679,
+    59,
+    80,
+    11616
+   ]
+  },
+  {
+   "muni": "30041",
+   "nombre": "La Unión",
+   "oficial": [
+    13970,
+    80,
+    114,
+    9602
+   ],
+   "suma_secciones": [
+    13974,
+    80,
+    114,
+    9602
+   ]
+  },
+  {
+   "muni": "26036",
+   "nombre": "Calahorra",
+   "oficial": [
+    17012,
+    95,
+    189,
+    12259
+   ],
+   "suma_secciones": [
+    17013,
+    95,
+    189,
+    12259
+   ]
+  },
+  {
+   "muni": "26055",
+   "nombre": "Corporales",
+   "oficial": [
+    39,
+    1,
+    0,
+    34
+   ],
+   "suma_secciones": [
+    42,
+    1,
+    0,
+    34
+   ]
+  },
+  {
+   "muni": "26061",
+   "nombre": "Ezcaray",
+   "oficial": [
+    1551,
+    14,
+    34,
+    1180
+   ],
+   "suma_secciones": [
+    1552,
+    14,
+    34,
+    1180
+   ]
+  },
+  {
+   "muni": "26084",
+   "nombre": "Lardero",
+   "oficial": [
+    7186,
+    36,
+    62,
+    5522
+   ],
+   "suma_secciones": [
+    7187,
+    36,
+    62,
+    5522
+   ]
+  },
+  {
+   "muni": "26089",
+   "nombre": "Logroño",
+   "oficial": [
+    111800,
+    700,
+    1085,
+    86078
+   ],
+   "suma_secciones": [
+    111806,
+    700,
+    1085,
+    86078
+   ]
+  },
+  {
+   "muni": "26135",
+   "nombre": "Santa Engracia del Jubera",
+   "oficial": [
+    152,
+    1,
+    0,
+    122
+   ],
+   "suma_secciones": [
+    154,
+    1,
+    0,
+    122
+   ]
+  },
+  {
+   "muni": "03005",
+   "nombre": "Albatera",
+   "oficial": [
+    7903,
+    37,
+    52,
+    6158
+   ],
+   "suma_secciones": [
+    7906,
+    37,
+    52,
+    6158
+   ]
+  },
+  {
+   "muni": "03065",
+   "nombre": "Elche / Elx",
+   "oficial": [
+    169400,
+    967,
+    962,
+    126289
+   ],
+   "suma_secciones": [
+    169403,
+    967,
+    962,
+    126289
+   ]
+  },
+  {
+   "muni": "03093",
+   "nombre": "Novelda",
+   "oficial": [
+    19713,
+    108,
+    207,
+    14880
+   ],
+   "suma_secciones": [
+    19714,
+    108,
+    207,
+    14880
+   ]
+  },
+  {
+   "muni": "03104",
+   "nombre": "Petrer",
+   "oficial": [
+    27091,
+    250,
+    247,
+    20869
+   ],
+   "suma_secciones": [
+    27101,
+    250,
+    247,
+    20869
+   ]
+  },
+  {
+   "muni": "03133",
+   "nombre": "Torrevieja",
+   "oficial": [
+    41499,
+    151,
+    285,
+    26157
+   ],
+   "suma_secciones": [
+    41500,
+    151,
+    285,
+    26157
+   ]
+  },
+  {
+   "muni": "12009",
+   "nombre": "Almassora",
+   "oficial": [
+    17859,
+    98,
+    143,
+    12813
+   ],
+   "suma_secciones": [
+    17862,
+    98,
+    143,
+    12813
+   ]
+  },
+  {
+   "muni": "12027",
+   "nombre": "Benicarló",
+   "oficial": [
+    17472,
+    90,
+    146,
+    12593
+   ],
+   "suma_secciones": [
+    17474,
+    90,
+    146,
+    12593
+   ]
+  },
+  {
+   "muni": "12028",
+   "nombre": "Benicasim / Benicàssim",
+   "oficial": [
+    12955,
+    68,
+    90,
+    10233
+   ],
+   "suma_secciones": [
+    12957,
+    68,
+    90,
+    10233
+   ]
+  },
+  {
+   "muni": "12040",
+   "nombre": "Castellón de la Plana / Castelló de la Plana",
+   "oficial": [
+    118689,
+    666,
+    786,
+    89833
+   ],
+   "suma_secciones": [
+    118688,
+    666,
+    786,
+    89833
+   ]
+  },
+  {
+   "muni": "12084",
+   "nombre": "Onda",
+   "oficial": [
+    17724,
+    118,
+    220,
+    13163
+   ],
+   "suma_secciones": [
+    17725,
+    118,
+    220,
+    13163
+   ]
+  },
+  {
+   "muni": "12111",
+   "nombre": "Tírig",
+   "oficial": [
+    335,
+    4,
+    4,
+    275
+   ],
+   "suma_secciones": [
+    334,
+    4,
+    4,
+    275
+   ]
+  },
+  {
+   "muni": "12126",
+   "nombre": "Vall d'Uixó (la)",
+   "oficial": [
+    24348,
+    152,
+    274,
+    18597
+   ],
+   "suma_secciones": [
+    24350,
+    152,
+    274,
+    18597
+   ]
+  },
+  {
+   "muni": "12135",
+   "nombre": "Vila-real",
+   "oficial": [
+    36194,
+    192,
+    305,
+    26769
+   ],
+   "suma_secciones": [
+    36198,
+    192,
+    305,
+    26769
+   ]
+  },
+  {
+   "muni": "46009",
+   "nombre": "Albalat dels Sorells",
+   "oficial": [
+    3140,
+    14,
+    46,
+    2522
+   ],
+   "suma_secciones": [
+    3141,
+    14,
+    46,
+    2522
+   ]
+  },
+  {
+   "muni": "46017",
+   "nombre": "Alzira",
+   "oficial": [
+    32990,
+    155,
+    246,
+    23539
+   ],
+   "suma_secciones": [
+    32992,
+    155,
+    246,
+    23539
+   ]
+  },
+  {
+   "muni": "46022",
+   "nombre": "Alfafar",
+   "oficial": [
+    15325,
+    70,
+    125,
+    11002
+   ],
+   "suma_secciones": [
+    15326,
+    70,
+    125,
+    11002
+   ]
+  },
+  {
+   "muni": "46025",
+   "nombre": "Alfara del Patriarca",
+   "oficial": [
+    2455,
+    6,
+    21,
+    1975
+   ],
+   "suma_secciones": [
+    2456,
+    6,
+    21,
+    1975
+   ]
+  },
+  {
+   "muni": "46031",
+   "nombre": "Alginet",
+   "oficial": [
+    10521,
+    62,
+    128,
+    7545
+   ],
+   "suma_secciones": [
+    10522,
+    62,
+    128,
+    7545
+   ]
+  },
+  {
+   "muni": "46044",
+   "nombre": "Ayora",
+   "oficial": [
+    4198,
+    13,
+    62,
+    3324
+   ],
+   "suma_secciones": [
+    4199,
+    13,
+    62,
+    3324
+   ]
+  },
+  {
+   "muni": "46048",
+   "nombre": "Bellreguard",
+   "oficial": [
+    3509,
+    11,
+    38,
+    2709
+   ],
+   "suma_secciones": [
+    3510,
+    11,
+    38,
+    2709
+   ]
+  },
+  {
+   "muni": "46078",
+   "nombre": "Burjassot",
+   "oficial": [
+    28394,
+    156,
+    180,
+    20592
+   ],
+   "suma_secciones": [
+    28397,
+    156,
+    180,
+    20592
+   ]
+  },
+  {
+   "muni": "46082",
+   "nombre": "Canet d'En Berenguer",
+   "oficial": [
+    4960,
+    21,
+    42,
+    3738
+   ],
+   "suma_secciones": [
+    4959,
+    21,
+    42,
+    3738
+   ]
+  },
+  {
+   "muni": "46110",
+   "nombre": "Xirivella",
+   "oficial": [
+    21317,
+    89,
+    140,
+    15610
+   ],
+   "suma_secciones": [
+    21318,
+    89,
+    140,
+    15610
+   ]
+  },
+  {
+   "muni": "46131",
+   "nombre": "Gandia",
+   "oficial": [
+    49505,
+    259,
+    431,
+    36805
+   ],
+   "suma_secciones": [
+    49515,
+    259,
+    431,
+    36805
+   ]
+  },
+  {
+   "muni": "46135",
+   "nombre": "Godella",
+   "oficial": [
+    9827,
+    44,
+    45,
+    7839
+   ],
+   "suma_secciones": [
+    9828,
+    44,
+    45,
+    7839
+   ]
+  },
+  {
+   "muni": "46159",
+   "nombre": "Manises",
+   "oficial": [
+    23052,
+    104,
+    137,
+    17255
+   ],
+   "suma_secciones": [
+    23053,
+    104,
+    137,
+    17255
+   ]
+  },
+  {
+   "muni": "46164",
+   "nombre": "Massamagrell",
+   "oficial": [
+    12073,
+    63,
+    151,
+    8773
+   ],
+   "suma_secciones": [
+    12077,
+    63,
+    151,
+    8773
+   ]
+  },
+  {
+   "muni": "46169",
+   "nombre": "Mislata",
+   "oficial": [
+    32294,
+    157,
+    233,
+    24519
+   ],
+   "suma_secciones": [
+    32296,
+    157,
+    233,
+    24519
+   ]
+  },
+  {
+   "muni": "46171",
+   "nombre": "Moncada",
+   "oficial": [
+    16430,
+    61,
+    154,
+    12312
+   ],
+   "suma_secciones": [
+    16431,
+    61,
+    154,
+    12312
+   ]
+  },
+  {
+   "muni": "46182",
+   "nombre": "Olocau",
+   "oficial": [
+    1309,
+    5,
+    11,
+    972
+   ],
+   "suma_secciones": [
+    1310,
+    5,
+    11,
+    972
+   ]
+  },
+  {
+   "muni": "46190",
+   "nombre": "Paterna",
+   "oficial": [
+    50024,
+    250,
+    297,
+    36726
+   ],
+   "suma_secciones": [
+    50031,
+    250,
+    297,
+    36726
+   ]
+  },
+  {
+   "muni": "46193",
+   "nombre": "Picanya",
+   "oficial": [
+    8964,
+    27,
+    50,
+    7129
+   ],
+   "suma_secciones": [
+    8965,
+    27,
+    50,
+    7129
+   ]
+  },
+  {
+   "muni": "46202",
+   "nombre": "Pobla de Vallbona (la)",
+   "oficial": [
+    17661,
+    93,
+    137,
+    13552
+   ],
+   "suma_secciones": [
+    17660,
+    93,
+    137,
+    13552
+   ]
+  },
+  {
+   "muni": "46216",
+   "nombre": "Rocafort",
+   "oficial": [
+    5253,
+    23,
+    28,
+    4240
+   ],
+   "suma_secciones": [
+    5252,
+    23,
+    28,
+    4240
+   ]
+  },
+  {
+   "muni": "46220",
+   "nombre": "Sagunto / Sagunt",
+   "oficial": [
+    48967,
+    306,
+    466,
+    34658
+   ],
+   "suma_secciones": [
+    48969,
+    306,
+    466,
+    34658
+   ]
+  },
+  {
+   "muni": "46223",
+   "nombre": "Sedaví",
+   "oficial": [
+    7781,
+    42,
+    62,
+    5953
+   ],
+   "suma_secciones": [
+    7785,
+    42,
+    62,
+    5953
+   ]
+  },
+  {
+   "muni": "46230",
+   "nombre": "Silla",
+   "oficial": [
+    14084,
+    67,
+    95,
+    10532
+   ],
+   "suma_secciones": [
+    14085,
+    67,
+    95,
+    10532
+   ]
+  },
+  {
+   "muni": "46235",
+   "nombre": "Sueca",
+   "oficial": [
+    21270,
+    101,
+    162,
+    15491
+   ],
+   "suma_secciones": [
+    21271,
+    101,
+    162,
+    15491
+   ]
+  },
+  {
+   "muni": "46250",
+   "nombre": "València",
+   "oficial": [
+    581623,
+    2675,
+    3602,
+    448509
+   ],
+   "suma_secciones": [
+    581634,
+    2675,
+    3602,
+    448509
+   ]
+  },
+  {
+   "muni": "46903",
+   "nombre": "San Antonio de Benagéber",
+   "oficial": [
+    6285,
+    27,
+    39,
+    4969
+   ],
+   "suma_secciones": [
+    6286,
+    27,
+    39,
+    4969
+   ]
+  },
+  {
+   "muni": "51001",
+   "nombre": "Ceuta",
+   "oficial": [
+    59934,
+    322,
+    458,
+    37562
+   ],
+   "suma_secciones": [
+    59960,
+    322,
+    458,
+    37562
+   ]
+  },
+  {
+   "muni": "52001",
+   "nombre": "Melilla",
+   "oficial": [
+    54129,
+    237,
+    319,
+    33512
+   ],
+   "suma_secciones": [
+    54131,
+    237,
+    319,
+    33512
+   ]
+  }
+ ],
+ "pares_municipio_candidatura_06_vs_10_distintos": 0,
+ "secciones_participacion_mayor_100": [],
+ "municipios_sin_cartografia_publicados_sin_mapa": [],
+ "municipios_alerta_alineacion": [],
+ "cera_excluido": {
+  "criterio": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json.",
+  "registros_09": 72,
+  "por_provincia": {
+   "01": {
+    "mesas": 1,
+    "censo_escrutinio": 6893,
+    "blancos": 11,
+    "nulos": 3,
+    "votos_candidaturas": 558,
+    "votos_por_candidatura": {
+     "000094": 123,
+     "000027": 97,
+     "000033": 59,
+     "000117": 21,
+     "000054": 6,
+     "000067": 2,
+     "000080": 123,
+     "000083": 78,
+     "000104": 3,
+     "000022": 43,
+     "000101": 3
+    }
+   },
+   "02": {
+    "mesas": 1,
+    "censo_escrutinio": 7465,
+    "blancos": 5,
+    "nulos": 15,
+    "votos_candidaturas": 625,
+    "votos_por_candidatura": {
+     "000022": 118,
+     "000083": 77,
+     "000105": 2,
+     "000117": 56,
+     "000100": 3,
+     "000063": 0,
+     "000054": 8,
+     "000066": 0,
+     "000077": 124,
+     "000096": 237
+    }
+   },
+   "03": {
+    "mesas": 1,
+    "censo_escrutinio": 38214,
+    "blancos": 14,
+    "nulos": 78,
+    "votos_candidaturas": 2646,
+    "votos_por_candidatura": {
+     "000022": 460,
+     "000104": 17,
+     "000010": 30,
+     "000083": 316,
+     "000054": 81,
+     "000063": 7,
+     "000076": 524,
+     "000038": 11,
+     "000073": 8,
+     "000096": 808,
+     "000117": 238,
+     "000020": 146
+    }
+   },
+   "04": {
+    "mesas": 1,
+    "censo_escrutinio": 41567,
+    "blancos": 10,
+    "nulos": 4,
+    "votos_candidaturas": 1505,
+    "votos_por_candidatura": {
+     "000104": 12,
+     "000083": 240,
+     "000081": 260,
+     "000022": 221,
+     "000058": 8,
+     "000028": 10,
+     "000096": 559,
+     "000100": 11,
+     "000054": 41,
+     "000117": 143
+    }
+   },
+   "05": {
+    "mesas": 1,
+    "censo_escrutinio": 7985,
+    "blancos": 2,
+    "nulos": 5,
+    "votos_candidaturas": 476,
+    "votos_por_candidatura": {
+     "000105": 1,
+     "000100": 4,
+     "000083": 97,
+     "000096": 185,
+     "000077": 64,
+     "000056": 2,
+     "000040": 2,
+     "000117": 37,
+     "000054": 10,
+     "000022": 74
+    }
+   },
+   "06": {
+    "mesas": 1,
+    "censo_escrutinio": 11465,
+    "blancos": 6,
+    "nulos": 2,
+    "votos_candidaturas": 830,
+    "votos_por_candidatura": {
+     "000054": 14,
+     "000117": 92,
+     "000077": 158,
+     "000025": 0,
+     "000083": 98,
+     "000104": 4,
+     "000022": 158,
+     "000056": 5,
+     "000096": 288,
+     "000017": 7,
+     "000100": 6
+    }
+   },
+   "07": {
+    "mesas": 1,
+    "censo_escrutinio": 27605,
+    "blancos": 1,
+    "nulos": 1,
+    "votos_candidaturas": 1106,
+    "votos_por_candidatura": {
+     "000104": 17,
+     "000006": 74,
+     "000022": 138,
+     "000100": 6,
+     "000035": 15,
+     "000056": 1,
+     "000117": 128,
+     "000074": 209,
+     "000097": 299,
+     "000054": 40,
+     "000083": 179
+    }
+   },
+   "08": {
+    "mesas": 1,
+    "censo_escrutinio": 185211,
+    "blancos": 69,
+    "nulos": 30,
+    "votos_candidaturas": 13715,
+    "votos_por_candidatura": {
+     "000061": 10,
+     "000117": 536,
+     "000055": 216,
+     "000042": 583,
+     "000084": 557,
+     "000065": 14,
+     "000022": 1728,
+     "000049": 1816,
+     "000037": 3422,
+     "000019": 19,
+     "000045": 18,
+     "000092": 2732,
+     "000032": 1991,
+     "000104": 73
+    }
+   },
+   "09": {
+    "mesas": 1,
+    "censo_escrutinio": 17710,
+    "blancos": 6,
+    "nulos": 4,
+    "votos_candidaturas": 1112,
+    "votos_por_candidatura": {
+     "000066": 1,
+     "000022": 217,
+     "000077": 204,
+     "000096": 332,
+     "000117": 115,
+     "000054": 22,
+     "000083": 200,
+     "000100": 11,
+     "000105": 10
+    }
+   },
+   "10": {
+    "mesas": 1,
+    "censo_escrutinio": 16081,
+    "blancos": 2,
+    "nulos": 8,
+    "votos_candidaturas": 907,
+    "votos_por_candidatura": {
+     "000056": 5,
+     "000022": 157,
+     "000077": 164,
+     "000104": 5,
+     "000017": 8,
+     "000117": 90,
+     "000054": 15,
+     "000083": 126,
+     "000096": 337
+    }
+   },
+   "11": {
+    "mesas": 1,
+    "censo_escrutinio": 28668,
+    "blancos": 19,
+    "nulos": 8,
+    "votos_candidaturas": 1926,
+    "votos_por_candidatura": {
+     "000117": 238,
+     "000081": 531,
+     "000054": 48,
+     "000057": 8,
+     "000058": 5,
+     "000011": 22,
+     "000022": 360,
+     "000083": 221,
+     "000096": 478,
+     "000104": 15
+    }
+   },
+   "12": {
+    "mesas": 1,
+    "censo_escrutinio": 9382,
+    "blancos": 4,
+    "nulos": 7,
+    "votos_candidaturas": 897,
+    "votos_por_candidatura": {
+     "000022": 120,
+     "000020": 96,
+     "000076": 190,
+     "000100": 5,
+     "000117": 68,
+     "000009": 7,
+     "000096": 304,
+     "000038": 7,
+     "000083": 84,
+     "000040": 0,
+     "000064": 2,
+     "000104": 0,
+     "000054": 14
+    }
+   },
+   "13": {
+    "mesas": 1,
+    "censo_escrutinio": 6364,
+    "blancos": 0,
+    "nulos": 9,
+    "votos_candidaturas": 562,
+    "votos_por_candidatura": {
+     "000077": 122,
+     "000054": 14,
+     "000022": 109,
+     "000105": 8,
+     "000083": 55,
+     "000096": 196,
+     "000117": 57,
+     "000069": 1
+    }
+   },
+   "14": {
+    "mesas": 1,
+    "censo_escrutinio": 18130,
+    "blancos": 7,
+    "nulos": 6,
+    "votos_candidaturas": 1394,
+    "votos_por_candidatura": {
+     "000057": 3,
+     "000081": 369,
+     "000054": 20,
+     "000058": 6,
+     "000083": 158,
+     "000104": 12,
+     "000028": 4,
+     "000066": 2,
+     "000096": 432,
+     "000100": 7,
+     "000022": 232,
+     "000117": 149
+    }
+   },
+   "15": {
+    "mesas": 1,
+    "censo_escrutinio": 158676,
+    "blancos": 28,
+    "nulos": 19,
+    "votos_candidaturas": 3750,
+    "votos_por_candidatura": {
+     "000024": 41,
+     "000022": 409,
+     "000104": 32,
+     "000068": 10,
+     "000036": 59,
+     "000054": 183,
+     "000075": 520,
+     "000012": 197,
+     "000083": 994,
+     "000093": 1054,
+     "000057": 8,
+     "000117": 243
+    }
+   },
+   "16": {
+    "mesas": 1,
+    "censo_escrutinio": 3084,
+    "blancos": 0,
+    "nulos": 0,
+    "votos_candidaturas": 207,
+    "votos_por_candidatura": {
+     "000100": 4,
+     "000117": 21,
+     "000073": 1,
+     "000077": 43,
+     "000083": 26,
+     "000096": 74,
+     "000054": 6,
+     "000066": 2,
+     "000105": 0,
+     "000022": 30
+    }
+   },
+   "17": {
+    "mesas": 1,
+    "censo_escrutinio": 19717,
+    "blancos": 1,
+    "nulos": 3,
+    "votos_candidaturas": 1656,
+    "votos_por_candidatura": {
+     "000092": 259,
+     "000117": 47,
+     "000055": 27,
+     "000045": 2,
+     "000084": 58,
+     "000019": 1,
+     "000023": 180,
+     "000032": 149,
+     "000037": 484,
+     "000042": 75,
+     "000049": 360,
+     "000104": 12,
+     "000061": 2
+    }
+   },
+   "18": {
+    "mesas": 1,
+    "censo_escrutinio": 49490,
+    "blancos": 10,
+    "nulos": 12,
+    "votos_candidaturas": 2562,
+    "votos_por_candidatura": {
+     "000022": 457,
+     "000054": 66,
+     "000011": 15,
+     "000058": 4,
+     "000117": 265,
+     "000096": 830,
+     "000081": 525,
+     "000083": 318,
+     "000066": 11,
+     "000047": 18,
+     "000044": 4,
+     "000100": 16,
+     "000104": 33
+    }
+   },
+   "19": {
+    "mesas": 1,
+    "censo_escrutinio": 4416,
+    "blancos": 8,
+    "nulos": 2,
+    "votos_candidaturas": 380,
+    "votos_por_candidatura": {
+     "000077": 71,
+     "000105": 2,
+     "000100": 3,
+     "000022": 78,
+     "000083": 43,
+     "000117": 47,
+     "000054": 10,
+     "000057": 2,
+     "000096": 124
+    }
+   },
+   "20": {
+    "mesas": 1,
+    "censo_escrutinio": 27538,
+    "blancos": 12,
+    "nulos": 38,
+    "votos_candidaturas": 2597,
+    "votos_por_candidatura": {
+     "000034": 5,
+     "000083": 184,
+     "000027": 514,
+     "000033": 462,
+     "000080": 504,
+     "000022": 169,
+     "000100": 7,
+     "000104": 26,
+     "000054": 26,
+     "000094": 595,
+     "000117": 97,
+     "000029": 8
+    }
+   },
+   "21": {
+    "mesas": 1,
+    "censo_escrutinio": 7414,
+    "blancos": 6,
+    "nulos": 44,
+    "votos_candidaturas": 426,
+    "votos_por_candidatura": {
+     "000057": 0,
+     "000104": 3,
+     "000058": 2,
+     "000081": 118,
+     "000096": 138,
+     "000011": 3,
+     "000054": 13,
+     "000083": 38,
+     "000117": 42,
+     "000022": 69
+    }
+   },
+   "22": {
+    "mesas": 1,
+    "censo_escrutinio": 7491,
+    "blancos": 1,
+    "nulos": 3,
+    "votos_candidaturas": 708,
+    "votos_por_candidatura": {
+     "000078": 149,
+     "000054": 15,
+     "000028": 4,
+     "000063": 7,
+     "000100": 2,
+     "000103": 1,
+     "000096": 281,
+     "000022": 119,
+     "000041": 4,
+     "000104": 9,
+     "000117": 49,
+     "000083": 68
+    }
+   },
+   "23": {
+    "mesas": 1,
+    "censo_escrutinio": 12604,
+    "blancos": 4,
+    "nulos": 1,
+    "votos_candidaturas": 827,
+    "votos_por_candidatura": {
+     "000022": 155,
+     "000058": 3,
+     "000081": 198,
+     "000104": 11,
+     "000011": 4,
+     "000106": 3,
+     "000054": 9,
+     "000100": 2,
+     "000096": 252,
+     "000018": 2,
+     "000117": 78,
+     "000083": 110
+    }
+   },
+   "24": {
+    "mesas": 1,
+    "censo_escrutinio": 46743,
+    "blancos": 9,
+    "nulos": 10,
+    "votos_candidaturas": 2056,
+    "votos_por_candidatura": {
+     "000096": 702,
+     "000077": 309,
+     "000083": 392,
+     "000066": 10,
+     "000105": 15,
+     "000054": 45,
+     "000091": 35,
+     "000117": 207,
+     "000100": 9,
+     "000022": 332
+    }
+   },
+   "25": {
+    "mesas": 1,
+    "censo_escrutinio": 16710,
+    "blancos": 4,
+    "nulos": 7,
+    "votos_candidaturas": 1376,
+    "votos_por_candidatura": {
+     "000037": 472,
+     "000104": 5,
+     "000092": 222,
+     "000042": 38,
+     "000054": 23,
+     "000061": 0,
+     "000049": 282,
+     "000085": 50,
+     "000117": 34,
+     "000032": 120,
+     "000098": 1,
+     "000023": 128,
+     "000045": 1
+    }
+   },
+   "26": {
+    "mesas": 1,
+    "censo_escrutinio": 16214,
+    "blancos": 6,
+    "nulos": 3,
+    "votos_candidaturas": 831,
+    "votos_por_candidatura": {
+     "000028": 2,
+     "000054": 17,
+     "000096": 247,
+     "000022": 118,
+     "000089": 18,
+     "000100": 5,
+     "000083": 200,
+     "000104": 9,
+     "000077": 117,
+     "000117": 98
+    }
+   },
+   "27": {
+    "mesas": 1,
+    "censo_escrutinio": 66752,
+    "blancos": 34,
+    "nulos": 45,
+    "votos_candidaturas": 1488,
+    "votos_por_candidatura": {
+     "000075": 155,
+     "000093": 463,
+     "000024": 9,
+     "000104": 9,
+     "000117": 64,
+     "000036": 16,
+     "000083": 474,
+     "000012": 59,
+     "000013": 4,
+     "000054": 73,
+     "000022": 158,
+     "000068": 4
+    }
+   },
+   "28": {
+    "mesas": 1,
+    "censo_escrutinio": 306255,
+    "blancos": 126,
+    "nulos": 665,
+    "votos_candidaturas": 26014,
+    "votos_por_candidatura": {
+     "000022": 5938,
+     "000096": 6823,
+     "000056": 128,
+     "000105": 126,
+     "000063": 13,
+     "000072": 47,
+     "000083": 4308,
+     "000117": 3723,
+     "000054": 445,
+     "000100": 96,
+     "000077": 4344,
+     "000066": 23
+    }
+   },
+   "29": {
+    "mesas": 1,
+    "censo_escrutinio": 53453,
+    "blancos": 21,
+    "nulos": 86,
+    "votos_candidaturas": 3133,
+    "votos_por_candidatura": {
+     "000104": 31,
+     "000054": 75,
+     "000022": 559,
+     "000081": 663,
+     "000096": 943,
+     "000117": 357,
+     "000066": 7,
+     "000100": 17,
+     "000058": 19,
+     "000083": 441,
+     "000011": 21
+    }
+   },
+   "30": {
+    "mesas": 1,
+    "censo_escrutinio": 32726,
+    "blancos": 9,
+    "nulos": 64,
+    "votos_candidaturas": 1870,
+    "votos_por_candidatura": {
+     "000054": 49,
+     "000096": 561,
+     "000057": 10,
+     "000117": 245,
+     "000063": 1,
+     "000104": 28,
+     "000108": 18,
+     "000022": 310,
+     "000077": 368,
+     "000045": 2,
+     "000026": 4,
+     "000083": 274
+    }
+   },
+   "31": {
+    "mesas": 1,
+    "censo_escrutinio": 27364,
+    "blancos": 7,
+    "nulos": 4,
+    "votos_candidaturas": 1532,
+    "votos_por_candidatura": {
+     "000043": 97,
+     "000052": 507,
+     "000117": 133,
+     "000054": 33,
+     "000096": 377,
+     "000104": 16,
+     "000079": 234,
+     "000100": 16,
+     "000033": 119
+    }
+   },
+   "32": {
+    "mesas": 1,
+    "censo_escrutinio": 100675,
+    "blancos": 9,
+    "nulos": 4,
+    "votos_candidaturas": 2547,
+    "votos_por_candidatura": {
+     "000036": 32,
+     "000093": 641,
+     "000054": 93,
+     "000100": 17,
+     "000117": 245,
+     "000068": 7,
+     "000075": 202,
+     "000083": 893,
+     "000104": 15,
+     "000022": 256,
+     "000116": 32,
+     "000012": 96,
+     "000024": 18
+    }
+   },
+   "33": {
+    "mesas": 1,
+    "censo_escrutinio": 117732,
+    "blancos": 89,
+    "nulos": 110,
+    "votos_candidaturas": 4957,
+    "votos_por_candidatura": {
+     "000054": 116,
+     "000066": 26,
+     "000117": 564,
+     "000004": 23,
+     "000022": 824,
+     "000100": 22,
+     "000086": 839,
+     "000072": 15,
+     "000082": 796,
+     "000096": 1669,
+     "000104": 36,
+     "000056": 27
+    }
+   },
+   "34": {
+    "mesas": 1,
+    "censo_escrutinio": 7315,
+    "blancos": 0,
+    "nulos": 5,
+    "votos_candidaturas": 488,
+    "votos_por_candidatura": {
+     "000066": 2,
+     "000117": 37,
+     "000105": 5,
+     "000100": 4,
+     "000077": 82,
+     "000096": 151,
+     "000054": 10,
+     "000040": 2,
+     "000083": 103,
+     "000022": 92
+    }
+   },
+   "35": {
+    "mesas": 1,
+    "censo_escrutinio": 47774,
+    "blancos": 6,
+    "nulos": 4,
+    "votos_candidaturas": 1083,
+    "votos_por_candidatura": {
+     "000003": 6,
+     "000072": 4,
+     "000096": 278,
+     "000104": 6,
+     "000083": 116,
+     "000053": 32,
+     "000077": 239,
+     "000015": 78,
+     "000022": 183,
+     "000054": 17,
+     "000060": 2,
+     "000117": 117,
+     "000100": 5
+    }
+   },
+   "36": {
+    "mesas": 1,
+    "censo_escrutinio": 132405,
+    "blancos": 3,
+    "nulos": 2,
+    "votos_candidaturas": 4449,
+    "votos_por_candidatura": {
+     "000036": 71,
+     "000022": 491,
+     "000083": 1380,
+     "000054": 134,
+     "000030": 14,
+     "000012": 268,
+     "000117": 329,
+     "000093": 1121,
+     "000075": 582,
+     "000104": 17,
+     "000024": 26,
+     "000068": 16
+    }
+   },
+   "37": {
+    "mesas": 1,
+    "censo_escrutinio": 30466,
+    "blancos": 6,
+    "nulos": 13,
+    "votos_candidaturas": 1605,
+    "votos_por_candidatura": {
+     "000083": 323,
+     "000077": 219,
+     "000100": 30,
+     "000117": 144,
+     "000105": 23,
+     "000054": 43,
+     "000096": 567,
+     "000066": 3,
+     "000022": 245,
+     "000091": 8
+    }
+   },
+   "38": {
+    "mesas": 1,
+    "censo_escrutinio": 99541,
+    "blancos": 12,
+    "nulos": 4,
+    "votos_candidaturas": 1385,
+    "votos_por_candidatura": {
+     "000104": 14,
+     "000003": 5,
+     "000039": 0,
+     "000015": 371,
+     "000117": 113,
+     "000060": 4,
+     "000054": 22,
+     "000022": 196,
+     "000077": 202,
+     "000096": 265,
+     "000100": 5,
+     "000083": 188
+    }
+   },
+   "39": {
+    "mesas": 1,
+    "censo_escrutinio": 38505,
+    "blancos": 8,
+    "nulos": 36,
+    "votos_candidaturas": 1809,
+    "votos_por_candidatura": {
+     "000066": 1,
+     "000077": 266,
+     "000100": 7,
+     "000096": 524,
+     "000073": 3,
+     "000028": 2,
+     "000054": 27,
+     "000117": 206,
+     "000063": 2,
+     "000104": 10,
+     "000083": 367,
+     "000022": 284,
+     "000090": 110
+    }
+   },
+   "40": {
+    "mesas": 1,
+    "censo_escrutinio": 3296,
+    "blancos": 1,
+    "nulos": 0,
+    "votos_candidaturas": 320,
+    "votos_por_candidatura": {
+     "000022": 62,
+     "000117": 39,
+     "000077": 53,
+     "000083": 48,
+     "000066": 1,
+     "000096": 109,
+     "000056": 1,
+     "000105": 1,
+     "000016": 1,
+     "000054": 4,
+     "000100": 0,
+     "000057": 1
+    }
+   },
+   "41": {
+    "mesas": 1,
+    "censo_escrutinio": 34604,
+    "blancos": 29,
+    "nulos": 9,
+    "votos_candidaturas": 3059,
+    "votos_por_candidatura": {
+     "000056": 7,
+     "000100": 16,
+     "000011": 15,
+     "000096": 844,
+     "000104": 18,
+     "000066": 2,
+     "000081": 800,
+     "000057": 6,
+     "000083": 347,
+     "000022": 538,
+     "000117": 400,
+     "000058": 3,
+     "000054": 63
+    }
+   },
+   "42": {
+    "mesas": 1,
+    "censo_escrutinio": 6859,
+    "blancos": 0,
+    "nulos": 1,
+    "votos_candidaturas": 183,
+    "votos_por_candidatura": {
+     "000088": 4,
+     "000100": 1,
+     "000105": 2,
+     "000054": 5,
+     "000077": 22,
+     "000083": 54,
+     "000117": 18,
+     "000022": 27,
+     "000096": 50,
+     "000066": 0
+    }
+   },
+   "43": {
+    "mesas": 1,
+    "censo_escrutinio": 18177,
+    "blancos": 13,
+    "nulos": 2,
+    "votos_candidaturas": 1613,
+    "votos_por_candidatura": {
+     "000042": 59,
+     "000061": 3,
+     "000098": 3,
+     "000117": 70,
+     "000045": 10,
+     "000049": 222,
+     "000019": 1,
+     "000083": 92,
+     "000092": 306,
+     "000037": 422,
+     "000054": 24,
+     "000023": 228,
+     "000104": 5,
+     "000032": 167,
+     "000065": 1
+    }
+   },
+   "44": {
+    "mesas": 1,
+    "censo_escrutinio": 4825,
+    "blancos": 1,
+    "nulos": 0,
+    "votos_candidaturas": 275,
+    "votos_por_candidatura": {
+     "000022": 36,
+     "000050": 1,
+     "000077": 29,
+     "000063": 7,
+     "000117": 18,
+     "000103": 1,
+     "000096": 129,
+     "000054": 4,
+     "000109": 0,
+     "000100": 1,
+     "000104": 3,
+     "000028": 1,
+     "000083": 45
+    }
+   },
+   "45": {
+    "mesas": 1,
+    "censo_escrutinio": 11418,
+    "blancos": 9,
+    "nulos": 12,
+    "votos_candidaturas": 922,
+    "votos_por_candidatura": {
+     "000105": 6,
+     "000054": 25,
+     "000117": 120,
+     "000083": 133,
+     "000022": 174,
+     "000096": 294,
+     "000077": 162,
+     "000100": 8
+    }
+   },
+   "46": {
+    "mesas": 1,
+    "censo_escrutinio": 61558,
+    "blancos": 5,
+    "nulos": 13,
+    "votos_candidaturas": 4803,
+    "votos_por_candidatura": {
+     "000038": 14,
+     "000063": 13,
+     "000083": 491,
+     "000054": 99,
+     "000104": 16,
+     "000076": 890,
+     "000020": 673,
+     "000096": 1271,
+     "000022": 749,
+     "000009": 39,
+     "000110": 34,
+     "000117": 514
+    }
+   },
+   "47": {
+    "mesas": 1,
+    "censo_escrutinio": 13657,
+    "blancos": 10,
+    "nulos": 8,
+    "votos_candidaturas": 1489,
+    "votos_por_candidatura": {
+     "000066": 0,
+     "000022": 314,
+     "000063": 1,
+     "000077": 312,
+     "000096": 436,
+     "000117": 171,
+     "000083": 215,
+     "000105": 4,
+     "000112": 7,
+     "000100": 4,
+     "000040": 1,
+     "000054": 24
+    }
+   },
+   "48": {
+    "mesas": 1,
+    "censo_escrutinio": 39560,
+    "blancos": 57,
+    "nulos": 10,
+    "votos_candidaturas": 2212,
+    "votos_por_candidatura": {
+     "000104": 11,
+     "000022": 191,
+     "000027": 592,
+     "000107": 3,
+     "000083": 255,
+     "000054": 37,
+     "000117": 107,
+     "000094": 506,
+     "000100": 8,
+     "000033": 159,
+     "000067": 5,
+     "000080": 338
+    }
+   },
+   "49": {
+    "mesas": 1,
+    "censo_escrutinio": 20178,
+    "blancos": 7,
+    "nulos": 5,
+    "votos_candidaturas": 808,
+    "votos_por_candidatura": {
+     "000054": 27,
+     "000066": 3,
+     "000091": 9,
+     "000096": 271,
+     "000022": 103,
+     "000117": 77,
+     "000077": 72,
+     "000100": 4,
+     "000083": 237,
+     "000105": 5
+    }
+   },
+   "50": {
+    "mesas": 1,
+    "censo_escrutinio": 23781,
+    "blancos": 10,
+    "nulos": 10,
+    "votos_candidaturas": 2410,
+    "votos_por_candidatura": {
+     "000022": 527,
+     "000041": 8,
+     "000066": 7,
+     "000100": 15,
+     "000104": 23,
+     "000077": 462,
+     "000103": 10,
+     "000054": 29,
+     "000117": 247,
+     "000063": 1,
+     "000096": 751,
+     "000028": 7,
+     "000083": 323
+    }
+   },
+   "51": {
+    "mesas": 1,
+    "censo_escrutinio": 2646,
+    "blancos": 2,
+    "nulos": 1,
+    "votos_candidaturas": 105,
+    "votos_por_candidatura": {
+     "000100": 0,
+     "000077": 16,
+     "000083": 24,
+     "000022": 16,
+     "000096": 34,
+     "000117": 13,
+     "000104": 2
+    }
+   },
+   "52": {
+    "mesas": 1,
+    "censo_escrutinio": 5104,
+    "blancos": 0,
+    "nulos": 0,
+    "votos_candidaturas": 9,
+    "votos_por_candidatura": {
+     "000077": 1,
+     "000100": 0,
+     "000104": 0,
+     "000096": 3,
+     "000083": 2,
+     "000117": 3,
+     "000021": 0,
+     "000022": 0
+    }
+   },
+   "99": {
+    "mesas": 20,
+    "censo_escrutinio": 4198926,
+    "blancos": 1438,
+    "nulos": 2870,
+    "votos_candidaturas": 232406,
+    "votos_por_candidatura": {
+     "000018": 4,
+     "000058": 100,
+     "000104": 1326,
+     "000083": 33039,
+     "000047": 36,
+     "000066": 266,
+     "000056": 352,
+     "000057": 76,
+     "000028": 82,
+     "000054": 4934,
+     "000117": 22540,
+     "000011": 160,
+     "000022": 37760,
+     "000081": 3464,
+     "000100": 764,
+     "000044": 8,
+     "000096": 54629,
+     "000106": 6,
+     "000050": 2,
+     "000041": 24,
+     "000063": 114,
+     "000103": 24,
+     "000077": 24020,
+     "000109": 0,
+     "000004": 46,
+     "000072": 132,
+     "000086": 839,
+     "000082": 796,
+     "000035": 30,
+     "000074": 209,
+     "000006": 148,
+     "000097": 299,
+     "000039": 0,
+     "000003": 22,
+     "000015": 898,
+     "000053": 64,
+     "000060": 6,
+     "000090": 220,
+     "000073": 24,
+     "000105": 210,
+     "000069": 2,
+     "000016": 2,
+     "000088": 8,
+     "000091": 104,
+     "000112": 14,
+     "000040": 10,
+     "000045": 66,
+     "000032": 4854,
+     "000061": 30,
+     "000065": 15,
+     "000037": 9600,
+     "000098": 4,
+     "000042": 1510,
+     "000092": 3519,
+     "000019": 42,
+     "000049": 5360,
+     "000025": 0,
+     "000017": 30,
+     "000068": 37,
+     "000012": 1240,
+     "000093": 3279,
+     "000030": 14,
+     "000075": 2918,
+     "000036": 356,
+     "000013": 8,
+     "000024": 188,
+     "000116": 64,
+     "000033": 1598,
+     "000052": 1014,
+     "000079": 234,
+     "000043": 194,
+     "000067": 12,
+     "000027": 2406,
+     "000080": 965,
+     "000029": 8,
+     "000094": 1224,
+     "000107": 6,
+     "000108": 36,
+     "000026": 8,
+     "000089": 36,
+     "000020": 1830,
+     "000110": 68,
+     "000009": 152,
+     "000038": 64,
+     "000076": 1604,
+     "000021": 0
+    }
+   }
+  }
+ }
+}

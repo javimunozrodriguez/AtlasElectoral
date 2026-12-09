@@ -7,8 +7,8 @@
 //  · Sin repartos estimados entre secciones divididas o fusionadas.
 //  · v16: el orden y las parejas se deciden por la FECHA de cada convocatoria (js/convocatorias.js), no por el año; la tabla
 //    depende de las cartografías. Dos convocatorias con la misma cartografía se corresponden directamente por código.
-import { totals, pct, votesOf, sumSections } from './calc.js?v=16';
-import * as CV from './convocatorias.js?v=16';
+import { totals, pct, votesOf, sumSections } from './calc.js?v=17';
+import * as CV from './convocatorias.js?v=17';
 // Se re-exportan para no romper a quien los importaba de aquí (una línea por nombre: lo exige pipeline/build_single.py)
 export const yearOf = CV.yearOf;
 export const pairOf = CV.pairOf;
@@ -38,15 +38,16 @@ export function muniRow(e) {
   if (!m) return { id: e.id, label: e.label, na: 'El municipio no figura en esta convocatoria (Datos no disponibles).' };
   if (m.small) return { id: e.id, label: e.label, na: 'Municipio de menos de 250 habitantes en esta convocatoria: excluido del histórico.' };
   const b = sumSections(m.s || {}), t = totals(b), v = votesOf(b, e.cods);
-  const conc = e.cods.reduce((a, c) => a + ((m.off || {})[c] || [0, 0])[1], 0), off = e.cods.reduce((a, c) => a + ((m.off || {})[c] || [0])[0], 0);
-  return { id: e.id, label: e.label, censo: t.censo, part: t.part, validos: t.validos, votos: v, pct: pct(v, t.validos), conc, N: m.t[4],
+  const seats = CV.hasConcejales(e.id);   // generales: no hay concejales (el fichero 06 del Congreso no los trae): null, nunca 0
+  const conc = seats ? e.cods.reduce((a, c) => a + ((m.off || {})[c] || [0, 0])[1], 0) : null, off = e.cods.reduce((a, c) => a + ((m.off || {})[c] || [0])[0], 0);
+  return { id: e.id, label: e.label, censo: t.censo, part: t.part, validos: t.validos, votos: v, pct: pct(v, t.validos), conc, N: seats ? m.t[4] : null,
     nsel: e.cods.length, diff05: !!m.diff, offVotos: off, diff06: off !== v };
 }
 // Variación entre dos filas (de la más antigua a la más reciente); nada si falta alguna o no hay selección en ambas
 export function muniDelta(a, b) {
   if (!a || !b || a.na || b.na) return null;
   return { part: b.part != null && a.part != null ? b.part - a.part : null, votos: b.nsel && a.nsel ? b.votos - a.votos : null,
-    pct: b.nsel && a.nsel && b.pct != null && a.pct != null ? b.pct - a.pct : null, conc: b.nsel && a.nsel ? b.conc - a.conc : null };
+    pct: b.nsel && a.nsel && b.pct != null && a.pct != null ? b.pct - a.pct : null, conc: b.nsel && a.nsel && a.conc != null && b.conc != null ? b.conc - a.conc : null };
 }
 
 // Valor de una sección para el mapa de evolución. metric: 'sel' (puntos de % s/ válidos de la selección) o 'part' (puntos de participación).

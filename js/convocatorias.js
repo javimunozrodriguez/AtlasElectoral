@@ -12,6 +12,8 @@ export const meta = id => R.els.get(id) || null;
 export const yearOf = id => +(String(id).match(/(\d{4})/) || [0, 0])[1];   // solo para etiquetas: nunca identifica una convocatoria
 export const dateOf = id => meta(id)?.date || '';
 export const tipoOf = id => meta(id)?.tipo || (/^municipales/.test(id) ? 'municipales' : /^generales/.test(id) ? 'generales' : null);
+// Concejales (y por tanto D'Hondt, barrera del 5 % y la sección «Concejales») solo existen en las municipales. Sin tipo: municipales (como hasta v15).
+export const hasConcejales = id => tipoOf(id) !== 'generales';
 export const cartoOf = id => meta(id)?.cartografia || null;
 // Cartografía con geometría compartida en data/geo/<id> (registro data/cartografias.json, estado «disponible»)
 export const cartoReady = c => !!c && R.cartos.get(c)?.estado === 'disponible';
@@ -31,11 +33,13 @@ export const byDate = (a, b) => {
 };
 // Pareja de convocatorias: de la más antigua a la más reciente
 export const pairOf = (a, b) => (byDate(a, b) <= 0 ? [a, b] : [b, a]);
-// Rótulo corto para ejes y lecturas: el año; si otra convocatoria registrada comparte año, mes y año («abr 2019»).
+// Rótulo corto para ejes y lecturas: el año; si otra convocatoria de «among» (por defecto, todas las registradas) comparte año,
+// mes y año («abr 2019»). Un gráfico pasa solo las convocatorias que muestra: con solo municipales, los rótulos siguen siendo años.
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-export function shortOf(id) {
+export function shortOf(id, among) {
+  if (!Array.isArray(among)) among = [...R.els.keys()];   // (también si se usa en .map(), que pasa el índice)
   const y = yearOf(id), d = dateOf(id).match(/^\d{4}-(\d{2})/);
-  const shared = [...R.els.keys()].some(o => o !== id && yearOf(o) === y);
+  const shared = among.some(o => o !== id && yearOf(o) === y);
   return shared && d ? `${MES[+d[1] - 1]} ${y}` : String(y);
 }
 // Pareja de cartografías en el sentido de las tablas de comparabilidad (antigua__reciente): orden del registro
