@@ -5,9 +5,9 @@
 //  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
 //  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
-import { totals, pct, votesOf } from './calc.js?v=16';
-import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=16';
-import * as CV from './convocatorias.js?v=16';
+import { totals, pct, votesOf } from './calc.js?v=17';
+import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=17';
+import * as CV from './convocatorias.js?v=17';
 
 // Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
 export const ECRIT = { stable: 1, big: 3 };
@@ -18,7 +18,7 @@ export const LV = { self: 'Convocatoria de referencia', C: 'Comparable (IoU ≥ 
 // timeOf acepta una entrada { id, date }; sin date usa el año del id y, si lo lleva, el mes (generales-2019-04 / generales-2019-11).
 // El rótulo (xl) es el año; si dos convocatorias registradas comparten año, mes y año («abr 2019», «nov 2019»).
 export const timeOf = CV.timeOf;
-const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), t: timeOf(e), xl: CV.shortOf(e.id), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
+const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), t: timeOf(e), xl: e.xl || CV.shortOf(e.id), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
 export function muniPoint(e) {
   const p = base(e);
   if (!e.muni) return { ...p, ok: false, why: 'El municipio no figura en esta convocatoria.' };

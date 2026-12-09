@@ -1,6 +1,7 @@
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
-import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=16';
-import { CATS } from './strength.js?v=16';
+import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=17';
+import { CATS } from './strength.js?v=17';
+import { hasConcejales } from './convocatorias.js?v=17';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 export const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -31,13 +32,13 @@ export function resumen(S) {
   return `<h2>${esc(m.n)}</h2><p class="sub">${esc(S.provName)}</p>${note}
   <h3>Información general</h3>${kv([['Población (derecho)', n0(m.pob)], ['Secciones censales', m.small ? '1' : `${nsec} con resultados`], ['Censo electoral (escrutinio)', n0(t.censo)]])}
   <h3>Participación electoral</h3>${kv([['Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)], ['<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
-  ${m.small ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}`;
+  ${m.small || !hasConcejales(S.election) ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}`;
 }
 export function resultados(S) {
-  const rows = resultRows(S.muni, S.cands), abs = S.tabs === 'abs';
+  const rows = resultRows(S.muni, S.cands), abs = S.tabs === 'abs', seats = hasConcejales(S.election);   // generales: sin columna de concejales
   return `<h2>${esc(S.muni.n)}</h2><p class="sub">${esc(S.provName)}</p>${alerta(S)}${sinMapa(S)}<h3>Resultados por candidatura</h3><div class="seg"><button data-tm="abs" class="${abs ? 'on' : ''}">Votos</button><button data-tm="pct" class="${abs ? '' : 'on'}">% s/ válidos</button></div>
-  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th><th class="r">Conc.</th></tr>${rows.map(r => `<tr><td>${esc(r.siglas)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td><td class="r">${r.conc || '·'}</td></tr>`).join('')}
-  <tr class="tot"><td>Blancos</td><td class="r">${abs ? n0(S.muni.t[1]) : p2(pct(S.muni.t[1], S.muni.t[3] + S.muni.t[1]))}</td><td></td></tr></table>
+  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th>${seats ? '<th class="r">Conc.</th>' : ''}</tr>${rows.map(r => `<tr><td>${esc(r.siglas)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td>${seats ? `<td class="r">${r.conc || '·'}</td>` : ''}</tr>`).join('')}
+  <tr class="tot"><td>Blancos</td><td class="r">${abs ? n0(S.muni.t[1]) : p2(pct(S.muni.t[1], S.muni.t[3] + S.muni.t[1]))}</td>${seats ? '<td></td>' : ''}</tr></table>
   <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>`;
 }
 export function agregacion(S) {

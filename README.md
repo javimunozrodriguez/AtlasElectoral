@@ -183,3 +183,13 @@ Esta versión **no añade elecciones generales**: solo prepara la estructura par
 - Pruebas nuevas: `node tests/test_convocatorias.mjs`, `python3 tests/verify_geo_compartida.py` y, en navegador, `tests/visual/compara_versiones.mjs`.
 - **Peso:** las rutas antiguas se mantienen, así que `data/` pasa de unos 304 MB a unos 615 MB. Borrar `data/<convocatoria>/geo/` (unos 260 MB) es reversible solo con copia y requiere autorización expresa.
 - Versión v16 en todo el cache-busting (`?v=16`), integrada sobre la v15 de Evolución con varias candidaturas.
+
+## v17: elecciones generales de abril y noviembre de 2019 y de 2023 (Congreso)
+
+- **Datos:** `data/generales-2019-04`, `data/generales-2019-11` y `data/generales-2023` (resultados, índice y validación; sin geometría propia: usan `data/geo/2019` y `data/geo/2023`). Configuración en `config/generales_*.json`. Fechas verificadas en el fichero 02 de cada convocatoria.
+- **Pipeline:** `build_data.py` procesa el Congreso con el mismo formato de registro que las municipales (ficheros 03, 05, 06, 09 y 10; según FICHEROS.rtf, el formato es común). No hay ficheros 11/12: los municipios de menos de 250 habitantes tienen mesas y se tratan como los demás (salen en el mapa). Se genera con `--sin-geo-convocatoria`.
+- **C.E.R.A.:** el voto exterior (municipio 999 en 09/10; provincia 99 en los totales) se excluye de secciones, municipios y mapas. Queda registrado por provincia en `validation.json` (`cera_excluido`). Los ficheros originales no se tocan.
+- **Candidaturas:** códigos propios de cada convocatoria (en el Congreso, el mismo código se usa en todas las provincias de esa convocatoria). Sin equivalencias entre años ni por siglas. Se conserva la denominación completa.
+- **Interfaz:** un único selector, agrupado en «Municipales» y «Generales» (de la más reciente a la más antigua); se abre la municipal más reciente. Con una general se oculta «Concejales» (sin D'Hondt ni barrera) y, si se estaba en ella, se vuelve a «Mapa». El panel no muestra columna de concejales; en el Histórico, «No aplica».
+- **Histórico y Evolución:** reconocen las generales. Con la misma cartografía (p. ej. municipales y generales de 2019) la correspondencia es directa por código. En Evolución se marcan por defecto solo las convocatorias del mismo tipo que la vista; el rótulo del eje es el año, o mes y año si dos convocatorias mostradas comparten año.
+- Pruebas: `tests/test_convocatorias.mjs` (ampliada) y `tests/visual/comprueba_generales.mjs` (navegador).

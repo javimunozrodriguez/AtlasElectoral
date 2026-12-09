@@ -1,0 +1,286 @@
+municipio;nombre;campo;oficial_05;suma_mesas;diferencia
+04013;Almería;censo_escrutinio;143819;143824;5
+04083;Serón;censo_escrutinio;1728;1727;-1
+04093;Turre;censo_escrutinio;1917;1916;-1
+11001;Alcalá de los Gazules;censo_escrutinio;4360;4362;2
+11003;Algar;censo_escrutinio;1230;1235;5
+11012;Cádiz;censo_escrutinio;97339;97348;9
+11015;Chiclana de la Frontera;censo_escrutinio;64414;64415;1
+11020;Jerez de la Frontera;censo_escrutinio;166772;166773;1
+11027;El Puerto de Santa María;censo_escrutinio;68774;68775;1
+11031;San Fernando;censo_escrutinio;76427;76430;3
+11035;Tarifa;censo_escrutinio;13751;13754;3
+14007;Baena;censo_escrutinio;15016;15021;5
+14021;Córdoba;censo_escrutinio;260524;260528;4
+18014;Alhendín;censo_escrutinio;6938;6939;1
+18017;Almuñécar;censo_escrutinio;18201;18203;2
+18087;Granada;censo_escrutinio;182877;182881;4
+18140;Motril;censo_escrutinio;42474;42475;1
+21010;Ayamonte;censo_escrutinio;15011;15012;1
+21052;Nerva;censo_escrutinio;4404;4403;-1
+21079;Zufre;censo_escrutinio;678;679;1
+23005;Andújar;censo_escrutinio;29875;29876;1
+23019;Campillo de Arenas;censo_escrutinio;1465;1466;1
+23026;Castillo de Locubín;censo_escrutinio;3431;3433;2
+23033;Frailes;censo_escrutinio;1325;1326;1
+23050;Jaén;censo_escrutinio;90664;90668;4
+23057;Lupión;censo_escrutinio;726;727;1
+23903;Villatorres;censo_escrutinio;3498;3499;1
+29008;Alhaurín el Grande;censo_escrutinio;15249;15250;1
+29042;Coín;censo_escrutinio;14586;14587;1
+29067;Málaga;censo_escrutinio;431755;431759;4
+29069;Marbella;censo_escrutinio;87188;87189;1
+29084;Ronda;censo_escrutinio;27199;27200;1
+29094;Vélez-Málaga;censo_escrutinio;59795;59802;7
+29901;Torremolinos;censo_escrutinio;44757;44758;1
+41010;Almensilla;censo_escrutinio;4586;4587;1
+41024;Carmona;censo_escrutinio;22818;22819;1
+41029;Castilleja de la Cuesta;censo_escrutinio;13520;13523;3
+41048;Guadalcanal;censo_escrutinio;2197;2195;-2
+41059;Mairena del Aljarafe;censo_escrutinio;35358;35360;2
+41065;Morón de la Frontera;censo_escrutinio;22527;22529;2
+41069;Los Palacios y Villafranca;censo_escrutinio;29669;29672;3
+41086;San Juan de Aznalfarache;censo_escrutinio;16199;16200;1
+41091;Sevilla;censo_escrutinio;539592;539614;22
+41097;Villamanrique de la Condesa;censo_escrutinio;3131;3132;1
+41099;Villanueva del Río y Minas;censo_escrutinio;3961;3962;1
+22125;Huesca;censo_escrutinio;39530;39535;5
+44193;Puertomingalvo;censo_escrutinio;73;74;1
+44212;Seno;censo_escrutinio;41;42;1
+50026;Alpartir;censo_escrutinio;419;418;-1
+50181;Muel;censo_escrutinio;1000;999;-1
+50297;Zaragoza;censo_escrutinio;503801;503802;1
+07011;Calvià;censo_escrutinio;28971;28973;2
+07024;Formentera;censo_escrutinio;7283;7284;1
+07026;Eivissa;censo_escrutinio;31129;31130;1
+07032;Maó-Mahón;censo_escrutinio;21005;21006;1
+07040;Palma;censo_escrutinio;289451;289452;1
+07046;Sant Antoni de Portmany;censo_escrutinio;16885;16884;-1
+07051;Sant Llorenç des Cardassar;censo_escrutinio;5484;5492;8
+07062;Son Servera;censo_escrutinio;7971;7972;1
+35003;Antigua;censo_escrutinio;5644;5645;1
+35004;Arrecife;censo_escrutinio;41975;41976;1
+35012;Mogán;censo_escrutinio;10861;10862;1
+35015;Pájara;censo_escrutinio;10753;10752;-1
+35016;Las Palmas de Gran Canaria;censo_escrutinio;300583;300590;7
+35019;San Bartolomé de Tirajana;censo_escrutinio;32830;32831;1
+35033;Vega de San Mateo;censo_escrutinio;6394;6393;-1
+38006;Arona;censo_escrutinio;41593;41601;8
+38028;Puerto de la Cruz;censo_escrutinio;22144;22145;1
+38038;Santa Cruz de Tenerife;censo_escrutinio;165135;165137;2
+39008;El Astillero;censo_escrutinio;13900;13905;5
+39016;Camargo;censo_escrutinio;23851;23854;3
+39020;Castro-Urdiales;censo_escrutinio;23993;23995;2
+39060;Reocín;censo_escrutinio;6704;6705;1
+39075;Santander;censo_escrutinio;136790;136817;27
+39085;Suances;censo_escrutinio;7017;7018;1
+02003;Albacete;censo_escrutinio;134196;134200;4
+02019;El Bonillo;censo_escrutinio;2352;2356;4
+02081;Villarrobledo;censo_escrutinio;18287;18291;4
+13011;Almadén;censo_escrutinio;4439;4440;1
+13034;Ciudad Real;censo_escrutinio;58769;58770;1
+13046;Guadalmez;censo_escrutinio;686;687;1
+13056;Miguelturra;censo_escrutinio;11706;11707;1
+13071;Puertollano;censo_escrutinio;37945;37947;2
+13087;Valdepeñas;censo_escrutinio;23256;23258;2
+16249;Villamayor de Santiago;censo_escrutinio;1938;1939;1
+19220;Pioz;censo_escrutinio;2608;2609;1
+45021;Borox;censo_escrutinio;2639;2640;1
+45053;Consuegra;censo_escrutinio;7821;7825;4
+45122;Olías del Rey;censo_escrutinio;5605;5609;4
+45135;La Puebla de Almoradiel;censo_escrutinio;4152;4155;3
+45161;Seseña;censo_escrutinio;15470;15469;-1
+45165;Talavera de la Reina;censo_escrutinio;62598;62599;1
+45168;Toledo;censo_escrutinio;62836;62839;3
+45185;Villacañas;censo_escrutinio;7575;7574;-1
+45186;La Villa de Don Fadrique;censo_escrutinio;2945;2944;-1
+45200;Los Yébenes;censo_escrutinio;4471;4475;4
+45202;Yepes;censo_escrutinio;3964;3963;-1
+45203;Yuncler;censo_escrutinio;2778;2777;-1
+45901;Santo Domingo-Caudilla;censo_escrutinio;778;779;1
+05019;Ávila;censo_escrutinio;44865;44869;4
+05057;Cebreros;censo_escrutinio;2419;2418;-1
+05077;Fuente el Saúz;censo_escrutinio;153;154;1
+05114;Madrigal de las Altas Torres;censo_escrutinio;1257;1258;1
+05261;Villar de Corneja;censo_escrutinio;32;33;1
+24008;Astorga;censo_escrutinio;8931;8932;1
+24167;Soto y Amío;censo_escrutinio;703;704;1
+24222;Villaquilambre;censo_escrutinio;14499;14500;1
+34059;Cisneros;censo_escrutinio;413;412;-1
+37170;Ledesma;censo_escrutinio;1360;1361;1
+37213;Nava de Béjar;censo_escrutinio;84;83;-1
+37274;Salamanca;censo_escrutinio;118296;118298;2
+37380;Zarapicos;censo_escrutinio;55;56;1
+40052;Cedillo de la Torre;censo_escrutinio;72;73;1
+40074;Escarabajosa de Cabezas;censo_escrutinio;246;248;2
+40194;Segovia;censo_escrutinio;39173;39175;2
+40906;San Cristóbal de Segovia;censo_escrutinio;2149;2150;1
+42095;Golmayo;censo_escrutinio;1909;1910;1
+47010;Arroyo de la Encomienda;censo_escrutinio;14718;14720;2
+47027;Cabezón de Pisuerga;censo_escrutinio;2799;2800;1
+47186;Valladolid;censo_escrutinio;244314;244318;4
+08019;Barcelona;censo_escrutinio;1122914;1122915;1
+08068;Cervelló;censo_escrutinio;6864;6863;-1
+08073;Cornellà de Llobregat;censo_escrutinio;62935;62934;-1
+08088;La Garriga;censo_escrutinio;12346;12347;1
+08101;L'Hospitalet de Llobregat;censo_escrutinio;175049;175048;-1
+08163;Pineda de Mar;censo_escrutinio;19674;19672;-2
+08187;Sabadell;censo_escrutinio;153821;153822;1
+08205;Sant Cugat del Vallès;censo_escrutinio;61958;61957;-1
+08252;Barberà del Vallès;censo_escrutinio;24886;24885;-1
+08270;Sitges;censo_escrutinio;19015;19014;-1
+08904;Badia del Vallès;censo_escrutinio;10515;10516;1
+25023;Alpicat;censo_escrutinio;4560;4561;1
+25025;Naut Aran;censo_escrutinio;1362;1363;1
+25048;Bell-lloc d'Urgell;censo_escrutinio;1642;1641;-1
+25103;Granyanella;censo_escrutinio;133;134;1
+25120;Lleida;censo_escrutinio;92890;92895;5
+25190;Salàs de Pallars;censo_escrutinio;262;263;1
+43044;La Sénia;censo_escrutinio;3962;3963;1
+43106;El Pinell de Brai;censo_escrutinio;784;785;1
+43155;Tortosa;censo_escrutinio;22586;22587;1
+06011;Almendralejo;censo_escrutinio;24730;24731;1
+06015;Badajoz;censo_escrutinio;118127;118130;3
+06019;Berlanga;censo_escrutinio;2009;2010;1
+06033;Casas de Don Pedro;censo_escrutinio;1277;1276;-1
+06056;Garbayuela;censo_escrutinio;448;447;-1
+06083;Mérida;censo_escrutinio;46578;46579;1
+06091;Navalvillar de Pela;censo_escrutinio;3669;3670;1
+06099;La Parra;censo_escrutinio;1157;1156;-1
+06109;Quintana de la Serena;censo_escrutinio;3821;3826;5
+06113;Ribera del Fresno;censo_escrutinio;2649;2651;2
+06153;Villanueva de la Serena;censo_escrutinio;20253;20254;1
+06158;Zafra;censo_escrutinio;13368;13211;-157
+10010;Alcuéscar;censo_escrutinio;2207;2206;-1
+10023;Arroyomolinos;censo_escrutinio;841;842;1
+10036;Cabrero;censo_escrutinio;305;304;-1
+10037;Cáceres;censo_escrutinio;76968;76969;1
+10045;Cañaveral;censo_escrutinio;972;971;-1
+10131;Navalmoral de la Mata;censo_escrutinio;12804;12806;2
+10148;Plasencia;censo_escrutinio;33053;33054;1
+10149;Plasenzuela;censo_escrutinio;431;432;1
+10174;Segura de Toro;censo_escrutinio;172;171;-1
+10195;Trujillo;censo_escrutinio;7514;7515;1
+10901;Rosalejo;censo_escrutinio;1161;1162;1
+15001;Abegondo;censo_escrutinio;4698;4697;-1
+15002;Ames;censo_escrutinio;24040;24041;1
+15030;A Coruña;censo_escrutinio;199702;199707;5
+15036;Ferrol;censo_escrutinio;56053;56056;3
+15046;Melide;censo_escrutinio;6157;6159;2
+15051;Mugardos;censo_escrutinio;4545;4547;2
+15058;Oleiros;censo_escrutinio;28761;28763;2
+15065;Padrón;censo_escrutinio;7134;7136;2
+15078;Santiago de Compostela;censo_escrutinio;78811;78812;1
+15085;Touro;censo_escrutinio;3176;3177;1
+15089;Vedra;censo_escrutinio;4300;4299;-1
+27013;Cervo;censo_escrutinio;3690;3691;1
+27028;Lugo;censo_escrutinio;78726;78738;12
+27044;A Pastoriza;censo_escrutinio;2703;2705;2
+32036;Xunqueira de Ambía;censo_escrutinio;1242;1243;1
+32053;Oímbra;censo_escrutinio;1362;1363;1
+32054;Ourense;censo_escrutinio;86118;86120;2
+32067;Rairiz de Veiga;censo_escrutinio;1189;1190;1
+32072;A Rúa;censo_escrutinio;3664;3666;2
+32086;Viana do Bolo;censo_escrutinio;2531;2533;2
+36002;Barro;censo_escrutinio;3049;3050;1
+36008;Cangas;censo_escrutinio;21845;21846;1
+36017;A Estrada;censo_escrutinio;17363;17367;4
+36024;Lalín;censo_escrutinio;16335;16337;2
+36030;Mondariz;censo_escrutinio;3921;3923;2
+36033;Mos;censo_escrutinio;12305;12306;1
+36038;Pontevedra;censo_escrutinio;66807;66812;5
+36039;O Porriño;censo_escrutinio;15609;15610;1
+36049;Salceda de Caselas;censo_escrutinio;6990;6996;6
+36054;Tomiño;censo_escrutinio;11107;11108;1
+36055;Tui;censo_escrutinio;13585;13587;2
+36056;Valga;censo_escrutinio;4932;4934;2
+36057;Vigo;censo_escrutinio;238417;238425;8
+36060;Vilagarcía de Arousa;censo_escrutinio;30431;30432;1
+36061;Vilanova de Arousa;censo_escrutinio;8613;8614;1
+28005;Alcalá de Henares;censo_escrutinio;136518;136519;1
+28007;Alcorcón;censo_escrutinio;127490;127491;1
+28013;Aranjuez;censo_escrutinio;41661;41663;2
+28014;Arganda del Rey;censo_escrutinio;34522;34523;1
+28020;Berzosa del Lozoya;censo_escrutinio;193;194;1
+28022;Boadilla del Monte;censo_escrutinio;37338;37342;4
+28026;Brunete;censo_escrutinio;6767;6768;1
+28043;Colmenar de Oreja;censo_escrutinio;6190;6191;1
+28047;Collado Villalba;censo_escrutinio;42983;42984;1
+28058;Fuenlabrada;censo_escrutinio;141836;141844;8
+28061;Galapagar;censo_escrutinio;22757;22758;1
+28074;Leganés;censo_escrutinio;141137;141139;2
+28079;Madrid;censo_escrutinio;2384269;2384319;50
+28087;Los Molinos;censo_escrutinio;3301;3302;1
+28092;Móstoles;censo_escrutinio;153630;153631;1
+28106;Parla;censo_escrutinio;78872;78874;2
+28113;Pinto;censo_escrutinio;36951;36952;1
+28115;Pozuelo de Alarcón;censo_escrutinio;62612;62613;1
+28127;Las Rozas de Madrid;censo_escrutinio;66795;66794;-1
+28129;San Agustín del Guadalix;censo_escrutinio;8589;8590;1
+28130;San Fernando de Henares;censo_escrutinio;28568;28569;1
+28131;San Lorenzo de El Escorial;censo_escrutinio;13510;13516;6
+28132;San Martín de la Vega;censo_escrutinio;12197;12199;2
+28134;San Sebastián de los Reyes;censo_escrutinio;63936;63938;2
+28135;Santa María de la Alameda;censo_escrutinio;998;999;1
+28152;Torrelodones;censo_escrutinio;16985;16986;1
+28161;Valdemoro;censo_escrutinio;52164;52165;1
+28181;Villaviciosa de Odón;censo_escrutinio;20803;20801;-2
+28903;Tres Cantos;censo_escrutinio;35555;35558;3
+31025;Arakil;censo_escrutinio;762;764;2
+31057;Buñuel;censo_escrutinio;1742;1741;-1
+31092;Erro;censo_escrutinio;683;685;2
+31182;Nazar;censo_escrutinio;29;30;1
+31201;Pamplona / Iruña;censo_escrutinio;151450;152014;564
+31901;Barañain;censo_escrutinio;15487;15489;2
+01036;Laudio / Llodio;censo_escrutinio;14699;14698;-1
+01059;Vitoria-Gasteiz;censo_escrutinio;189598;189600;2
+20030;Eibar;censo_escrutinio;21146;21151;5
+20055;Arrasate / Mondragón;censo_escrutinio;17300;17301;1
+20067;Errenteria;censo_escrutinio;30609;30610;1
+20069;Donostia / San Sebastián;censo_escrutinio;147446;147456;10
+20074;Bergara;censo_escrutinio;11520;11521;1
+48013;Barakaldo;censo_escrutinio;79353;79355;2
+48019;Berriz;censo_escrutinio;3429;3431;2
+48020;Bilbao;censo_escrutinio;272772;272827;55
+48022;Karrantza Harana / Valle de Carranza;censo_escrutinio;2305;2306;1
+48034;Ermua;censo_escrutinio;12623;12624;1
+48044;Getxo;censo_escrutinio;61959;61963;4
+48054;Leioa;censo_escrutinio;25063;25075;12
+48065;Ugao-Miraballes;censo_escrutinio;3285;3287;2
+48073;Ondarroa;censo_escrutinio;6826;6827;1
+48078;Portugalete;censo_escrutinio;37858;37861;3
+48080;Valle de Trápaga-Trapagaran;censo_escrutinio;9916;9922;6
+48083;Ortuella;censo_escrutinio;6934;6937;3
+48084;Sestao;censo_escrutinio;21780;21783;3
+48096;Zalla;censo_escrutinio;6516;6519;3
+48902;Erandio;censo_escrutinio;18986;18990;4
+30016;Cartagena;censo_escrutinio;153035;153042;7
+30024;Lorca;censo_escrutinio;60389;60399;10
+30026;Mazarrón;censo_escrutinio;16345;16346;1
+30027;Molina de Segura;censo_escrutinio;50067;50069;2
+30029;Mula;censo_escrutinio;12122;12123;1
+30030;Murcia;censo_escrutinio;321454;321465;11
+30037;Torre-Pacheco;censo_escrutinio;19407;19409;2
+30041;La Unión;censo_escrutinio;14040;14043;3
+26089;Logroño;censo_escrutinio;111981;111984;3
+26153;Torre en Cameros;censo_escrutinio;10;11;1
+03001;Atzúbia (l');censo_escrutinio;336;337;1
+03138;Verger (el);censo_escrutinio;3189;3190;1
+12032;Borriana / Burriana;censo_escrutinio;23727;23728;1
+12126;Vall d'Uixó (la);censo_escrutinio;24374;24376;2
+12135;Vila-real;censo_escrutinio;36287;36288;1
+46078;Burjassot;censo_escrutinio;28484;28485;1
+46083;Carcaixent;censo_escrutinio;15372;15376;4
+46094;Catarroja;censo_escrutinio;20805;20806;1
+46105;Cullera;censo_escrutinio;16126;16128;2
+46109;Cheste;censo_escrutinio;6247;6248;1
+46147;Llíria;censo_escrutinio;17187;17186;-1
+46159;Manises;censo_escrutinio;23038;23040;2
+46163;Massalfassar;censo_escrutinio;1883;1884;1
+46169;Mislata;censo_escrutinio;32404;32406;2
+46181;Oliva;censo_escrutinio;16965;16967;2
+46202;Pobla de Vallbona (la);censo_escrutinio;17801;17803;2
+46220;Sagunto / Sagunt;censo_escrutinio;49112;49113;1
+46230;Silla;censo_escrutinio;14115;14116;1
+46244;Torrent;censo_escrutinio;59910;59914;4
+46250;València;censo_escrutinio;582247;582285;38

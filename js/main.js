@@ -1,5 +1,5 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=16'; import * as C from './calc.js?v=16'; import * as M from './map.js?v=16'; import * as U from './ui.js?v=16'; import { createStore } from './store.js?v=16'; import * as H from './dhondt_view.js?v=16'; import * as X from './cruce.js?v=16'; import * as XV from './cruce_view.js?v=16'; import * as E from './evolucion.js?v=16'; import * as EV from './evolucion_view.js?v=16'; import * as DG from './diagnostico.js?v=16'; import * as DV from './diagnostico_view.js?v=16'; import * as EVD from './diag_evolucion.js?v=16';
+import * as D from './data.js?v=17'; import * as CV from './convocatorias.js?v=17'; import * as C from './calc.js?v=17'; import * as M from './map.js?v=17'; import * as U from './ui.js?v=17'; import { createStore } from './store.js?v=17'; import * as H from './dhondt_view.js?v=17'; import * as X from './cruce.js?v=17'; import * as XV from './cruce_view.js?v=17'; import * as E from './evolucion.js?v=17'; import * as EV from './evolucion_view.js?v=17'; import * as DG from './diagnostico.js?v=17'; import * as DV from './diagnostico_view.js?v=17'; import * as EVD from './diag_evolucion.js?v=17';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
@@ -176,7 +176,7 @@ async function selectMuni0(cumun) {
 async function loadEvo() {
   const V = S.evo; V.others = S.els.filter(e => e.id !== S.election); V.selCur = new Set(); V.selRef = new Set(); V.refMuni = null; V.table = null; V.idx = {};
   if (!V.others.length) { V.ref = null; return; }
-  if (!V.others.some(o => o.id === V.ref)) V.ref = V.others[0].id;
+  if (!V.others.some(o => o.id === V.ref)) V.ref = (V.others.find(o => CV.tipoOf(o.id) === CV.tipoOf(S.election)) || V.others[0]).id;   // por defecto, la más reciente del mismo tipo
   if (!S.muni || S.muni.small) return;
   const p = S.cumun.slice(0, 2), [old] = E.pairOf(S.election, V.ref);   // orden por fecha (js/convocatorias.js)
   const [res, cmp] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparabilityFor(S.election, V.ref, p)]), table = cmp.table;
@@ -235,7 +235,7 @@ async function loadEv() {
     if (S.election + '|' + S.cumun !== key) return;
     V.raw = raw; V.key = key; V.sec = '';
     for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
-      V.inc[e.id] = V.inc[e.id] ?? true;
+      V.inc[e.id] = V.inc[e.id] ?? CV.tipoOf(e.id) === CV.tipoOf(S.election);   // por defecto, solo las del mismo tipo que la vista (no se mezclan municipales y generales salvo que el usuario las marque)
       const hit = sig && m && m.off ? Object.keys(m.off).find(c => cands[c] === sig) : null;   // memoria por siglas SOLO dentro de la misma convocatoria
       V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : '');
       for (const c of V.cmp) { const sg = c.sigBy[e.id], h = sg && m && m.off ? Object.keys(m.off).find(k => cands[k] === sg) : null; c.sel[e.id] = h || ''; } }
@@ -244,10 +244,11 @@ async function loadEv() {
 }
 function buildEvd() {
   const V = S.ev; if (!V.raw || V.key !== S.election + '|' + S.cumun) { S.evd = null; return; }
+  const incIds = S.els.filter(e => V.inc[e.id]).map(e => e.id);   // rótulo del eje: año, o mes y año si dos convocatorias MOSTRADAS comparten año
   const all = [...S.els].sort((a, b) => E.byDate(a.id, b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
     const list = m && m.off && !m.small ? C.resultRows(m, cands).map(x => ({ ...x, name: names[x.cod] || '' })) : [];
-    return { id: e.id, label: e.label, date: e.date, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
-  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election), sec = { sid: V.sec, viewId: S.election, viewMuni: S.muni };
+    return { id: e.id, label: e.label, date: e.date, xl: CV.shortOf(e.id, incIds), muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
+  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election && (e.inc || CV.tipoOf(e.id) === CV.tipoOf(S.election))), sec = { sid: V.sec, viewId: S.election, viewMuni: S.muni };
   // Serie principal + series de comparación: mismas funciones (EVD.seriesPoints → muniPoint / sectionPoint) para todas
   const series = [{ uid: 'main', main: true, sel: V.sel }, ...V.cmp.map(c => ({ uid: c.uid, main: false, sel: c.sel }))].map((x, i) => {
     const muniPts = EVD.seriesPoints(inc, id => x.sel[id], 'muni'), secPts = V.sec ? EVD.seriesPoints(inc, id => x.sel[id], 'sec', sec) : [];
@@ -288,16 +289,24 @@ function setPage(p) {
   if (map) { M.resize(); if (S.muni && !S.muni.small) refresh(true); else render(); } else { renderDh(); renderCx(); }
 }
 async function loadElection(id) {
+  // Generales: no hay concejales. Se oculta «Concejales» y, si se estaba en ella, se vuelve a «Mapa» (sin D'Hondt ni barrera del 5 %).
+  const seats = CV.hasConcejales(id); document.querySelector('.main-nav [data-view=concejales]').hidden = !seats;
+  if (!seats && S.page === 'concejales') setPage('mapa');
   const keep = S.cumun; S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.store.setElection(id); S.muni = null; S.cumun = null; M.clear();
   if (isEvo(S.mode) && S.evo.ref === id) S.evo.ref = null;   // la de comparación pasa a ser otra
   if (keep && S.index.some(x => x[0] === keep)) { await selectMuni(keep); return; }   // al cambiar de año se conserva el municipio si existe
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v16';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v17';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
-  S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
-  $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
+  S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els;   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
+  // Un único selector. Si hay municipales y generales, se agrupan («Municipales» / «Generales»), cada grupo de la más reciente a la más antigua
+  // (elections.json ya viene ordenado por fecha). Se abre la municipal más reciente, como hasta ahora.
+  const opt = e => `<option value="${e.id}">${e.label}</option>`, of = t => els.filter(e => CV.tipoOf(e.id) === t);
+  $('#elec').innerHTML = of('generales').length ? [['municipales', 'Municipales'], ['generales', 'Generales']].map(([t, l]) => of(t).length ? `<optgroup label="${l}">${of(t).map(opt).join('')}</optgroup>` : '').join('') : els.map(opt).join('');
+  const first = of('municipales')[0] || els[0]; $('#elec').value = first.id;
+  $('#elec').onchange = e => loadElection(e.target.value); await loadElection(first.id);
   $('#q').oninput = e => search(e.target.value);
   $('#q').onkeydown = e => { if (e.key === 'Enter') { const li = $('#results li[data-m]'); if (li) selectMuni(li.dataset.m); } };
   $('#results').onclick = e => { const li = e.target.closest('li[data-m]'); if (li) selectMuni(li.dataset.m); };

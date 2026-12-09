@@ -1,6 +1,6 @@
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-import { esc, n0, p1, p2 } from './ui.js?v=16';
-import { muniRow, muniDelta, levelCounts, byDate } from './evolucion.js?v=16';
+import { esc, n0, p1, p2 } from './ui.js?v=17';
+import { muniRow, muniDelta, levelCounts, byDate } from './evolucion.js?v=17';
 
 const sgn = (x, f) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
 function candList(side, d, sel) {
@@ -24,7 +24,7 @@ export function html(S, E) {
       if (r.nsel && r.diff06) notes.push(`${r.label}: los votos oficiales de la selección (fichero 06: ${n0(r.offVotos)}) no coinciden con la suma de mesas (${n0(r.votos)}). Aquí se usa la suma de mesas; los concejales son los oficiales.`); }
   }
   const tr = r => r.na ? `<tr><td>${esc(r.label)}</td><td colspan="5" class="mut">Datos no disponibles</td></tr>`
-    : `<tr><td>${esc(r.label)}</td><td class="r">${n0(r.censo)}</td><td class="r">${p1(r.part)}</td><td class="r">${r.nsel ? n0(r.votos) : '—'}</td><td class="r">${r.nsel ? p2(r.pct) + ' %' : '—'}</td><td class="r">${r.nsel ? `${r.conc} de ${r.N}` : '—'}</td></tr>`;
+    : `<tr><td>${esc(r.label)}</td><td class="r">${n0(r.censo)}</td><td class="r">${p1(r.part)}</td><td class="r">${r.nsel ? n0(r.votos) : '—'}</td><td class="r">${r.nsel ? p2(r.pct) + ' %' : '—'}</td><td class="r">${r.conc == null ? '<span class="mut">No aplica</span>' : r.nsel ? `${r.conc} de ${r.N}` : '—'}</td></tr>`;
   const table = `<table class="evo-t"><tr><th>Convocatoria</th><th class="r">Censo</th><th class="r">Particip.</th><th class="r">Votos selección</th><th class="r">% s/ válidos</th><th class="r">Concejales</th></tr>${rows.map(tr).join('')}
     <tr class="tot"><td>Variación</td><td></td><td class="r">${dl ? sgn(dl.part, x => p2(x)) + ' p.' : '—'}</td><td class="r">${dl ? sgn(dl.votos, n0) : '—'}</td><td class="r">${dl ? sgn(dl.pct, p2) + (dl.pct == null ? '' : ' p.') : '—'}</td><td class="r">${dl ? sgn(dl.conc, x => String(x)) : '—'}</td></tr></table>`;
   const ids = Object.keys(S.muni.s || {}), lc = levelCounts(ids, E.idx);

@@ -104,7 +104,18 @@ def main():
     # mesas -> secciones: suma de votos originales
     secs = {}; mesa_keys = set(); dup = 0; mesa_inc = []
     mc = collections.defaultdict(lambda: collections.defaultdict(int))
-    for r in R['mesa_c']: mc[(r['pro'], r['mun'], r['dis'], r['sec'], r['mesa'])][r['cod']] += I(r['votos'])
+    # Voto exterior C.E.R.A. (solo en elecciones que lo tienen, p. ej. Congreso): municipio 999 en 09/10 (provincia 99 en los totales
+    # autonómicos y nacional). No es un territorio: se EXCLUYE de secciones, municipios y mapas, y se registra en validation.json.
+    cera = cfg.get('cera'); CM = cera['municipio'] if cera else None
+    is_cera = lambda r: bool(cera) and (r['mun'] == CM or r['pro'] == '99')
+    cera_x = collections.defaultdict(lambda: {"mesas": 0, "censo_escrutinio": 0, "blancos": 0, "nulos": 0, "votos_candidaturas": 0, "votos_por_candidatura": collections.defaultdict(int)})
+    for r in R['mesa_c']:
+        if is_cera(r): cera_x[r['pro']]["votos_por_candidatura"][r['cod']] += I(r['votos']); continue
+        mc[(r['pro'], r['mun'], r['dis'], r['sec'], r['mesa'])][r['cod']] += I(r['votos'])
+    R['mesa_cera'] = [r for r in R['mesa'] if is_cera(r)]; R['mesa'] = [r for r in R['mesa'] if not is_cera(r)]
+    for r in R['mesa_cera']:
+        x = cera_x[r['pro']]; x["mesas"] += 1; x["censo_escrutinio"] += I(r['censo_esc']); x["blancos"] += I(r['blancos']); x["nulos"] += I(r['nulos']); x["votos_candidaturas"] += I(r['cand'])
+    if cera: R['muni'] = [r for r in R['muni'] if not is_cera(r)]; R['muni_c'] = [r for r in R['muni_c'] if not is_cera(r)]
     for r in R['mesa']:
         mk = (r['pro'], r['mun'], r['dis'], r['sec'], r['mesa'])
         if mk in mesa_keys: dup += 1
@@ -178,6 +189,9 @@ def main():
            "pares_municipio_candidatura_06_vs_10_distintos": d06, "secciones_participacion_mayor_100": over100,
            "municipios_sin_cartografia_publicados_sin_mapa": [{"muni": m, "nombre": v[0], "menor_250": m in small} for m, v in sorted(nocart.items())],
            "municipios_alerta_alineacion": [{"muni": m, "nombre": cart_muni[m][0]} for m in alert]}
+    if cera:   # registro expreso de la exclusión del voto exterior (provincia 99 = totales autonómicos y nacional del C.E.R.A.)
+        val["cera_excluido"] = {"criterio": cera.get('nota', ''), "registros_09": len(R['mesa_cera']),
+            "por_provincia": {p: {**{k: v for k, v in x.items() if k != 'votos_por_candidatura'}, "votos_por_candidatura": dict(x['votos_por_candidatura'])} for p, x in sorted(cera_x.items())}}
     json.dump(val, open(os.path.join(a.out, eid, 'validation.json'), 'w'), ensure_ascii=False, indent=1)
     # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app).
     # Desde v16 cada entrada lleva tipo, date (AAAA-MM-DD, del fichero 02; único campo de fecha) y cartografía; el orden es por fecha (antes, por id),

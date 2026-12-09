@@ -1,0 +1,215 @@
+{
+ "eleccion": "generales-2019-11",
+ "config": {
+  "id": "generales-2019-11",
+  "label": "Generales noviembre 2019",
+  "tipo": "generales",
+  "date": "2019-11-10",
+  "cartografia": "2019",
+  "fuente_fecha": "fichero 02021911.DAT, posiciones 13-20",
+  "suffix": "021911",
+  "files": {
+   "cands": "03",
+   "muni": "05",
+   "muni_c": "06",
+   "mesa": "09",
+   "mesa_c": "10"
+  },
+  "fields": {
+   "cands": {
+    "cod": [
+     9,
+     14
+    ],
+    "siglas": [
+     15,
+     64
+    ],
+    "nombre": [
+     65,
+     214
+    ],
+    "nac": [
+     227,
+     232
+    ]
+   },
+   "muni": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "nombre": [
+     19,
+     118
+    ],
+    "pob": [
+     129,
+     136
+    ],
+    "censo_esc": [
+     150,
+     157
+    ],
+    "blancos": [
+     190,
+     197
+    ],
+    "nulos": [
+     198,
+     205
+    ],
+    "cand": [
+     206,
+     213
+    ],
+    "esc": [
+     214,
+     216
+    ]
+   },
+   "muni_c": {
+    "pro": [
+     10,
+     11
+    ],
+    "mun": [
+     12,
+     14
+    ],
+    "dis": [
+     15,
+     16
+    ],
+    "cod": [
+     17,
+     22
+    ],
+    "votos": [
+     23,
+     30
+    ],
+    "conc": [
+     31,
+     33
+    ]
+   },
+   "mesa": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "sec4": [
+     22,
+     22
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "censo_esc": [
+     31,
+     37
+    ],
+    "blancos": [
+     66,
+     72
+    ],
+    "nulos": [
+     73,
+     79
+    ],
+    "cand": [
+     80,
+     86
+    ]
+   },
+   "mesa_c": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "cod": [
+     24,
+     29
+    ],
+    "votos": [
+     30,
+     36
+    ]
+   }
+  },
+  "encoding": {
+   "cands": "latin-1",
+   "muni": "latin-1",
+   "muni_c": "utf-8",
+   "mesa": "utf-8",
+   "mesa_c": "utf-8"
+  },
+  "totalDistrict": "99",
+  "cera": {
+   "municipio": "999",
+   "nota": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json."
+  },
+  "nota_formato": "Congreso (tipo 02). Mismo formato de registro que las municipales en los ficheros 03, 05, 06, 09 y 10 (FICHEROS.rtf: «formato común para los distintos procesos»). No hay ficheros 11 ni 12: los municipios de menos de 250 habitantes tienen mesas y se tratan como los demás. Los códigos de candidatura son propios de esta convocatoria.",
+  "shapefile": {
+   "name": "SECC_CE_20190101",
+   "crs": "EPSG:25830",
+   "key": "CUSEC",
+   "muni": "CUMUN",
+   "muniName": "NMUN",
+   "proName": "NPRO",
+   "pro": "CPRO"
+  }
+ },
+ "tolerancia_simplificacion_m": 4.0,
+ "proyeccion_entrada": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+ "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+ "entradas_sha256": {
+  "03021911.DAT": "7039164502114f6bc43056ad4e2682fedfa6dc6a4490c9ed5cbaf2d94630b838",
+  "05021911.DAT": "5dd1e23f5f1e65236b6e9a610e915c31a9df1d6dd415c82f41347d4fecd6892e",
+  "06021911.DAT": "7f922b48a0c4001eb5f0af60691fd13d03d956f1e69dfab8f9b740f2dd02f12d",
+  "09021911.DAT": "025a4fff2e81279457fd74a8cbe51f701fa6b42d915e8b0bce67e1763df0067d",
+  "10021911.DAT": "cdf38ba31fe1923eac592db7d876e909b832677f5071dec1887ddc65aade9eff",
+  "SECC_CE_20190101.shp": "12db4493e5d99be16c77689502c0750155db87b7d31699a8ab24ef6bffbf7345",
+  "SECC_CE_20190101.dbf": "5e3c6d91ecb23d92c7379fb542c54e636a4428210e74e4734683510c193e2cdf",
+  "SECC_CE_20190101.prj": "03329a8b83248ce6963187291d05a46dfd70b28854fccb01c3fcabd2a28fdcce"
+ },
+ "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"
+}
