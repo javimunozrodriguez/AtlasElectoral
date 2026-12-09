@@ -1,7 +1,7 @@
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
-import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=17';
-import { CATS } from './strength.js?v=17';
-import { hasConcejales } from './convocatorias.js?v=17';
+import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=18';
+import { CATS } from './strength.js?v=18';
+import { hasConcejales } from './convocatorias.js?v=18';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 export const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';

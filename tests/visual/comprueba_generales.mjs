@@ -34,6 +34,34 @@ await pg.click('.main-nav [data-view=diagnostico]'); await pg.waitForTimeout(800
 const inc = await pg.$$eval('#dx input[data-evinc]', x => x.filter(i => i.checked).map(i => i.dataset.evinc)), pts = await pg.$$eval('#dx .ev-svg .ev-pt', x => x.length);
 check(JSON.stringify(inc.sort()) === JSON.stringify(['generales-2019-04', 'generales-2019-11', 'generales-2023']) && pts >= 1, `Evolución (vista general): por defecto solo generales (${inc.length}), ${pts} punto/s`);
 const yl = await pg.$$eval('#dx .ev-svg text.yr', x => x.map(t => t.textContent)); check(yl.includes('abr 2019') && yl.includes('nov 2019'), 'Evolución: rótulos «abr 2019» / «nov 2019» ' + JSON.stringify(yl));
+// Histórico: general frente a municipal → aviso metodológico y sin variación de participación; entre generales, sin aviso
+const hxMixed = await pg.innerText('#hx'), evopartMixed = await pg.$('#hx [data-viewmode=evopart]');
+check(/Aviso metodológico/.test(hxMixed) && /No equiparable/.test(hxMixed) && !evopartMixed, 'Histórico mixto: aviso metodológico, participación «No equiparable» y sin mapa de variación de participación');
+await pg.click('.main-nav [data-view=historico]'); await pg.waitForTimeout(800); await pg.selectOption('#hx select[data-evo=ref]', 'generales-2019-11'); await pg.waitForTimeout(2000);
+const hxSame = await pg.innerText('#hx'); check(!/Aviso metodológico/.test(hxSame) && !!(await pg.$('#hx [data-viewmode=evopart]')), 'Histórico entre generales: sin aviso y con variación de participación');
+// Diagnóstico con una general: todos los subapartados
+await pg.click('.main-nav [data-view=diagnostico]'); await pg.waitForTimeout(800);
+for (const k of ['situacion', 'fortalezas', 'competitividad', 'sintesis']) { await pg.click(`#dxnav [data-dxsub=${k}]`).catch(() => {}); await pg.waitForTimeout(700); }
+const dxl = (await pg.innerText('#dx')).length; await pg.click('#dxnav [data-dxsub=cruces]'); await pg.waitForTimeout(1200);
+check(dxl > 500 && (await pg.$$eval('#cx svg circle', x => x.length)) === 147, 'Diagnóstico con una general: Situación, Fortalezas, Competitividad, Síntesis y Cruces (147 secciones)');
+// Evolución mixta (vista municipal): se marcan las generales, candidatura principal y una de comparación elegidas a mano en cada convocatoria
+await pg.selectOption('#elec', 'municipales-2023'); await pg.waitForTimeout(2500); await pg.click('.main-nav [data-view=diagnostico]'); await pg.waitForTimeout(800);
+await pg.click('#dxnav [data-dxsub=evolucion]'); await pg.waitForTimeout(3000);
+check(!/Aviso metodológico/.test(await pg.innerText('#dx')), 'Evolución solo municipales: sin aviso');
+for (const g of ['generales-2019-04', 'generales-2019-11', 'generales-2023']) { await pg.check(`#dx input[data-evinc="${g}"]`); await pg.waitForTimeout(900); }
+const pickOpt = async (sel, re) => { if (!(await pg.$(sel)) || await pg.$eval(sel, e => e.disabled)) return ''; const v = await pg.$$eval(sel + ' option', (o, r) => (o.find(x => new RegExp(r).test(x.textContent) && !x.disabled) || {}).value || '', re); if (v) { await pg.selectOption(sel, v); await pg.waitForTimeout(900); } return v; };
+const ALL = ['municipales-2007', 'municipales-2011', 'municipales-2015', 'generales-2019-04', 'municipales-2019', 'generales-2019-11', 'municipales-2023', 'generales-2023'];
+for (const g of ALL) await pickOpt(`#dx select[data-evsel="${g}"]`, '^PSOE');
+await pickOpt('#dx select[data-evadd]', '^PP'); for (const g of ALL) await pickOpt(`#dx select[data-evcsel="${g}"]`, '^PP');
+if (process.env.DBG) console.log(await pg.$$eval('#dx select[data-evsel]', x => x.map(e => [e.dataset.evsel, e.disabled, e.value, e.options.length])), await pg.$$eval('#dx input[data-evinc]', x => x.map(e => [e.dataset.evinc, e.checked])));
+const dxt = await pg.innerText('#dx'), mainPts = await pg.$$eval('#dx .ev-svg .ev-pt.main', x => x.length), cmpPts = await pg.$$eval('#dx .ev-svg .ev-pt.cmp', x => x.length);
+const xls = await pg.$$eval('#dx .ev-svg text.yr', x => x.map(t => t.textContent));
+check(/Aviso metodológico/.test(dxt) && mainPts >= 6 && cmpPts >= 6, `Evolución mixta: aviso metodológico, ${mainPts} puntos de la principal y ${cmpPts} de la comparación con municipales y generales`);
+check(xls.includes('abr 2019') && xls.includes('may 2019') && xls.includes('nov 2019') && xls.includes('jul 2023') && xls.includes('may 2023'), 'Evolución mixta: eje cronológico ' + JSON.stringify(xls));
+await pg.click('#dx [data-evscope=sec]'); await pg.waitForTimeout(800); const so = await pg.$$eval('#dx select[data-evsec] option', o => o.filter(x => x.value).map(x => x.value));
+await pg.selectOption('#dx select[data-evsec]', so[0]); await pg.waitForTimeout(1500); const secPts = await pg.$$eval('#dx .ev-svg .ev-pt', x => x.length);
+check(secPts >= 4, `Evolución mixta por sección (${so[0]}): ${secPts} puntos con correspondencia territorial`);
+await pg.click('#dx [data-evscope=muni]'); await pg.waitForTimeout(500);
 await pg.selectOption('#elec', 'generales-2019-11'); await pg.waitForTimeout(2000); await pick('Vitoria', '01059'); await pg.click('#tabs [data-tab=resumen]'); await pg.waitForTimeout(500);
 const w = await pg.innerText('#panel'); if (process.env.DBG) console.log(w.split('\n').filter(l => /polígono/.test(l)).join(' | ')); check(/sección\(es\) con resultados no tienen polígono/.test(w) && /Distrito 05 - Sección 039|05-039|Sección 039/.test(w), 'general nov. 2019: aviso de secciones con resultados sin polígono (Vitoria-Gasteiz)');
 await pg.selectOption('#elec', 'municipales-2023'); await pg.waitForTimeout(2500); check(await pg.isVisible('.main-nav [data-view=concejales]'), 'de vuelta en municipales: Concejales visible');
