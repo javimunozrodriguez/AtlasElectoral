@@ -2508,5 +2508,23 @@
   }
  ],
  "pares_municipio_candidatura_06_vs_10_distintos": 440,
- "secciones_participacion_mayor_100": []
+ "secciones_participacion_mayor_100": [],
+ "municipios_sin_cartografia_publicados_sin_mapa": [
+  {
+   "muni": "10905",
+   "nombre": "Pueblonuevo de Miramontes",
+   "menor_250": false
+  },
+  {
+   "muni": "29903",
+   "nombre": "Montecorto",
+   "menor_250": false
+  },
+  {
+   "muni": "29904",
+   "nombre": "Serrato",
+   "menor_250": false
+  }
+ ],
+ "municipios_alerta_alineacion": []
 }

@@ -1,12 +1,12 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=14'; import * as C from './calc.js?v=14'; import * as M from './map.js?v=14'; import * as U from './ui.js?v=14'; import { createStore } from './store.js?v=14'; import * as H from './dhondt_view.js?v=14'; import * as X from './cruce.js?v=14'; import * as XV from './cruce_view.js?v=14'; import * as E from './evolucion.js?v=14'; import * as EV from './evolucion_view.js?v=14'; import * as DG from './diagnostico.js?v=14'; import * as DV from './diagnostico_view.js?v=14'; import * as EVD from './diag_evolucion.js?v=14';
+import * as D from './data.js?v=15'; import * as C from './calc.js?v=15'; import * as M from './map.js?v=15'; import * as U from './ui.js?v=15'; import { createStore } from './store.js?v=15'; import * as H from './dhondt_view.js?v=15'; import * as X from './cruce.js?v=15'; import * as XV from './cruce_view.js?v=15'; import * as E from './evolucion.js?v=15'; import * as EV from './evolucion_view.js?v=15'; import * as DG from './diagnostico.js?v=15'; import * as DV from './diagnostico_view.js?v=15'; import * as EVD from './diag_evolucion.js?v=15';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
 const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
 const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
   dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
-  ev: { inc: {}, sel: {}, sigBy: {}, metric: 'pct', sec: '', key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo)
+  ev: { inc: {}, sel: {}, sigBy: {}, metric: 'pct', scope: 'muni', sec: '', cmp: [], seq: 0, key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo). cmp = series de comparación [{ uid, sel: {elección: cod}, sigBy }]
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:');
 // Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
@@ -186,7 +186,7 @@ async function loadEvo() {
 function search(q) {
   const box = $('#results'), n = norm(q.trim()); if (n.length < 2) { box.hidden = true; return; }
   const hits = S.index.filter(x => norm(x[1]).startsWith(n)).concat(S.index.filter(x => !norm(x[1]).startsWith(n) && norm(x[1]).includes(n))).slice(0, 12);
-  box.innerHTML = hits.map(x => `<li data-m="${x[0]}">${U.esc(x[1])} <span>${U.esc(x[2])}${x[3] === 1 ? ' · sin mapa (<250 hab.)' : x[3] === 0 ? ' · sin resultados' : ''}</span></li>`).join('') || '<li class="mut">Sin coincidencias</li>'; box.hidden = false;
+  box.innerHTML = hits.map(x => `<li data-m="${x[0]}">${U.esc(x[1])} <span>${U.esc(x[2])}${x[3] === 1 ? ' · sin mapa (<250 hab.)' : x[3] === 3 ? ' · sin mapa (sin cartografía)' : x[3] === 0 ? ' · sin resultados' : ''}</span></li>`).join('') || '<li class="mut">Sin coincidencias</li>'; box.hidden = false;
 }
 // ---- Cruces (Diagnóstico › Cruces; antes «Análisis» y «Cruce»). Los identificadores internos (#cx, js/cruce.js) se conservan
 function cxCtx() { return X.makeCtx({ secs: S.muni.s, cands: S.cands, off: S.muni.off, sel: S.sel, groupOf: s => S.store.groupOf(s), groups: S.store.groups() }); }
@@ -237,7 +237,8 @@ async function loadEv() {
     for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
       V.inc[e.id] = V.inc[e.id] ?? true;
       const hit = sig && m && m.off ? Object.keys(m.off).find(c => cands[c] === sig) : null;   // memoria por siglas SOLO dentro de la misma convocatoria
-      V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : ''); }
+      V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : '');
+      for (const c of V.cmp) { const sg = c.sigBy[e.id], h = sg && m && m.off ? Object.keys(m.off).find(k => cands[k] === sg) : null; c.sel[e.id] = h || ''; } }
   })();
   V.loading = { key, p }; await p; V.loading = null; buildEvd();
 }
@@ -245,11 +246,16 @@ function buildEvd() {
   const V = S.ev; if (!V.raw || V.key !== S.election + '|' + S.cumun) { S.evd = null; return; }
   const all = [...S.els].sort((a, b) => E.yearOf(a.id) - E.yearOf(b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
     const list = m && m.off && !m.small ? C.resultRows(m, cands).map(x => ({ ...x, name: names[x.cod] || '' })) : [];
-    return { id: e.id, label: e.label, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
-  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election);
-  const muniPts = inc.map(EVD.muniPoint), secPts = V.sec ? inc.map(e => EVD.sectionPoint(e, V.sec, S.election, S.muni, e.idx)) : [];
+    return { id: e.id, label: e.label, date: e.date, short: e.short, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
+  const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election), sec = { sid: V.sec, viewId: S.election, viewMuni: S.muni };
+  // Serie principal + series de comparación: mismas funciones (EVD.seriesPoints → muniPoint / sectionPoint) para todas
+  const series = [{ uid: 'main', main: true, sel: V.sel }, ...V.cmp.map(c => ({ uid: c.uid, main: false, sel: c.sel }))].map((x, i) => {
+    const muniPts = EVD.seriesPoints(inc, id => x.sel[id], 'muni'), secPts = V.sec ? EVD.seriesPoints(inc, id => x.sel[id], 'sec', sec) : [];
+    return { ...x, col: EVD.SERIES_COL[i], muniPts, secPts, name: EVD.seriesName(muniPts, x.main ? 'Candidatura principal' : 'Candidatura ' + (i + 1)) }; });
+  const muniPts = series[0].muniPts, secPts = series[0].secPts, cmpRead = { muniPts: {}, secPts: {} };
+  for (const s of series.slice(1)) { cmpRead.muniPts[s.uid] = EVD.compareRead(muniPts, s.muniPts, series[0].name, s.name); if (V.sec) cmpRead.secPts[s.uid] = EVD.compareRead(secPts, s.secPts, series[0].name, s.name); }
   const secList = Object.keys(S.muni.s || {}).sort(), secN = Object.fromEntries(secList.map(id => [id, S.muni.al ? 0 : EVD.corrCount(id, others.filter(o => !(o.muni && o.muni.al)))]));
-  S.evd = { entries: all, muniPts, secPts, secList, secN, others: others.length, viewLabel: evoLabel(S.election),
+  S.evd = { entries: all, series, cmpRead, maxCmp: EVD.MAX_CMP, muniPts, secPts, secList, secN, others: others.length, viewLabel: evoLabel(S.election),
     muniRead: EVD.interpret(muniPts, 'Municipio', V.metric), secRead: V.sec ? EVD.interpret(secPts, U.secLabel(V.sec), V.metric) : null };
 }
 function renderDx() {
@@ -288,7 +294,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v14';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v15';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
@@ -330,20 +336,26 @@ async function init() {
     renderDxNav(); if (dxCruces()) { initCx(); renderCx(); } else refresh(false); };
   $('#dx').onclick = e => { const c = s => e.target.closest(s), inf = c('[data-dxinfo]'), so = c('[data-dxsort]'), sec = c('[data-dxsec]'), go = c('[data-dxgo]'), mp = c('[data-dxmap]');
     const em = c('[data-evmet]');
+    const esc_ = c('[data-evscope]'), del = c('[data-evdel]');
     if (em) { S.ev.metric = em.dataset.evmet; renderDx(); } else if (c('[data-evall]')) { for (const k of Object.keys(S.ev.inc)) S.ev.inc[k] = true; renderDx(); }
-    else if (c('[data-evclear]')) { for (const k of Object.keys(S.ev.sel)) S.ev.sel[k] = ''; S.ev.sigBy = {}; renderDx(); }
+    else if (esc_) { S.ev.scope = esc_.dataset.evscope; renderDx(); }
+    else if (del) { S.ev.cmp = S.ev.cmp.filter(x => x.uid !== del.dataset.evdel); renderDx(); }
+    else if (c('[data-evclear]')) { for (const k of Object.keys(S.ev.sel)) S.ev.sel[k] = ''; S.ev.sigBy = {}; for (const x of S.ev.cmp) { for (const k of Object.keys(x.sel)) x.sel[k] = ''; x.sigBy = {}; } renderDx(); }
     else if (inf) { S.info[inf.dataset.dxinfo] = !S.info[inf.dataset.dxinfo]; renderDx(); }
     else if (so) { const k = so.dataset.dxsort, F = S.dx.sort; S.dx.sort = { k, dir: F.k === k ? -F.dir : (k === 'id' || k === 'dist' || k === 'cat' ? 1 : -1) }; renderDx(); }
     else if (c('[data-dxall]')) { S.dx.all = !S.dx.all; renderDx(); }
     else if (go) setDxSub(go.dataset.dxgo);
     else if (mp) { S.mode = mp.dataset.dxmap; S.dx.mapMode[S.dx.sub] = S.mode; refresh(false); }
     else if (sec) dxFocus(sec.dataset.dxsec); };
-  const evPick = id => { S.ev.sec = id; if (S.dx.sub !== 'evolucion') setDxSub('evolucion'); else refresh(false); };
+  const evPick = id => { S.ev.sec = id; S.ev.scope = 'sec'; if (S.dx.sub !== 'evolucion') setDxSub('evolucion'); else refresh(false); };
   $('#map').onclick = e => { const b = e.target.closest && e.target.closest('[data-evpick]'); if (b) evPick(b.dataset.evpick); };
   $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
   $('#dx').onchange = e => { const t = e.target, ds = t.dataset;
     if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; renderDx(); return; }
     if (ds.evsel) { S.ev.sel[ds.evsel] = t.value; const r = S.ev.raw[ds.evsel].res; if (t.value && r) S.ev.sigBy[ds.evsel] = r.cands[t.value]; else delete S.ev.sigBy[ds.evsel]; renderDx(); return; }
+    if ('evadd' in ds) { if (!t.value || S.ev.cmp.length >= EVD.MAX_CMP) return; const uid = 'c' + (++S.ev.seq), x = { uid, sel: {}, sigBy: {} };
+      if (t.value !== '*') { x.sel[S.election] = t.value; x.sigBy[S.election] = S.cands[t.value]; } S.ev.cmp.push(x); renderDx(); return; }
+    if (ds.evcsel) { const x = S.ev.cmp.find(q => q.uid === ds.evs); if (!x) return; x.sel[ds.evcsel] = t.value; const r = S.ev.raw[ds.evcsel].res; if (t.value && r) x.sigBy[ds.evcsel] = r.cands[t.value]; else delete x.sigBy[ds.evcsel]; renderDx(); return; }
     if ('evsec' in ds) { S.ev.sec = t.value; refresh(false); if (t.value) dxFocus(t.value); return; }
     const k = ds.dxf; if (!k) return;
     if (k === 'thr') { const v = +String(e.target.value).replace(',', '.'); if (!(v > 0)) return; S.dx.thr = v; } else S.dx[k] = e.target.value;

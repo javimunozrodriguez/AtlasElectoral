@@ -5,15 +5,22 @@
 //  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
 //  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
-import { totals, pct, votesOf } from './calc.js?v=14';
-import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=14';
+import { totals, pct, votesOf } from './calc.js?v=15';
+import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=15';
 
 // Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
 export const ECRIT = { stable: 1, big: 3 };
 export const LV = { self: 'Convocatoria de referencia', C: 'Comparable (IoU ≥ 0,98)', P: 'Con cautela (IoU 0,95 – 0,98)' };
 
 // e = { id, label, muni, cands, names, cod } (cod = candidatura elegida en ESA convocatoria, o '' / null)
-const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
+// Posición temporal de una convocatoria en el eje X. Preparado para otras arenas (generales, autonómicas): si data/elections.json
+// trae «date» (AAAA-MM-DD) se usa; si no, el año del identificador y, si lo hay, el mes (p. ej. generales-2019-04 / generales-2019-11).
+// «short» (opcional en elections.json) sustituye al año como rótulo del eje cuando dos convocatorias comparten año.
+export function timeOf(e) {
+  const d = String(e.date || '').match(/^(\d{4})-(\d{2})/) || String(e.id).match(/(\d{4})(?:[-_](\d{2}))?/);
+  return d ? +d[1] + (d[2] ? (+d[2] - 1) / 12 : 0) : 0;
+}
+const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), t: timeOf(e), xl: e.short || String(yearOf(e.id)), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
 export function muniPoint(e) {
   const p = base(e);
   if (!e.muni) return { ...p, ok: false, why: 'El municipio no figura en esta convocatoria.' };
@@ -75,4 +82,34 @@ export function interpret(points, scope, metric = 'pct', crit = ECRIT) {
   const caut = P.filter(p => p.lvl === 'P'); if (caut.length) it.push(`Con cautela: en ${caut.map(p => p.year).join(', ')} la sección equivalente tiene límites ligeramente distintos (IoU entre 0,95 y 0,98).`);
   if (P.length < points.length) it.push('La serie tiene huecos: las variaciones se calculan solo entre convocatorias con datos.');
   return { obs, ind, it, n: P.length };
+}
+
+// ---- Comparación de varias candidaturas (v15). Cada serie = una candidatura elegida A MANO en cada convocatoria (sin equivalencias
+// automáticas). Los puntos se calculan con las MISMAS funciones que la serie principal (muniPoint / sectionPoint), así que comparten
+// fuente (suma de mesas), correspondencia territorial (tablas de comparabilidad) y tratamiento de los huecos (Datos no disponibles).
+export const MAX_CMP = 5;
+// Colores: principal = rojo corporativo; comparación = paleta categórica validada (daltonismo y visión normal), en orden fijo, nunca rotada
+export const SERIES_COL = ['#d6001c', '#257de0', '#00b894', '#6a4ce2', '#008a17', '#ee7fac'];
+// entries = convocatorias incluidas (como en muniPoint); codOf(id) = candidatura de la serie en esa convocatoria; scope 'muni' | 'sec'
+export function seriesPoints(entries, codOf, scope, sec) {
+  return entries.map(e => { const x = { ...e, cod: codOf(e.id) || '' };
+    return scope === 'sec' ? sectionPoint(x, sec.sid, sec.viewId, sec.viewMuni, e.idx) : muniPoint(x); });
+}
+// Nombre de una serie para la leyenda: las denominaciones elegidas (de la más reciente a la más antigua), sin fusionarlas
+export function seriesName(points, fallback) {
+  const s = [...new Set(points.filter(p => p.siglas).sort((a, b) => b.t - a.t).map(p => p.siglas))];
+  return s.length ? s.join(' / ') : fallback;
+}
+// Lectura comparativa (solo describe): distancia en puntos entre la principal y otra serie en las convocatorias con dato en ambas
+export function compareRead(main, other, mainName, otherName) {
+  const byId = Object.fromEntries(other.filter(p => p.ok).map(p => [p.id, p])), both = main.filter(p => p.ok && byId[p.id]).sort((a, b) => a.t - b.t);
+  const d = p => p.pct - byId[p.id].pct, out = { obs: [], ind: [], it: [], n: both.length };
+  if (!both.length) { out.it.push(`${mainName} y ${otherName} no coinciden con datos en ninguna convocatoria: no se calcula la distancia.`); return out; }
+  out.obs.push(`Convocatorias con dato en ambas: ${both.map(p => p.xl).join(', ')}.`);
+  out.ind.push(`Distancia (${mainName} − ${otherName}): ${both.map(p => `${p.xl} ${sg(d(p), fp)} p.`).join(' · ')}`);
+  if (both.length >= 2) { const a = both[0], b = both[both.length - 1], ch = d(b) - d(a), ab = Math.abs(d(b)) - Math.abs(d(a));
+    out.it.push(Math.abs(ch) < ECRIT.stable ? `Entre ${a.xl} y ${b.xl} la distancia apenas cambia (menos de ${ft(ECRIT.stable)} punto).`
+      : Math.sign(d(a)) !== Math.sign(d(b)) && d(a) !== 0 && d(b) !== 0 ? `Entre ${a.xl} y ${b.xl} se invierte el orden: ${d(b) > 0 ? mainName : otherName} pasa a ir por delante.`
+      : `Entre ${a.xl} y ${b.xl} la distancia ${ab < 0 ? 'se reduce' : 'aumenta'} en ${fp(Math.abs(ab))} puntos.`); }
+  return out;
 }

@@ -5,7 +5,7 @@
 //  · Comparabilidad por pareja de convocatorias (tabla data/comparabilidad/<antigua>__<reciente>/<prov>.json, IoU sobre cartografía original):
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N (< 0,95) no comparable → «Datos no disponibles», sin variación.
 //  · Sin repartos estimados entre secciones divididas o fusionadas.
-import { totals, pct, votesOf, sumSections } from './calc.js?v=14';
+import { totals, pct, votesOf, sumSections } from './calc.js?v=15';
 
 export const LEVELS = { C: 'Comparable', P: 'Comparable con cautela', N: 'No comparable' };
 export const yearOf = id => +(String(id).match(/(\d{4})/) || [0, 0])[1];

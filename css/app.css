@@ -294,3 +294,14 @@ body[data-view=diagnostico] aside{display:none}
 .ev-svg .ev-pt .v{fill:var(--ink);font-weight:700;font-size:12px}.ev-svg .ev-na text{fill:var(--mut);font-style:italic;font-size:12px}
 .ev-k{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px -1px 8px}.ev-k.ok{background:var(--red)}.ev-k.caut{background:#fff;border:2.5px solid #d98b00}
 .ev-t tr.na td{color:var(--mut)}
+/* Diagnóstico › Evolución: varias candidaturas (v15) */
+.ev-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px -1px 0}.ev-sw.main{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--red)}
+.ev-colh{white-space:nowrap}.ev-del{border:0;background:none;color:var(--mut);font-size:16px;line-height:1;padding:0 4px;cursor:pointer}.ev-del:hover{color:var(--red)}
+.ev-add select{max-width:300px}.ev-ctl{align-items:center}.ev-ctl>span{color:var(--mut);font-size:13px}.ev-ctl .seg{margin:0}
+.ev-svg .ev-line.main{stroke-width:3.5}.ev-svg .ev-line.cmp.caut,.ev-svg .ev-line.main.caut{stroke-dasharray:6 4}
+.ev-svg .ev-pt.cmp circle{stroke:#fff;stroke-width:1.5}.ev-svg .ev-band{fill:transparent;cursor:help}.ev-svg .ev-band:hover{fill:rgba(0,0,0,.035)}
+.ev-svg .ev-nd circle{fill:#fff;stroke-width:1.8}.ev-svg .ev-nd line{stroke-width:1.6}
+.ev-leg{display:flex;flex-wrap:wrap;gap:4px 16px}.ev-li{display:inline-flex;align-items:center;color:var(--ink)}.ev-ln{display:inline-block;width:20px;height:3px;border-radius:2px;margin-right:6px}.ev-li.main .ev-ln{height:5px}
+.ev-k.nd{background:#fff;border:1.8px solid var(--mut);position:relative}.ev-k.cautm{background:#fff;border:2.5px solid var(--ink)}
+.ev-cmp td.na{color:var(--mut)}.ev-cmp td{vertical-align:top}.ev-det{margin-top:8px}.ev-det summary{cursor:pointer;color:var(--mut)}
+#dx .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
