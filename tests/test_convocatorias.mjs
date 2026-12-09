@@ -1,9 +1,9 @@
-// Pruebas de la arquitectura v17 (convocatorias por fecha/tipo/cartografía, geometría compartida, comparabilidad por cartografía).
+// Pruebas de la arquitectura v18 (convocatorias por fecha/tipo/cartografía, geometría compartida, comparabilidad por cartografía).
 // Uso: node tests/test_convocatorias.mjs   (lee data/ real; no modifica nada)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const seen = []; let blocked = new Set();
 globalThis.fetch = async u => { seen.push(u); const f = String(u).split('?')[0], ok = !blocked.has(f) && fs.existsSync(f); return { ok, status: ok ? 200 : 404, json: async () => JSON.parse(fs.readFileSync(f)) }; };
-const C = await import('../js/convocatorias.js?v=17'), E = await import('../js/evolucion.js?v=17');
+const C = await import('../js/convocatorias.js?v=18'), E = await import('../js/evolucion.js?v=18');
 const J = f => JSON.parse(fs.readFileSync(f));
 
 // 1. Metadatos: toda convocatoria lleva tipo, fecha (de los ficheros 02) y cartografía registrada
@@ -41,7 +41,7 @@ C.register(els, cartos); assert.deepEqual(els.map(e => C.shortOf(e.id)), ['2023'
 C.register([], []); assert.deepEqual(C.pairOf('municipales-2023', 'municipales-2007'), ['municipales-2007', 'municipales-2023']); assert.equal(C.cartoOf('municipales-2023'), null);
 
 // 3. Correspondencia identidad (misma cartografía)
-const D = await import('../js/data.js?v=17');
+const D = await import('../js/data.js?v=18');
 const idx = E.matchIndex(D.IDENTITY, true); assert.deepEqual(E.matchOf(idx, '0905901001'), { other: '0905901001', iou: 1, lvl: 'C' });
 
 // 4. Carga real con data.js: geometría compartida, comparabilidad por cartografía y respaldos
@@ -109,4 +109,4 @@ for (const e of gen) {
   assert.equal(cera, 0, e.id + ': CERA fuera de municipios y secciones'); assert.ok(small > 1000 && smallMap === small, `${e.id}: ${smallMap}/${small} municipios < 250 hab. con mapa`);
   assert.ok(ix.every(x => x[3] === 2 || x[3] === 3), e.id + ': todos los municipios con mapa o sin cartografía');
 }
-console.log(`OK convocatorias v17 (${nSec} secciones, ${nTab} tablas):`+' metadatos y fechas, orden por fecha (2019-04 < 2019-05 < 2019-11), identidad por cartografía, geometría compartida = anterior, rutas anteriores como respaldo, identificadores compatibles, tablas migradas idénticas');
+console.log(`OK convocatorias v18 (${nSec} secciones, ${nTab} tablas):`+' metadatos y fechas, orden por fecha (2019-04 < 2019-05 < 2019-11), identidad por cartografía, geometría compartida = anterior, rutas anteriores como respaldo, identificadores compatibles, tablas migradas idénticas');

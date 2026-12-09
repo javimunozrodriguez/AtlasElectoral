@@ -14,6 +14,9 @@ export const dateOf = id => meta(id)?.date || '';
 export const tipoOf = id => meta(id)?.tipo || (/^municipales/.test(id) ? 'municipales' : /^generales/.test(id) ? 'generales' : null);
 // Concejales (y por tanto D'Hondt, barrera del 5 % y la sección «Concejales») solo existen en las municipales. Sin tipo: municipales (como hasta v15).
 export const hasConcejales = id => tipoOf(id) !== 'generales';
+// ¿Se mezclan tipos (municipales y generales)? Entonces los censos y las convocatorias no son equivalentes (aviso metodológico).
+export const mixedTypes = ids => new Set((ids || []).map(tipoOf)).size > 1;
+export const MIXED_WARN = 'Se mezclan elecciones municipales y generales. Son convocatorias distintas: el censo no es el mismo (en las generales votan también los residentes en el extranjero, el C.E.R.A., que aquí se excluye de municipios y secciones; en las municipales votan los extranjeros de la UE y de países con convenio), y cambian las candidaturas, la campaña y la movilización. Las diferencias de porcentaje entre ambas no miden un cambio de apoyo a la misma opción, y la participación de unas y otras no es directamente comparable.';
 export const cartoOf = id => meta(id)?.cartografia || null;
 // Cartografía con geometría compartida en data/geo/<id> (registro data/cartografias.json, estado «disponible»)
 export const cartoReady = c => !!c && R.cartos.get(c)?.estado === 'disponible';

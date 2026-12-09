@@ -1,8 +1,9 @@
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
-import { esc, n0, p2, secLabel } from './ui.js?v=17';
-import { CATS, CRIT, strength } from './diagnostico.js?v=17';
-import { ECRIT, LV } from './diag_evolucion.js?v=17';
+import { esc, n0, p2, secLabel } from './ui.js?v=18';
+import { CATS, CRIT, strength } from './diagnostico.js?v=18';
+import { ECRIT, LV } from './diag_evolucion.js?v=18';
+import { mixedTypes, MIXED_WARN } from './convocatorias.js?v=18';
 
 export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 export const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
@@ -219,10 +220,11 @@ function evolucion(S, R) {
       <p class="leg"><i class="ev-k nd"></i>Sin dato (marca bajo el eje: no es cero, no se une con línea)${sec ? ' · <i class="ev-k cautm"></i>Con cautela (IoU 0,95 – 0,98; punto hueco, línea discontinua)' : ''}</p>`
     : sec ? `<p class="leg"><i class="ev-k ok"></i>Comparable (IoU ≥ 0,98) <i class="ev-k caut"></i>Con cautela (IoU 0,95 – 0,98; línea discontinua) · <b>n/d</b> no comparable o sin dato</p>`
     : `<p class="leg"><i class="ev-k ok"></i>Dato de la convocatoria · <b>n/d</b> datos no disponibles (sin línea: no se interpola)</p>`;
+  const mixed = mixedTypes(Dd.entries.filter(e => e.inc).map(e => e.id)), mixWarn = mixed ? `<p class="warn ev-mix">⚠ <b>Aviso metodológico.</b> ${esc(MIXED_WARN)}${met === 'votos' ? ' Con votos absolutos la diferencia de censo pesa todavía más: el porcentaje es más comparable.' : ''}</p>` : '';
   const scopeName = sec ? (V.sec ? secLabel(V.sec) : 'Sección') : 'Municipio', mainRead = sec ? Dd.secRead : Dd.muniRead;
   const cmpReads = multi && mainRead ? cmp.map(s => `<h4>${swatch(SER[0])}${esc(SER[0].name)} frente a ${swatch(s)}${esc(s.name)}</h4>${reading(Dd.cmpRead[key][s.uid])}`).join('') : '';
   const body = sec && !V.sec ? '<p class="mut">Elige una sección en el selector o pulsa una sección del mapa. El mapa colorea cada sección según en cuántas convocatorias tiene una sección equivalente fiable.</p>'
-    : `<div class="ev-chart">${lineChart(multi ? chartSeries : SER[0][key], met, sec ? 'Evolución de la sección' : 'Evolución municipal')}</div>${legend}
+    : `${mixWarn}<div class="ev-chart">${lineChart(multi ? chartSeries : SER[0][key], met, sec ? 'Evolución de la sección' : 'Evolución municipal')}</div>${legend}
       ${multi ? `<h4>${swatch(SER[0])}Candidatura principal · ${esc(scopeName)}</h4>` : ''}${reading(mainRead)}${cmpReads}${multi ? cmpTable(SER, key, sec ? V.sec : null) : ''}
       ${multi ? `<details class="ev-det"><summary>Detalle de la candidatura principal</summary>${ptTable(SER[0][key], sec ? V.sec : null)}</details>` : ptTable(SER[0][key], sec ? V.sec : null)}`;
   return `${head(S, R, 'Evolución')}

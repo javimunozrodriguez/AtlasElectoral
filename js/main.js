@@ -1,12 +1,12 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=17'; import * as CV from './convocatorias.js?v=17'; import * as C from './calc.js?v=17'; import * as M from './map.js?v=17'; import * as U from './ui.js?v=17'; import { createStore } from './store.js?v=17'; import * as H from './dhondt_view.js?v=17'; import * as X from './cruce.js?v=17'; import * as XV from './cruce_view.js?v=17'; import * as E from './evolucion.js?v=17'; import * as EV from './evolucion_view.js?v=17'; import * as DG from './diagnostico.js?v=17'; import * as DV from './diagnostico_view.js?v=17'; import * as EVD from './diag_evolucion.js?v=17';
+import * as D from './data.js?v=18'; import * as CV from './convocatorias.js?v=18'; import * as C from './calc.js?v=18'; import * as M from './map.js?v=18'; import * as U from './ui.js?v=18'; import { createStore } from './store.js?v=18'; import * as H from './dhondt_view.js?v=18'; import * as X from './cruce.js?v=18'; import * as XV from './cruce_view.js?v=18'; import * as E from './evolucion.js?v=18'; import * as EV from './evolucion_view.js?v=18'; import * as DG from './diagnostico.js?v=18'; import * as DV from './diagnostico_view.js?v=18'; import * as EVD from './diag_evolucion.js?v=18';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
 const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
 const S = { election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
   dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
-  ev: { inc: {}, sel: {}, sigBy: {}, metric: 'pct', scope: 'muni', sec: '', cmp: [], seq: 0, key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo). cmp = series de comparación [{ uid, sel: {elección: cod}, sigBy }]
+  ev: { inc: {}, incUser: {}, sel: {}, sigBy: {}, metric: 'pct', scope: 'muni', sec: '', cmp: [], seq: 0, key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo). cmp = series de comparación [{ uid, sel: {elección: cod}, sigBy }]
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:');
 // Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
@@ -177,6 +177,7 @@ async function loadEvo() {
   const V = S.evo; V.others = S.els.filter(e => e.id !== S.election); V.selCur = new Set(); V.selRef = new Set(); V.refMuni = null; V.table = null; V.idx = {};
   if (!V.others.length) { V.ref = null; return; }
   if (!V.others.some(o => o.id === V.ref)) V.ref = (V.others.find(o => CV.tipoOf(o.id) === CV.tipoOf(S.election)) || V.others[0]).id;   // por defecto, la más reciente del mismo tipo
+  if (S.mode === 'evopart' && CV.mixedTypes([S.election, V.ref])) S.mode = 'comparab';   // municipales frente a generales: la participación no es equiparable
   if (!S.muni || S.muni.small) return;
   const p = S.cumun.slice(0, 2), [old] = E.pairOf(S.election, V.ref);   // orden por fecha (js/convocatorias.js)
   const [res, cmp] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparabilityFor(S.election, V.ref, p)]), table = cmp.table;
@@ -235,7 +236,9 @@ async function loadEv() {
     if (S.election + '|' + S.cumun !== key) return;
     V.raw = raw; V.key = key; V.sec = '';
     for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
-      V.inc[e.id] = V.inc[e.id] ?? CV.tipoOf(e.id) === CV.tipoOf(S.election);   // por defecto, solo las del mismo tipo que la vista (no se mezclan municipales y generales salvo que el usuario las marque)
+      // Por defecto, solo las del mismo tipo que la vista (no se mezclan municipales y generales salvo que el usuario las marque). El valor por defecto
+      // se recalcula al cambiar de convocatoria; lo que el usuario haya marcado o desmarcado a mano se respeta.
+      if (!V.incUser[e.id]) V.inc[e.id] = CV.tipoOf(e.id) === CV.tipoOf(S.election);
       const hit = sig && m && m.off ? Object.keys(m.off).find(c => cands[c] === sig) : null;   // memoria por siglas SOLO dentro de la misma convocatoria
       V.sel[e.id] = hit || (e.id === S.election ? S.dx.cod || '' : '');
       for (const c of V.cmp) { const sg = c.sigBy[e.id], h = sg && m && m.off ? Object.keys(m.off).find(k => cands[k] === sg) : null; c.sel[e.id] = h || ''; } }
@@ -298,7 +301,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v17';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v18';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els;   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
   // Un único selector. Si hay municipales y generales, se agrupan («Municipales» / «Generales»), cada grupo de la más reciente a la más antigua
@@ -346,7 +349,7 @@ async function init() {
   $('#dx').onclick = e => { const c = s => e.target.closest(s), inf = c('[data-dxinfo]'), so = c('[data-dxsort]'), sec = c('[data-dxsec]'), go = c('[data-dxgo]'), mp = c('[data-dxmap]');
     const em = c('[data-evmet]');
     const esc_ = c('[data-evscope]'), del = c('[data-evdel]');
-    if (em) { S.ev.metric = em.dataset.evmet; renderDx(); } else if (c('[data-evall]')) { for (const k of Object.keys(S.ev.inc)) S.ev.inc[k] = true; renderDx(); }
+    if (em) { S.ev.metric = em.dataset.evmet; renderDx(); } else if (c('[data-evall]')) { for (const k of Object.keys(S.ev.inc)) { S.ev.inc[k] = true; S.ev.incUser[k] = true; } renderDx(); }
     else if (esc_) { S.ev.scope = esc_.dataset.evscope; renderDx(); }
     else if (del) { S.ev.cmp = S.ev.cmp.filter(x => x.uid !== del.dataset.evdel); renderDx(); }
     else if (c('[data-evclear]')) { for (const k of Object.keys(S.ev.sel)) S.ev.sel[k] = ''; S.ev.sigBy = {}; for (const x of S.ev.cmp) { for (const k of Object.keys(x.sel)) x.sel[k] = ''; x.sigBy = {}; } renderDx(); }
@@ -360,7 +363,7 @@ async function init() {
   $('#map').onclick = e => { const b = e.target.closest && e.target.closest('[data-evpick]'); if (b) evPick(b.dataset.evpick); };
   $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
   $('#dx').onchange = e => { const t = e.target, ds = t.dataset;
-    if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; renderDx(); return; }
+    if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; S.ev.incUser[ds.evinc] = true; renderDx(); return; }
     if (ds.evsel) { S.ev.sel[ds.evsel] = t.value; const r = S.ev.raw[ds.evsel].res; if (t.value && r) S.ev.sigBy[ds.evsel] = r.cands[t.value]; else delete S.ev.sigBy[ds.evsel]; renderDx(); return; }
     if ('evadd' in ds) { if (!t.value || S.ev.cmp.length >= EVD.MAX_CMP) return; const uid = 'c' + (++S.ev.seq), x = { uid, sel: {}, sigBy: {} };
       if (t.value !== '*') { x.sel[S.election] = t.value; x.sigBy[S.election] = S.cands[t.value]; } S.ev.cmp.push(x); renderDx(); return; }

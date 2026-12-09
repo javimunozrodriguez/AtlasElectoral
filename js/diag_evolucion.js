@@ -5,9 +5,9 @@
 //  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
 //  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
-import { totals, pct, votesOf } from './calc.js?v=17';
-import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=17';
-import * as CV from './convocatorias.js?v=17';
+import { totals, pct, votesOf } from './calc.js?v=18';
+import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=18';
+import * as CV from './convocatorias.js?v=18';
 
 // Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
 export const ECRIT = { stable: 1, big: 3 };
