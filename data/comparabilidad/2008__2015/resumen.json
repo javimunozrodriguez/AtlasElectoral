@@ -1,0 +1,59 @@
+{
+ "par": [
+  "cartografia-2008",
+  "municipales-2015"
+ ],
+ "cartografias": [
+  "2008",
+  "2015"
+ ],
+ "umbrales": {
+  "comparable": 0.98,
+  "cautela": 0.95
+ },
+ "secciones_a": 35598,
+ "secciones_b": 36229,
+ "comparables": 23558,
+ "cautela": 2463,
+ "no_comparables": 9577,
+ "pct_comparables": 66.18,
+ "misma_seccion_con_otro_codigo": 437,
+ "mismo_codigo_otro_territorio": 7307,
+ "b_sin_pareja": 10208,
+ "alerta_alineacion": {
+  "municipios": 91,
+  "secciones_excluidas": 2972
+ },
+ "claves_repetidas": {
+  "a": [],
+  "b": []
+ },
+ "registros_sin_clave": {
+  "a": 0,
+  "b": 0
+ },
+ "entradas": {
+  "a": {
+   "gpkg": "b65bf996a35fc3452e050c40615bab624a4125264c815c61218d0bc9d51946e9",
+   "capa": "secciones_2008_etrs89_utm30",
+   "srs": 25830
+  },
+  "b": {
+   "shp": "9140d54dc782e2a06f6d80a540fe41e576cadcd178227f0a8e623caa36cef76c",
+   "dbf": "9ce2b2173e236621e22815f60a8803460e549304c821ee62802cf3162e7eedf3",
+   "prj": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]"
+  }
+ },
+ "calculo": {
+  "pares_evaluados_green": 25518,
+  "pares_recalculados_por_barrido": 12080,
+  "hueco_max_m": 1424.2843,
+  "verificacion_por_barrido": {
+   "criterio": "pareja elegida con 0.9 ≤ IoU < 1; si difiere más de 0.002, se usa el barrido",
+   "verificados": 28540,
+   "corregidos": 2,
+   "dif_max": 0.0051
+  }
+ },
+ "metodo": "IoU exacto (teorema de Green, pipeline/overlay.py) sobre coordenadas ETRS89/UTM30 originales; si el contorno de la intersección no cierra o el resultado es imposible, se recalcula por barrido de líneas"
+}

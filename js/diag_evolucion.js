@@ -5,9 +5,9 @@
 //  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
 //  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
-import { totals, pct, votesOf } from './calc.js?v=18';
-import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=18';
-import * as CV from './convocatorias.js?v=18';
+import { totals, pct, votesOf } from './calc.js?v=19';
+import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=19';
+import * as CV from './convocatorias.js?v=19';
 
 // Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
 export const ECRIT = { stable: 1, big: 3 };
@@ -50,7 +50,8 @@ export function sectionPoint(e, sid, viewId, viewMuni, idx) {
   const t = totals(s); if (t.validos <= 0) return { ...p, ok: false, lvl, iou, other, why: 'La sección no tiene votos válidos.' };
   if (!(e.muni.off || {})[e.cod]) return { ...p, ok: false, lvl, iou, other, why: 'La candidatura seleccionada no se presenta en este municipio.' };
   const v = votesOf(s, [e.cod]);
-  return { ...p, ok: true, lvl, iou, other, votos: v, validos: t.validos, pct: pct(v, t.validos) };
+  const av = Object.keys((e.muni.av || {})[other] || {});   // v19: avisos de la sección en esa convocatoria (p. ej. delimitación incierta, generales 2015)
+  return { ...p, ok: true, lvl, iou, other, votos: v, validos: t.validos, pct: pct(v, t.validos), ...(av.length ? { av } : {}) };
 }
 // Número de convocatorias (además de la vista) en las que una sección tiene correspondencia fiable (C o P): para el mapa
 export function corrCount(sid, others) { let n = 0; for (const o of others) if (o.idx) { const m = matchOf(o.idx, sid); if (m.lvl !== 'N' && m.other) n++; } return n; }

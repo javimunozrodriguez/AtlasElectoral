@@ -1,5 +1,5 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=18'; import * as CV from './convocatorias.js?v=18'; import * as C from './calc.js?v=18'; import * as M from './map.js?v=18'; import * as U from './ui.js?v=18'; import { createStore } from './store.js?v=18'; import * as H from './dhondt_view.js?v=18'; import * as X from './cruce.js?v=18'; import * as XV from './cruce_view.js?v=18'; import * as E from './evolucion.js?v=18'; import * as EV from './evolucion_view.js?v=18'; import * as DG from './diagnostico.js?v=18'; import * as DV from './diagnostico_view.js?v=18'; import * as EVD from './diag_evolucion.js?v=18';
+import * as D from './data.js?v=19'; import * as CV from './convocatorias.js?v=19'; import * as C from './calc.js?v=19'; import * as M from './map.js?v=19'; import * as U from './ui.js?v=19'; import { createStore } from './store.js?v=19'; import * as H from './dhondt_view.js?v=19'; import * as X from './cruce.js?v=19'; import * as XV from './cruce_view.js?v=19'; import * as E from './evolucion.js?v=19'; import * as EV from './evolucion_view.js?v=19'; import * as DG from './diagnostico.js?v=19'; import * as DV from './diagnostico_view.js?v=19'; import * as EVD from './diag_evolucion.js?v=19';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
@@ -116,7 +116,9 @@ const popFn = id => {
     if (x.lvl === 'N') extra = `<p class="tgt"><b>Comparación con ${U.esc(ref)}: datos no disponibles.</b><br>${x.iou != null ? `La sección con el mismo código cambió de límites (IoU ${U.p2(x.iou)} &lt; 0,95).` : 'No hay ninguna sección equivalente (IoU ≥ 0,95) en la otra convocatoria.'} No se calculan variaciones ni se reparten votos.</p>`;
     else { const f = S.mode === 'comparab' ? null : (S.mode === 'evopart' ? 'Participación' : 'Selección (% s/ válidos)');
       extra = `<p class="tgt"><b>${E.LEVELS[x.lvl]}</b> con ${U.esc(ref)} (IoU ${U.p2(x.iou)})${x.other !== id ? `<br>En ${U.esc(ref)} es la ${U.secLabel(x.other)} (cambió de código)` : ''}${x.lvl === 'P' ? '<br>⚠ Límites ligeramente distintos: interpreta la variación con cautela.' : ''}
-        ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`; }
+        ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`;
+      const ra = S.evo.refMuni && S.evo.refMuni.av && S.evo.refMuni.av[x.other];   // v19: avisos de la sección equivalente en la otra convocatoria (p. ej. delimitación incierta en 2015)
+      if (ra) extra += `<p class="mut">En ${U.esc(ref)}:</p>${U.secAvisos(ra)}`; }
     return U.popup(S, id, s, extra);
   }
   if (S.mode === 'dx:sec') return U.popup(S, id, s, `<p class="tgt">Sección equivalente fiable en <b>${v.vals[id] ?? '—'} de ${v.n}</b> convocatorias.<br><button class="link" data-evpick="${id}">Ver la evolución de esta sección</button></p>`);
@@ -164,7 +166,7 @@ async function selectMuni0(cumun) {
   S.muni = null; S.geo = []; M.clear();
   if (e[3] === 0) { S.tab = 'resumen'; $('#panel').innerHTML = `<h2>${U.esc(e[1])}</h2><p class="sub">${U.esc(e[2])}</p><p class="warn">Este municipio tiene polígono en la cartografía pero no aparece en ningún fichero de resultados.</p>`; $('#tabs').innerHTML = U.tabsHtml('resumen'); return; }
   const { res, geo } = await D.province(S.election, cumun.slice(0, 2));
-  S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {};
+  S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {}; S.tr = res.tr || {};
   if (S.muni.small) { S.tab = 'resumen'; refresh(true); return; }
   S.geo = geo.features.filter(f => f.properties.id.startsWith(cumun)); S.geoNr = new Set(S.geo.filter(f => f.properties.nr || !(f.properties.id in (S.muni.s || {}))).map(f => f.properties.id));   // «sin resultados»: la geometría compartida (v16) no lo trae; se deduce de los resultados de ESTA convocatoria
   S.base = C.sumSections(S.muni.s);
@@ -181,7 +183,7 @@ async function loadEvo() {
   if (!S.muni || S.muni.small) return;
   const p = S.cumun.slice(0, 2), [old] = E.pairOf(S.election, V.ref);   // orden por fecha (js/convocatorias.js)
   const [res, cmp] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparabilityFor(S.election, V.ref, p)]), table = cmp.table;
-  V.refMuni = res && res.muni[S.cumun] || null; V.refCands = res ? res.cands : {}; V.refNames = res && res.names || {}; V.refNac = res && res.nac || {};
+  V.refMuni = res && res.muni[S.cumun] || null; V.refCands = res ? res.cands : {}; V.refNames = res && res.names || {}; V.refNac = res && res.nac || {}; V.refTr = res && res.tr || {};
   V.table = table; V.viewIsOld = old === S.election; V.idx = E.matchIndex(table, cmp.oldSide);   // viewIsOld: sentido temporal de la variación; oldSide: lado de la tabla (cartografías)
 }
 function search(q) {
@@ -301,7 +303,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v18';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v19';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els;   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
   // Un único selector. Si hay municipales y generales, se agrupan («Municipales» / «Generales»), cada grupo de la más reciente a la más antigua

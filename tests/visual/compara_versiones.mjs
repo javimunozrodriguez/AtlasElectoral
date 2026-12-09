@@ -54,3 +54,4 @@ console.log('ejemplo', JSON.stringify(c.m['municipales-2023 09059']));
 console.log('sin cartografía A', JSON.stringify(a.nocart)); console.log('sin cartografía B', JSON.stringify(c.nocart)); console.log('sin cartografía iguales:', JSON.stringify(a.nocart) === JSON.stringify(c.nocart));
 console.log('selector B:', c.elecs.map(e => e[1]).join(' | '));
 console.log('peticiones B:\n ' + c.reqs.join('\n '));
+if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify({ a, c }));

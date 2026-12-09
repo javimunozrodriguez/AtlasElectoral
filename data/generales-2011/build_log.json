@@ -1,0 +1,296 @@
+{
+ "eleccion": "generales-2011",
+ "config": {
+  "id": "generales-2011",
+  "label": "Generales 2011",
+  "tipo": "generales",
+  "date": "2011-11-20",
+  "cartografia": "2011",
+  "fuente_fecha": "fichero 02021111.DAT, posiciones 13-20",
+  "suffix": "021111",
+  "files": {
+   "cands": "03",
+   "muni": "05",
+   "muni_c": "06",
+   "mesa": "09",
+   "mesa_c": "10",
+   "prov": "07",
+   "prov_c": "08"
+  },
+  "fields": {
+   "cands": {
+    "cod": [
+     9,
+     14
+    ],
+    "siglas": [
+     15,
+     64
+    ],
+    "nombre": [
+     65,
+     214
+    ],
+    "nac": [
+     227,
+     232
+    ]
+   },
+   "muni": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "nombre": [
+     19,
+     118
+    ],
+    "pob": [
+     129,
+     136
+    ],
+    "censo_esc": [
+     150,
+     157
+    ],
+    "blancos": [
+     190,
+     197
+    ],
+    "nulos": [
+     198,
+     205
+    ],
+    "cand": [
+     206,
+     213
+    ],
+    "esc": [
+     214,
+     216
+    ],
+    "censo_ine": [
+     142,
+     149
+    ]
+   },
+   "muni_c": {
+    "pro": [
+     10,
+     11
+    ],
+    "mun": [
+     12,
+     14
+    ],
+    "dis": [
+     15,
+     16
+    ],
+    "cod": [
+     17,
+     22
+    ],
+    "votos": [
+     23,
+     30
+    ],
+    "conc": [
+     31,
+     33
+    ]
+   },
+   "mesa": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "sec4": [
+     22,
+     22
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "censo_esc": [
+     31,
+     37
+    ],
+    "blancos": [
+     66,
+     72
+    ],
+    "nulos": [
+     73,
+     79
+    ],
+    "cand": [
+     80,
+     86
+    ],
+    "censo_ine": [
+     24,
+     30
+    ]
+   },
+   "mesa_c": {
+    "pro": [
+     12,
+     13
+    ],
+    "mun": [
+     14,
+     16
+    ],
+    "dis": [
+     17,
+     18
+    ],
+    "sec": [
+     19,
+     21
+    ],
+    "mesa": [
+     23,
+     23
+    ],
+    "cod": [
+     24,
+     29
+    ],
+    "votos": [
+     30,
+     36
+    ]
+   },
+   "prov": {
+    "pro": [
+     12,
+     13
+    ],
+    "dis": [
+     14,
+     14
+    ],
+    "censo_esc": [
+     86,
+     93
+    ],
+    "blancos": [
+     126,
+     133
+    ],
+    "nulos": [
+     134,
+     141
+    ],
+    "cand": [
+     142,
+     149
+    ]
+   },
+   "prov_c": {
+    "pro": [
+     12,
+     13
+    ],
+    "dis": [
+     14,
+     14
+    ],
+    "cod": [
+     15,
+     20
+    ],
+    "votos": [
+     21,
+     28
+    ]
+   }
+  },
+  "encoding": {
+   "cands": "latin-1",
+   "muni": "latin-1",
+   "muni_c": "utf-8",
+   "mesa": "utf-8",
+   "mesa_c": "utf-8",
+   "prov": "latin-1",
+   "prov_c": "utf-8"
+  },
+  "totalDistrict": "99",
+  "cera": {
+   "municipio": "999",
+   "nota": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json. Solo se registran los 52 registros CERA provinciales: los autonómicos y el nacional (provincia 99) agregan esos mismos votos y no se suman.",
+   "solo_provinciales": true
+  },
+  "nota_formato": "Congreso (tipo 02). Mismo formato de registro que las municipales en los ficheros 03, 05, 06, 09 y 10 (FICHEROS.rtf: «formato común para los distintos procesos»). No hay ficheros 11 ni 12: los municipios de menos de 250 habitantes tienen mesas y se tratan como los demás. Los códigos de candidatura son propios de esta convocatoria.",
+  "shapefile": {
+   "name": "SECC_CE_20110101_03_R_INE",
+   "crs": "EPSG:25830",
+   "key": "CUSEC",
+   "muni": "CUMUN",
+   "muniName": "NMUN",
+   "proName": "NPRO",
+   "pro": "CPRO",
+   "encoding": "utf-8"
+  },
+  "doble_censo": {
+   "codigo": "G11-CENSO"
+  },
+  "marcas_mesa": {
+   "codigo": "G11-ACTAS",
+   "criterios": [
+    "I4"
+   ],
+   "min_votos_identicas": 100,
+   "etiquetas": {
+    "I4": "posible acta duplicada"
+   }
+  },
+  "avisos": [
+   "G11-CERA"
+  ],
+  "especificacion": "Especificación metodológica: generales 2011 (decisiones de 9 de diciembre de 2026)",
+  "aviso_secciones_sin_votos": true,
+  "notas_municipio": {
+   "16909": "Caso singular documentado en la especificación de 2011: la mesa 01-001-B de Sotorribas tiene censo INE 193 y censo de escrutinio 273, con 209 votantes. Se muestra tal como figura en el fichero oficial, sin corrección."
+  }
+ },
+ "tolerancia_simplificacion_m": 4.0,
+ "proyeccion_entrada": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+ "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+ "entradas_sha256": {
+  "03021111.DAT": "bb25f065284100fc7f870e81eac3b89f7018cb0b30ff82de04d1c4f28e2156bb",
+  "05021111.DAT": "1f074130fba4b7180f912ce9ddfda9c51d041d31ffbdcf9590591e48ebccc512",
+  "06021111.DAT": "7c59b26b6f844a98f900c19bf2aae939369ab37659bb06015991a851eff70b17",
+  "09021111.DAT": "d4f19f0e98d5e3f9874dc858134fe9ccc4a4f392944ae839831e9cf9ff0dde04",
+  "10021111.DAT": "4af1680873e5895be866dc7850877f63c31d14d8fa50ae2b2cf3c49aa81c815f",
+  "07021111.DAT": "a2e3eff97265d590ffa3c18bf8357ebed3177cd9954e1ca1fad74b7501532910",
+  "08021111.DAT": "f203746ceaef5694360f485a4466768c4456ec389d63b79b5fb090b4859cc3af",
+  "SECC_CE_20110101_03_R_INE.shp": "1a1dfd26772fedf0eb7eb733f7766215b9154cdc92293cf68949bb2a216f09bc",
+  "SECC_CE_20110101_03_R_INE.dbf": "572c161056d32f66c6452f955dda742671fedfda53a41fa578da6c65d061d7d1",
+  "SECC_CE_20110101_03_R_INE.prj": "03329a8b83248ce6963187291d05a46dfd70b28854fccb01c3fcabd2a28fdcce"
+ },
+ "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"
+}

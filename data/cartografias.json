@@ -13,9 +13,11 @@
   {
    "id": "2008",
    "fecha_referencia": null,
-   "fuente": "España08 (PeninsulayBaleares.shp + Canarias.shp)",
-   "estado": "pendiente",
-   "nota": "ED50 y WGS84 UTM 28N, 663 claves repetidas: requiere la depuración aplicada a 2007 (decisión pendiente). Sin geometría ni tablas todavía."
+   "fuente": "cartografia_2008_depurada.gpkg, capa secciones_2008_etrs89_utm30 (preparación de «España08»: PeninsulayBaleares.shp + Canarias.shp)",
+   "estado": "disponible",
+   "nota": "El archivo original no indica su fecha de referencia; no se asigna ninguna. Preparación documentada en INFORME_cartografias_2008_2016.md: ED50 -> ETRS89 con operaciones EPSG (Melilla sin transformar: ya estaba en ETRS89), Canarias WGS84 UTM 28N -> ETRS89 UTM 30N, 604 claves repetidas reconstruidas (IoU >= 0,98 frente a 2011), 59 claves sin geometría fiable («Datos no disponibles»), 23 geometrías reparadas, 91 municipios con alerta de alineación.",
+   "secciones": 35598,
+   "municipios": 8163
   },
   {
    "id": "2011",
@@ -38,9 +40,11 @@
   {
    "id": "2016",
    "fecha_referencia": "2016-01-01",
-   "fuente": "SECC_CE_20160101",
-   "estado": "pendiente",
-   "nota": "Archivo disponible (ETRS89 / UTM 30N, sin claves repetidas, 13 geometrías inválidas). Se generará con las generales de 2016."
+   "fuente": "cartografia_2016_depurada.gpkg, capa secciones_2016_etrs89_utm30 (SECC_CE_20160101 del INE con 13 geometrías reparadas)",
+   "estado": "disponible",
+   "nota": "Fecha tomada del nombre del archivo del INE (1 de enero de 2016). Preparación documentada en INFORME_cartografias_2008_2016.md.",
+   "secciones": 36215,
+   "municipios": 8125
   },
   {
    "id": "2019",

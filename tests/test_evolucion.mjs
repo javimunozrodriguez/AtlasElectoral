@@ -5,7 +5,7 @@ const J = p => JSON.parse(fs.readFileSync(p)), P = 'data/comparabilidad/municipa
 assert.deepEqual(E.pairOf('municipales-2023', 'municipales-2019'), ['municipales-2019', 'municipales-2023'], 'pareja: antigua → reciente');
 // 1) todas las tablas: niveles coherentes con los umbrales; una sección reciente no puede tener dos parejas
 let n = 0;
-for (const pair of fs.readdirSync('data/comparabilidad')) { const PP = 'data/comparabilidad/' + pair; let m = 0; const used = new Set();
+for (const pair of fs.readdirSync('data/comparabilidad').filter(p => fs.statSync('data/comparabilidad/' + p).isDirectory())) { const PP = 'data/comparabilidad/' + pair; let m = 0; const used = new Set();
   for (const f of fs.readdirSync(PP).filter(f => /^\d\d\.json$/.test(f))) for (const [k, [o, iou, lv, why]] of Object.entries(J(`${PP}/${f}`))) { m++;
     if (why === 'A') { assert.equal(lv, 'N', 'alerta de alineación (2007) => no comparable ' + k); continue; }   // conserva su IoU/pareja solo como información
     if (lv === 'C') assert.ok(iou >= 0.98 && o); else if (lv === 'P') assert.ok(iou >= 0.95 && iou < 0.98 && o); else assert.ok(o === null && (iou === null || iou < 0.95), k);

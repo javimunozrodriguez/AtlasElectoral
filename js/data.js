@@ -2,7 +2,7 @@
 // v16: la geometría se lee de data/geo/<cartografía> (compartida por todas las convocatorias que usan esa cartografía) y la
 // comparabilidad de data/comparabilidad/<cartografía_a>__<cartografía_b>. Las rutas anteriores (data/<elección>/geo y
 // data/comparabilidad/<elección_a>__<elección_b>) siguen funcionando como respaldo.
-import * as C from './convocatorias.js?v=18';
+import * as C from './convocatorias.js?v=19';
 const cache = new Map();
 const get = async url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url + ' → ' + r.status); return r.json(); })); return cache.get(url); };
 export const elections = () => get('data/elections.json').then(j => j.elections);

@@ -15,7 +15,7 @@ const check = (c, m) => { assert.ok(c, m); ok.push(m); };
 const pick = async (q, code) => { await pg.click('.main-nav [data-view=mapa]').catch(() => {}); await pg.fill('#q', q); await pg.waitForSelector(`#results li[data-m="${code}"]`); await pg.click(`#results li[data-m="${code}"]`); await pg.waitForTimeout(1800); };
 await pg.goto('http://127.0.0.1:8831/index.html'); await pg.waitForSelector('.ver:not(:empty)'); await pg.waitForTimeout(800);
 const groups = await pg.$$eval('#elec optgroup', g => g.map(x => [x.label, [...x.children].map(o => o.value)]));
-check(JSON.stringify(groups) === JSON.stringify([['Municipales', ['municipales-2023', 'municipales-2019', 'municipales-2015', 'municipales-2011', 'municipales-2007']], ['Generales', ['generales-2023', 'generales-2019-11', 'generales-2019-04']]]), 'selector único agrupado (Municipales / Generales), de la más reciente a la más antigua');
+check(JSON.stringify(groups) === JSON.stringify([['Municipales', ['municipales-2023', 'municipales-2019', 'municipales-2015', 'municipales-2011', 'municipales-2007']], ['Generales', ['generales-2023', 'generales-2019-11', 'generales-2019-04', 'generales-2016', 'generales-2015', 'generales-2011', 'generales-2008']]]), 'selector único agrupado (Municipales / Generales), de la más reciente a la más antigua');
 check(await pg.$eval('#elec', s => s.value) === 'municipales-2023', 'se abre la municipal más reciente');
 await pick('Burgos', '09059'); await pg.click('.main-nav [data-view=concejales]'); await pg.waitForTimeout(600);
 check(await pg.isVisible('#dh') && await pg.isVisible('.main-nav [data-view=concejales]'), 'municipales: Concejales visible');
@@ -32,7 +32,7 @@ const hx = await pg.innerText('#hx'); if (process.env.DBG) console.log(ref0, hx.
 check(!!ref0 && /No aplica/.test(hx) && /147 comparables/.test(hx), 'Histórico: general frente a municipal (misma cartografía), 147 de 147 secciones comparables por correspondencia directa; concejales «No aplica»');
 await pg.click('.main-nav [data-view=diagnostico]'); await pg.waitForTimeout(800); await pg.click('#dxnav [data-dxsub=evolucion]'); await pg.waitForTimeout(3000);
 const inc = await pg.$$eval('#dx input[data-evinc]', x => x.filter(i => i.checked).map(i => i.dataset.evinc)), pts = await pg.$$eval('#dx .ev-svg .ev-pt', x => x.length);
-check(JSON.stringify(inc.sort()) === JSON.stringify(['generales-2019-04', 'generales-2019-11', 'generales-2023']) && pts >= 1, `Evolución (vista general): por defecto solo generales (${inc.length}), ${pts} punto/s`);
+check(JSON.stringify(inc.sort()) === JSON.stringify(['generales-2008', 'generales-2011', 'generales-2015', 'generales-2016', 'generales-2019-04', 'generales-2019-11', 'generales-2023']) && pts >= 1, `Evolución (vista general): por defecto solo generales (${inc.length}), ${pts} punto/s`);
 const yl = await pg.$$eval('#dx .ev-svg text.yr', x => x.map(t => t.textContent)); check(yl.includes('abr 2019') && yl.includes('nov 2019'), 'Evolución: rótulos «abr 2019» / «nov 2019» ' + JSON.stringify(yl));
 // Histórico: general frente a municipal → aviso metodológico y sin variación de participación; entre generales, sin aviso
 const hxMixed = await pg.innerText('#hx'), evopartMixed = await pg.$('#hx [data-viewmode=evopart]');
@@ -48,9 +48,9 @@ check(dxl > 500 && (await pg.$$eval('#cx svg circle', x => x.length)) === 147, '
 await pg.selectOption('#elec', 'municipales-2023'); await pg.waitForTimeout(2500); await pg.click('.main-nav [data-view=diagnostico]'); await pg.waitForTimeout(800);
 await pg.click('#dxnav [data-dxsub=evolucion]'); await pg.waitForTimeout(3000);
 check(!/Aviso metodológico/.test(await pg.innerText('#dx')), 'Evolución solo municipales: sin aviso');
-for (const g of ['generales-2019-04', 'generales-2019-11', 'generales-2023']) { await pg.check(`#dx input[data-evinc="${g}"]`); await pg.waitForTimeout(900); }
+for (const g of ['generales-2008', 'generales-2011', 'generales-2015', 'generales-2016', 'generales-2019-04', 'generales-2019-11', 'generales-2023']) { await pg.check(`#dx input[data-evinc="${g}"]`); await pg.waitForTimeout(900); }
 const pickOpt = async (sel, re) => { if (!(await pg.$(sel)) || await pg.$eval(sel, e => e.disabled)) return ''; const v = await pg.$$eval(sel + ' option', (o, r) => (o.find(x => new RegExp(r).test(x.textContent) && !x.disabled) || {}).value || '', re); if (v) { await pg.selectOption(sel, v); await pg.waitForTimeout(900); } return v; };
-const ALL = ['municipales-2007', 'municipales-2011', 'municipales-2015', 'generales-2019-04', 'municipales-2019', 'generales-2019-11', 'municipales-2023', 'generales-2023'];
+const ALL = ['municipales-2007', 'generales-2008', 'municipales-2011', 'generales-2011', 'municipales-2015', 'generales-2015', 'generales-2016', 'generales-2019-04', 'municipales-2019', 'generales-2019-11', 'municipales-2023', 'generales-2023'];
 for (const g of ALL) await pickOpt(`#dx select[data-evsel="${g}"]`, '^PSOE');
 await pickOpt('#dx select[data-evadd]', '^PP'); for (const g of ALL) await pickOpt(`#dx select[data-evcsel="${g}"]`, '^PP');
 if (process.env.DBG) console.log(await pg.$$eval('#dx select[data-evsel]', x => x.map(e => [e.dataset.evsel, e.disabled, e.value, e.options.length])), await pg.$$eval('#dx input[data-evinc]', x => x.map(e => [e.dataset.evinc, e.checked])));
