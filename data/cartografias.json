@@ -1,0 +1,64 @@
+{
+ "nota": "Registro de cartografías (v15). El orden de la lista es cronológico y decide el sentido de las tablas de comparabilidad (antigua__reciente). La geometría compartida está en data/geo/<id>/ y las tablas en data/comparabilidad/<id_a>__<id_b>/.",
+ "cartografias": [
+  {
+   "id": "2007",
+   "fecha_referencia": null,
+   "fuente": "cartografia_2007_depurada.gpkg, capa secciones_2007_etrs89_utm30 (depuración de la fase 2007 sobre «España07»)",
+   "estado": "disponible",
+   "nota": "El archivo original no indica su fecha de referencia; no se asigna ninguna.",
+   "secciones": 35300,
+   "municipios": 8157
+  },
+  {
+   "id": "2008",
+   "fecha_referencia": null,
+   "fuente": "España08 (PeninsulayBaleares.shp + Canarias.shp)",
+   "estado": "pendiente",
+   "nota": "ED50 y WGS84 UTM 28N, 663 claves repetidas: requiere la depuración aplicada a 2007 (decisión pendiente). Sin geometría ni tablas todavía."
+  },
+  {
+   "id": "2011",
+   "fecha_referencia": "2011-01-01",
+   "fuente": "SECC_CE_20110101_03_R_INE",
+   "estado": "disponible",
+   "nota": "Fecha tomada del nombre del archivo del INE.",
+   "secciones": 35961,
+   "municipios": 8116
+  },
+  {
+   "id": "2015",
+   "fecha_referencia": "2015-01-01",
+   "fuente": "SECC_CE_20150101_01_R_INE",
+   "estado": "disponible",
+   "nota": "Fecha tomada del nombre del archivo del INE.",
+   "secciones": 36229,
+   "municipios": 8119
+  },
+  {
+   "id": "2016",
+   "fecha_referencia": "2016-01-01",
+   "fuente": "SECC_CE_20160101",
+   "estado": "pendiente",
+   "nota": "Archivo disponible (ETRS89 / UTM 30N, sin claves repetidas, 13 geometrías inválidas). Se generará con las generales de 2016."
+  },
+  {
+   "id": "2019",
+   "fecha_referencia": "2019-01-01",
+   "fuente": "SECC_CE_20190101",
+   "estado": "disponible",
+   "nota": "Fecha tomada del nombre del archivo del INE.",
+   "secciones": 36317,
+   "municipios": 8131
+  },
+  {
+   "id": "2023",
+   "fecha_referencia": "2023-01-01",
+   "fuente": "SECC_CE_20230101",
+   "estado": "disponible",
+   "nota": "Fecha tomada del nombre del archivo del INE.",
+   "secciones": 36462,
+   "municipios": 8131
+  }
+ ]
+}

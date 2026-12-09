@@ -73,6 +73,7 @@ def geom(rings, tol):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dat', required=True); ap.add_argument('--shp', required=True)
     ap.add_argument('--config', required=True); ap.add_argument('--out', default='data'); ap.add_argument('--tol', type=float, default=4.0)
+    ap.add_argument('--sin-geo-convocatoria', action='store_true', help='no escribir data/<id>/geo: la geometría se lee de data/geo/<cartografia> (pipeline/build_geo.py)')
     a = ap.parse_args(); cfg = json.load(open(a.config)); eid = cfg['id']
     fpath = lambda k: os.path.join(a.dat, cfg['files'][k] + cfg['suffix'] + '.DAT')
     R = {k: read_fixed(fpath(k), cfg['encoding'][k], cfg['fields'][k]) for k in cfg['files']}
@@ -86,7 +87,7 @@ def main():
         inputs = [src]; prj = f'EPSG:{srs} (GeoPackage, capa {sh["layer"]})'
         # El GeoPackage no trae nombres: municipio = nombre oficial de esta convocatoria (ficheros 05 y 11);
         # si no figura en ellos, el de la cartografía de referencia indicada en la configuración. Provincia: de esa referencia.
-        nm = {r['pro']+r['mun']: r['nombre'].strip() for r in R['small']}
+        nm = {r['pro']+r['mun']: r['nombre'].strip() for r in R.get('small', [])}
         nm.update({r['pro']+r['mun']: r['nombre'].strip() for r in R['muni'] if r['dis'] == TD})
         ref = json.load(open(sh['nombres_referencia'])); refn = {x[0]: x[1] for x in ref}; prov = {x[0][:2]: x[2] for x in ref}
         for at in attrs:
@@ -120,7 +121,7 @@ def main():
     for r in R['muni_c']:
         if r['dis'] == TD and r['pro']+r['mun'] in muni:
             muni[r['pro']+r['mun']].setdefault('off', {})[r['cod']] = [I(r['votos']), I(r['conc'])]
-    small = {r['pro']+r['mun']: dict(n=r['nombre'].strip(), pob=I(r['pob']), t=[I(r['censo_esc']), I(r['blancos']), I(r['nulos']), I(r['cand']), 0], small=1) for r in R['small']}
+    small = {r['pro']+r['mun']: dict(n=r['nombre'].strip(), pob=I(r['pob']), t=[I(r['censo_esc']), I(r['blancos']), I(r['nulos']), I(r['cand']), 0], small=1) for r in R.get('small', [])}   # fichero 11: solo en municipales
     A = {at[sh['key']]: (at, g) for at, g in zip(attrs, shapes)}
     cart_muni = {at[sh['muni']]: (at[sh['muniName']], at[sh['pro']], at[sh['proName']]) for at, _ in A.values()}
     # Municipios con resultados pero sin ningún polígono en la cartografía (p. ej. segregados después de la fecha de la cartografía):
@@ -135,7 +136,9 @@ def main():
     for m, d in muni.items():
         sm = bymuni.get(m, [0]*4)
         if sm != d['t'][:4]: d['diff'] = 1; diffs.append({"muni": m, "nombre": d['n'], "oficial": d['t'][:4], "suma_secciones": sm})
-    os.makedirs(os.path.join(a.out, eid, 'geo'), exist_ok=True); os.makedirs(os.path.join(a.out, eid, 'res'), exist_ok=True)
+    geo_conv = not a.sin_geo_convocatoria   # geometría por convocatoria (formato histórico); la compartida está en data/geo/<cartografia>
+    if geo_conv: os.makedirs(os.path.join(a.out, eid, 'geo'), exist_ok=True)
+    os.makedirs(os.path.join(a.out, eid, 'res'), exist_ok=True)
     byp = collections.defaultdict(dict)
     for k, s in secs.items(): byp[k[:2]].setdefault(k[:5], {})[k] = [s[0], s[1], s[2], s[3], dict(s[4])]
     index = []; unmatched_poly = []; missing = []
@@ -158,7 +161,7 @@ def main():
                         unmatched_poly.append({"seccion": k, "muni": cart_muni[m][0]})
                         feats.append({"type": "Feature", "properties": {"id": k, "nr": 1}, "geometry": geom(A[k][1], a.tol)})
             elif m in small: res['muni'][m] = small[m]
-        json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, eid, 'geo', p+'.json'), 'w'), separators=(',', ':'))
+        if geo_conv: json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, eid, 'geo', p+'.json'), 'w'), separators=(',', ':'))
         json.dump(res, open(os.path.join(a.out, eid, 'res', p+'.json'), 'w'), separators=(',', ':'))
     unmatched_res = [{"seccion": k, "censo": secs[k][0], "votos_cand": secs[k][3]} for k in sorted(res_keys - cart_keys)]
     over100 = [{"seccion": k, "censo": s[0], "votantes": s[1]+s[2]+s[3]} for k, s in secs.items() if s[0] and s[1]+s[2]+s[3] > s[0]]
@@ -176,9 +179,12 @@ def main():
            "municipios_sin_cartografia_publicados_sin_mapa": [{"muni": m, "nombre": v[0], "menor_250": m in small} for m, v in sorted(nocart.items())],
            "municipios_alerta_alineacion": [{"muni": m, "nombre": cart_muni[m][0]} for m in alert]}
     json.dump(val, open(os.path.join(a.out, eid, 'validation.json'), 'w'), ensure_ascii=False, indent=1)
-    # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app)
+    # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app).
+    # Desde v16 cada entrada lleva tipo, date (AAAA-MM-DD, del fichero 02; único campo de fecha) y cartografía; el orden es por fecha (antes, por id),
+    # porque puede haber varias convocatorias en un mismo año (generales de abril y noviembre de 2019).
     ep = os.path.join(a.out, 'elections.json'); els = json.load(open(ep))['elections'] if os.path.exists(ep) else []
-    els = [e for e in els if e['id'] != eid] + [{"id": eid, "label": cfg['label']}]; els.sort(key=lambda e: e['id'], reverse=True)
+    ent = {"id": eid, "label": cfg['label'], **{k: cfg[k] for k in ('tipo', 'date', 'cartografia') if cfg.get(k)}}
+    els = [e for e in els if e['id'] != eid] + [ent]; els.sort(key=lambda e: (e.get('date') or '', e['id']), reverse=True)
     json.dump({"elections": els}, open(ep, 'w'))
     # Registro de incidencias 05 (total municipal oficial) vs suma de mesas: CSV legible y reproducible
     with open(os.path.join(a.out, eid, 'incidencias_05_vs_mesas.csv'), 'w', encoding='utf-8') as fh:
@@ -195,4 +201,4 @@ def main():
            "comando": "python3 pipeline/build_data.py --dat <DAT> --shp <SHP> --config <config> --out <out>"}
     json.dump(log, open(os.path.join(a.out, eid, 'build_log.json'), 'w'), ensure_ascii=False, indent=1)
     print({k: (len(v) if isinstance(v, list) else v) for k, v in val.items()})
-main()
+if __name__ == '__main__': main()

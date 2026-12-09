@@ -1,0 +1,68 @@
+{
+ "nota": "Convocatorias PREVISTAS, todavía sin resultados cargados (fase 1, v15). No se leen desde la app: entrarán en data/elections.json cuando el pipeline genere sus datos. Fechas comprobadas en el fichero 02 de cada carpeta (posiciones 13-20). Etiquetas provisionales.",
+ "convocatorias": [
+  {
+   "id": "generales-2008",
+   "label": "Generales 2008",
+   "tipo": "generales",
+   "date": "2008-03-09",
+   "cartografia": "2008",
+   "suffix": "020803",
+   "fuente_fecha": "fichero 02020803.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2011",
+   "label": "Generales 2011",
+   "tipo": "generales",
+   "date": "2011-11-20",
+   "cartografia": "2011",
+   "suffix": "021111",
+   "fuente_fecha": "fichero 02021111.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2015",
+   "label": "Generales 2015",
+   "tipo": "generales",
+   "date": "2015-12-20",
+   "cartografia": "2015",
+   "suffix": "021512",
+   "fuente_fecha": "fichero 02021512.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2016",
+   "label": "Generales 2016",
+   "tipo": "generales",
+   "date": "2016-06-26",
+   "cartografia": "2016",
+   "suffix": "021606",
+   "fuente_fecha": "fichero 02021606.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2019-04",
+   "label": "Generales abril 2019",
+   "tipo": "generales",
+   "date": "2019-04-28",
+   "cartografia": "2019",
+   "suffix": "021904",
+   "fuente_fecha": "fichero 02021904.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2019-11",
+   "label": "Generales noviembre 2019",
+   "tipo": "generales",
+   "date": "2019-11-10",
+   "cartografia": "2019",
+   "suffix": "021911",
+   "fuente_fecha": "fichero 02021911.DAT, posiciones 13-20"
+  },
+  {
+   "id": "generales-2023",
+   "label": "Generales 2023",
+   "tipo": "generales",
+   "date": "2023-07-23",
+   "cartografia": "2023",
+   "suffix": "022307",
+   "fuente_fecha": "fichero 02022307.DAT, posiciones 13-20"
+  }
+ ]
+}
