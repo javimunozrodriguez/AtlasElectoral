@@ -1,0 +1,4 @@
+# Archivos temporales de Python y del sistema (no forman parte de la aplicación)
+__pycache__/
+*.pyc
+.DS_Store

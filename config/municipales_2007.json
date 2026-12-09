@@ -1,6 +1,10 @@
 {
  "id": "municipales-2007",
  "label": "Municipales 2007",
+ "tipo": "municipales",
+ "date": "2007-05-27",
+ "cartografia": "2007",
+ "fuente_fecha": "fichero 02040705.DAT, posiciones 13-20",
  "suffix": "040705",
  "files": {
   "cands": "03",

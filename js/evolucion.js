@@ -5,18 +5,23 @@
 //  · Comparabilidad por pareja de convocatorias (tabla data/comparabilidad/<antigua>__<reciente>/<prov>.json, IoU sobre cartografía original):
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N (< 0,95) no comparable → «Datos no disponibles», sin variación.
 //  · Sin repartos estimados entre secciones divididas o fusionadas.
-import { totals, pct, votesOf, sumSections } from './calc.js?v=15';
+//  · v16: el orden y las parejas se deciden por la FECHA de cada convocatoria (js/convocatorias.js), no por el año; la tabla
+//    depende de las cartografías. Dos convocatorias con la misma cartografía se corresponden directamente por código.
+import { totals, pct, votesOf, sumSections } from './calc.js?v=16';
+import * as CV from './convocatorias.js?v=16';
+// Se re-exportan para no romper a quien los importaba de aquí (una línea por nombre: lo exige pipeline/build_single.py)
+export const yearOf = CV.yearOf;
+export const pairOf = CV.pairOf;
+export const byDate = CV.byDate;
 
 export const LEVELS = { C: 'Comparable', P: 'Comparable con cautela', N: 'No comparable' };
-export const yearOf = id => +(String(id).match(/(\d{4})/) || [0, 0])[1];
-// Clave de la pareja: siempre de la convocatoria antigua a la reciente
-export const pairOf = (a, b) => (yearOf(a) <= yearOf(b) ? [a, b] : [b, a]);
 
 // La tabla está indexada por la sección de la convocatoria antigua: {secAntigua: [secReciente|null, iou|null, nivel]}.
 // Devuelve un índice para la convocatoria que se está viendo: {secVista: {other, iou, lvl}}
 export function matchIndex(table, viewIsOld) {
   const out = {};
   if (!table) return out;
+  if (table.__identidad) return { __identidad: true };   // misma cartografía: cada sección se corresponde consigo misma
   for (const [k, [o, iou, lvl]] of Object.entries(table)) {
     if (viewIsOld) out[k] = { other: lvl === 'N' ? null : o, iou, lvl };
     else if (o && lvl !== 'N') out[o] = { other: k, iou, lvl };
@@ -24,7 +29,7 @@ export function matchIndex(table, viewIsOld) {
   return out;
 }
 // Nivel de una sección de la convocatoria vista (las que no están en la tabla, p. ej. secciones nuevas: N)
-export const matchOf = (idx, id) => idx[id] || { other: null, iou: null, lvl: 'N' };
+export const matchOf = (idx, id) => idx && idx.__identidad ? { other: id, iou: 1, lvl: 'C' } : (idx && idx[id]) || { other: null, iou: null, lvl: 'N' };
 
 // Serie municipal: una fila por convocatoria con la selección manual de candidaturas de ESA convocatoria
 // e = { id, label, muni (objeto res.muni[cumun]), cods: [..] }

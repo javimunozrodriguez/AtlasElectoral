@@ -1,0 +1,16 @@
+{
+ "cartografia": "2023",
+ "secciones": 36462,
+ "municipios": 8131,
+ "provincias": 52,
+ "tolerancia_simplificacion_m": 4.0,
+ "proyeccion_entrada": "PROJCS[\"ETRS_1989_UTM_Zone_30N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",-3.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+ "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+ "entradas_sha256": {
+  "SECC_CE_20230101.shp": "7b3ec612de7d747b1cae09d8a7cead368e04dfec40896d62e500ff01563b120d",
+  "SECC_CE_20230101.dbf": "b165ed02e83eade8ca36caafbec2bfbe4fe7fabe82e363d4672eb14f51d9afed",
+  "SECC_CE_20230101.prj": "03329a8b83248ce6963187291d05a46dfd70b28854fccb01c3fcabd2a28fdcce"
+ },
+ "config": "municipales_2023.json",
+ "comando": "python3 pipeline/build_geo.py --shp <SHP> --config <config> --out <out>"
+}

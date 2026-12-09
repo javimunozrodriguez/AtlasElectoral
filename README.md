@@ -169,3 +169,17 @@ Salida: `data/comparabilidad/<antigua>__<reciente>/<prov>.json` (`{sección anti
 - **Cálculo:** todas las series usan `seriesPoints` → `muniPoint` / `sectionPoint` (las mismas funciones y tablas de comparabilidad que la serie principal y que el Histórico). Sin dato = n/d (marca hueca tachada bajo el eje, en el color de la serie), nunca 0 ni interpolación.
 - **Gráfico:** un único eje (% de voto por defecto, o votos). Principal en rojo y más gruesa, con etiquetas de valor; comparación con la paleta categórica validada `SERIES_COL`. Tooltip por punto (año, candidatura, %, votos) y por convocatoria (todas las series). Con una sola serie el gráfico es el de v14. Tabla comparativa y lectura comparativa (distancia en puntos con la principal; solo describe).
 - **Otras arenas:** `timeOf` ordena el eje por `date` de `data/elections.json` si existe, o por año y mes del identificador (`generales-2019-04`, `generales-2019-11`); `short` sustituye al año como rótulo. La selección por convocatoria no depende de la arena.
+
+## v16: arquitectura preparada para elecciones generales (sin datos de generales)
+
+Esta versión **no añade elecciones generales**: solo prepara la estructura para que convivan con las municipales.
+
+- **Cada convocatoria lleva `tipo`, `date` y `cartografia`** (`data/elections.json`, `config/municipales_*.json`). Las fechas salen del fichero 02 de cada convocatoria (posiciones 13-20). El orden y las parejas «antigua → reciente» se calculan por **fecha completa**, no por año, para que dos convocatorias del mismo año (generales de abril y noviembre de 2019) no se confundan. El año queda solo como etiqueta (`js/convocatorias.js`).
+- **`date` es el único campo de fecha** (AAAA-MM-DD). El rótulo corto del eje ya no se guarda (`short`, previsto en v15, se retira por redundante): se deriva de `date` en `shortOf` (el año; «abr 2019» / «nov 2019» si dos convocatorias registradas comparten año).
+- **Geometría compartida por cartografía:** `data/geo/<cartografía>/<provincia>.json` (incluye municipios de menos de 250 habitantes). La app la usa si `data/cartografias.json` la marca como «disponible»; si no, vuelve a `data/<convocatoria>/geo/` (que se conserva intacta).
+- **Comparabilidad por cartografía:** `data/comparabilidad/<cartografía_a>__<cartografía_b>/<provincia>.json`, copias byte a byte de las tablas anteriores (`pipeline/migrar_comparabilidad.py`). Dos convocatorias con la **misma cartografía** se corresponden directamente por código de sección (IoU 1, sin tabla). Si falta la tabla nueva, se usa la anterior por convocatoria.
+- `config/convocatorias_previstas.json` lista las siete generales previstas (2008–2023). La app no lo lee todavía.
+- Pipeline: `pipeline/build_geo.py` (geometría compartida) y `build_data.py --sin-geo-convocatoria` (para convocatorias nuevas, sin duplicar geometría).
+- Pruebas nuevas: `node tests/test_convocatorias.mjs`, `python3 tests/verify_geo_compartida.py` y, en navegador, `tests/visual/compara_versiones.mjs`.
+- **Peso:** las rutas antiguas se mantienen, así que `data/` pasa de unos 304 MB a unos 615 MB. Borrar `data/<convocatoria>/geo/` (unos 260 MB) es reversible solo con copia y requiere autorización expresa.
+- Versión v16 en todo el cache-busting (`?v=16`), integrada sobre la v15 de Evolución con varias candidaturas.

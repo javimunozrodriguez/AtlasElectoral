@@ -5,22 +5,20 @@
 //  · Sección: correspondencia directa entre la convocatoria vista y cada una de las demás (sin encadenar años).
 //    C (IoU ≥ 0,98) comparable · P (0,95–0,98) con cautela · N o sin tabla: Datos no disponibles.
 //  · Municipios con alerta de alineación (2007): fuera de las comparaciones históricas (criterio del proyecto).
-import { totals, pct, votesOf } from './calc.js?v=15';
-import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=15';
+import { totals, pct, votesOf } from './calc.js?v=16';
+import { muniRow, matchIndex, matchOf, pairOf, yearOf } from './evolucion.js?v=16';
+import * as CV from './convocatorias.js?v=16';
 
 // Umbrales de la lectura automática (puntos porcentuales): por debajo de stable, «estabilidad»; desde big, «cambio importante».
 export const ECRIT = { stable: 1, big: 3 };
 export const LV = { self: 'Convocatoria de referencia', C: 'Comparable (IoU ≥ 0,98)', P: 'Con cautela (IoU 0,95 – 0,98)' };
 
 // e = { id, label, muni, cands, names, cod } (cod = candidatura elegida en ESA convocatoria, o '' / null)
-// Posición temporal de una convocatoria en el eje X. Preparado para otras arenas (generales, autonómicas): si data/elections.json
-// trae «date» (AAAA-MM-DD) se usa; si no, el año del identificador y, si lo hay, el mes (p. ej. generales-2019-04 / generales-2019-11).
-// «short» (opcional en elections.json) sustituye al año como rótulo del eje cuando dos convocatorias comparten año.
-export function timeOf(e) {
-  const d = String(e.date || '').match(/^(\d{4})-(\d{2})/) || String(e.id).match(/(\d{4})(?:[-_](\d{2}))?/);
-  return d ? +d[1] + (d[2] ? (+d[2] - 1) / 12 : 0) : 0;
-}
-const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), t: timeOf(e), xl: e.short || String(yearOf(e.id)), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
+// Posición temporal (eje X) y rótulo corto: se derivan de «date» (data/elections.json) en js/convocatorias.js.
+// timeOf acepta una entrada { id, date }; sin date usa el año del id y, si lo lleva, el mes (generales-2019-04 / generales-2019-11).
+// El rótulo (xl) es el año; si dos convocatorias registradas comparten año, mes y año («abr 2019», «nov 2019»).
+export const timeOf = CV.timeOf;
+const base = e => ({ id: e.id, label: e.label, year: yearOf(e.id), t: timeOf(e), xl: CV.shortOf(e.id), cod: e.cod || null, siglas: e.cod ? (e.cands?.[e.cod] || e.cod) : null, name: e.cod ? (e.names?.[e.cod] || '') : '' });
 export function muniPoint(e) {
   const p = base(e);
   if (!e.muni) return { ...p, ok: false, why: 'El municipio no figura en esta convocatoria.' };
@@ -32,7 +30,8 @@ export function muniPoint(e) {
   return { ...p, ok: true, lvl: 'self', votos: r.votos, validos: r.validos, pct: r.pct };
 }
 // Índice de correspondencia de las secciones de la convocatoria vista (viewId) con otra (e.id), a partir de la tabla de la pareja
-export const corrIndex = (viewId, otherId, table) => table ? matchIndex(table, pairOf(viewId, otherId)[0] === viewId) : null;
+// oldSide (v16): lado de la tabla en que está la convocatoria vista (lo devuelve data.comparabilityFor); sin él, por fecha
+export const corrIndex = (viewId, otherId, table, oldSide) => table ? matchIndex(table, oldSide ?? pairOf(viewId, otherId)[0] === viewId) : null;
 // sid = sección de la convocatoria vista; idx = corrIndex(...) (null si no hay tabla); viewMuni = municipio en la convocatoria vista
 export function sectionPoint(e, sid, viewId, viewMuni, idx) {
   const p = base(e), self = e.id === viewId;
@@ -61,7 +60,7 @@ const fp = v => v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFra
 const ft = v => v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
 const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
 export function interpret(points, scope, metric = 'pct', crit = ECRIT) {
-  const P = points.filter(p => p.ok).sort((a, b) => a.year - b.year), miss = points.filter(p => !p.ok), obs = [], ind = [], it = [];
+  const P = points.filter(p => p.ok).sort((a, b) => (a.t - b.t) || CV.byDate(a.id, b.id)), miss = points.filter(p => !p.ok), obs = [], ind = [], it = [];
   const val = p => metric === 'pct' ? p.pct : p.votos, f = metric === 'pct' ? (v => fp(v) + ' %') : (v => fn(v) + ' votos'), d = metric === 'pct' ? (v => sg(v, fp) + ' p.') : (v => sg(v, fn) + ' votos');
   obs.push(`${scope}: ${P.length ? P.map(p => `${p.year} ${f(val(p))} (${p.siglas})`).join(' · ') : 'ninguna convocatoria con datos'}.`);
   if (miss.length) obs.push(`Sin dato: ${miss.map(p => `${p.year} (${p.why.replace(/\.$/, '').toLowerCase()})`).join('; ')}. No se rellenan ni se interpolan.`);

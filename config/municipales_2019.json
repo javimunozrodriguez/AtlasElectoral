@@ -1,6 +1,10 @@
 {
  "id": "municipales-2019",
  "label": "Municipales 2019",
+ "tipo": "municipales",
+ "date": "2019-05-26",
+ "cartografia": "2019",
+ "fuente_fecha": "fichero 02041905.DAT, posiciones 13-20",
  "suffix": "041905",
  "files": {
   "cands": "03",

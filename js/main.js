@@ -1,5 +1,5 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=15'; import * as C from './calc.js?v=15'; import * as M from './map.js?v=15'; import * as U from './ui.js?v=15'; import { createStore } from './store.js?v=15'; import * as H from './dhondt_view.js?v=15'; import * as X from './cruce.js?v=15'; import * as XV from './cruce_view.js?v=15'; import * as E from './evolucion.js?v=15'; import * as EV from './evolucion_view.js?v=15'; import * as DG from './diagnostico.js?v=15'; import * as DV from './diagnostico_view.js?v=15'; import * as EVD from './diag_evolucion.js?v=15';
+import * as D from './data.js?v=16'; import * as C from './calc.js?v=16'; import * as M from './map.js?v=16'; import * as U from './ui.js?v=16'; import { createStore } from './store.js?v=16'; import * as H from './dhondt_view.js?v=16'; import * as X from './cruce.js?v=16'; import * as XV from './cruce_view.js?v=16'; import * as E from './evolucion.js?v=16'; import * as EV from './evolucion_view.js?v=16'; import * as DG from './diagnostico.js?v=16'; import * as DV from './diagnostico_view.js?v=16'; import * as EVD from './diag_evolucion.js?v=16';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
@@ -166,7 +166,7 @@ async function selectMuni0(cumun) {
   const { res, geo } = await D.province(S.election, cumun.slice(0, 2));
   S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {};
   if (S.muni.small) { S.tab = 'resumen'; refresh(true); return; }
-  S.geo = geo.features.filter(f => f.properties.id.startsWith(cumun)); S.geoNr = new Set(S.geo.filter(f => f.properties.nr).map(f => f.properties.id));
+  S.geo = geo.features.filter(f => f.properties.id.startsWith(cumun)); S.geoNr = new Set(S.geo.filter(f => f.properties.nr || !(f.properties.id in (S.muni.s || {}))).map(f => f.properties.id));   // «sin resultados»: la geometría compartida (v16) no lo trae; se deduce de los resultados de ESTA convocatoria
   S.base = C.sumSections(S.muni.s);
   const rows = C.resultRows(S.muni, S.cands); S.cand = rows[0]?.cod; S.sel = new Set(S.cand ? [S.cand] : []);
   $('#cand').innerHTML = rows.map(r => `<option value="${r.cod}">${U.esc(r.siglas)} (${U.n0(r.votos)})</option>`).join('');
@@ -178,10 +178,10 @@ async function loadEvo() {
   if (!V.others.length) { V.ref = null; return; }
   if (!V.others.some(o => o.id === V.ref)) V.ref = V.others[0].id;
   if (!S.muni || S.muni.small) return;
-  const p = S.cumun.slice(0, 2), [old, nw] = E.pairOf(S.election, V.ref);
-  const [res, table] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparability(old, nw, p)]);
+  const p = S.cumun.slice(0, 2), [old] = E.pairOf(S.election, V.ref);   // orden por fecha (js/convocatorias.js)
+  const [res, cmp] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparabilityFor(S.election, V.ref, p)]), table = cmp.table;
   V.refMuni = res && res.muni[S.cumun] || null; V.refCands = res ? res.cands : {}; V.refNames = res && res.names || {}; V.refNac = res && res.nac || {};
-  V.table = table; V.viewIsOld = old === S.election; V.idx = E.matchIndex(table, V.viewIsOld);
+  V.table = table; V.viewIsOld = old === S.election; V.idx = E.matchIndex(table, cmp.oldSide);   // viewIsOld: sentido temporal de la variación; oldSide: lado de la tabla (cartografías)
 }
 function search(q) {
   const box = $('#results'), n = norm(q.trim()); if (n.length < 2) { box.hidden = true; return; }
@@ -230,8 +230,8 @@ async function loadEv() {
   const p = (async () => {
     const prov = S.cumun.slice(0, 2), raw = {};
     await Promise.all(S.els.map(async e => { const [res, table] = await Promise.all([e.id === S.election ? Promise.resolve({ muni: { [S.cumun]: S.muni }, cands: S.cands, names: S.names }) : D.results(e.id, prov).catch(() => null),
-      e.id === S.election ? null : D.comparability(...E.pairOf(S.election, e.id), prov)]);
-      raw[e.id] = { res, idx: e.id === S.election ? null : EVD.corrIndex(S.election, e.id, table) }; }));
+      e.id === S.election ? null : D.comparabilityFor(S.election, e.id, prov)]);
+      raw[e.id] = { res, idx: e.id === S.election ? null : EVD.corrIndex(S.election, e.id, table && table.table, table && table.oldSide) }; }));
     if (S.election + '|' + S.cumun !== key) return;
     V.raw = raw; V.key = key; V.sec = '';
     for (const e of S.els) { const m = raw[e.id].res && raw[e.id].res.muni[S.cumun], cands = raw[e.id].res ? raw[e.id].res.cands : {}, sig = V.sigBy[e.id];
@@ -244,9 +244,9 @@ async function loadEv() {
 }
 function buildEvd() {
   const V = S.ev; if (!V.raw || V.key !== S.election + '|' + S.cumun) { S.evd = null; return; }
-  const all = [...S.els].sort((a, b) => E.yearOf(a.id) - E.yearOf(b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
+  const all = [...S.els].sort((a, b) => E.byDate(a.id, b.id)).map(e => { const r = V.raw[e.id], m = r.res && r.res.muni[S.cumun] || null, cands = r.res ? r.res.cands : {}, names = r.res && r.res.names || {};
     const list = m && m.off && !m.small ? C.resultRows(m, cands).map(x => ({ ...x, name: names[x.cod] || '' })) : [];
-    return { id: e.id, label: e.label, date: e.date, short: e.short, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
+    return { id: e.id, label: e.label, date: e.date, muni: m, cands, names, idx: r.idx, inc: !!V.inc[e.id], cod: V.sel[e.id] || '', list, noList: !m ? 'El municipio no figura en esta convocatoria' : m.small ? 'Menos de 250 habitantes: sin candidaturas' : 'Sin candidaturas' }; });
   const inc = all.filter(e => e.inc), others = all.filter(e => e.id !== S.election), sec = { sid: V.sec, viewId: S.election, viewMuni: S.muni };
   // Serie principal + series de comparación: mismas funciones (EVD.seriesPoints → muniPoint / sectionPoint) para todas
   const series = [{ uid: 'main', main: true, sel: V.sel }, ...V.cmp.map(c => ({ uid: c.uid, main: false, sel: c.sel }))].map((x, i) => {
@@ -294,9 +294,9 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v15';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v16';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
-  S.store = createStore(); M.init('map'); const els = await D.elections(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');
+  S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els; $('#elec').innerHTML = els.map(e => `<option value="${e.id}">${e.label}</option>`).join('');   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
   $('#elec').onchange = e => loadElection(e.target.value); await loadElection(els[0].id);
   $('#q').oninput = e => search(e.target.value);
   $('#q').onkeydown = e => { if (e.key === 'Enter') { const li = $('#results li[data-m]'); if (li) selectMuni(li.dataset.m); } };

@@ -102,14 +102,16 @@ def main():
         if n % 2000 == 0: print(n, '/', len(A), file=sys.stderr)
     clash = {b: v for b, v in used.items() if len(v) > 1}   # con IoU > 0,5 no puede ocurrir; se comprueba
     assert not clash, clash
-    pair = ca['id'] + '__' + cb['id']; od = os.path.join(a.out, 'comparabilidad', pair); os.makedirs(od, exist_ok=True)
+    # Desde v15 la tabla se nombra por CARTOGRAFÍA (config 'cartografia'), no por convocatoria: la comparten todas las elecciones
+    # que usan esa cartografía. Configuraciones sin ese campo: nombre por convocatoria (formato anterior).
+    pair = (ca['cartografia'] + '__' + cb['cartografia']) if ca.get('cartografia') and cb.get('cartografia') else (ca['id'] + '__' + cb['id']); od = os.path.join(a.out, 'comparabilidad', pair); os.makedirs(od, exist_ok=True)
     byp = collections.defaultdict(dict)
     for k, v in res.items(): byp[k[:2]][k] = v
     for p, d in byp.items(): json.dump(d, open(os.path.join(od, p + '.json'), 'w'), separators=(',', ':'))
     cnt = collections.Counter(v[2] for v in res.values())
     renum = sum(1 for k, v in res.items() if v[0] and v[0] != k)
     same_code_not_same = sum(1 for k, v in res.items() if k in B and (v[0] != k))
-    summ = {"par": [ca['id'], cb['id']], "umbrales": {"comparable": T_OK, "cautela": T_WARN},
+    summ = {"par": [ca['id'], cb['id']], "cartografias": [ca.get('cartografia'), cb.get('cartografia')], "umbrales": {"comparable": T_OK, "cautela": T_WARN},
             "secciones_a": len(A), "secciones_b": len(B), "comparables": cnt['C'], "cautela": cnt['P'], "no_comparables": cnt['N'],
             "pct_comparables": round(100 * cnt['C'] / len(A), 2), "misma_seccion_con_otro_codigo": renum,
             "mismo_codigo_otro_territorio": same_code_not_same,
@@ -120,4 +122,4 @@ def main():
             "verificacion_por_barrido": {"criterio": f"pareja elegida con {VERIF_MIN} ≤ IoU < 1; si difiere más de {VERIF_TOL}, se usa el barrido", "verificados": VER['verificados'], "corregidos": VER['corregidos'], "dif_max": round(VER['dif_max'], 4)}}, "metodo": "IoU exacto (teorema de Green, pipeline/overlay.py) sobre coordenadas ETRS89/UTM30 originales; si el contorno de la intersección no cierra o el resultado es imposible, se recalcula por barrido de líneas"}
     json.dump(summ, open(os.path.join(od, 'resumen.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in summ.items() if k != 'entradas'}, ensure_ascii=False))
-main()
+if __name__ == '__main__': main()
