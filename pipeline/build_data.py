@@ -123,6 +123,10 @@ def main():
     small = {r['pro']+r['mun']: dict(n=r['nombre'].strip(), pob=I(r['pob']), t=[I(r['censo_esc']), I(r['blancos']), I(r['nulos']), I(r['cand']), 0], small=1) for r in R['small']}
     A = {at[sh['key']]: (at, g) for at, g in zip(attrs, shapes)}
     cart_muni = {at[sh['muni']]: (at[sh['muniName']], at[sh['pro']], at[sh['proName']]) for at, _ in A.values()}
+    # Municipios con resultados pero sin ningún polígono en la cartografía (p. ej. segregados después de la fecha de la cartografía):
+    # se publican SIN MAPA (estado 3 en index.json; los < 250 hab. ya eran «sin mapa», estado 1). Criterio aprobado por el usuario.
+    provn = {pro: npro for _, pro, npro in cart_muni.values()}
+    nocart = {m: (d['n'], m[:2], provn.get(m[:2], m[:2])) for m, d in {**small, **muni}.items() if m not in cart_muni}
     res_keys, cart_keys = set(secs), set(A)
     bymuni = collections.defaultdict(lambda: [0, 0, 0, 0])
     for k, s in secs.items():
@@ -135,13 +139,13 @@ def main():
     byp = collections.defaultdict(dict)
     for k, s in secs.items(): byp[k[:2]].setdefault(k[:5], {})[k] = [s[0], s[1], s[2], s[3], dict(s[4])]
     index = []; unmatched_poly = []; missing = []
-    for m, (nm, pro, npro) in sorted(cart_muni.items()):
-        st = 2 if m in muni else 1 if m in small else 0
+    for m, (nm, pro, npro) in sorted({**cart_muni, **nocart}.items()):
+        st = (3 if m in nocart else 2) if m in muni else 1 if m in small else 0
         if st == 0: missing.append({"muni": m, "nombre": nm, "provincia": npro})
         index.append([m, nm, npro, st])
-    for p in sorted({m[:2] for m in cart_muni}):
+    for p in sorted({m[:2] for m in {**cart_muni, **nocart}}):
         feats = []; res = {"cands": {}, "names": {}, "muni": {}}
-        for m in [m for m in cart_muni if m[:2] == p]:
+        for m in [m for m in {**cart_muni, **nocart} if m[:2] == p]:
             if m in alert: (muni.get(m) or small.get(m) or {})['al'] = 1
             if m in muni:
                 d = muni[m]; d['s'] = byp[p].get(m, {}); res['muni'][m] = d
@@ -169,6 +173,7 @@ def main():
            "poligonos_municipios_menores_250": sum(1 for at, _ in A.values() if at[sh['muni']] in small),
            "municipios_sin_resultados": missing, "municipios_diferencia_oficial_vs_secciones": diffs,
            "pares_municipio_candidatura_06_vs_10_distintos": d06, "secciones_participacion_mayor_100": over100,
+           "municipios_sin_cartografia_publicados_sin_mapa": [{"muni": m, "nombre": v[0], "menor_250": m in small} for m, v in sorted(nocart.items())],
            "municipios_alerta_alineacion": [{"muni": m, "nombre": cart_muni[m][0]} for m in alert]}
     json.dump(val, open(os.path.join(a.out, eid, 'validation.json'), 'w'), ensure_ascii=False, indent=1)
     # elections.json: se AÑADE (o actualiza) esta elección sin borrar las demás; orden: la más reciente primero (es la que abre la app)

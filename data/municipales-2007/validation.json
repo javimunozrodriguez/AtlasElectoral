@@ -24016,6 +24016,118 @@
    "votantes": 2154
   }
  ],
+ "municipios_sin_cartografia_publicados_sin_mapa": [
+  {
+   "muni": "01001",
+   "nombre": "Alegría-Dulantzi",
+   "menor_250": false
+  },
+  {
+   "muni": "01009",
+   "nombre": "Asparrena",
+   "menor_250": false
+  },
+  {
+   "muni": "01014",
+   "nombre": "Berantevilla",
+   "menor_250": false
+  },
+  {
+   "muni": "05132",
+   "nombre": "Mombeltrán",
+   "menor_250": false
+  },
+  {
+   "muni": "05221",
+   "nombre": "Santa Cruz del Valle",
+   "menor_250": false
+  },
+  {
+   "muni": "06064",
+   "nombre": "Higuera de la Serena",
+   "menor_250": false
+  },
+  {
+   "muni": "06110",
+   "nombre": "Reina",
+   "menor_250": true
+  },
+  {
+   "muni": "06146",
+   "nombre": "Valle de la Serena",
+   "menor_250": false
+  },
+  {
+   "muni": "09262",
+   "nombre": "Peral de Arlanza",
+   "menor_250": true
+  },
+  {
+   "muni": "09353",
+   "nombre": "Santa María Rivarredonda",
+   "menor_250": true
+  },
+  {
+   "muni": "09368",
+   "nombre": "Sordillos",
+   "menor_250": true
+  },
+  {
+   "muni": "10124",
+   "nombre": "Mohedas de Granadilla",
+   "menor_250": false
+  },
+  {
+   "muni": "10144",
+   "nombre": "La Pesga",
+   "menor_250": false
+  },
+  {
+   "muni": "16091",
+   "nombre": "Fuertescusa",
+   "menor_250": true
+  },
+  {
+   "muni": "18151",
+   "nombre": "Pampaneira",
+   "menor_250": false
+  },
+  {
+   "muni": "20050",
+   "nombre": "Leaburu",
+   "menor_250": false
+  },
+  {
+   "muni": "24065",
+   "nombre": "Chozas de Abajo",
+   "menor_250": false
+  },
+  {
+   "muni": "24130",
+   "nombre": "Riaño",
+   "menor_250": false
+  },
+  {
+   "muni": "31076",
+   "nombre": "Cizur",
+   "menor_250": false
+  },
+  {
+   "muni": "43095",
+   "nombre": "El Morell",
+   "menor_250": false
+  },
+  {
+   "muni": "44109",
+   "nombre": "Frías de Albarracín",
+   "menor_250": true
+  },
+  {
+   "muni": "46132",
+   "nombre": "Genovés",
+   "menor_250": false
+  }
+ ],
  "municipios_alerta_alineacion": [
   {
    "muni": "01030",

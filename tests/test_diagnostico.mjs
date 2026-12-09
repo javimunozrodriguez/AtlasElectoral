@@ -99,6 +99,13 @@ console.log('OK casos límite');
   assert.match(EV.interpret([sp(2011, 10), sp(2015, 6), sp(2019, 9)], 'Municipio').it.join(' '), /Retroceso.*Recuperación tras una caída: baja 4,00 puntos en 2011→2015 y sube 3,00 puntos en 2015→2019/);
   assert.match(EV.interpret([sp(2011, 10), { year: 2015, label: '2015', ok: false, why: 'Sin candidatura seleccionada.' }], 'Sección').it[0], /No hay al menos dos convocatorias/);
   assert.match(EV.interpret([sp(2011, 10, { lvl: 'P' }), sp(2015, 10, { siglas: 'B' })], 'Sección').it.join(' '), /denominaciones distintas \(A, B\).*Con cautela: en 2011/);
+  // v15 · varias series: mismas funciones que la principal; eje temporal preparado para otras arenas
+  assert.equal(EV.timeOf({ id: 'municipales-2019' }), 2019); assert.ok(EV.timeOf({ id: 'generales-2019-04' }) < EV.timeOf({ id: 'generales-2019-11' }), 'dos convocatorias del mismo año, ordenadas por mes');
+  assert.ok(Math.abs(EV.timeOf({ id: 'x', date: '2019-11-10' }) - (2019 + 10 / 12)) < 1e-9, 'fecha de elections.json');
+  const ps = EV.seriesPoints(es, i => es.find(e => e.id === i).cod, 'muni'); assert.deepEqual(ps.map(p => [p.ok, p.pct]), mp.map(p => [p.ok, p.pct]), 'seriesPoints = muniPoint');
+  const cs = EV.seriesPoints(es, () => '', 'muni'); assert.ok(cs.every(p => !p.ok && p.pct === undefined), 'serie sin selección: todo n/d, nunca 0');
+  assert.match(EV.compareRead([sp(2011, 10), sp(2015, 12)].map(p => ({ ...p, id: p.label, xl: p.label, t: p.year })), [sp(2011, 15), sp(2015, 13)].map(p => ({ ...p, id: p.label, xl: p.label, t: p.year })), 'A', 'B').it[0], /se reduce en 4,00 puntos/);
+  assert.match(EV.compareRead([sp(2011, 10)].map(p => ({ ...p, id: 'a', t: 2011 })), [{ id: 'a', ok: false }], 'A', 'B').it[0], /no coinciden con datos/);
   console.log(`OK Evolución: porcentajes municipales = suma de mesas, secciones según la tabla de comparabilidad (${nC} C, ${nP} P, ${nN} sin correspondencia), lectura automática`); }
 
 // ---------- Recorrido completo (opcional): ningún municipio rompe el cálculo ni la interfaz

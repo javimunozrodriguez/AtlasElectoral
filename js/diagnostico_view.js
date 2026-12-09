@@ -1,8 +1,8 @@
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
-import { esc, n0, p2, secLabel } from './ui.js?v=14';
-import { CATS, CRIT, strength } from './diagnostico.js?v=14';
-import { ECRIT, LV } from './diag_evolucion.js?v=14';
+import { esc, n0, p2, secLabel } from './ui.js?v=15';
+import { CATS, CRIT, strength } from './diagnostico.js?v=15';
+import { ECRIT, LV } from './diag_evolucion.js?v=15';
 
 export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 export const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
@@ -146,52 +146,98 @@ function sintesis(S, R) {
 }
 
 // ------------------------------------------------------------------ Evolución (series con la candidatura que el usuario elige en cada convocatoria)
+// v15: varias series (la principal + hasta MAX_CMP de comparación). Con una sola serie el gráfico es idéntico al de v14.
 const YEARS_W = 640, YEARS_H = 250;
-export function lineChart(points, metric, title) {
+// series: [{ pts, col, main, name }] — o, por compatibilidad, directamente la lista de puntos de una sola serie
+export function lineChart(series, metric, title) {
+  if (Array.isArray(series) && (!series.length || !series[0].pts)) series = [{ pts: series, main: true }];
+  const multi = series.length > 1, points = series[0].pts;
   const W = YEARS_W, H = YEARS_H, m = { l: 58, r: 46, t: 24, b: 52 }, pw = W - m.l - m.r, ph = H - m.t - m.b, val = p => metric === 'pct' ? p.pct : p.votos;
   if (!points.length) return '<div class="cx-empty">Marca al menos una convocatoria.</div>';
-  const ys = points.map(p => p.year), y0 = Math.min(...ys), y1 = Math.max(...ys), ok = points.filter(p => p.ok);
+  const tOf = p => p.t ?? p.year, ys = points.map(tOf), y0 = Math.min(...ys), y1 = Math.max(...ys), ok = series.flatMap(s => s.pts.filter(p => p.ok));
   const sx = y => y1 === y0 ? m.l + pw / 2 : m.l + (y - y0) / (y1 - y0) * pw, top = Math.max(1, ...ok.map(val)) * 1.15, sy = v => m.t + ph - v / top * ph;
   const step = (() => { const raw = top / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), k = raw / p10; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10) * p10; })();
   const grid = []; for (let v = 0; v <= top + 1e-9; v += step) grid.push(v);
   const fmt = v => metric === 'pct' ? f(v, 2) + ' %' : n0(v), lab = v => metric === 'pct' ? v.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %' : n0(v);
-  // Tramos: solo entre convocatorias CONSECUTIVAS de la serie con dato en ambas (sin interpolar huecos); discontinuo si alguna es «con cautela»
-  const seg = []; for (let i = 1; i < points.length; i++) { const a = points[i - 1], b = points[i]; if (a.ok && b.ok) seg.push(`<line x1="${sx(a.year).toFixed(1)}" y1="${sy(val(a)).toFixed(1)}" x2="${sx(b.year).toFixed(1)}" y2="${sy(val(b)).toFixed(1)}" class="ev-line${a.lvl === 'P' || b.lvl === 'P' ? ' caut' : ''}"/>`); }
-  const dots = points.map(p => { const x = sx(p.year).toFixed(1);
-    if (!p.ok) return `<g class="ev-na"><title>${esc(`${p.label}: datos no disponibles. ${p.why}`)}</title><text x="${x}" y="${m.t + ph - 6}" text-anchor="middle">n/d</text></g>`;
-    const y = sy(val(p)).toFixed(1), tip = `${p.label} · ${p.siglas}${p.name ? ` (${p.name})` : ''}\n${fmt(val(p))}${metric === 'pct' ? ` · ${n0(p.votos)} votos de ${n0(p.validos)} válidos` : ` · ${f(p.pct, 2)} %`}${p.lvl === 'P' ? '\nCon cautela: IoU ' + f(p.iou) : p.lvl === 'C' ? '\nComparable: IoU ' + f(p.iou) : ''}`;
-    return `<g class="ev-pt${p.lvl === 'P' ? ' caut' : ''}" data-tip="${esc(tip)}"><title>${esc(tip)}</title><circle cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${(+y - 11).toFixed(1)}" text-anchor="middle" class="v">${metric === 'pct' ? f(val(p), 1) + ' %' : n0(val(p))}</text></g>`; }).join('');
-  const xl = points.map(p => `<text x="${sx(p.year).toFixed(1)}" y="${H - 30}" text-anchor="middle" class="yr">${p.year}</text><text x="${sx(p.year).toFixed(1)}" y="${H - 14}" text-anchor="middle" class="sg">${esc(p.ok || p.siglas ? (p.siglas || '').slice(0, 15) : '')}</text>`).join('');
-  return `<svg class="ev-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${grid.map(v => `<line x1="${m.l}" x2="${m.l + pw}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" class="grid"/><text x="${m.l - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${lab(v)}</text>`).join('')}
-    <line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" class="axis"/>${seg.join('')}${dots}${xl}</svg>`;
+  const tipOf = p => `${p.label} · ${p.siglas}${p.name ? ` (${p.name})` : ''}\n${fmt(val(p))}${metric === 'pct' ? ` · ${n0(p.votos)} votos de ${n0(p.validos)} válidos` : ` · ${f(p.pct, 2)} %`}${p.lvl === 'P' ? '\nCon cautela: IoU ' + f(p.iou) : p.lvl === 'C' ? '\nComparable: IoU ' + f(p.iou) : ''}`;
+  const sty = s => multi ? ` style="stroke:${s.col}${s.main ? '' : ';stroke-width:2'}"` : '', dsty = (s, caut) => multi ? ` style="${caut ? `fill:#fff;stroke:${s.col};stroke-width:2.5` : `fill:${s.col}`}"` : '';
+  let seg = '', dots = '', nd = '';
+  // Se pinta de la última a la primera serie para que la principal quede siempre por encima
+  for (const s of [...series].reverse()) { const P = s.pts;
+    // Tramos: solo entre convocatorias CONSECUTIVAS de la serie con dato en ambas (sin interpolar huecos); discontinuo si alguna es «con cautela»
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; if (a.ok && b.ok) seg += `<line x1="${sx(tOf(a)).toFixed(1)}" y1="${sy(val(a)).toFixed(1)}" x2="${sx(tOf(b)).toFixed(1)}" y2="${sy(val(b)).toFixed(1)}" class="ev-line${a.lvl === 'P' || b.lvl === 'P' ? ' caut' : ''}${multi ? (s.main ? ' main' : ' cmp') : ''}"${sty(s)}/>`; }
+    dots += P.map(p => { const x = sx(tOf(p)).toFixed(1);
+      if (!p.ok) { if (!multi) return `<g class="ev-na"><title>${esc(`${p.label}: datos no disponibles. ${p.why}`)}</title><text x="${x}" y="${m.t + ph - 6}" text-anchor="middle">n/d</text></g>`; return ''; }
+      const y = sy(val(p)).toFixed(1), tip = (multi ? (s.main ? 'Principal · ' : 'Comparación · ') : '') + tipOf(p), lbl = !multi || s.main;
+      return `<g class="ev-pt${p.lvl === 'P' ? ' caut' : ''}${multi ? (s.main ? ' main' : ' cmp') : ''}" data-tip="${esc(tip)}" data-ser="${s.main ? 'main' : esc(s.uid || '')}"><title>${esc(tip)}</title><circle cx="${x}" cy="${y}" r="${multi && !s.main ? 4.5 : 6}"${dsty(s, p.lvl === 'P')}/>${lbl ? `<text x="${x}" y="${(+y - 11).toFixed(1)}" text-anchor="middle" class="v">${metric === 'pct' ? f(val(p), 1) + ' %' : n0(val(p))}</text>` : ''}</g>`; }).join('');
+  }
+  if (multi) points.forEach((p0, i) => {   // Sin dato (varias series): marcas huecas tachadas bajo el eje, nunca un punto en 0
+    const na = series.filter(s => !s.pts[i].ok); if (!na.length) return; const x = sx(tOf(p0));
+    nd += na.map((s, k) => { const cx = (x + (k - (na.length - 1) / 2) * 12).toFixed(1), cy = H - 14, p = s.pts[i];
+      return `<g class="ev-nd" data-ser="${s.main ? 'main' : esc(s.uid || '')}"><title>${esc(`${p.label} · ${s.name}: datos no disponibles. ${p.why}`)}</title><circle cx="${cx}" cy="${cy}" r="4.5" style="stroke:${s.col}"/><line x1="${(+cx - 3.5).toFixed(1)}" y1="${cy + 3.5}" x2="${(+cx + 3.5).toFixed(1)}" y2="${cy - 3.5}" style="stroke:${s.col}"/></g>`; }).join(''); });
+  // Banda por convocatoria (varias series): un solo tooltip con todas las candidaturas de ese año
+  const bands = !multi ? '' : points.map((p0, i) => { const x = sx(tOf(p0)), w = points.length > 1 ? Math.min(60, pw / (points.length - 1)) : 60;
+    const tip = `${p0.label}\n` + series.map(s => { const p = s.pts[i]; return `${s.main ? '★ ' : '· '}${p.ok ? `${p.siglas}: ${fmt(val(p))}${metric === 'pct' ? ` (${n0(p.votos)} votos)` : ` (${f(p.pct, 2)} %)`}` : `${p.siglas || s.name}: datos no disponibles`}`; }).join('\n');
+    return `<rect class="ev-band" x="${(x - w / 2).toFixed(1)}" y="${m.t}" width="${w.toFixed(1)}" height="${ph}" data-tip="${esc(tip)}"><title>${esc(tip)}</title></rect>`; }).join('');
+  const xl = points.map(p => `<text x="${sx(tOf(p)).toFixed(1)}" y="${H - 30}" text-anchor="middle" class="yr">${esc(p.xl ?? p.year)}</text>${multi ? '' : `<text x="${sx(tOf(p)).toFixed(1)}" y="${H - 14}" text-anchor="middle" class="sg">${esc(p.ok || p.siglas ? (p.siglas || '').slice(0, 15) : '')}</text>`}`).join('');
+  return `<svg class="ev-svg${multi ? ' multi' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${grid.map(v => `<line x1="${m.l}" x2="${m.l + pw}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" class="grid"/><text x="${m.l - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${lab(v)}</text>`).join('')}
+    <line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" class="axis"/>${bands}${seg}${dots}${xl}${nd}</svg>`;
 }
 const ptTable = (pts, sec) => `<div class="scroll-x"><table class="dx-t ev-t"><tr><th>Convocatoria</th><th>Candidatura</th><th class="r">Votos</th><th class="r">Válidos</th><th class="r">% voto</th>${sec ? '<th>Correspondencia</th>' : ''}</tr>
   ${pts.map(p => p.ok ? `<tr><td>${esc(p.label)}</td><td title="${esc(p.name)}">${esc(p.siglas)}</td><td class="r">${n0(p.votos)}</td><td class="r">${n0(p.validos)}</td><td class="r"><b>${pc(p.pct)}</b></td>${sec ? `<td>${p.lvl === 'self' ? 'Sección elegida' : `${p.other !== sec ? secLabel(p.other) + ' · ' : ''}<span class="lv lv-${p.lvl}">${p.lvl === 'C' ? 'Comparable' : 'Con cautela'}</span> IoU ${f(p.iou)}`}</td>` : ''}</tr>`
     : `<tr class="na"><td>${esc(p.label)}</td><td>${p.siglas ? esc(p.siglas) : '—'}</td><td colspan="3"><b>Datos no disponibles</b>${sec ? '' : ` · <span class="mut">${esc(p.why)}</span>`}</td>${sec ? `<td>${p.lvl === 'N' ? '<span class="lv lv-N">No comparable</span> ' : ''}<span class="mut">${esc(p.why)}</span></td>` : ''}</tr>`).join('')}</table></div>`;
+// Tabla comparativa (varias series): una columna por candidatura; % de voto y, debajo, votos. «n/d» nunca es 0.
+const swatch = s => `<i class="ev-sw${s.main ? ' main' : ''}" style="background:${s.col}"></i>`;
+function cmpTable(series, key, sec) {
+  const P = series[0][key];
+  const corr = i => { const p = series.map(s => s[key][i]).find(p => p.lvl) || P[i]; return p.lvl === 'self' ? 'Sección elegida' : p.lvl === 'C' || p.lvl === 'P' ? `<span class="lv lv-${p.lvl}">${p.lvl === 'C' ? 'Comparable' : 'Con cautela'}</span> IoU ${f(p.iou)}` : p.lvl === 'N' ? '<span class="lv lv-N">No comparable</span>' : '<span class="mut">—</span>'; };
+  return `<div class="scroll-x"><table class="dx-t ev-t ev-cmp"><tr><th>Convocatoria</th>${series.map(s => `<th class="r">${swatch(s)}${esc(s.name)}${s.main ? ' <span class="badge">principal</span>' : ''}</th>`).join('')}${sec ? '<th>Correspondencia</th>' : ''}</tr>
+    ${P.map((p0, i) => `<tr><td>${esc(p0.label)}</td>${series.map(s => { const p = s[key][i];
+      return p.ok ? `<td class="r" title="${esc(`${p.siglas}${p.name ? ' · ' + p.name : ''}`)}"><b>${pc(p.pct)}</b><br><span class="mut">${esc(p.siglas)} · ${n0(p.votos)} votos</span></td>`
+        : `<td class="r na" title="${esc(p.why)}"><b>n/d</b><br><span class="mut">${p.siglas ? esc(p.siglas) + ' · ' : ''}datos no disponibles</span></td>`; }).join('')}${sec ? `<td>${corr(i)}</td>` : ''}</tr>`).join('')}</table></div>
+    <p class="mut">Pasa el puntero por una celda «n/d» para ver el motivo. Votos y porcentajes: suma de las mesas.</p>`;
+}
 function evolucion(S, R) {
   const V = S.ev, Dd = S.evd; if (!Dd) return head(S, R, 'Evolución') + '<p class="mut">Cargando las convocatorias…</p>';
-  const met = V.metric, on = k => met === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
-  const rows = Dd.entries.map(e => { const opts = e.list.map(c => `<option value="${c.cod}" ${c.cod === e.cod ? 'selected' : ''} title="${esc(c.name)}">${esc(c.siglas)} (${n0(c.votos)})</option>`).join('');
-    return `<tr${e.inc ? '' : ' class="off"'}><td><label class="ev-chk"><input type="checkbox" data-evinc="${e.id}" ${e.inc ? 'checked' : ''}> ${esc(e.label)}${e.id === S.election ? ' <span class="badge g">vista</span>' : ''}</label></td>
-      <td>${e.list.length ? `<select data-evsel="${e.id}" aria-label="Candidatura en ${esc(e.label)}" ${e.inc ? '' : 'disabled'}><option value="">— Sin seleccionar —</option>${opts}</select>` : `<span class="mut">${esc(e.noList)}</span>`}</td>
-      <td class="mut">${e.cod && e.names[e.cod] ? esc(e.names[e.cod]) : ''}</td></tr>`; }).join('');
-  const mp = Dd.muniPts, sp = Dd.secPts, secOpts = Dd.secList.map(id => `<option value="${id}" ${id === V.sec ? 'selected' : ''}>${secLabel(id)} · ${Dd.secN[id]} de ${Dd.others} convocatorias con correspondencia</option>`).join('');
+  const met = V.metric, on = k => met === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"', son = k => V.scope === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
+  const SER = Dd.series, multi = SER.length > 1, cmp = SER.slice(1);
+  // Candidaturas ya usadas en otra serie de la misma convocatoria: no se pueden repetir (se muestran deshabilitadas)
+  const used = (eid, own) => new Set(SER.filter(s => s.uid !== own).map(s => s.sel[eid]).filter(Boolean));
+  const opts = (e, cur, own) => { const u = used(e.id, own); return e.list.map(c => `<option value="${c.cod}" ${c.cod === cur ? 'selected' : ''}${u.has(c.cod) && c.cod !== cur ? ' disabled' : ''} title="${esc(c.name)}">${esc(c.siglas)} (${n0(c.votos)})</option>`).join(''); };
+  const cell = (e, s) => !e.list.length ? `<span class="mut">${esc(e.noList)}</span>`
+    : s.main ? `<select data-evsel="${e.id}" aria-label="Candidatura principal en ${esc(e.label)}" ${e.inc ? '' : 'disabled'}><option value="">— Sin seleccionar —</option>${opts(e, e.cod, s.uid)}</select>`
+    : `<select data-evcsel="${e.id}" data-evs="${s.uid}" aria-label="${esc(s.name)} en ${esc(e.label)}" ${e.inc ? '' : 'disabled'}><option value="">— Sin seleccionar —</option>${opts(e, s.sel[e.id] || '', s.uid)}</select>`;
+  const hdr = `<tr><th>Convocatoria</th><th>${multi ? swatch(SER[0]) : ''}Candidatura ${multi ? 'principal' : 'seleccionada'}</th>${cmp.map(s => `<th class="ev-colh">${swatch(s)}${esc(s.name)} <button class="ev-del" data-evdel="${s.uid}" title="Quitar de la comparación" aria-label="Quitar ${esc(s.name)} de la comparación">×</button></th>`).join('')}${multi ? '' : '<th>Denominación completa</th>'}</tr>`;
+  const rows = Dd.entries.map(e => `<tr${e.inc ? '' : ' class="off"'}><td><label class="ev-chk"><input type="checkbox" data-evinc="${e.id}" ${e.inc ? 'checked' : ''}> ${esc(e.label)}${e.id === S.election ? ' <span class="badge g">vista</span>' : ''}</label></td>
+      <td>${cell(e, SER[0])}</td>${cmp.map(s => `<td>${cell(e, s)}</td>`).join('')}${multi ? '' : `<td class="mut">${e.cod && e.names[e.cod] ? esc(e.names[e.cod]) : ''}</td>`}</tr>`).join('');
+  const view = Dd.entries.find(e => e.id === S.election), full = cmp.length >= Dd.maxCmp;
+  const add = `<div class="dx-flt ev-add"><label>Añadir candidatura a la comparación <select data-evadd ${full ? 'disabled' : ''}><option value="">${full ? `Máximo ${Dd.maxCmp} candidaturas de comparación` : `— Elige una candidatura de ${esc(Dd.viewLabel)} —`}</option>${full || !view ? '' : view.list.map(c => `<option value="${c.cod}" ${used(view.id, null).has(c.cod) ? 'disabled' : ''}>${esc(c.siglas)} (${n0(c.votos)})</option>`).join('') + `<option value="*">Otra: sin candidatura en ${esc(Dd.viewLabel)} (elegir año por año)</option>`}</select></label>
+    <span class="mut">Se añade una columna con esa candidatura en ${esc(Dd.viewLabel)}. En las demás convocatorias elige tú la candidatura de cada año: no se asignan por siglas.</span></div>`;
+  const sec = V.scope === 'sec', key = sec ? 'secPts' : 'muniPts', secOpts = Dd.secList.map(id => `<option value="${id}" ${id === V.sec ? 'selected' : ''}>${secLabel(id)} · ${Dd.secN[id]} de ${Dd.others} convocatorias con correspondencia</option>`).join('');
+  const chartSeries = SER.map(s => ({ pts: s[key], col: s.col, main: s.main, name: s.name, uid: s.uid }));
+  const legend = multi ? `<p class="leg ev-leg">${SER.map(s => `<span class="ev-li${s.main ? ' main' : ''}"><i class="ev-ln" style="background:${s.col}"></i>${s.main ? '<b>' : ''}${esc(s.name)}${s.main ? '</b>&nbsp;(principal)' : ''}</span>`).join('')}</p>
+      <p class="leg"><i class="ev-k nd"></i>Sin dato (marca bajo el eje: no es cero, no se une con línea)${sec ? ' · <i class="ev-k cautm"></i>Con cautela (IoU 0,95 – 0,98; punto hueco, línea discontinua)' : ''}</p>`
+    : sec ? `<p class="leg"><i class="ev-k ok"></i>Comparable (IoU ≥ 0,98) <i class="ev-k caut"></i>Con cautela (IoU 0,95 – 0,98; línea discontinua) · <b>n/d</b> no comparable o sin dato</p>`
+    : `<p class="leg"><i class="ev-k ok"></i>Dato de la convocatoria · <b>n/d</b> datos no disponibles (sin línea: no se interpola)</p>`;
+  const scopeName = sec ? (V.sec ? secLabel(V.sec) : 'Sección') : 'Municipio', mainRead = sec ? Dd.secRead : Dd.muniRead;
+  const cmpReads = multi && mainRead ? cmp.map(s => `<h4>${swatch(SER[0])}${esc(SER[0].name)} frente a ${swatch(s)}${esc(s.name)}</h4>${reading(Dd.cmpRead[key][s.uid])}`).join('') : '';
+  const body = sec && !V.sec ? '<p class="mut">Elige una sección en el selector o pulsa una sección del mapa. El mapa colorea cada sección según en cuántas convocatorias tiene una sección equivalente fiable.</p>'
+    : `<div class="ev-chart">${lineChart(multi ? chartSeries : SER[0][key], met, sec ? 'Evolución de la sección' : 'Evolución municipal')}</div>${legend}
+      ${multi ? `<h4>${swatch(SER[0])}Candidatura principal · ${esc(scopeName)}</h4>` : ''}${reading(mainRead)}${cmpReads}${multi ? cmpTable(SER, key, sec ? V.sec : null) : ''}
+      ${multi ? `<details class="ev-det"><summary>Detalle de la candidatura principal</summary>${ptTable(SER[0][key], sec ? V.sec : null)}</details>` : ptTable(SER[0][key], sec ? V.sec : null)}`;
   return `${head(S, R, 'Evolución')}
     <section class="card"><h3>1 · Convocatorias y candidaturas</h3><p class="mut">Marca las convocatorias de la serie y elige en cada una la candidatura que quieres seguir. No hay equivalencias automáticas: aunque coincidan las siglas, la correspondencia la decides tú. Estas selecciones son propias de Evolución y no cambian las del Histórico.</p>
-      <div class="scroll-x"><table class="dx-t ev-sel"><tr><th>Convocatoria</th><th>Candidatura seleccionada</th><th>Denominación completa</th></tr>${rows}</table></div>
+      <div class="scroll-x"><table class="dx-t ev-sel">${hdr}${rows}</table></div>${add}
       <p class="seg"><button data-evall>Incluir todas</button><button data-evclear>Quitar todas las selecciones</button></p></section>
-    <section class="card"><h3>2 · Evolución municipal</h3><p class="seg"><button data-evmet="pct"${on('pct')}>% de voto</button><button data-evmet="votos"${on('votos')}>Votos</button></p>
-      <div class="ev-chart">${lineChart(mp, met, 'Evolución municipal')}</div>
-      <p class="leg"><i class="ev-k ok"></i>Dato de la convocatoria · <b>n/d</b> datos no disponibles (sin línea: no se interpola)</p>
-      ${reading(Dd.muniRead)}${ptTable(mp, null)}</section>
-    <section class="card"><h3>3 · Evolución de una sección</h3>
-      <div class="dx-flt"><label>Sección (${esc(Dd.viewLabel)}) <select data-evsec><option value="">— Elige una sección —</option>${secOpts}</select></label>${V.sec ? `<button data-dxsec="${V.sec}" class="link">Localizar en el mapa</button>` : ''}</div>
-      ${!V.sec ? '<p class="mut">Elige una sección en el selector o pulsa una sección del mapa. El mapa colorea cada sección según en cuántas convocatorias tiene una sección equivalente fiable.</p>' : `<div class="ev-chart">${lineChart(sp, met, 'Evolución de la sección')}</div>
-      <p class="leg"><i class="ev-k ok"></i>Comparable (IoU ≥ 0,98) <i class="ev-k caut"></i>Con cautela (IoU 0,95 – 0,98; línea discontinua) · <b>n/d</b> no comparable o sin dato</p>
-      ${reading(Dd.secRead)}${ptTable(sp, V.sec)}`}</section>
+    <section class="card"><h3>2 · Evolución ${sec ? 'de una sección' : 'municipal'}</h3>
+      <div class="dx-flt ev-ctl"><span>Ámbito</span><p class="seg"><button data-evscope="muni"${son('muni')}>Municipio</button><button data-evscope="sec"${son('sec')}>Sección electoral</button></p>
+        <span>Indicador</span><p class="seg"><button data-evmet="pct"${on('pct')}>% de voto</button><button data-evmet="votos"${on('votos')}>Votos</button></p></div>
+      ${sec ? `<div class="dx-flt"><label>Sección (${esc(Dd.viewLabel)}) <select data-evsec><option value="">— Elige una sección —</option>${secOpts}</select></label>${V.sec ? `<button data-dxsec="${V.sec}" class="link">Localizar en el mapa</button>` : ''}</div>` : ''}
+      ${body}</section>
     ${help(S, 'evo', `<p><b>Porcentaje:</b> votos de la candidatura ÷ votos válidos (candidaturas + blancos), con la suma de las mesas en todas las convocatorias. Es la misma fuente que usa el Histórico; los totales oficiales del municipio pueden diferir ligeramente.</p>
+      <p><b>Varias candidaturas:</b> cada columna de la tabla 1 es una serie independiente: eliges a mano su candidatura en cada convocatoria. No se agrupan coaliciones ni denominaciones distintas; si eliges denominaciones distintas en años distintos, la leyenda las muestra todas. Todas las series usan los mismos cálculos y la misma correspondencia territorial que la principal. El gráfico tiene un único eje: o porcentaje, o votos, nunca los dos a la vez.</p>
       <p><b>Secciones:</b> el seccionado cambia con el tiempo. La sección elegida se compara con su equivalente en cada convocatoria mediante las tablas de comparabilidad del proyecto (superficie común ÷ superficie total, IoU): ≥ 0,98 comparable; 0,95 – 0,98 con cautela; &lt; 0,95 o sin equivalente: datos no disponibles. No se reparten votos entre secciones divididas o fusionadas ni se interpolan años.</p>
-      <p><b>Lectura automática:</b> estabilidad si la variación entre la primera y la última convocatoria con datos es menor de ${f(ECRIT.stable, 0)} punto; «cambio importante» si entre dos convocatorias consecutivas de la serie varía ${f(ECRIT.big, 0)} puntos o más; «recuperación» si a una caída le sigue una subida de al menos ${f(ECRIT.stable, 0)} punto. No se atribuyen causas.</p>
+      <p><b>Lectura automática:</b> estabilidad si la variación entre la primera y la última convocatoria con datos es menor de ${f(ECRIT.stable, 0)} punto; «cambio importante» si entre dos convocatorias consecutivas de la serie varía ${f(ECRIT.big, 0)} puntos o más; «recuperación» si a una caída le sigue una subida de al menos ${f(ECRIT.stable, 0)} punto. La comparación describe la distancia en puntos entre la principal y cada candidatura en las convocatorias con dato en ambas. No se atribuyen causas.</p>
       <p><b>Municipios con alerta de alineación (2007)</b> y de menos de 250 habitantes quedan fuera de la serie en esa convocatoria.</p>`, 'Cómo se calcula')}${sources(R)}`;
 }
 

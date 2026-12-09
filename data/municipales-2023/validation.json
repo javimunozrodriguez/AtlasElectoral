@@ -1105,5 +1105,7 @@
    "censo": 487,
    "votantes": 492
   }
- ]
+ ],
+ "municipios_sin_cartografia_publicados_sin_mapa": [],
+ "municipios_alerta_alineacion": []
 }

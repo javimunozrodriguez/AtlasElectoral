@@ -130,7 +130,7 @@ cxClick('[data-swap]', {}); page('mapa'); assert.equal(els['main'].hidden, false
 console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
 
 // ===== Diagnóstico (sección principal): Situación, Fortalezas y debilidades, Competitividad, Cruces y Síntesis =====
-{ const DG = await import('../js/diagnostico.js?v=14'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
+{ const DG = await import('../js/diagnostico.js?v=15'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
   page('mapa'); page('diagnostico'); dxSub('situacion');   // al volver se recuerda el último subapartado (aquí, Cruces)
   assert.equal(els['#dxnav'].hidden, false); assert.equal(els['main'].hidden, false, 'Diagnóstico usa el mapa'); assert.equal(els['#dx'].hidden, false); for (const k of ['#hx', '#cx', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Diagnóstico');
   assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
@@ -171,11 +171,35 @@ console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, I
   // sección: comparabilidad territorial respetada (tablas del proyecto); no comparable = n/d
   const T07 = JSON.parse(fs.readFileSync('data/comparabilidad/municipales-2007__municipales-2023/09.json')), inv = {}; for (const [k, [o, iou, l]] of Object.entries(T07)) if (o && l !== 'N') inv[o] = [k, l, iou];
   const sC = Object.keys(bur.s).find(id => inv[id] && inv[id][1] === 'P'), sN = Object.keys(bur.s).find(id => !inv[id]);
+  dxClick('[data-evscope]', { evscope: 'sec' }); assert.ok(dx().includes('data-evsec'), 'ámbito Sección: aparece el selector de sección');
   els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sC } }); let sp = pts().filter(t => /IoU|\(PODEMOS-IU-AV/.test(t));
   const s07 = R7(2007).muni['09059'].s[inv[sC][0]]; assert.ok(sp.some(t => t.startsWith('Municipales 2007') && t.includes(p2(s07[4][c07] / (s07[3] + s07[1]) * 100)) && t.includes('Con cautela')), 'sección con cautela (IoU 0,95–0,98) identificada');
   assert.ok(/class="ev-pt caut"/.test(dx()) && dx().includes('lv lv-P'), 'cautela distinguible visualmente');
   assert.ok(rec.legend.innerHTML.includes('Evolución') && rec.layers.find(l => l.f.properties.id === sC).style.color === '#d6001c', 'mapa: sección elegida resaltada');
   els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sN } }); assert.ok(/Municipales 2007<\/td><td>[^<]*<\/td><td colspan="3"><b>Datos no disponibles/.test(dx()) && dx().includes('lv lv-N'), 'sección sin equivalente: no disponible, no cero');
+  // v15 · varias candidaturas: añadir, eliminar, ámbito municipio/sección, n/d ≠ 0, sin equivalencias automáticas
+  { const psoe = cod('PSOE'), r19 = R7(2019), p19 = Object.keys(r19.muni['09059'].off).find(c => r19.cands[c] === 'PSOE'), secPct = (y, sid, c) => { const s = R7(y).muni['09059'].s[sid]; return (s[4][c] || 0) / (s[3] + s[1]) * 100; };
+    dxClick('[data-evscope]', { evscope: 'muni' }); assert.ok(!dx().includes('ev-svg multi') && !dx().includes('data-evdel'), 'sin comparación: una sola serie, como en v14');
+    els['#dx'].onchange({ target: { dataset: { evadd: '' }, value: psoe } }); let h = dx();
+    assert.ok(h.includes('ev-svg multi') && /data-evdel="c\d+"/.test(h) && /data-evcsel="municipales-2023" data-evs="c\d+"[^>]*>[\s\S]*?<option value="[^"]+" selected/.test(h), 'añadir: nueva columna con la candidatura elegida en la convocatoria vista');
+    assert.ok(!/data-evcsel="municipales-2019"[^>]*>[\s\S]*?<\/select>/.exec(h)[0].includes(' selected'), 'la candidatura añadida no se asigna por siglas en otros años');
+    assert.ok(new RegExp(`data-evsel="municipales-2023"[\\s\\S]*?<option value="${psoe}"[^>]* disabled`).test(h), 'una candidatura no puede estar en dos series del mismo año');
+    const uid = /data-evdel="(c\d+)"/.exec(h)[1], cpts = () => [...dx().matchAll(/<g class="ev-pt[^"]*cmp" data-tip="([^"]+)" data-ser="(c\d+)"/g)].map(m => m[1]);
+    assert.equal(cpts().length, 1, 'comparación: solo 2023 tiene dato'); assert.ok(cpts()[0].includes(p2(muniPct(2023, psoe)) + ' %') && /\d votos de/.test(cpts()[0]), 'tooltip: año, candidatura, % y votos');
+    assert.equal((dx().match(/class="ev-nd" data-ser="c\d+"/g) || []).length, 4, 'años sin dato (2007–2019): marca n/d bajo el eje'); assert.ok(!cpts().some(t => / 0,00 %/.test(t)), 'los años sin dato no se pintan como 0');
+    els['#dx'].onchange({ target: { dataset: { evcsel: 'municipales-2019', evs: uid }, value: p19 } }); assert.equal(cpts().length, 2); assert.ok(cpts().some(t => t.startsWith('Comparación · Municipales 2019 · PSOE') && t.includes(p2(muniPct(2019, p19)) + ' %')), 'elegir la candidatura de otro año');
+    assert.ok(dx().includes('ev-cmp') && dx().includes('<b>n/d</b>') && dx().includes(' frente a '), 'tabla comparativa y lectura comparativa');
+    assert.ok(/class="ev-pt[^"]*main" data-tip="Principal · /.test(dx()) && dx().includes('(principal)'), 'principal identificada (leyenda y estilo propio)');
+    els['#dx'].onchange({ target: { dataset: { evadd: '' }, value: '*' } }); assert.equal((dx().match(/data-evdel=/g) || []).length, 2, 'añadir una columna vacía');
+    dxClick('[data-evscope]', { evscope: 'sec' }); els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sC } });
+    assert.ok(cpts().some(t => t.startsWith('Comparación · Municipales 2023 · PSOE') && t.includes(p2(secPct(2023, sC, psoe)) + ' %')), 'sección: % de la comparación en la sección elegida');
+    const inv19 = Object.entries(JSON.parse(fs.readFileSync('data/comparabilidad/municipales-2019__municipales-2023/09.json'))).find(([, [o, , l]]) => o === sC && l !== 'N');
+    if (inv19) assert.ok(cpts().some(t => t.startsWith('Comparación · Municipales 2019') && t.includes(p2(secPct(2019, inv19[0], p19)) + ' %')), 'sección 2019 a través de la tabla de comparabilidad');
+    els['#dx'].onchange({ target: { dataset: { evsec: '' }, value: sN } }); assert.ok(!cpts().some(t => t.startsWith('Comparación · Municipales 2007')) && dx().includes('lv lv-N'), 'sección sin equivalente: también n/d en la comparación');
+    dxClick('[data-evmet]', { evmet: 'votos' }); assert.ok(!dx().includes('% de voto</text>') && /ev-svg multi/.test(dx()), 'votos: un único eje'); dxClick('[data-evmet]', { evmet: 'pct' });
+    for (let i = 0; i < 6; i++) els['#dx'].onchange({ target: { dataset: { evadd: '' }, value: '*' } }); assert.equal((dx().match(/data-evdel=/g) || []).length, 5, 'máximo 5 candidaturas de comparación');
+    for (const u of [...dx().matchAll(/data-evdel="(c\d+)"/g)].map(m => m[1])) dxClick('[data-evdel]', { evdel: u });
+    assert.ok(!dx().includes('data-evdel') && !dx().includes('ev-svg multi'), 'eliminar: se vuelve a la serie única'); dxClick('[data-evscope]', { evscope: 'muni' }); }
   // el Histórico no cambia con las selecciones de Evolución
   page('historico'); await tick(200); assert.ok(!/data-evoc="cur"[^>]*checked/.test(els['#hx'].innerHTML) && !/data-evoc="ref"[^>]*checked/.test(els['#hx'].innerHTML), 'Histórico sin selecciones heredadas');
   els['#hx'].onchange({ target: { dataset: { evoc: 'cur', cod: cod('PSOE') }, checked: true } }); page('diagnostico'); dxSub('evolucion'); await tick(100);
