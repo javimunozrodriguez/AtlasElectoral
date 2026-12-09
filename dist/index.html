@@ -313,7 +313,7 @@ body[data-view=diagnostico] aside{display:none}
 #dx .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
 </style></head>
 <body data-view="mapa">
-<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v18» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
+<div id="stale" hidden style="background:#fff3cd;color:#664d03;padding:10px 14px;font:14px system-ui,sans-serif">⚠ La aplicación no se ha cargado completa: faltan archivos o los de la carpeta <b>js/</b> están desactualizados (debería verse «v19» junto al título). Sube la carpeta <b>js/</b> (y <b>css/</b>) al repositorio y recarga con Ctrl+Shift+R.</div>
 <script>
 function staleShow(m){var s=document.getElementById('stale');s.hidden=false;if(m)s.insertAdjacentHTML('beforeend','<br><small>Detalle técnico: '+String(m).replace(/</g,'&lt;')+'</small>');}
 window.addEventListener('error',function(e){staleShow(e.message)});window.addEventListener('unhandledrejection',function(e){staleShow(e.reason&&e.reason.message||e.reason)});
@@ -404,6 +404,23 @@ const hasConcejales = id => tipoOf(id) !== 'generales';
 const mixedTypes = ids => new Set((ids || []).map(tipoOf)).size > 1;
 const MIXED_WARN = 'Se mezclan elecciones municipales y generales. Son convocatorias distintas: el censo no es el mismo (en las generales votan también los residentes en el extranjero, el C.E.R.A., que aquí se excluye de municipios y secciones; en las municipales votan los extranjeros de la UE y de países con convenio), y cambian las candidaturas, la campaña y la movilización. Las diferencias de porcentaje entre ambas no miden un cambio de apoyo a la misma opción, y la participación de unas y otras no es directamente comparable.';
 const cartoOf = id => meta(id)?.cartografia || null;
+// v19: avisos metodológicos. Los códigos vienen de las especificaciones de generales 2011 (G11-…) y 2015 (G15-…); el pipeline los asigna
+// por convocatoria (data/elections.json «avisos»), por sección (res: muni.av = {sección: {código: [detalles]}}) o por municipio (muni.dc).
+// Son ADVERTENCIAS: ningún dato marcado se excluye, corrige o reparte.
+const AVISOS = {
+  'G11-CERA': 'Voto exterior (CERA). Los totales de Atlas son territoriales: suma de las mesas, sin voto exterior. El total oficial de cada provincia (ficheros 07/08) incluye además el CERA, que no se asigna a secciones ni municipios y se conserva aparte.',
+  'G15-CERA': 'Voto exterior (CERA). Los totales de Atlas son territoriales: suma de las mesas, sin voto exterior. El total oficial de cada provincia (ficheros 07/08) incluye además el CERA, que no se asigna a secciones ni municipios y se conserva aparte.',
+  'G15-SUMA': 'Los votos a candidaturas y los votantes se calculan sumando los resultados de cada candidatura. En casi la mitad de las mesas esta suma difiere del total declarado en el fichero oficial; el total declarado se conserva como referencia.',
+  'G11-ACTAS': 'Posible acta duplicada: esta sección contiene mesas con resultados idénticos a otra mesa. No es un error confirmado; los datos se muestran tal como figuran en los ficheros oficiales y se incluyen en los totales.',
+  'G15-INCOH': 'Advertencia de calidad: esta sección contiene una mesa con un dato inverosímil o con resultados idénticos a otra mesa (posible acta duplicada). No es un error confirmado; los datos se muestran tal como figuran en los ficheros oficiales y se incluyen en los totales.',
+  'G15-DELIM': 'Los límites de esta sección cambiaron entre enero de 2015 y enero de 2016. No se sabe con certeza con qué límites se votó el 20 de diciembre de 2015.',
+  'G15-RENUM': 'El código de esta sección designa otro territorio en la cartografía de enero de 2016. La comparación se hace por correspondencia geométrica, no por código.',
+  'G-SECC-SIN-VOTOS': 'El fichero de mesas da 0 votos en esta sección, pero el total oficial del municipio sí tiene votos: probablemente el resultado de la mesa no se grabó. Se muestra tal como figura (no se corrige ni se estima).',
+};
+const AVISO_CORTO = { 'G11-ACTAS': 'posible acta duplicada', 'G15-INCOH': 'advertencia de calidad de mesa', 'G15-DELIM': 'delimitación incierta', 'G15-RENUM': 'código renumerado en 2016', 'G-SECC-SIN-VOTOS': 'mesa sin votos grabados' };
+const avisosOf = id => meta(id)?.avisos || [];
+// Votantes reconstruidos (blancos + nulos + suma de candidaturas): se rotulan como cálculo, no como dato oficial (generales 2015)
+const votantesCalc = id => !!meta(id)?.votantes_calculados;
 // Cartografía con geometría compartida en data/geo/<id> (registro data/cartografias.json, estado «disponible»)
 const cartoReady = c => !!c && R.cartos.get(c)?.estado === 'disponible';
 // Posición en el tiempo (años con decimales, por meses) para ejes y orden. Acepta un id o una entrada { id, date }.
@@ -437,7 +454,7 @@ function cartoPair(a, b) {
   return ok ? [a, b] : [b, a];
 }
 
-return {register, meta, yearOf, dateOf, tipoOf, hasConcejales, mixedTypes, MIXED_WARN, cartoOf, cartoReady, timeOf, byDate, pairOf, shortOf, cartoPair};
+return {register, meta, yearOf, dateOf, tipoOf, hasConcejales, mixedTypes, MIXED_WARN, cartoOf, AVISOS, AVISO_CORTO, avisosOf, votantesCalc, cartoReady, timeOf, byDate, pairOf, shortOf, cartoPair};
 })();
 const NS_strength = (() => {
 // Índice de fortaleza territorial = %partido en sección / %partido en municipio (misma base: votos válidos).
@@ -674,7 +691,7 @@ const NS_ui = (() => {
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
 const { totals, pct, compare, resultRows, votesOf } = NS_calc;
 const { CATS } = NS_strength;
-const { hasConcejales } = NS_convocatorias;
+const { hasConcejales, AVISOS, AVISO_CORTO, avisosOf, votantesCalc } = NS_convocatorias;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -689,31 +706,53 @@ const tabsHtml = cur => TABS.map(([k, l]) => `<button data-tab="${k}" class="${k
 // Alerta de alineación territorial (2007): resultados consultables; fuera de las comparaciones históricas (criterio del usuario)
 const alerta = S => S.muni && S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial.</b> La cartografía de esta convocatoria no coincide con la de 2011 en este municipio (IoU municipal &lt; 0,95). Los resultados se pueden consultar, pero el municipio queda fuera de las comparaciones del Histórico.</p>' : '';
 const sinMapa = S => S.muni && !S.muni.small && !(S.geo || []).length && Object.keys(S.muni.s || {}).length ? '<p class="warn">⚠ Este municipio no tiene cartografía en esta convocatoria (por ejemplo, por haberse segregado después de la fecha de la cartografía). Se muestran sus resultados, pero no hay mapa.</p>' : '';
+// v19: dos censos (generales 2011, avisos G11-CENSO y G11-PART). Tipo descriptivo de la discrepancia: no dice cuál de las dos cifras es la correcta.
+const DC_TXT = { A: 'El censo oficial no recoge ajustes de escrutinio que sí figuran en las mesas.', B: 'El ajuste de censo de escrutinio difiere entre el total municipal y las mesas.', C: 'El censo oficial incluye ajustes de escrutinio que no constan en las mesas.' };
+function dobleCenso(m) {
+  const dc = m.dc; if (!dc) return '';
+  const vot = m.t[1] + m.t[2] + m.t[3], po = dc.censo_oficial > 0 ? vot / dc.censo_oficial * 100 : null, pa = dc.censo_mesas > 0 ? vot / dc.censo_mesas * 100 : null;
+  return `<p class="warn">⚠ El censo oficial municipal (${n0(dc.censo_oficial)}) difiere de la suma de las mesas (${n0(dc.censo_mesas)}). ${esc(DC_TXT[dc.tipo] || '')} Los análisis por sección usan la suma de mesas.<br>Participación oficial (censo del fichero municipal): <b>${p2(po)} %</b>. Participación usada en los análisis (censo de las mesas): <b>${p2(pa)} %</b>.</p>`;
+}
+// v19: avisos por sección (muni.av = {sección: {código: [detalles]}}). Lista legible para el Resumen y para la ficha de la sección.
+function secAvisos(av) {
+  if (!av) return '';
+  return Object.entries(av).map(([c, det]) => `<p class="warn av">⚠ ${esc(AVISOS[c] || c)}${det && det.length ? `<br><span class="mut">${esc(det.join(' · '))}</span>` : ''}</p>`).join('');
+}
+function avisosMunicipio(m) {
+  const by = {};
+  for (const [k, a] of Object.entries(m.av || {})) for (const c of Object.keys(a)) (by[c] = by[c] || []).push(k);
+  return Object.entries(by).map(([c, ks]) => `<p class="warn av">⚠ <b>${ks.length} sección(es) con aviso: ${esc(AVISO_CORTO[c] || c)}</b> (${esc(ks.map(secLabel).join('; '))}). ${esc(AVISOS[c] || '')}</p>`).join('');
+}
+const avisosConvocatoria = S => avisosOf(S.election).map(c => `<p class="mut av-conv">ⓘ ${esc(AVISOS[c] || c)}</p>`).join('');
 function warnings(S) {
   const m = S.muni, v = S.val, w = [];
-  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
+  if (m.diff && !m.dc) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
   const nr = v.resultados_sin_poligono.filter(x => x.seccion.startsWith(S.cumun)), np = v.poligonos_sin_resultados_en_municipios_con_mesas.filter(x => x.seccion.startsWith(S.cumun));
   const sinMapa = nr.length && !(S.geo || []).length;   // municipio sin ningún polígono en la cartografía de esta convocatoria
   if (sinMapa) w.push('Este municipio no tiene cartografía en esta convocatoria (por ejemplo, por haberse segregado después de la fecha de la cartografía). Se muestran sus resultados, pero no hay mapa.');
   else if (nr.length) w.push(`${nr.length} sección(es) con resultados no tienen polígono en la cartografía (${nr.map(x => secLabel(x.seccion)).join('; ')}); cuentan en los totales pero no se ven en el mapa.`);
   if (np.length) w.push(`${np.length} polígono(s) sin resultados (${np.map(x => secLabel(x.seccion)).join('; ')}) se muestran en gris.`);
-  return w.map(x => `<p class="warn">⚠ ${esc(x)}</p>`).join('');
+  return w.map(x => `<p class="warn">⚠ ${esc(x)}</p>`).join('') + dobleCenso(m) + (m.nota ? `<p class="warn">⚠ ${esc(m.nota)}</p>` : '') + avisosMunicipio(m);
 }
 function resumen(S) {
-  const m = S.muni, t = totals([m.t[0], m.t[1], m.t[2], m.t[3]]), nsec = Object.keys(m.s || {}).length;
+  const m = S.muni, t = totals([m.t[0], m.t[1], m.t[2], m.t[3]]), nsec = Object.keys(m.s || {}).length, calc = votantesCalc(S.election);   // v19: votantes calculados (2015)
   const note = alerta(S) + (m.small ? '<p class="warn">Municipio de menos de 250 habitantes: hay una única sección y el fichero no incluye resultados por sección. Se muestran solo los indicadores de participación; sin mapa ni tabla de candidaturas.</p>' : warnings(S));
   return `<h2>${esc(m.n)}</h2><p class="sub">${esc(S.provName)}</p>${note}
   <h3>Información general</h3>${kv([['Población (derecho)', n0(m.pob)], ['Secciones censales', m.small ? '1' : `${nsec} con resultados`], ['Censo electoral (escrutinio)', n0(t.censo)]])}
-  <h3>Participación electoral</h3>${kv([['Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)], ['<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
-  ${m.small || !hasConcejales(S.election) ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}`;
+  <h3>Participación electoral</h3>${kv([[calc ? 'Votos a candidaturas (suma por candidatura)' : 'Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)],
+    [calc ? '<b>Votantes (calculados)</b>' : '<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
+  ${calc ? `<p class="mut">Votantes calculados = blancos + nulos + suma de los votos por candidatura: es una reconstrucción, no un dato oficial publicado.${m.c05 != null ? ` El campo «votos a candidaturas» del fichero municipal (05) da ${n0(m.c05)}; se conserva como referencia y no se usa en los cálculos.` : ''}</p>` : ''}
+  ${m.small || !hasConcejales(S.election) ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}${avisosConvocatoria(S)}`;
 }
 function resultados(S) {
   const rows = resultRows(S.muni, S.cands), abs = S.tabs === 'abs', seats = hasConcejales(S.election);   // generales: sin columna de concejales
   return `<h2>${esc(S.muni.n)}</h2><p class="sub">${esc(S.provName)}</p>${alerta(S)}${sinMapa(S)}<h3>Resultados por candidatura</h3><div class="seg"><button data-tm="abs" class="${abs ? 'on' : ''}">Votos</button><button data-tm="pct" class="${abs ? '' : 'on'}">% s/ válidos</button></div>
-  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th>${seats ? '<th class="r">Conc.</th>' : ''}</tr>${rows.map(r => `<tr><td>${esc(r.siglas)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td>${seats ? `<td class="r">${r.conc || '·'}</td>` : ''}</tr>`).join('')}
+  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th>${seats ? '<th class="r">Conc.</th>' : ''}</tr>${rows.map(r => `<tr><td>${esc(r.siglas)}${truncMark(S.tr, r.cod)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td>${seats ? `<td class="r">${r.conc || '·'}</td>` : ''}</tr>`).join('')}
   <tr class="tot"><td>Blancos</td><td class="r">${abs ? n0(S.muni.t[1]) : p2(pct(S.muni.t[1], S.muni.t[3] + S.muni.t[1]))}</td>${seats ? '<td></td>' : ''}</tr></table>
-  <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>`;
+  <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>${S.tr && rows.some(r => S.tr[r.cod]) ? '<p class="mut">* Posible truncación: el texto alcanza el límite de caracteres del fichero oficial. Se muestra tal como figura, sin completarlo.</p>' : ''}`;
 }
+// v19: posible truncación de siglas (S) o denominación (N) en el fichero 03 (generales 2015): se marca, nunca se completa
+const truncMark = (tr, cod) => tr && tr[cod] ? ` <span class="mut trunc" title="Posible truncación: ${tr[cod].includes('S') ? 'las siglas' : 'la denominación'} alcanza${tr[cod].length > 1 ? 'n' : ''} el límite de caracteres del fichero oficial">*</span>` : '';
 function agregacion(S) {
   const rows = resultRows(S.muni, S.cands), sel = [...S.sel], c = compare(S.base, sel);
   return `<div class="tcols"><div class="tcol"><p class="mut">Marca las candidaturas a sumar; el mapa «Suma» se actualiza solo.</p>
@@ -726,8 +765,9 @@ function agregacion(S) {
 }
 function popup(S, id, s, extra) {
   const t = totals(s), rows = Object.entries(s[4]).sort((a, b) => b[1] - a[1]);
-  return `<div class="pop"><b>${secLabel(id)}</b>
-  ${kv([['Censo electoral', n0(t.censo)], ['Votos emitidos', n0(t.emitidos)], ['Participación', p1(t.part)], ['Votos en blanco', n0(t.blancos)], ['Votos nulos', n0(t.nulos)]])}${extra || ''}
+  const calc = votantesCalc(S.election);
+  return `<div class="pop"><b>${secLabel(id)}</b>${secAvisos(S.muni && S.muni.av && S.muni.av[id])}
+  ${kv([['Censo electoral', n0(t.censo)], [calc ? 'Votantes (calculados)' : 'Votos emitidos', n0(t.emitidos)], ['Participación', p1(t.part)], ['Votos en blanco', n0(t.blancos)], ['Votos nulos', n0(t.nulos)]])}${extra || ''}
   <table><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">%</th></tr>${rows.map(([c, v]) => `<tr><td>${esc(S.cands[c] || c)}</td><td class="r">${n0(v)}</td><td class="r">${p2(pct(v, t.validos))}</td></tr>`).join('')}</table></div>`;
 }
 const CAT_TXT = CATS;
@@ -776,7 +816,7 @@ function toolPanel(S, store) {
   return tool(S, S.tool, title, body);
 }
 
-return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, alerta, sinMapa, warnings, resumen, resultados, agregacion, popup, CAT_TXT, grupos, INFO, tool, historico, TOOLS, toolNav, toolPanel};
+return {esc, n0, p1, p2, secLabel, TABS, tabsHtml, alerta, sinMapa, dobleCenso, secAvisos, avisosMunicipio, avisosConvocatoria, warnings, resumen, resultados, truncMark, agregacion, popup, CAT_TXT, grupos, INFO, tool, historico, TOOLS, toolNav, toolPanel};
 })();
 const NS_dhondt_view = (() => {
 // Apartado Concejales: reparto D'Hondt, competitividad, coste del siguiente concejal, simulador, mayorías y tabla de cocientes.
@@ -1137,9 +1177,20 @@ return {yearOf, pairOf, byDate, LEVELS, matchIndex, matchOf, muniRow, muniDelta,
 })();
 const NS_evolucion_view = (() => {
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-const { esc, n0, p1, p2 } = NS_ui;
-const { muniRow, muniDelta, levelCounts, byDate } = NS_evolucion;
-const { mixedTypes, MIXED_WARN } = NS_convocatorias;
+const { esc, n0, p1, p2, truncMark } = NS_ui;
+const { muniRow, muniDelta, levelCounts, byDate, matchOf } = NS_evolucion;
+const { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } = NS_convocatorias;
+// v19: avisos de sección que afectan a una comparación (generales 2015: delimitación incierta y código renumerado). No cambian la categoría IoU.
+const CMP_AV = ['G15-DELIM', 'G15-RENUM'];
+function cmpAvisos(ids, idx, cur, ref) {
+  const n = {};
+  for (const id of ids) {
+    const m = matchOf(idx, id); if (m.lvl === 'N') continue;
+    const cs = new Set([...Object.keys((cur.muni && cur.muni.av && cur.muni.av[id]) || {}), ...Object.keys((ref.muni && ref.muni.av && m.other && ref.muni.av[m.other]) || {})]);
+    for (const c of CMP_AV) if (cs.has(c)) (n[c] = n[c] || { C: 0, P: 0 })[m.lvl]++;
+  }
+  return Object.entries(n).map(([c, k]) => `<p class="warn">⚠ <b>${k.C + k.P} sección(es) comparables con aviso: ${esc(AVISO_CORTO[c])}</b> (${k.C} comparables con aviso, ${k.P} con cautela y aviso). ${esc(AVISOS[c])} La categoría de comparabilidad sigue siendo la del IoU.</p>`).join('');
+}
 
 const sgn = (x, f) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + f(Math.abs(x));
 function candList(side, d, sel) {
@@ -1147,7 +1198,7 @@ function candList(side, d, sel) {
   const b = {}; for (const s of Object.values(d.muni.s || {})) for (const [c, v] of Object.entries(s[4])) b[c] = (b[c] || 0) + v;
   const rows = Object.keys(d.muni.off).map(c => ({ c, v: b[c] || 0 })).sort((x, y) => y.v - x.v);
   return `<div class="checks evo-c">${rows.map(({ c, v }) => { const nac = d.nac?.[c];
-    return `<label title="${esc(d.names?.[c] || '')}"><input type="checkbox" data-evoc="${side}" data-cod="${c}" ${sel.has(c) ? 'checked' : ''}> <span><b>${esc(d.cands[c] || c)}</b><br><span class="mut">${esc(d.names?.[c] || '')}${nac ? ` · cabecera nacional: ${esc(nac[0])}` : ''}</span></span> <span class="mut">${n0(v)}</span></label>`; }).join('')}</div>`;
+    return `<label title="${esc(d.names?.[c] || '')}"><input type="checkbox" data-evoc="${side}" data-cod="${c}" ${sel.has(c) ? 'checked' : ''}> <span><b>${esc(d.cands[c] || c)}</b>${truncMark(d.tr, c)}<br><span class="mut">${esc(d.names?.[c] || '')}${nac ? ` · cabecera nacional: ${esc(nac[0])}` : ''}</span></span> <span class="mut">${n0(v)}</span></label>`; }).join('')}</div>`;
 }
 function html(S, E) {
   if (!E.others.length) return '<p class="mut">Solo hay una convocatoria cargada: no hay con qué comparar.</p>';
@@ -1170,21 +1221,21 @@ function html(S, E) {
   const on = m => S.mode === m ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"';
   const comp = !E.table ? `<p class="warn">⚠ No hay tabla de comparabilidad territorial entre ${esc(rows[0].label)} y ${esc(rows[1].label)}: no se muestran variaciones por sección.</p>`
     : `<p>Secciones de ${esc(cur.label)} con resultados: <b>${ids.length}</b> · <span class="lv lv-C">${lc.C} comparables</span> · <span class="lv lv-P">${lc.P} con cautela</span> · <span class="lv lv-N">${lc.N} no comparables</span></p>
-      <p class="mut">Elige qué muestra el mapa:</p>
+      ${cmpAvisos(ids, E.idx, cur, ref)}<p class="mut">Elige qué muestra el mapa:</p>
       <p class="seg"><button data-viewmode="comparab"${on('comparab')}>Comparabilidad</button><button data-viewmode="evo"${on('evo')}>Variación de la selección</button>${mixed ? '' : `<button data-viewmode="evopart"${on('evopart')}>Variación de la participación</button>`}</p>`;
   return `${top}<div class="hx-steps">
     <div class="hx-step"><h3>1 · Convocatorias</h3>${sel}</div>
     <div class="hx-step"><h3>2 · Candidaturas</h3>
     <p class="mut">Marca en cada convocatoria las candidaturas que quieras comparar. No hay equivalencias automáticas: aunque compartan siglas, cada año es una candidatura distinta. La cabecera nacional es solo información auxiliar.</p>
-    <div class="evo-cols"><div><h4>${esc(cur.label)}</h4>${candList('cur', { muni: S.muni, cands: S.cands, names: S.names, nac: S.nac }, E.selCur)}</div>
-    <div><h4>${esc(ref.label)}</h4>${candList('ref', { muni: E.refMuni, cands: E.refCands, names: E.refNames, nac: E.refNac }, E.selRef)}</div></div></div>
+    <div class="evo-cols"><div><h4>${esc(cur.label)}</h4>${candList('cur', { muni: S.muni, cands: S.cands, names: S.names, nac: S.nac, tr: S.tr }, E.selCur)}</div>
+    <div><h4>${esc(ref.label)}</h4>${candList('ref', { muni: E.refMuni, cands: E.refCands, names: E.refNames, nac: E.refNac, tr: E.refTr }, E.selRef)}</div></div></div>
     <div class="hx-step"><h3>3 · Evolución municipal</h3>${mixed ? `<p class="warn">⚠ <b>Aviso metodológico.</b> ${esc(MIXED_WARN)} Por eso no se calcula la variación de la participación entre ambas.</p>` : ''}<div class="scroll-x">${table}</div>
     <p class="mut">Votos y porcentajes: suma de las mesas (fuente de referencia del histórico). Concejales: reparto oficial (fichero 06).</p>
     ${notes.map(n => `<p class="warn">⚠ ${esc(n)}</p>`).join('')}</div>
     <div class="hx-step"><h3>4 · Mapa por sección · Comparabilidad territorial</h3>${comp}</div></div>`;
 }
 
-return {html};
+return {cmpAvisos, html};
 })();
 const NS_diagnostico = (() => {
 // Diagnóstico: cálculos puros (sin DOM). Un único cálculo alimenta las tablas, el mapa y la síntesis.
@@ -1439,7 +1490,8 @@ function sectionPoint(e, sid, viewId, viewMuni, idx) {
   const t = totals(s); if (t.validos <= 0) return { ...p, ok: false, lvl, iou, other, why: 'La sección no tiene votos válidos.' };
   if (!(e.muni.off || {})[e.cod]) return { ...p, ok: false, lvl, iou, other, why: 'La candidatura seleccionada no se presenta en este municipio.' };
   const v = votesOf(s, [e.cod]);
-  return { ...p, ok: true, lvl, iou, other, votos: v, validos: t.validos, pct: pct(v, t.validos) };
+  const av = Object.keys((e.muni.av || {})[other] || {});   // v19: avisos de la sección en esa convocatoria (p. ej. delimitación incierta, generales 2015)
+  return { ...p, ok: true, lvl, iou, other, votos: v, validos: t.validos, pct: pct(v, t.validos), ...(av.length ? { av } : {}) };
 }
 // Número de convocatorias (además de la vista) en las que una sección tiene correspondencia fiable (C o P): para el mapa
 function corrCount(sid, others) { let n = 0; for (const o of others) if (o.idx) { const m = matchOf(o.idx, sid); if (m.lvl !== 'N' && m.other) n++; } return n; }
@@ -1510,7 +1562,7 @@ const NS_diagnostico_view = (() => {
 const { esc, n0, p2, secLabel } = NS_ui;
 const { CATS, CRIT, strength } = NS_diagnostico;
 const { ECRIT, LV } = NS_diag_evolucion;
-const { mixedTypes, MIXED_WARN } = NS_convocatorias;
+const { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } = NS_convocatorias;
 
 const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
@@ -1692,7 +1744,7 @@ function lineChart(series, metric, title) {
     <line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" class="axis"/>${bands}${seg}${dots}${xl}${nd}</svg>`;
 }
 const ptTable = (pts, sec) => `<div class="scroll-x"><table class="dx-t ev-t"><tr><th>Convocatoria</th><th>Candidatura</th><th class="r">Votos</th><th class="r">Válidos</th><th class="r">% voto</th>${sec ? '<th>Correspondencia</th>' : ''}</tr>
-  ${pts.map(p => p.ok ? `<tr><td>${esc(p.label)}</td><td title="${esc(p.name)}">${esc(p.siglas)}</td><td class="r">${n0(p.votos)}</td><td class="r">${n0(p.validos)}</td><td class="r"><b>${pc(p.pct)}</b></td>${sec ? `<td>${p.lvl === 'self' ? 'Sección elegida' : `${p.other !== sec ? secLabel(p.other) + ' · ' : ''}<span class="lv lv-${p.lvl}">${p.lvl === 'C' ? 'Comparable' : 'Con cautela'}</span> IoU ${f(p.iou)}`}</td>` : ''}</tr>`
+  ${pts.map(p => p.ok ? `<tr><td>${esc(p.label)}</td><td title="${esc(p.name)}">${esc(p.siglas)}</td><td class="r">${n0(p.votos)}</td><td class="r">${n0(p.validos)}</td><td class="r"><b>${pc(p.pct)}</b></td>${sec ? `<td>${p.lvl === 'self' ? 'Sección elegida' : `${p.other !== sec ? secLabel(p.other) + ' · ' : ''}<span class="lv lv-${p.lvl}">${p.lvl === 'C' ? 'Comparable' : 'Con cautela'}</span> IoU ${f(p.iou)}`}${(p.av || []).map(c => ` · <span class="warn-i" title="${esc(AVISOS[c] || c)}">⚠ ${esc(AVISO_CORTO[c] || c)}</span>`).join('')}</td>` : ''}</tr>`
     : `<tr class="na"><td>${esc(p.label)}</td><td>${p.siglas ? esc(p.siglas) : '—'}</td><td colspan="3"><b>Datos no disponibles</b>${sec ? '' : ` · <span class="mut">${esc(p.why)}</span>`}</td>${sec ? `<td>${p.lvl === 'N' ? '<span class="lv lv-N">No comparable</span> ' : ''}<span class="mut">${esc(p.why)}</span></td>` : ''}</tr>`).join('')}</table></div>`;
 // Tabla comparativa (varias series): una columna por candidatura; % de voto y, debajo, votos. «n/d» nunca es 0.
 const swatch = s => `<i class="ev-sw${s.main ? ' main' : ''}" style="background:${s.col}"></i>`;
@@ -1729,9 +1781,12 @@ function evolucion(S, R) {
     : `<p class="leg"><i class="ev-k ok"></i>Dato de la convocatoria · <b>n/d</b> datos no disponibles (sin línea: no se interpola)</p>`;
   const mixed = mixedTypes(Dd.entries.filter(e => e.inc).map(e => e.id)), mixWarn = mixed ? `<p class="warn ev-mix">⚠ <b>Aviso metodológico.</b> ${esc(MIXED_WARN)}${met === 'votos' ? ' Con votos absolutos la diferencia de censo pesa todavía más: el porcentaje es más comparable.' : ''}</p>` : '';
   const scopeName = sec ? (V.sec ? secLabel(V.sec) : 'Sección') : 'Municipio', mainRead = sec ? Dd.secRead : Dd.muniRead;
+  // v19: avisos de la sección en alguna convocatoria de la serie (p. ej. delimitación incierta en generales 2015): se explican bajo el gráfico
+  const avPts = sec ? (SER[0].secPts || []).filter(p => p.ok && p.av) : [], avCodes = [...new Set(avPts.flatMap(p => p.av))];
+  const avWarn = avCodes.map(c => `<p class="warn">⚠ <b>${esc(avPts.filter(p => p.av.includes(c)).map(p => p.label).join(', '))}: ${esc(AVISO_CORTO[c] || c)}.</b> ${esc(AVISOS[c] || '')}</p>`).join('');
   const cmpReads = multi && mainRead ? cmp.map(s => `<h4>${swatch(SER[0])}${esc(SER[0].name)} frente a ${swatch(s)}${esc(s.name)}</h4>${reading(Dd.cmpRead[key][s.uid])}`).join('') : '';
   const body = sec && !V.sec ? '<p class="mut">Elige una sección en el selector o pulsa una sección del mapa. El mapa colorea cada sección según en cuántas convocatorias tiene una sección equivalente fiable.</p>'
-    : `${mixWarn}<div class="ev-chart">${lineChart(multi ? chartSeries : SER[0][key], met, sec ? 'Evolución de la sección' : 'Evolución municipal')}</div>${legend}
+    : `${mixWarn}${avWarn}<div class="ev-chart">${lineChart(multi ? chartSeries : SER[0][key], met, sec ? 'Evolución de la sección' : 'Evolución municipal')}</div>${legend}
       ${multi ? `<h4>${swatch(SER[0])}Candidatura principal · ${esc(scopeName)}</h4>` : ''}${reading(mainRead)}${cmpReads}${multi ? cmpTable(SER, key, sec ? V.sec : null) : ''}
       ${multi ? `<details class="ev-det"><summary>Detalle de la candidatura principal</summary>${ptTable(SER[0][key], sec ? V.sec : null)}</details>` : ptTable(SER[0][key], sec ? V.sec : null)}`;
   return `${head(S, R, 'Evolución')}
@@ -1884,7 +1939,9 @@ const popFn = id => {
     if (x.lvl === 'N') extra = `<p class="tgt"><b>Comparación con ${U.esc(ref)}: datos no disponibles.</b><br>${x.iou != null ? `La sección con el mismo código cambió de límites (IoU ${U.p2(x.iou)} &lt; 0,95).` : 'No hay ninguna sección equivalente (IoU ≥ 0,95) en la otra convocatoria.'} No se calculan variaciones ni se reparten votos.</p>`;
     else { const f = S.mode === 'comparab' ? null : (S.mode === 'evopart' ? 'Participación' : 'Selección (% s/ válidos)');
       extra = `<p class="tgt"><b>${E.LEVELS[x.lvl]}</b> con ${U.esc(ref)} (IoU ${U.p2(x.iou)})${x.other !== id ? `<br>En ${U.esc(ref)} es la ${U.secLabel(x.other)} (cambió de código)` : ''}${x.lvl === 'P' ? '<br>⚠ Límites ligeramente distintos: interpreta la variación con cautela.' : ''}
-        ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`; }
+        ${f ? `<br>${f}: ${U.esc(cur)} ${x.cur == null ? '—' : U.p2(x.cur) + ' %'} · ${U.esc(ref)} ${x.ref == null ? '—' : U.p2(x.ref) + ' %'}<br>Variación: <b>${x.d == null ? '—' : (x.d > 0 ? '+' : '') + U.p2(x.d) + ' puntos'}</b>` : ''}</p>`;
+      const ra = S.evo.refMuni && S.evo.refMuni.av && S.evo.refMuni.av[x.other];   // v19: avisos de la sección equivalente en la otra convocatoria (p. ej. delimitación incierta en 2015)
+      if (ra) extra += `<p class="mut">En ${U.esc(ref)}:</p>${U.secAvisos(ra)}`; }
     return U.popup(S, id, s, extra);
   }
   if (S.mode === 'dx:sec') return U.popup(S, id, s, `<p class="tgt">Sección equivalente fiable en <b>${v.vals[id] ?? '—'} de ${v.n}</b> convocatorias.<br><button class="link" data-evpick="${id}">Ver la evolución de esta sección</button></p>`);
@@ -1932,7 +1989,7 @@ async function selectMuni0(cumun) {
   S.muni = null; S.geo = []; M.clear();
   if (e[3] === 0) { S.tab = 'resumen'; $('#panel').innerHTML = `<h2>${U.esc(e[1])}</h2><p class="sub">${U.esc(e[2])}</p><p class="warn">Este municipio tiene polígono en la cartografía pero no aparece en ningún fichero de resultados.</p>`; $('#tabs').innerHTML = U.tabsHtml('resumen'); return; }
   const { res, geo } = await D.province(S.election, cumun.slice(0, 2));
-  S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {};
+  S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {}; S.tr = res.tr || {};
   if (S.muni.small) { S.tab = 'resumen'; refresh(true); return; }
   S.geo = geo.features.filter(f => f.properties.id.startsWith(cumun)); S.geoNr = new Set(S.geo.filter(f => f.properties.nr || !(f.properties.id in (S.muni.s || {}))).map(f => f.properties.id));   // «sin resultados»: la geometría compartida (v16) no lo trae; se deduce de los resultados de ESTA convocatoria
   S.base = C.sumSections(S.muni.s);
@@ -1949,7 +2006,7 @@ async function loadEvo() {
   if (!S.muni || S.muni.small) return;
   const p = S.cumun.slice(0, 2), [old] = E.pairOf(S.election, V.ref);   // orden por fecha (js/convocatorias.js)
   const [res, cmp] = await Promise.all([D.results(V.ref, p).catch(() => null), D.comparabilityFor(S.election, V.ref, p)]), table = cmp.table;
-  V.refMuni = res && res.muni[S.cumun] || null; V.refCands = res ? res.cands : {}; V.refNames = res && res.names || {}; V.refNac = res && res.nac || {};
+  V.refMuni = res && res.muni[S.cumun] || null; V.refCands = res ? res.cands : {}; V.refNames = res && res.names || {}; V.refNac = res && res.nac || {}; V.refTr = res && res.tr || {};
   V.table = table; V.viewIsOld = old === S.election; V.idx = E.matchIndex(table, cmp.oldSide);   // viewIsOld: sentido temporal de la variación; oldSide: lado de la tabla (cartografías)
 }
 function search(q) {
@@ -2069,7 +2126,7 @@ async function loadElection(id) {
   render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v18';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v19';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els;   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
   // Un único selector. Si hay municipales y generales, se agrupan («Municipales» / «Generales»), cada grupo de la más reciente a la más antigua

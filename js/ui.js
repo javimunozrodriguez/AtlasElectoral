@@ -1,7 +1,7 @@
 // Interfaz: construcción de paneles HTML. No calcula; recibe valores ya calculados.
-import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=18';
-import { CATS } from './strength.js?v=18';
-import { hasConcejales } from './convocatorias.js?v=18';
+import { totals, pct, compare, resultRows, votesOf } from './calc.js?v=19';
+import { CATS } from './strength.js?v=19';
+import { hasConcejales, AVISOS, AVISO_CORTO, avisosOf, votantesCalc } from './convocatorias.js?v=19';
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const n0 = v => v == null ? '—' : Math.round(v).toLocaleString('es-ES');
 export const p1 = v => v == null ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -16,31 +16,53 @@ export const tabsHtml = cur => TABS.map(([k, l]) => `<button data-tab="${k}" cla
 // Alerta de alineación territorial (2007): resultados consultables; fuera de las comparaciones históricas (criterio del usuario)
 export const alerta = S => S.muni && S.muni.al ? '<p class="warn">⚠ <b>Advertencia de alineación territorial.</b> La cartografía de esta convocatoria no coincide con la de 2011 en este municipio (IoU municipal &lt; 0,95). Los resultados se pueden consultar, pero el municipio queda fuera de las comparaciones del Histórico.</p>' : '';
 export const sinMapa = S => S.muni && !S.muni.small && !(S.geo || []).length && Object.keys(S.muni.s || {}).length ? '<p class="warn">⚠ Este municipio no tiene cartografía en esta convocatoria (por ejemplo, por haberse segregado después de la fecha de la cartografía). Se muestran sus resultados, pero no hay mapa.</p>' : '';
+// v19: dos censos (generales 2011, avisos G11-CENSO y G11-PART). Tipo descriptivo de la discrepancia: no dice cuál de las dos cifras es la correcta.
+const DC_TXT = { A: 'El censo oficial no recoge ajustes de escrutinio que sí figuran en las mesas.', B: 'El ajuste de censo de escrutinio difiere entre el total municipal y las mesas.', C: 'El censo oficial incluye ajustes de escrutinio que no constan en las mesas.' };
+export function dobleCenso(m) {
+  const dc = m.dc; if (!dc) return '';
+  const vot = m.t[1] + m.t[2] + m.t[3], po = dc.censo_oficial > 0 ? vot / dc.censo_oficial * 100 : null, pa = dc.censo_mesas > 0 ? vot / dc.censo_mesas * 100 : null;
+  return `<p class="warn">⚠ El censo oficial municipal (${n0(dc.censo_oficial)}) difiere de la suma de las mesas (${n0(dc.censo_mesas)}). ${esc(DC_TXT[dc.tipo] || '')} Los análisis por sección usan la suma de mesas.<br>Participación oficial (censo del fichero municipal): <b>${p2(po)} %</b>. Participación usada en los análisis (censo de las mesas): <b>${p2(pa)} %</b>.</p>`;
+}
+// v19: avisos por sección (muni.av = {sección: {código: [detalles]}}). Lista legible para el Resumen y para la ficha de la sección.
+export function secAvisos(av) {
+  if (!av) return '';
+  return Object.entries(av).map(([c, det]) => `<p class="warn av">⚠ ${esc(AVISOS[c] || c)}${det && det.length ? `<br><span class="mut">${esc(det.join(' · '))}</span>` : ''}</p>`).join('');
+}
+export function avisosMunicipio(m) {
+  const by = {};
+  for (const [k, a] of Object.entries(m.av || {})) for (const c of Object.keys(a)) (by[c] = by[c] || []).push(k);
+  return Object.entries(by).map(([c, ks]) => `<p class="warn av">⚠ <b>${ks.length} sección(es) con aviso: ${esc(AVISO_CORTO[c] || c)}</b> (${esc(ks.map(secLabel).join('; '))}). ${esc(AVISOS[c] || '')}</p>`).join('');
+}
+export const avisosConvocatoria = S => avisosOf(S.election).map(c => `<p class="mut av-conv">ⓘ ${esc(AVISOS[c] || c)}</p>`).join('');
 export function warnings(S) {
   const m = S.muni, v = S.val, w = [];
-  if (m.diff) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
+  if (m.diff && !m.dc) w.push('Los totales oficiales del municipio no coinciden con la suma de sus mesas (datos de origen). La tabla usa los oficiales; el mapa, las agregaciones y el diagnóstico usan la suma de secciones.');
   const nr = v.resultados_sin_poligono.filter(x => x.seccion.startsWith(S.cumun)), np = v.poligonos_sin_resultados_en_municipios_con_mesas.filter(x => x.seccion.startsWith(S.cumun));
   const sinMapa = nr.length && !(S.geo || []).length;   // municipio sin ningún polígono en la cartografía de esta convocatoria
   if (sinMapa) w.push('Este municipio no tiene cartografía en esta convocatoria (por ejemplo, por haberse segregado después de la fecha de la cartografía). Se muestran sus resultados, pero no hay mapa.');
   else if (nr.length) w.push(`${nr.length} sección(es) con resultados no tienen polígono en la cartografía (${nr.map(x => secLabel(x.seccion)).join('; ')}); cuentan en los totales pero no se ven en el mapa.`);
   if (np.length) w.push(`${np.length} polígono(s) sin resultados (${np.map(x => secLabel(x.seccion)).join('; ')}) se muestran en gris.`);
-  return w.map(x => `<p class="warn">⚠ ${esc(x)}</p>`).join('');
+  return w.map(x => `<p class="warn">⚠ ${esc(x)}</p>`).join('') + dobleCenso(m) + (m.nota ? `<p class="warn">⚠ ${esc(m.nota)}</p>` : '') + avisosMunicipio(m);
 }
 export function resumen(S) {
-  const m = S.muni, t = totals([m.t[0], m.t[1], m.t[2], m.t[3]]), nsec = Object.keys(m.s || {}).length;
+  const m = S.muni, t = totals([m.t[0], m.t[1], m.t[2], m.t[3]]), nsec = Object.keys(m.s || {}).length, calc = votantesCalc(S.election);   // v19: votantes calculados (2015)
   const note = alerta(S) + (m.small ? '<p class="warn">Municipio de menos de 250 habitantes: hay una única sección y el fichero no incluye resultados por sección. Se muestran solo los indicadores de participación; sin mapa ni tabla de candidaturas.</p>' : warnings(S));
   return `<h2>${esc(m.n)}</h2><p class="sub">${esc(S.provName)}</p>${note}
   <h3>Información general</h3>${kv([['Población (derecho)', n0(m.pob)], ['Secciones censales', m.small ? '1' : `${nsec} con resultados`], ['Censo electoral (escrutinio)', n0(t.censo)]])}
-  <h3>Participación electoral</h3>${kv([['Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)], ['<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
-  ${m.small || !hasConcejales(S.election) ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}`;
+  <h3>Participación electoral</h3>${kv([[calc ? 'Votos a candidaturas (suma por candidatura)' : 'Votos a candidaturas', n0(t.cand)], ['Votos en blanco', n0(t.blancos)], ['<b>Votos válidos</b> (cand. + blancos)', '<b>' + n0(t.validos) + '</b>'], ['Votos nulos', n0(t.nulos)],
+    [calc ? '<b>Votantes (calculados)</b>' : '<b>Total votos emitidos</b>', '<b>' + n0(t.emitidos) + '</b>'], ['<b>Participación</b>', '<b>' + p1(t.part) + '</b>']])}
+  ${calc ? `<p class="mut">Votantes calculados = blancos + nulos + suma de los votos por candidatura: es una reconstrucción, no un dato oficial publicado.${m.c05 != null ? ` El campo «votos a candidaturas» del fichero municipal (05) da ${n0(m.c05)}; se conserva como referencia y no se usa en los cálculos.` : ''}</p>` : ''}
+  ${m.small || !hasConcejales(S.election) ? '' : `<p class="mut">Concejales a elegir: ${n0(m.t[4])}</p>`}${avisosConvocatoria(S)}`;
 }
 export function resultados(S) {
   const rows = resultRows(S.muni, S.cands), abs = S.tabs === 'abs', seats = hasConcejales(S.election);   // generales: sin columna de concejales
   return `<h2>${esc(S.muni.n)}</h2><p class="sub">${esc(S.provName)}</p>${alerta(S)}${sinMapa(S)}<h3>Resultados por candidatura</h3><div class="seg"><button data-tm="abs" class="${abs ? 'on' : ''}">Votos</button><button data-tm="pct" class="${abs ? '' : 'on'}">% s/ válidos</button></div>
-  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th>${seats ? '<th class="r">Conc.</th>' : ''}</tr>${rows.map(r => `<tr><td>${esc(r.siglas)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td>${seats ? `<td class="r">${r.conc || '·'}</td>` : ''}</tr>`).join('')}
+  <table><tr><th>Siglas</th><th class="r">${abs ? 'Votos' : '%'}</th>${seats ? '<th class="r">Conc.</th>' : ''}</tr>${rows.map(r => `<tr><td>${esc(r.siglas)}${truncMark(S.tr, r.cod)}</td><td class="r">${abs ? n0(r.votos) : p2(r.pct)}</td>${seats ? `<td class="r">${r.conc || '·'}</td>` : ''}</tr>`).join('')}
   <tr class="tot"><td>Blancos</td><td class="r">${abs ? n0(S.muni.t[1]) : p2(pct(S.muni.t[1], S.muni.t[3] + S.muni.t[1]))}</td>${seats ? '<td></td>' : ''}</tr></table>
-  <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>`;
+  <p class="mut">Totales oficiales del municipio (ficheros 05/06). Porcentaje sobre votos válidos.</p>${S.tr && rows.some(r => S.tr[r.cod]) ? '<p class="mut">* Posible truncación: el texto alcanza el límite de caracteres del fichero oficial. Se muestra tal como figura, sin completarlo.</p>' : ''}`;
 }
+// v19: posible truncación de siglas (S) o denominación (N) en el fichero 03 (generales 2015): se marca, nunca se completa
+export const truncMark = (tr, cod) => tr && tr[cod] ? ` <span class="mut trunc" title="Posible truncación: ${tr[cod].includes('S') ? 'las siglas' : 'la denominación'} alcanza${tr[cod].length > 1 ? 'n' : ''} el límite de caracteres del fichero oficial">*</span>` : '';
 export function agregacion(S) {
   const rows = resultRows(S.muni, S.cands), sel = [...S.sel], c = compare(S.base, sel);
   return `<div class="tcols"><div class="tcol"><p class="mut">Marca las candidaturas a sumar; el mapa «Suma» se actualiza solo.</p>
@@ -53,8 +75,9 @@ export function agregacion(S) {
 }
 export function popup(S, id, s, extra) {
   const t = totals(s), rows = Object.entries(s[4]).sort((a, b) => b[1] - a[1]);
-  return `<div class="pop"><b>${secLabel(id)}</b>
-  ${kv([['Censo electoral', n0(t.censo)], ['Votos emitidos', n0(t.emitidos)], ['Participación', p1(t.part)], ['Votos en blanco', n0(t.blancos)], ['Votos nulos', n0(t.nulos)]])}${extra || ''}
+  const calc = votantesCalc(S.election);
+  return `<div class="pop"><b>${secLabel(id)}</b>${secAvisos(S.muni && S.muni.av && S.muni.av[id])}
+  ${kv([['Censo electoral', n0(t.censo)], [calc ? 'Votantes (calculados)' : 'Votos emitidos', n0(t.emitidos)], ['Participación', p1(t.part)], ['Votos en blanco', n0(t.blancos)], ['Votos nulos', n0(t.nulos)]])}${extra || ''}
   <table><tr><th>Candidatura</th><th class="r">Votos</th><th class="r">%</th></tr>${rows.map(([c, v]) => `<tr><td>${esc(S.cands[c] || c)}</td><td class="r">${n0(v)}</td><td class="r">${p2(pct(v, t.validos))}</td></tr>`).join('')}</table></div>`;
 }
 export const CAT_TXT = CATS;

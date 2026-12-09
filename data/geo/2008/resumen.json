@@ -1,0 +1,14 @@
+{
+ "cartografia": "2008",
+ "secciones": 35598,
+ "municipios": 8163,
+ "provincias": 52,
+ "tolerancia_simplificacion_m": 4.0,
+ "proyeccion_entrada": "EPSG:25830 (GeoPackage, capa secciones_2008_etrs89_utm30)",
+ "conversion": "ETRS89/UTM30 -> WGS84 con serie de Krüger (pipeline/build_data.py: utm30_to_wgs84)",
+ "entradas_sha256": {
+  "cartografia_2008_depurada.gpkg": "b65bf996a35fc3452e050c40615bab624a4125264c815c61218d0bc9d51946e9"
+ },
+ "config": "cartografia_2008.json",
+ "comando": "python3 pipeline/build_geo.py --shp <SHP> --config <config> --out <out>"
+}

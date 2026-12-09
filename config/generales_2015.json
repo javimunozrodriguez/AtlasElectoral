@@ -1,0 +1,304 @@
+{
+ "id": "generales-2015",
+ "label": "Generales 2015",
+ "tipo": "generales",
+ "date": "2015-12-20",
+ "cartografia": "2015",
+ "fuente_fecha": "fichero 02021512.DAT, posiciones 13-20",
+ "suffix": "021512",
+ "files": {
+  "cands": "03",
+  "muni": "05",
+  "muni_c": "06",
+  "mesa": "09",
+  "mesa_c": "10",
+  "prov": "07",
+  "prov_c": "08"
+ },
+ "fields": {
+  "cands": {
+   "cod": [
+    9,
+    14
+   ],
+   "siglas": [
+    15,
+    64
+   ],
+   "nombre": [
+    65,
+    214
+   ],
+   "nac": [
+    227,
+    232
+   ]
+  },
+  "muni": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "nombre": [
+    19,
+    118
+   ],
+   "pob": [
+    129,
+    136
+   ],
+   "censo_esc": [
+    150,
+    157
+   ],
+   "blancos": [
+    190,
+    197
+   ],
+   "nulos": [
+    198,
+    205
+   ],
+   "cand": [
+    206,
+    213
+   ],
+   "esc": [
+    214,
+    216
+   ]
+  },
+  "muni_c": {
+   "pro": [
+    10,
+    11
+   ],
+   "mun": [
+    12,
+    14
+   ],
+   "dis": [
+    15,
+    16
+   ],
+   "cod": [
+    17,
+    22
+   ],
+   "votos": [
+    23,
+    30
+   ],
+   "conc": [
+    31,
+    33
+   ]
+  },
+  "mesa": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "sec": [
+    19,
+    21
+   ],
+   "sec4": [
+    22,
+    22
+   ],
+   "mesa": [
+    23,
+    23
+   ],
+   "censo_esc": [
+    31,
+    37
+   ],
+   "blancos": [
+    66,
+    72
+   ],
+   "nulos": [
+    73,
+    79
+   ],
+   "cand": [
+    80,
+    86
+   ]
+  },
+  "mesa_c": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "sec": [
+    19,
+    21
+   ],
+   "mesa": [
+    23,
+    23
+   ],
+   "cod": [
+    24,
+    29
+   ],
+   "votos": [
+    30,
+    36
+   ]
+  },
+  "prov": {
+   "pro": [
+    12,
+    13
+   ],
+   "dis": [
+    14,
+    14
+   ],
+   "censo_esc": [
+    86,
+    93
+   ],
+   "blancos": [
+    126,
+    133
+   ],
+   "nulos": [
+    134,
+    141
+   ],
+   "cand": [
+    142,
+    149
+   ]
+  },
+  "prov_c": {
+   "pro": [
+    12,
+    13
+   ],
+   "dis": [
+    14,
+    14
+   ],
+   "cod": [
+    15,
+    20
+   ],
+   "votos": [
+    21,
+    28
+   ]
+  }
+ },
+ "encoding": {
+  "cands": "latin-1",
+  "muni": "latin-1",
+  "muni_c": "utf-8",
+  "mesa": "utf-8",
+  "mesa_c": "utf-8",
+  "prov": "latin-1",
+  "prov_c": "utf-8"
+ },
+ "totalDistrict": "99",
+ "cera": {
+  "municipio": "999",
+  "nota": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json. Solo se registran los 52 registros CERA provinciales: los autonómicos y el nacional (provincia 99) agregan esos mismos votos y no se suman.",
+  "solo_provinciales": true,
+  "recodificar": 900000
+ },
+ "nota_formato": "Congreso (tipo 02). Mismo formato de registro que las municipales en los ficheros 03, 05, 06, 09 y 10 (FICHEROS.rtf: «formato común para los distintos procesos»). No hay ficheros 11 ni 12: los municipios de menos de 250 habitantes tienen mesas y se tratan como los demás. Los códigos de candidatura son propios de esta convocatoria.",
+ "shapefile": {
+  "name": "SECC_CE_20150101_01_R_INE",
+  "crs": "EPSG:25830",
+  "key": "CUSEC",
+  "muni": "CUMUN",
+  "muniName": "NMUN",
+  "proName": "NPRO",
+  "pro": "CPRO",
+  "encoding": "latin-1"
+ },
+ "votos_candidaturas": "suma",
+ "votantes_calculados": true,
+ "marcas_mesa": {
+  "codigo": "G15-INCOH",
+  "criterios": [
+   "I1",
+   "I2",
+   "I3",
+   "I4"
+  ],
+  "min_votos_identicas": 100,
+  "etiquetas": {
+   "I1": "I1 votantes calculados por encima del censo",
+   "I2": "I2 censo cero",
+   "I3": "I3 censo positivo sin votos",
+   "I4": "I4 posible acta duplicada"
+  }
+ },
+ "indicadores_seccion": [
+  {
+   "codigo": "G15-DELIM",
+   "csv": "config/insumos/generales-2015/delimitacion_incierta_2015.csv",
+   "columna": "seccion_2015",
+   "filtro": {
+    "delimitacion_incierta": "si"
+   },
+   "detalle": [
+    "motivo_delimitacion",
+    "iou_carto_ene2015_vs_ene2016"
+   ]
+  },
+  {
+   "codigo": "G15-RENUM",
+   "csv": "config/insumos/generales-2015/codigo_renumerado_2015.csv",
+   "columna": "seccion_2015",
+   "filtro": {
+    "codigo_renumerado": "si",
+    "correspondencia_1a1": "True"
+   },
+   "detalle": [
+    "codigo_2016",
+    "iou_carto_ene2015_vs_ene2016"
+   ]
+  }
+ ],
+ "posible_truncacion": {
+  "siglas": 11,
+  "nombre": 50
+ },
+ "avisos": [
+  "G15-SUMA",
+  "G15-CERA"
+ ],
+ "especificacion": "Especificación metodológica: generales 2015 (decisiones de 9 de diciembre de 2026)",
+ "aviso_secciones_sin_votos": true
+}

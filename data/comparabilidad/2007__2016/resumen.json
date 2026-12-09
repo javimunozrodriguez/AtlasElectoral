@@ -1,0 +1,59 @@
+{
+ "par": [
+  "municipales-2007",
+  "cartografia-2016"
+ ],
+ "cartografias": [
+  "2007",
+  "2016"
+ ],
+ "umbrales": {
+  "comparable": 0.98,
+  "cautela": 0.95
+ },
+ "secciones_a": 35300,
+ "secciones_b": 36215,
+ "comparables": 22636,
+ "cautela": 2483,
+ "no_comparables": 10181,
+ "pct_comparables": 64.12,
+ "misma_seccion_con_otro_codigo": 441,
+ "mismo_codigo_otro_territorio": 7814,
+ "b_sin_pareja": 11096,
+ "alerta_alineacion": {
+  "municipios": 114,
+  "secciones_excluidas": 3040
+ },
+ "claves_repetidas": {
+  "a": [],
+  "b": []
+ },
+ "registros_sin_clave": {
+  "a": 0,
+  "b": 0
+ },
+ "entradas": {
+  "a": {
+   "gpkg": "5d1e06aacc47fc7adc72853c0494c0467a704c15cad5702fd5922da4493426b9",
+   "capa": "secciones_2007_etrs89_utm30",
+   "srs": 25830
+  },
+  "b": {
+   "gpkg": "2e34f947953ad001baad201d0df92852810db2494c80b5528ba30adc41adea37",
+   "capa": "secciones_2016_etrs89_utm30",
+   "srs": 25830
+  }
+ },
+ "calculo": {
+  "pares_evaluados_green": 25498,
+  "pares_recalculados_por_barrido": 11872,
+  "hueco_max_m": 465.9913,
+  "verificacion_por_barrido": {
+   "criterio": "pareja elegida con 0.9 ≤ IoU < 1; si difiere más de 0.002, se usa el barrido",
+   "verificados": 27703,
+   "corregidos": 2,
+   "dif_max": 0.0051
+  }
+ },
+ "metodo": "IoU exacto (teorema de Green, pipeline/overlay.py) sobre coordenadas ETRS89/UTM30 originales; si el contorno de la intersección no cierra o el resultado es imposible, se recalcula por barrido de líneas"
+}

@@ -1,0 +1,253 @@
+{
+ "id": "generales-2008",
+ "label": "Generales 2008",
+ "tipo": "generales",
+ "date": "2008-03-09",
+ "cartografia": "2008",
+ "fuente_fecha": "fichero 02020803.DAT, posiciones 13-20",
+ "suffix": "020803",
+ "files": {
+  "cands": "03",
+  "muni": "05",
+  "muni_c": "06",
+  "mesa": "09",
+  "mesa_c": "10",
+  "prov": "07",
+  "prov_c": "08"
+ },
+ "fields": {
+  "cands": {
+   "cod": [
+    9,
+    14
+   ],
+   "siglas": [
+    15,
+    64
+   ],
+   "nombre": [
+    65,
+    214
+   ],
+   "nac": [
+    227,
+    232
+   ]
+  },
+  "muni": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "nombre": [
+    19,
+    118
+   ],
+   "pob": [
+    129,
+    136
+   ],
+   "censo_esc": [
+    150,
+    157
+   ],
+   "blancos": [
+    190,
+    197
+   ],
+   "nulos": [
+    198,
+    205
+   ],
+   "cand": [
+    206,
+    213
+   ],
+   "esc": [
+    214,
+    216
+   ]
+  },
+  "muni_c": {
+   "pro": [
+    10,
+    11
+   ],
+   "mun": [
+    12,
+    14
+   ],
+   "dis": [
+    15,
+    16
+   ],
+   "cod": [
+    17,
+    22
+   ],
+   "votos": [
+    23,
+    30
+   ],
+   "conc": [
+    31,
+    33
+   ]
+  },
+  "mesa": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "sec": [
+    19,
+    21
+   ],
+   "sec4": [
+    22,
+    22
+   ],
+   "mesa": [
+    23,
+    23
+   ],
+   "censo_esc": [
+    31,
+    37
+   ],
+   "blancos": [
+    66,
+    72
+   ],
+   "nulos": [
+    73,
+    79
+   ],
+   "cand": [
+    80,
+    86
+   ]
+  },
+  "mesa_c": {
+   "pro": [
+    12,
+    13
+   ],
+   "mun": [
+    14,
+    16
+   ],
+   "dis": [
+    17,
+    18
+   ],
+   "sec": [
+    19,
+    21
+   ],
+   "mesa": [
+    23,
+    23
+   ],
+   "cod": [
+    24,
+    29
+   ],
+   "votos": [
+    30,
+    36
+   ]
+  },
+  "prov": {
+   "pro": [
+    12,
+    13
+   ],
+   "dis": [
+    14,
+    14
+   ],
+   "censo_esc": [
+    86,
+    93
+   ],
+   "blancos": [
+    126,
+    133
+   ],
+   "nulos": [
+    134,
+    141
+   ],
+   "cand": [
+    142,
+    149
+   ]
+  },
+  "prov_c": {
+   "pro": [
+    12,
+    13
+   ],
+   "dis": [
+    14,
+    14
+   ],
+   "cod": [
+    15,
+    20
+   ],
+   "votos": [
+    21,
+    28
+   ]
+  }
+ },
+ "encoding": {
+  "cands": "latin-1",
+  "muni": "latin-1",
+  "muni_c": "utf-8",
+  "mesa": "utf-8",
+  "mesa_c": "utf-8",
+  "prov": "latin-1",
+  "prov_c": "utf-8"
+ },
+ "totalDistrict": "99",
+ "cera": {
+  "municipio": "999",
+  "nota": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json. Solo se registran los 52 registros CERA provinciales: los autonómicos y el nacional (provincia 99) agregan esos mismos votos y no se suman.",
+  "solo_provinciales": true
+ },
+ "nota_formato": "Congreso (tipo 02). Mismo formato de registro que las municipales en los ficheros 03, 05, 06, 09 y 10 (FICHEROS.rtf: «formato común para los distintos procesos»). No hay ficheros 11 ni 12: los municipios de menos de 250 habitantes tienen mesas y se tratan como los demás. Los códigos de candidatura son propios de esta convocatoria.",
+ "shapefile": {
+  "format": "gpkg",
+  "name": "cartografia_2008_depurada",
+  "layer": "secciones_2008_etrs89_utm30",
+  "crs": "EPSG:25830",
+  "key": "clave",
+  "muni": "PROVMUN",
+  "muniName": "_nmun",
+  "pro": "_cpro",
+  "proName": "_npro",
+  "alerta": "alerta_alineacion_municipal",
+  "nombres_referencia": "data/municipales-2011/index.json",
+  "nota": "Cartografía preparada de 2008 (INFORME_cartografias_2008_2016.md): misma configuración que config/cartografia_2008.json de la preparación; nombres de municipio del fichero 05 de esta convocatoria y, si faltan, de las municipales de 2011 (como en 2007)."
+ },
+ "aviso_secciones_sin_votos": true
+}

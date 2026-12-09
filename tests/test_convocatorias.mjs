@@ -1,9 +1,9 @@
-// Pruebas de la arquitectura v18 (convocatorias por fecha/tipo/cartografía, geometría compartida, comparabilidad por cartografía).
+// Pruebas de la arquitectura v16-v19 (convocatorias por fecha/tipo/cartografía, geometría compartida, comparabilidad por cartografía).
 // Uso: node tests/test_convocatorias.mjs   (lee data/ real; no modifica nada)
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const seen = []; let blocked = new Set();
 globalThis.fetch = async u => { seen.push(u); const f = String(u).split('?')[0], ok = !blocked.has(f) && fs.existsSync(f); return { ok, status: ok ? 200 : 404, json: async () => JSON.parse(fs.readFileSync(f)) }; };
-const C = await import('../js/convocatorias.js?v=18'), E = await import('../js/evolucion.js?v=18');
+const C = await import('../js/convocatorias.js?v=19'), E = await import('../js/evolucion.js?v=19');
 const J = f => JSON.parse(fs.readFileSync(f));
 
 // 1. Metadatos: toda convocatoria lleva tipo, fecha (de los ficheros 02) y cartografía registrada
@@ -28,7 +28,7 @@ assert.deepEqual(C.pairOf('generales-2019-11', 'generales-2019-04'), ['generales
 assert.ok(C.timeOf('generales-2019-04') < C.timeOf('municipales-2019') && C.timeOf('municipales-2019') < C.timeOf('generales-2019-11') && C.timeOf('generales-2019-11') < 2020, 'ejes temporales sin superposición');
 assert.equal(C.yearOf('generales-2019-04'), 2019); assert.equal(C.tipoOf('generales-2019-04'), 'generales'); assert.equal(C.cartoOf('generales-2016'), '2016');
 assert.deepEqual(C.cartoPair('2023', '2007'), ['2007', '2023']); assert.deepEqual(C.cartoPair('2016', '2015'), ['2015', '2016']);
-assert.ok(!C.cartoReady('2016') && !C.cartoReady('2008') && C.cartoReady('2019'), 'cartografías pendientes no se usan');
+assert.ok(C.cartoReady('2016') && C.cartoReady('2008') && C.cartoReady('2019'), 'v19: las cartografías de 2008 y 2016 están disponibles');
 // v16: «date» es el único campo de fecha; ni «fecha» ni «short» en los metadatos
 for (const e of [...els, ...pv]) { assert.ok(!('fecha' in e) && !('short' in e), e.id + ': sin campos de fecha duplicados'); assert.match(e.date, /^\d{4}-\d\d-\d\d$/); }
 // Las 12 convocatorias (5 municipales + 7 generales previstas) en orden cronológico
@@ -41,7 +41,7 @@ C.register(els, cartos); assert.deepEqual(els.map(e => C.shortOf(e.id)), ['2023'
 C.register([], []); assert.deepEqual(C.pairOf('municipales-2023', 'municipales-2007'), ['municipales-2007', 'municipales-2023']); assert.equal(C.cartoOf('municipales-2023'), null);
 
 // 3. Correspondencia identidad (misma cartografía)
-const D = await import('../js/data.js?v=18');
+const D = await import('../js/data.js?v=19');
 const idx = E.matchIndex(D.IDENTITY, true); assert.deepEqual(E.matchOf(idx, '0905901001'), { other: '0905901001', iou: 1, lvl: 'C' });
 
 // 4. Carga real con data.js: geometría compartida, comparabilidad por cartografía y respaldos
@@ -84,17 +84,20 @@ for (let i = 0; i < asc.length; i++) for (let j = i + 1; j < asc.length; j++) {
 }
 assert.ok(nTab >= 10 * 52, 'tablas comparadas: ' + nTab);
 // 7. Generales (fase 2): metadatos, orden, CERA, municipios pequeños y secciones sin polígono
-assert.deepEqual(gen.map(e => [e.id, e.label, e.date, e.cartografia]).sort(), [['generales-2019-04', 'Generales abril 2019', '2019-04-28', '2019'], ['generales-2019-11', 'Generales noviembre 2019', '2019-11-10', '2019'], ['generales-2023', 'Generales 2023', '2023-07-23', '2023']]);
+assert.deepEqual(gen.map(e => [e.id, e.label, e.date, e.cartografia]).sort(), [['generales-2008', 'Generales 2008', '2008-03-09', '2008'], ['generales-2011', 'Generales 2011', '2011-11-20', '2011'], ['generales-2015', 'Generales 2015', '2015-12-20', '2015'], ['generales-2016', 'Generales 2016', '2016-06-26', '2016'],
+  ['generales-2019-04', 'Generales abril 2019', '2019-04-28', '2019'], ['generales-2019-11', 'Generales noviembre 2019', '2019-11-10', '2019'], ['generales-2023', 'Generales 2023', '2023-07-23', '2023']]);
 C.register(all, cartos);
-assert.deepEqual([...all].map(e => e.id).sort(C.byDate), ['municipales-2007', 'municipales-2011', 'municipales-2015', 'generales-2019-04', 'municipales-2019', 'generales-2019-11', 'municipales-2023', 'generales-2023']);
+assert.deepEqual([...all].map(e => e.id).sort(C.byDate), ['municipales-2007', 'generales-2008', 'municipales-2011', 'generales-2011', 'municipales-2015', 'generales-2015', 'generales-2016', 'generales-2019-04', 'municipales-2019', 'generales-2019-11', 'municipales-2023', 'generales-2023']);
 assert.deepEqual(all.map(e => e.id), [...all].map(e => e.id).sort(C.byDate).reverse(), 'elections.json: de la más reciente a la más antigua');
 assert.ok(!C.hasConcejales('generales-2023') && C.hasConcejales('municipales-2023'), 'concejales solo en municipales');
-const SINPOL = { 'generales-2019-04': 0, 'generales-2019-11': 15, 'generales-2023': 47 };
+const SINPOL = { 'generales-2008': 57, 'generales-2011': 32, 'generales-2015': 15, 'generales-2016': 3, 'generales-2019-04': 0, 'generales-2019-11': 15, 'generales-2023': 47 };
+// v19: incidencias de origen documentadas (no se corrigen): 2015 usa la suma del 10 (campo del 09 distinto en 26.353 mesas); 2008, Salduero (mesa a 0 votos)
+const INC0910 = { 'generales-2015': 26353 }, D0610 = { 'generales-2008': 3 }, SMALL_SINMAPA = { 'generales-2008': 5 }, SINRES = { 'generales-2008': 69 };
 for (const e of gen) {
   const v = J(`data/${e.id}/validation.json`), ix = J(`data/${e.id}/index.json`);
   assert.equal(v.resultados_sin_poligono.length, SINPOL[e.id], e.id + ' secciones con resultados sin polígono');
   assert.ok(v.cera_excluido && v.cera_excluido.registros_09 > 0, e.id + ': exclusión CERA registrada');
-  assert.equal(v.mesas_inconsistentes_09_10.length, 0); assert.equal(v.pares_municipio_candidatura_06_vs_10_distintos, 0);
+  assert.equal(INC0910[e.id] ? v.mesas_inconsistentes_09_10.n : v.mesas_inconsistentes_09_10.length, INC0910[e.id] || 0, e.id + ' mesas 09/10'); assert.equal(v.pares_municipio_candidatura_06_vs_10_distintos, D0610[e.id] || 0, e.id + ' 06/10');
   assert.equal(v.municipios_menores_250, 0, e.id + ': sin filtro de municipios pequeños');
   let small = 0, smallMap = 0, cera = 0;
   for (const f of fs.readdirSync(`data/${e.id}/res`)) {
@@ -106,7 +109,8 @@ for (const e of gen) {
       for (const c of Object.keys(d.off || {})) assert.ok(res.cands[c] && res.names[c] !== undefined, m + ' candidatura ' + c);
     }
   }
-  assert.equal(cera, 0, e.id + ': CERA fuera de municipios y secciones'); assert.ok(small > 1000 && smallMap === small, `${e.id}: ${smallMap}/${small} municipios < 250 hab. con mapa`);
-  assert.ok(ix.every(x => x[3] === 2 || x[3] === 3), e.id + ': todos los municipios con mapa o sin cartografía');
+  assert.equal(cera, 0, e.id + ': CERA fuera de municipios y secciones'); assert.ok(small > 1000 && smallMap === small - (SMALL_SINMAPA[e.id] || 0), `${e.id}: ${smallMap}/${small} municipios < 250 hab. con mapa`);
+  assert.ok(ix.every(x => x[3] === 2 || x[3] === 3 || (SINRES[e.id] && x[3] === 0)), e.id + ': todos los municipios con mapa o sin cartografía');
+  assert.equal(ix.filter(x => x[3] === 0).length, SINRES[e.id] || 0, e.id + ': polígonos de la cartografía sin mesas (2008: 69 municipios de la cartografía sin mesas en estas generales)');
 }
-console.log(`OK convocatorias v18 (${nSec} secciones, ${nTab} tablas):`+' metadatos y fechas, orden por fecha (2019-04 < 2019-05 < 2019-11), identidad por cartografía, geometría compartida = anterior, rutas anteriores como respaldo, identificadores compatibles, tablas migradas idénticas');
+console.log(`OK convocatorias v19 (${nSec} secciones, ${nTab} tablas):`+' metadatos y fechas, orden por fecha (2019-04 < 2019-05 < 2019-11), identidad por cartografía, geometría compartida = anterior, rutas anteriores como respaldo, identificadores compatibles, tablas migradas idénticas');

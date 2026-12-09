@@ -1,0 +1,4131 @@
+{
+ "eleccion": "generales-2008",
+ "mesas": 59346,
+ "mesas_duplicadas": 0,
+ "mesas_inconsistentes_09_10": [],
+ "secciones_con_resultados": 35586,
+ "poligonos": 35598,
+ "municipios_con_mesas": 8112,
+ "municipios_menores_250": 0,
+ "resultados_sin_poligono": [
+  {
+   "seccion": "0100101001",
+   "censo": 1838,
+   "votos_cand": 1269
+  },
+  {
+   "seccion": "0100901001",
+   "censo": 1291,
+   "votos_cand": 701
+  },
+  {
+   "seccion": "0105903029",
+   "censo": 826,
+   "votos_cand": 570
+  },
+  {
+   "seccion": "0309002007",
+   "censo": 780,
+   "votos_cand": 561
+  },
+  {
+   "seccion": "0513201001",
+   "censo": 1085,
+   "votos_cand": 801
+  },
+  {
+   "seccion": "0522101001",
+   "censo": 432,
+   "votos_cand": 343
+  },
+  {
+   "seccion": "0606401001",
+   "censo": 890,
+   "votos_cand": 711
+  },
+  {
+   "seccion": "0611001001",
+   "censo": 184,
+   "votos_cand": 136
+  },
+  {
+   "seccion": "0614601001",
+   "censo": 1188,
+   "votos_cand": 970
+  },
+  {
+   "seccion": "0702401001",
+   "censo": 1226,
+   "votos_cand": 740
+  },
+  {
+   "seccion": "0703203001",
+   "censo": 1952,
+   "votos_cand": 1255
+  },
+  {
+   "seccion": "0706401002",
+   "censo": 1836,
+   "votos_cand": 1161
+  },
+  {
+   "seccion": "0801901079",
+   "censo": 480,
+   "votos_cand": 273
+  },
+  {
+   "seccion": "0801905183",
+   "censo": 917,
+   "votos_cand": 638
+  },
+  {
+   "seccion": "0815901002",
+   "censo": 1407,
+   "votos_cand": 974
+  },
+  {
+   "seccion": "0826901002",
+   "censo": 988,
+   "votos_cand": 741
+  },
+  {
+   "seccion": "0828901002",
+   "censo": 992,
+   "votos_cand": 688
+  },
+  {
+   "seccion": "0828901003",
+   "censo": 1118,
+   "votos_cand": 755
+  },
+  {
+   "seccion": "0926201001",
+   "censo": 174,
+   "votos_cand": 150
+  },
+  {
+   "seccion": "0935301001",
+   "censo": 89,
+   "votos_cand": 67
+  },
+  {
+   "seccion": "0936801001",
+   "censo": 31,
+   "votos_cand": 25
+  },
+  {
+   "seccion": "1012401001",
+   "censo": 891,
+   "votos_cand": 744
+  },
+  {
+   "seccion": "1014401001",
+   "censo": 1014,
+   "votos_cand": 826
+  },
+  {
+   "seccion": "1100403013",
+   "censo": 1645,
+   "votos_cand": 1026
+  },
+  {
+   "seccion": "1304702001",
+   "censo": 634,
+   "votos_cand": 526
+  },
+  {
+   "seccion": "1507302002",
+   "censo": 1177,
+   "votos_cand": 843
+  },
+  {
+   "seccion": "1703401004",
+   "censo": 1272,
+   "votos_cand": 884
+  },
+  {
+   "seccion": "1808901008",
+   "censo": 812,
+   "votos_cand": 538
+  },
+  {
+   "seccion": "1808903002",
+   "censo": 632,
+   "votos_cand": 434
+  },
+  {
+   "seccion": "1815101001",
+   "censo": 263,
+   "votos_cand": 198
+  },
+  {
+   "seccion": "2001801002",
+   "censo": 1221,
+   "votos_cand": 566
+  },
+  {
+   "seccion": "2005001001",
+   "censo": 314,
+   "votos_cand": 75
+  },
+  {
+   "seccion": "2403001002",
+   "censo": 1449,
+   "votos_cand": 1124
+  },
+  {
+   "seccion": "2413001001",
+   "censo": 467,
+   "votos_cand": 360
+  },
+  {
+   "seccion": "2705901003",
+   "censo": 873,
+   "votos_cand": 674
+  },
+  {
+   "seccion": "2809204034",
+   "censo": 1385,
+   "votos_cand": 1060
+  },
+  {
+   "seccion": "2810601040",
+   "censo": 863,
+   "votos_cand": 628
+  },
+  {
+   "seccion": "2812901002",
+   "censo": 2085,
+   "votos_cand": 1692
+  },
+  {
+   "seccion": "2902503002",
+   "censo": 1380,
+   "votos_cand": 1002
+  },
+  {
+   "seccion": "2909401001",
+   "censo": 1618,
+   "votos_cand": 1050
+  },
+  {
+   "seccion": "3000301015",
+   "censo": 1018,
+   "votos_cand": 754
+  },
+  {
+   "seccion": "3002601009",
+   "censo": 1628,
+   "votos_cand": 1089
+  },
+  {
+   "seccion": "3102301002",
+   "censo": 2088,
+   "votos_cand": 1618
+  },
+  {
+   "seccion": "3107601001",
+   "censo": 1869,
+   "votos_cand": 1500
+  },
+  {
+   "seccion": "3502401005",
+   "censo": 1837,
+   "votos_cand": 1044
+  },
+  {
+   "seccion": "4104401001",
+   "censo": 2017,
+   "votos_cand": 1457
+  },
+  {
+   "seccion": "4108501002",
+   "censo": 1954,
+   "votos_cand": 1512
+  },
+  {
+   "seccion": "4309501001",
+   "censo": 2182,
+   "votos_cand": 1541
+  },
+  {
+   "seccion": "4410901001",
+   "censo": 152,
+   "votos_cand": 94
+  },
+  {
+   "seccion": "4501601001",
+   "censo": 1242,
+   "votos_cand": 996
+  },
+  {
+   "seccion": "4601902003",
+   "censo": 1974,
+   "votos_cand": 1639
+  },
+  {
+   "seccion": "4624403012",
+   "censo": 1477,
+   "votos_cand": 1093
+  },
+  {
+   "seccion": "4806001003",
+   "censo": 501,
+   "votos_cand": 163
+  },
+  {
+   "seccion": "4807802008",
+   "censo": 1222,
+   "votos_cand": 875
+  },
+  {
+   "seccion": "4807803010",
+   "censo": 751,
+   "votos_cand": 494
+  },
+  {
+   "seccion": "5009501005",
+   "censo": 490,
+   "votos_cand": 381
+  },
+  {
+   "seccion": "5029704042",
+   "censo": 1539,
+   "votos_cand": 1215
+  }
+ ],
+ "poligonos_sin_resultados_en_municipios_con_mesas": [],
+ "poligonos_municipios_menores_250": 0,
+ "municipios_sin_resultados": [
+  {
+   "muni": "31502",
+   "nombre": "31502",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31505",
+   "nombre": "31505",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31508",
+   "nombre": "31508",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31509",
+   "nombre": "31509",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31510",
+   "nombre": "31510",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31511",
+   "nombre": "31511",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31514",
+   "nombre": "31514",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31515",
+   "nombre": "31515",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31516",
+   "nombre": "31516",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31517",
+   "nombre": "31517",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31518",
+   "nombre": "31518",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31521",
+   "nombre": "31521",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31522",
+   "nombre": "31522",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31523",
+   "nombre": "31523",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31524",
+   "nombre": "31524",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31526",
+   "nombre": "31526",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31527",
+   "nombre": "31527",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31528",
+   "nombre": "31528",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31529",
+   "nombre": "31529",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31530",
+   "nombre": "31530",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31531",
+   "nombre": "31531",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31532",
+   "nombre": "31532",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31535",
+   "nombre": "31535",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31536",
+   "nombre": "31536",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31537",
+   "nombre": "31537",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31538",
+   "nombre": "31538",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31539",
+   "nombre": "31539",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31540",
+   "nombre": "31540",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31541",
+   "nombre": "31541",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31542",
+   "nombre": "31542",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31543",
+   "nombre": "31543",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31544",
+   "nombre": "31544",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31545",
+   "nombre": "31545",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31546",
+   "nombre": "31546",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31550",
+   "nombre": "31550",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31552",
+   "nombre": "31552",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31553",
+   "nombre": "31553",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31555",
+   "nombre": "31555",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31556",
+   "nombre": "31556",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31562",
+   "nombre": "31562",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31563",
+   "nombre": "31563",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31565",
+   "nombre": "31565",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31567",
+   "nombre": "31567",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31570",
+   "nombre": "31570",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31571",
+   "nombre": "31571",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31574",
+   "nombre": "31574",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31575",
+   "nombre": "31575",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31576",
+   "nombre": "31576",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31579",
+   "nombre": "31579",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31581",
+   "nombre": "31581",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31582",
+   "nombre": "31582",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31583",
+   "nombre": "31583",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31584",
+   "nombre": "31584",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31585",
+   "nombre": "31585",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31586",
+   "nombre": "31586",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31588",
+   "nombre": "31588",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31591",
+   "nombre": "31591",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31592",
+   "nombre": "31592",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31603",
+   "nombre": "31603",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31604",
+   "nombre": "31604",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31605",
+   "nombre": "31605",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31606",
+   "nombre": "31606",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31607",
+   "nombre": "31607",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31608",
+   "nombre": "31608",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31690",
+   "nombre": "31690",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31691",
+   "nombre": "31691",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31692",
+   "nombre": "31692",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31693",
+   "nombre": "31693",
+   "provincia": "Navarra"
+  },
+  {
+   "muni": "31694",
+   "nombre": "31694",
+   "provincia": "Navarra"
+  }
+ ],
+ "municipios_diferencia_oficial_vs_secciones": [
+  {
+   "muni": "42161",
+   "nombre": "Salduero",
+   "oficial": [
+    159,
+    1,
+    0,
+    124
+   ],
+   "suma_secciones": [
+    159,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "pares_municipio_candidatura_06_vs_10_distintos": 3,
+ "secciones_participacion_mayor_100": [
+  {
+   "seccion": "0945001001",
+   "censo": 28,
+   "votantes": 29
+  }
+ ],
+ "municipios_sin_cartografia_publicados_sin_mapa": [
+  {
+   "muni": "01001",
+   "nombre": "Alegría-Dulantzi",
+   "menor_250": false
+  },
+  {
+   "muni": "01009",
+   "nombre": "Asparrena",
+   "menor_250": false
+  },
+  {
+   "muni": "05132",
+   "nombre": "Mombeltrán",
+   "menor_250": false
+  },
+  {
+   "muni": "05221",
+   "nombre": "Santa Cruz del Valle",
+   "menor_250": false
+  },
+  {
+   "muni": "06064",
+   "nombre": "Higuera de la Serena",
+   "menor_250": false
+  },
+  {
+   "muni": "06110",
+   "nombre": "Reina",
+   "menor_250": false
+  },
+  {
+   "muni": "06146",
+   "nombre": "Valle de la Serena",
+   "menor_250": false
+  },
+  {
+   "muni": "09262",
+   "nombre": "Peral de Arlanza",
+   "menor_250": false
+  },
+  {
+   "muni": "09353",
+   "nombre": "Santa María Rivarredonda",
+   "menor_250": false
+  },
+  {
+   "muni": "09368",
+   "nombre": "Sordillos",
+   "menor_250": false
+  },
+  {
+   "muni": "10124",
+   "nombre": "Mohedas de Granadilla",
+   "menor_250": false
+  },
+  {
+   "muni": "10144",
+   "nombre": "La Pesga",
+   "menor_250": false
+  },
+  {
+   "muni": "18151",
+   "nombre": "Pampaneira",
+   "menor_250": false
+  },
+  {
+   "muni": "20050",
+   "nombre": "Leaburu",
+   "menor_250": false
+  },
+  {
+   "muni": "24130",
+   "nombre": "Riaño",
+   "menor_250": false
+  },
+  {
+   "muni": "31076",
+   "nombre": "Cizur",
+   "menor_250": false
+  },
+  {
+   "muni": "43095",
+   "nombre": "El Morell",
+   "menor_250": false
+  },
+  {
+   "muni": "44109",
+   "nombre": "Frías de Albarracín",
+   "menor_250": false
+  }
+ ],
+ "municipios_alerta_alineacion": [
+  {
+   "muni": "01030",
+   "nombre": "Lagrán"
+  },
+  {
+   "muni": "01052",
+   "nombre": "Samaniego"
+  },
+  {
+   "muni": "01061",
+   "nombre": "Zalduondo"
+  },
+  {
+   "muni": "02901",
+   "nombre": "Pozo Cañada"
+  },
+  {
+   "muni": "03005",
+   "nombre": "Albatera"
+  },
+  {
+   "muni": "03090",
+   "nombre": "Mutxamel"
+  },
+  {
+   "muni": "03130",
+   "nombre": "Tollos"
+  },
+  {
+   "muni": "03134",
+   "nombre": "La Vall d'Alcalà"
+  },
+  {
+   "muni": "03904",
+   "nombre": "San Isidro"
+  },
+  {
+   "muni": "05207",
+   "nombre": "San Esteban del Valle"
+  },
+  {
+   "muni": "05233",
+   "nombre": "Serranillos"
+  },
+  {
+   "muni": "06034",
+   "nombre": "Casas de Reina"
+  },
+  {
+   "muni": "07032",
+   "nombre": "Maó"
+  },
+  {
+   "muni": "07040",
+   "nombre": "Palma de Mallorca"
+  },
+  {
+   "muni": "08017",
+   "nombre": "Balenyà"
+  },
+  {
+   "muni": "08019",
+   "nombre": "Barcelona"
+  },
+  {
+   "muni": "08071",
+   "nombre": "Copons"
+  },
+  {
+   "muni": "08135",
+   "nombre": "Montmeló"
+  },
+  {
+   "muni": "08159",
+   "nombre": "Parets del Vallès"
+  },
+  {
+   "muni": "08170",
+   "nombre": "Els Prats de Rei"
+  },
+  {
+   "muni": "08183",
+   "nombre": "Roda de Ter"
+  },
+  {
+   "muni": "08185",
+   "nombre": "Rubió"
+  },
+  {
+   "muni": "08269",
+   "nombre": "Seva"
+  },
+  {
+   "muni": "08289",
+   "nombre": "Torrelles de Llobregat"
+  },
+  {
+   "muni": "08904",
+   "nombre": "Badia del Vallès"
+  },
+  {
+   "muni": "09103",
+   "nombre": "Cilleruelo de Abajo"
+  },
+  {
+   "muni": "09115",
+   "nombre": "Cubo de Bureba"
+  },
+  {
+   "muni": "09444",
+   "nombre": "Villamayor de Treviño"
+  },
+  {
+   "muni": "10076",
+   "nombre": "Galisteo"
+  },
+  {
+   "muni": "10128",
+   "nombre": "Moraleja"
+  },
+  {
+   "muni": "11004",
+   "nombre": "Algeciras"
+  },
+  {
+   "muni": "13047",
+   "nombre": "Herencia"
+  },
+  {
+   "muni": "14045",
+   "nombre": "Moriles"
+  },
+  {
+   "muni": "15073",
+   "nombre": "Ribeira"
+  },
+  {
+   "muni": "16176",
+   "nombre": "Rada de Haro"
+  },
+  {
+   "muni": "16243",
+   "nombre": "Villaescusa de Haro"
+  },
+  {
+   "muni": "17034",
+   "nombre": "Calonge"
+  },
+  {
+   "muni": "17134",
+   "nombre": "Planoles"
+  },
+  {
+   "muni": "17201",
+   "nombre": "Toses"
+  },
+  {
+   "muni": "18032",
+   "nombre": "Bubión"
+  },
+  {
+   "muni": "18089",
+   "nombre": "Guadix"
+  },
+  {
+   "muni": "20010",
+   "nombre": "Anoeta"
+  },
+  {
+   "muni": "20907",
+   "nombre": "Gaztelu"
+  },
+  {
+   "muni": "22103",
+   "nombre": "Estadilla"
+  },
+  {
+   "muni": "22110",
+   "nombre": "Fonz"
+  },
+  {
+   "muni": "24011",
+   "nombre": "Barjas"
+  },
+  {
+   "muni": "24020",
+   "nombre": "Boca de Huérgano"
+  },
+  {
+   "muni": "24030",
+   "nombre": "Cacabelos"
+  },
+  {
+   "muni": "24059",
+   "nombre": "Corullón"
+  },
+  {
+   "muni": "24131",
+   "nombre": "Riego de la Vega"
+  },
+  {
+   "muni": "24165",
+   "nombre": "Sobrado"
+  },
+  {
+   "muni": "24171",
+   "nombre": "Trabadelo"
+  },
+  {
+   "muni": "25024",
+   "nombre": "Alt Àneu"
+  },
+  {
+   "muni": "27059",
+   "nombre": "Sober"
+  },
+  {
+   "muni": "27902",
+   "nombre": "Burela"
+  },
+  {
+   "muni": "28092",
+   "nombre": "Móstoles"
+  },
+  {
+   "muni": "28106",
+   "nombre": "Parla"
+  },
+  {
+   "muni": "29015",
+   "nombre": "Antequera"
+  },
+  {
+   "muni": "29025",
+   "nombre": "Benalmádena"
+  },
+  {
+   "muni": "29094",
+   "nombre": "Vélez-Málaga"
+  },
+  {
+   "muni": "30003",
+   "nombre": "Águilas"
+  },
+  {
+   "muni": "30035",
+   "nombre": "San Javier"
+  },
+  {
+   "muni": "31023",
+   "nombre": "Aranguren"
+  },
+  {
+   "muni": "33034",
+   "nombre": "Valdés"
+  },
+  {
+   "muni": "33073",
+   "nombre": "Tineo"
+  },
+  {
+   "muni": "34160",
+   "nombre": "San Cebrián de Mudá"
+  },
+  {
+   "muni": "35024",
+   "nombre": "Teguise"
+  },
+  {
+   "muni": "39052",
+   "nombre": "Piélagos"
+  },
+  {
+   "muni": "39054",
+   "nombre": "Polanco"
+  },
+  {
+   "muni": "40006",
+   "nombre": "Aldealcorvo"
+  },
+  {
+   "muni": "40195",
+   "nombre": "Sepúlveda"
+  },
+  {
+   "muni": "41044",
+   "nombre": "Gelves"
+  },
+  {
+   "muni": "41085",
+   "nombre": "Salteras"
+  },
+  {
+   "muni": "41092",
+   "nombre": "Tocina"
+  },
+  {
+   "muni": "42064",
+   "nombre": "Ciria"
+  },
+  {
+   "muni": "42132",
+   "nombre": "Noviercas"
+  },
+  {
+   "muni": "43148",
+   "nombre": "Tarragona"
+  },
+  {
+   "muni": "44009",
+   "nombre": "Albarracín"
+  },
+  {
+   "muni": "45016",
+   "nombre": "Argés"
+  },
+  {
+   "muni": "46019",
+   "nombre": "L' Alcúdia"
+  },
+  {
+   "muni": "46108",
+   "nombre": "Chera"
+  },
+  {
+   "muni": "46234",
+   "nombre": "Sot de Chera"
+  },
+  {
+   "muni": "48027",
+   "nombre": "Durango"
+  },
+  {
+   "muni": "48029",
+   "nombre": "Etxebarri"
+  },
+  {
+   "muni": "48050",
+   "nombre": "Izurtza"
+  },
+  {
+   "muni": "48060",
+   "nombre": "Markina-Xemein"
+  },
+  {
+   "muni": "48077",
+   "nombre": "Plentzia"
+  },
+  {
+   "muni": "50026",
+   "nombre": "Alpartir"
+  },
+  {
+   "muni": "50095",
+   "nombre": "Ejea de los Caballeros"
+  },
+  {
+   "muni": "50255",
+   "nombre": "Tobed"
+  },
+  {
+   "muni": "50297",
+   "nombre": "Zaragoza"
+  }
+ ],
+ "cera_excluido": {
+  "criterio": "Voto exterior (C.E.R.A.): municipio 999 en los ficheros 09 y 10 (y provincia 99 en los totales autonómicos y nacional). Se conserva en los ficheros originales y se excluye de secciones, municipios y mapas; se registra en validation.json. Solo se registran los 52 registros CERA provinciales: los autonómicos y el nacional (provincia 99) agregan esos mismos votos y no se suman.",
+  "registros_09": 72,
+  "por_provincia": {
+   "01": {
+    "mesas": 1,
+    "censo_escrutinio": 3380,
+    "blancos": 4,
+    "nulos": 5,
+    "votos_candidaturas": 707,
+    "votos_por_candidatura": {
+     "000008": 0,
+     "000170": 0,
+     "000014": 0,
+     "000096": 0,
+     "000271": 11,
+     "000021": 7,
+     "000044": 0,
+     "000207": 2,
+     "000023": 6,
+     "000063": 0,
+     "000160": 7,
+     "000210": 195,
+     "000176": 2,
+     "000222": 300,
+     "000086": 11,
+     "000202": 3,
+     "000017": 0,
+     "000084": 139,
+     "000083": 19,
+     "000252": 5
+    }
+   },
+   "02": {
+    "mesas": 1,
+    "censo_escrutinio": 4899,
+    "blancos": 10,
+    "nulos": 9,
+    "votos_candidaturas": 1503,
+    "votos_por_candidatura": {
+     "000199": 5,
+     "000226": 1099,
+     "000073": 0,
+     "000129": 33,
+     "000161": 18,
+     "000219": 12,
+     "000209": 292,
+     "000044": 0,
+     "000014": 1,
+     "000177": 13,
+     "000258": 1,
+     "000042": 1,
+     "000202": 4,
+     "000270": 12,
+     "000252": 10,
+     "000088": 1,
+     "000064": 0,
+     "000090": 1
+    }
+   },
+   "03": {
+    "mesas": 1,
+    "censo_escrutinio": 18487,
+    "blancos": 63,
+    "nulos": 78,
+    "votos_candidaturas": 5398,
+    "votos_por_candidatura": {
+     "000073": 2,
+     "000219": 28,
+     "000043": 5,
+     "000099": 8,
+     "000031": 6,
+     "000041": 5,
+     "000088": 4,
+     "000251": 13,
+     "000254": 14,
+     "000177": 23,
+     "000202": 7,
+     "000048": 7,
+     "000226": 3417,
+     "000156": 3,
+     "000008": 4,
+     "000077": 8,
+     "000173": 0,
+     "000210": 1498,
+     "000232": 41,
+     "000080": 116,
+     "000144": 20,
+     "000252": 25,
+     "000014": 2,
+     "000096": 6,
+     "000024": 15,
+     "000141": 75,
+     "000271": 46
+    }
+   },
+   "04": {
+    "mesas": 1,
+    "censo_escrutinio": 22607,
+    "blancos": 38,
+    "nulos": 48,
+    "votos_candidaturas": 7744,
+    "votos_por_candidatura": {
+     "000126": 93,
+     "000049": 43,
+     "000199": 36,
+     "000044": 23,
+     "000064": 13,
+     "000191": 118,
+     "000034": 8,
+     "000014": 6,
+     "000161": 153,
+     "000202": 34,
+     "000073": 15,
+     "000209": 1165,
+     "000135": 56,
+     "000094": 18,
+     "000226": 5756,
+     "000008": 6,
+     "000177": 39,
+     "000219": 85,
+     "000252": 45,
+     "000271": 32
+    }
+   },
+   "05": {
+    "mesas": 1,
+    "censo_escrutinio": 5322,
+    "blancos": 3,
+    "nulos": 27,
+    "votos_candidaturas": 2019,
+    "votos_por_candidatura": {
+     "000219": 10,
+     "000040": 1,
+     "000064": 1,
+     "000144": 6,
+     "000139": 4,
+     "000252": 12,
+     "000128": 30,
+     "000018": 2,
+     "000103": 0,
+     "000044": 1,
+     "000073": 1,
+     "000088": 3,
+     "000092": 3,
+     "000199": 4,
+     "000258": 3,
+     "000271": 12,
+     "000014": 1,
+     "000226": 1355,
+     "000135": 7,
+     "000209": 527,
+     "000030": 2,
+     "000162": 22,
+     "000202": 4,
+     "000057": 0,
+     "000182": 8
+    }
+   },
+   "06": {
+    "mesas": 1,
+    "censo_escrutinio": 8480,
+    "blancos": 10,
+    "nulos": 10,
+    "votos_candidaturas": 2130,
+    "votos_por_candidatura": {
+     "000129": 57,
+     "000209": 448,
+     "000252": 7,
+     "000044": 5,
+     "000085": 37,
+     "000136": 39,
+     "000271": 33,
+     "000040": 0,
+     "000063": 3,
+     "000074": 1,
+     "000162": 0,
+     "000202": 2,
+     "000225": 1480,
+     "000088": 1,
+     "000096": 1,
+     "000014": 1,
+     "000175": 15
+    }
+   },
+   "07": {
+    "mesas": 1,
+    "censo_escrutinio": 11038,
+    "blancos": 8,
+    "nulos": 29,
+    "votos_candidaturas": 3084,
+    "votos_por_candidatura": {
+     "000041": 4,
+     "000079": 71,
+     "000273": 54,
+     "000144": 33,
+     "000199": 24,
+     "000014": 2,
+     "000161": 41,
+     "000202": 4,
+     "000209": 968,
+     "000091": 6,
+     "000271": 14,
+     "000175": 4,
+     "000010": 16,
+     "000244": 8,
+     "000064": 1,
+     "000226": 1807,
+     "000088": 1,
+     "000044": 7,
+     "000047": 11,
+     "000252": 8
+    }
+   },
+   "08": {
+    "mesas": 1,
+    "censo_escrutinio": 86952,
+    "blancos": 106,
+    "nulos": 225,
+    "votos_candidaturas": 23683,
+    "votos_por_candidatura": {
+     "000076": 1315,
+     "000256": 24,
+     "000046": 117,
+     "000252": 101,
+     "000073": 17,
+     "000162": 325,
+     "000063": 62,
+     "000115": 42,
+     "000248": 3929,
+     "000249": 129,
+     "000067": 321,
+     "000247": 46,
+     "000005": 22,
+     "000065": 18,
+     "000195": 110,
+     "000279": 128,
+     "000014": 16,
+     "000018": 17,
+     "000061": 3700,
+     "000271": 100,
+     "000088": 6,
+     "000092": 23,
+     "000240": 95,
+     "000040": 17,
+     "000111": 775,
+     "000234": 7,
+     "000193": 13,
+     "000131": 4,
+     "000185": 82,
+     "000239": 11884,
+     "000243": 74,
+     "000245": 164
+    }
+   },
+   "09": {
+    "mesas": 1,
+    "censo_escrutinio": 10201,
+    "blancos": 13,
+    "nulos": 31,
+    "votos_candidaturas": 3545,
+    "votos_por_candidatura": {
+     "000144": 14,
+     "000168": 3,
+     "000014": 9,
+     "000044": 3,
+     "000063": 12,
+     "000162": 60,
+     "000003": 3,
+     "000073": 1,
+     "000226": 1797,
+     "000271": 30,
+     "000042": 0,
+     "000108": 14,
+     "000129": 64,
+     "000252": 21,
+     "000199": 13,
+     "000139": 28,
+     "000218": 22,
+     "000256": 7,
+     "000089": 3,
+     "000009": 19,
+     "000109": 19,
+     "000210": 1372,
+     "000096": 6,
+     "000202": 11,
+     "000258": 9,
+     "000184": 5
+    }
+   },
+   "10": {
+    "mesas": 1,
+    "censo_escrutinio": 11684,
+    "blancos": 48,
+    "nulos": 39,
+    "votos_candidaturas": 3681,
+    "votos_por_candidatura": {
+     "000099": 6,
+     "000202": 4,
+     "000044": 2,
+     "000085": 143,
+     "000042": 3,
+     "000129": 59,
+     "000271": 20,
+     "000064": 4,
+     "000177": 20,
+     "000210": 731,
+     "000056": 0,
+     "000252": 18,
+     "000014": 1,
+     "000140": 80,
+     "000007": 3,
+     "000161": 52,
+     "000219": 18,
+     "000096": 1,
+     "000088": 0,
+     "000226": 2516
+    }
+   },
+   "11": {
+    "mesas": 1,
+    "censo_escrutinio": 17874,
+    "blancos": 10,
+    "nulos": 32,
+    "votos_candidaturas": 4194,
+    "votos_por_candidatura": {
+     "000252": 11,
+     "000099": 23,
+     "000219": 59,
+     "000095": 7,
+     "000162": 77,
+     "000209": 986,
+     "000177": 26,
+     "000088": 3,
+     "000064": 9,
+     "000044": 5,
+     "000271": 33,
+     "000126": 120,
+     "000202": 15,
+     "000135": 65,
+     "000214": 12,
+     "000014": 4,
+     "000226": 2689,
+     "000049": 50
+    }
+   },
+   "12": {
+    "mesas": 1,
+    "censo_escrutinio": 4561,
+    "blancos": 4,
+    "nulos": 7,
+    "votos_candidaturas": 1363,
+    "votos_por_candidatura": {
+     "000250": 2,
+     "000252": 12,
+     "000207": 1,
+     "000048": 3,
+     "000069": 9,
+     "000173": 0,
+     "000237": 3,
+     "000097": 2,
+     "000219": 4,
+     "000271": 7,
+     "000025": 16,
+     "000078": 5,
+     "000073": 3,
+     "000144": 8,
+     "000014": 2,
+     "000044": 1,
+     "000088": 1,
+     "000056": 0,
+     "000080": 36,
+     "000202": 2,
+     "000226": 846,
+     "000008": 1,
+     "000162": 14,
+     "000210": 376,
+     "000199": 2,
+     "000106": 2,
+     "000063": 0,
+     "000156": 5
+    }
+   },
+   "13": {
+    "mesas": 1,
+    "censo_escrutinio": 3967,
+    "blancos": 12,
+    "nulos": 3,
+    "votos_candidaturas": 1174,
+    "votos_por_candidatura": {
+     "000073": 0,
+     "000139": 14,
+     "000258": 0,
+     "000271": 11,
+     "000252": 5,
+     "000014": 0,
+     "000219": 1,
+     "000056": 1,
+     "000044": 0,
+     "000199": 2,
+     "000096": 4,
+     "000161": 7,
+     "000209": 330,
+     "000042": 6,
+     "000064": 5,
+     "000128": 36,
+     "000202": 1,
+     "000260": 2,
+     "000177": 4,
+     "000226": 745
+    }
+   },
+   "14": {
+    "mesas": 1,
+    "censo_escrutinio": 13210,
+    "blancos": 9,
+    "nulos": 34,
+    "votos_candidaturas": 3639,
+    "votos_por_candidatura": {
+     "000044": 5,
+     "000271": 17,
+     "000014": 2,
+     "000199": 2,
+     "000008": 1,
+     "000124": 219,
+     "000162": 37,
+     "000096": 6,
+     "000177": 29,
+     "000219": 6,
+     "000049": 30,
+     "000202": 6,
+     "000210": 677,
+     "000226": 2511,
+     "000064": 14,
+     "000134": 54,
+     "000256": 14,
+     "000252": 9
+    }
+   },
+   "15": {
+    "mesas": 1,
+    "censo_escrutinio": 115434,
+    "blancos": 25,
+    "nulos": 505,
+    "votos_candidaturas": 41459,
+    "votos_por_candidatura": {
+     "000197": 25012,
+     "000075": 295,
+     "000202": 112,
+     "000014": 25,
+     "000139": 225,
+     "000162": 510,
+     "000063": 41,
+     "000199": 76,
+     "000022": 18,
+     "000044": 53,
+     "000218": 179,
+     "000256": 27,
+     "000252": 174,
+     "000026": 1223,
+     "000092": 45,
+     "000271": 118,
+     "000209": 13326
+    }
+   },
+   "16": {
+    "mesas": 1,
+    "censo_escrutinio": 2198,
+    "blancos": 4,
+    "nulos": 1,
+    "votos_candidaturas": 621,
+    "votos_por_candidatura": {
+     "000095": 1,
+     "000042": 0,
+     "000044": 1,
+     "000128": 28,
+     "000177": 4,
+     "000252": 4,
+     "000219": 3,
+     "000271": 6,
+     "000073": 0,
+     "000199": 1,
+     "000209": 154,
+     "000014": 0,
+     "000089": 0,
+     "000064": 3,
+     "000226": 397,
+     "000107": 4,
+     "000139": 14,
+     "000202": 1,
+     "000258": 0
+    }
+   },
+   "17": {
+    "mesas": 1,
+    "censo_escrutinio": 8191,
+    "blancos": 8,
+    "nulos": 21,
+    "votos_candidaturas": 2425,
+    "votos_por_candidatura": {
+     "000044": 16,
+     "000005": 6,
+     "000061": 432,
+     "000072": 3,
+     "000115": 10,
+     "000242": 8,
+     "000068": 52,
+     "000073": 2,
+     "000193": 3,
+     "000271": 10,
+     "000076": 165,
+     "000209": 343,
+     "000111": 67,
+     "000161": 33,
+     "000277": 0,
+     "000014": 0,
+     "000098": 5,
+     "000234": 1,
+     "000239": 1105,
+     "000276": 2,
+     "000063": 5,
+     "000092": 4,
+     "000101": 0,
+     "000236": 32,
+     "000247": 14,
+     "000249": 34,
+     "000206": 53,
+     "000252": 20
+    }
+   },
+   "18": {
+    "mesas": 1,
+    "censo_escrutinio": 28952,
+    "blancos": 6,
+    "nulos": 9,
+    "votos_candidaturas": 9613,
+    "votos_por_candidatura": {
+     "000209": 1707,
+     "000103": 12,
+     "000135": 115,
+     "000175": 46,
+     "000040": 5,
+     "000063": 46,
+     "000005": 5,
+     "000044": 15,
+     "000127": 225,
+     "000092": 10,
+     "000252": 49,
+     "000225": 6928,
+     "000049": 70,
+     "000199": 26,
+     "000074": 16,
+     "000202": 20,
+     "000218": 32,
+     "000271": 87,
+     "000162": 155,
+     "000256": 21,
+     "000014": 16,
+     "000089": 7
+    }
+   },
+   "19": {
+    "mesas": 1,
+    "censo_escrutinio": 1984,
+    "blancos": 2,
+    "nulos": 5,
+    "votos_candidaturas": 734,
+    "votos_por_candidatura": {
+     "000103": 1,
+     "000040": 1,
+     "000162": 10,
+     "000225": 442,
+     "000063": 0,
+     "000089": 1,
+     "000252": 3,
+     "000139": 11,
+     "000044": 2,
+     "000209": 216,
+     "000215": 2,
+     "000218": 3,
+     "000175": 7,
+     "000258": 0,
+     "000056": 0,
+     "000029": 0,
+     "000014": 0,
+     "000073": 0,
+     "000096": 5,
+     "000199": 1,
+     "000128": 20,
+     "000202": 1,
+     "000271": 8
+    }
+   },
+   "20": {
+    "mesas": 1,
+    "censo_escrutinio": 16306,
+    "blancos": 75,
+    "nulos": 28,
+    "votos_candidaturas": 4799,
+    "votos_por_candidatura": {
+     "000044": 2,
+     "000086": 156,
+     "000064": 6,
+     "000083": 196,
+     "000202": 12,
+     "000096": 4,
+     "000271": 64,
+     "000023": 71,
+     "000161": 45,
+     "000210": 865,
+     "000014": 2,
+     "000017": 3,
+     "000208": 139,
+     "000264": 0,
+     "000166": 2,
+     "000199": 17,
+     "000223": 2181,
+     "000084": 1012,
+     "000252": 22
+    }
+   },
+   "21": {
+    "mesas": 1,
+    "censo_escrutinio": 4831,
+    "blancos": 1,
+    "nulos": 4,
+    "votos_candidaturas": 1134,
+    "votos_por_candidatura": {
+     "000127": 41,
+     "000064": 0,
+     "000252": 5,
+     "000049": 7,
+     "000226": 784,
+     "000135": 21,
+     "000161": 10,
+     "000202": 2,
+     "000219": 5,
+     "000096": 2,
+     "000073": 1,
+     "000044": 3,
+     "000199": 6,
+     "000209": 236,
+     "000177": 2,
+     "000014": 3,
+     "000271": 6
+    }
+   },
+   "22": {
+    "mesas": 1,
+    "censo_escrutinio": 4374,
+    "blancos": 7,
+    "nulos": 4,
+    "votos_candidaturas": 1599,
+    "votos_por_candidatura": {
+     "000096": 0,
+     "000044": 3,
+     "000064": 0,
+     "000129": 49,
+     "000271": 14,
+     "000210": 360,
+     "000042": 6,
+     "000226": 1045,
+     "000177": 5,
+     "000252": 7,
+     "000160": 17,
+     "000008": 3,
+     "000202": 1,
+     "000220": 6,
+     "000014": 0,
+     "000174": 1,
+     "000164": 29,
+     "000038": 29,
+     "000142": 18,
+     "000199": 5,
+     "000088": 1
+    }
+   },
+   "23": {
+    "mesas": 1,
+    "censo_escrutinio": 8241,
+    "blancos": 13,
+    "nulos": 36,
+    "votos_candidaturas": 2405,
+    "votos_por_candidatura": {
+     "000064": 10,
+     "000177": 19,
+     "000202": 5,
+     "000209": 459,
+     "000014": 0,
+     "000219": 11,
+     "000042": 1,
+     "000127": 76,
+     "000256": 4,
+     "000199": 3,
+     "000252": 9,
+     "000049": 23,
+     "000073": 2,
+     "000227": 1707,
+     "000161": 27,
+     "000044": 7,
+     "000096": 4,
+     "000135": 27,
+     "000271": 11
+    }
+   },
+   "24": {
+    "mesas": 1,
+    "censo_escrutinio": 30997,
+    "blancos": 48,
+    "nulos": 28,
+    "votos_candidaturas": 11102,
+    "votos_por_candidatura": {
+     "000044": 11,
+     "000128": 130,
+     "000252": 43,
+     "000073": 11,
+     "000138": 70,
+     "000173": 10,
+     "000064": 20,
+     "000219": 37,
+     "000267": 170,
+     "000008": 4,
+     "000096": 26,
+     "000144": 44,
+     "000216": 29,
+     "000226": 7251,
+     "000230": 5,
+     "000104": 108,
+     "000209": 2898,
+     "000271": 36,
+     "000014": 6,
+     "000202": 28,
+     "000040": 8,
+     "000103": 16,
+     "000161": 110,
+     "000177": 31
+    }
+   },
+   "25": {
+    "mesas": 1,
+    "censo_escrutinio": 10338,
+    "blancos": 17,
+    "nulos": 20,
+    "votos_candidaturas": 2960,
+    "votos_por_candidatura": {
+     "000110": 103,
+     "000235": 1,
+     "000073": 0,
+     "000014": 3,
+     "000071": 2,
+     "000210": 379,
+     "000236": 14,
+     "000076": 241,
+     "000133": 3,
+     "000249": 27,
+     "000240": 9,
+     "000246": 23,
+     "000096": 1,
+     "000160": 31,
+     "000006": 3,
+     "000045": 7,
+     "000063": 1,
+     "000238": 1479,
+     "000247": 5,
+     "000088": 1,
+     "000252": 22,
+     "000060": 541,
+     "000193": 1,
+     "000115": 7,
+     "000241": 6,
+     "000042": 3,
+     "000219": 39,
+     "000271": 8
+    }
+   },
+   "26": {
+    "mesas": 1,
+    "censo_escrutinio": 8058,
+    "blancos": 10,
+    "nulos": 19,
+    "votos_candidaturas": 2951,
+    "votos_por_candidatura": {
+     "000199": 11,
+     "000088": 6,
+     "000217": 139,
+     "000175": 13,
+     "000073": 0,
+     "000252": 14,
+     "000225": 1364,
+     "000210": 1298,
+     "000219": 10,
+     "000063": 3,
+     "000087": 8,
+     "000271": 15,
+     "000014": 2,
+     "000044": 2,
+     "000134": 26,
+     "000166": 1,
+     "000128": 35,
+     "000202": 4
+    }
+   },
+   "27": {
+    "mesas": 1,
+    "censo_escrutinio": 42241,
+    "blancos": 52,
+    "nulos": 70,
+    "votos_candidaturas": 16142,
+    "votos_por_candidatura": {
+     "000096": 28,
+     "000008": 15,
+     "000014": 7,
+     "000271": 56,
+     "000219": 140,
+     "000139": 117,
+     "000188": 51,
+     "000198": 10332,
+     "000202": 39,
+     "000012": 18,
+     "000027": 361,
+     "000252": 107,
+     "000199": 49,
+     "000210": 4693,
+     "000044": 23,
+     "000075": 106
+    }
+   },
+   "28": {
+    "mesas": 1,
+    "censo_escrutinio": 149020,
+    "blancos": 171,
+    "nulos": 451,
+    "votos_candidaturas": 39416,
+    "votos_por_candidatura": {
+     "000030": 28,
+     "000199": 74,
+     "000216": 6,
+     "000252": 76,
+     "000145": 13,
+     "000008": 9,
+     "000161": 287,
+     "000219": 40,
+     "000014": 23,
+     "000073": 10,
+     "000207": 44,
+     "000225": 21036,
+     "000177": 62,
+     "000205": 5,
+     "000210": 14969,
+     "000231": 3,
+     "000119": 1098,
+     "000137": 298,
+     "000258": 6,
+     "000269": 4,
+     "000033": 22,
+     "000064": 30,
+     "000190": 24,
+     "000204": 8,
+     "000040": 26,
+     "000194": 47,
+     "000202": 54,
+     "000012": 5,
+     "000103": 17,
+     "000166": 6,
+     "000144": 168,
+     "000229": 18,
+     "000271": 805,
+     "000088": 9,
+     "000044": 43,
+     "000096": 43,
+     "000200": 0
+    }
+   },
+   "29": {
+    "mesas": 1,
+    "censo_escrutinio": 28046,
+    "blancos": 97,
+    "nulos": 128,
+    "votos_candidaturas": 8015,
+    "votos_por_candidatura": {
+     "000044": 17,
+     "000103": 13,
+     "000175": 38,
+     "000252": 37,
+     "000218": 63,
+     "000135": 38,
+     "000227": 5683,
+     "000005": 13,
+     "000073": 4,
+     "000127": 224,
+     "000162": 107,
+     "000014": 3,
+     "000063": 8,
+     "000088": 5,
+     "000099": 27,
+     "000254": 10,
+     "000271": 58,
+     "000049": 52,
+     "000202": 17,
+     "000096": 5,
+     "000209": 1593
+    }
+   },
+   "30": {
+    "mesas": 1,
+    "censo_escrutinio": 17663,
+    "blancos": 24,
+    "nulos": 57,
+    "votos_candidaturas": 5550,
+    "votos_por_candidatura": {
+     "000209": 1712,
+     "000014": 2,
+     "000099": 13,
+     "000225": 3327,
+     "000073": 1,
+     "000121": 115,
+     "000135": 112,
+     "000044": 5,
+     "000005": 3,
+     "000063": 15,
+     "000162": 52,
+     "000175": 38,
+     "000092": 11,
+     "000031": 6,
+     "000218": 46,
+     "000271": 42,
+     "000172": 1,
+     "000088": 3,
+     "000040": 11,
+     "000056": 8,
+     "000103": 3,
+     "000252": 24
+    }
+   },
+   "31": {
+    "mesas": 1,
+    "censo_escrutinio": 13562,
+    "blancos": 43,
+    "nulos": 31,
+    "votos_candidaturas": 4189,
+    "votos_por_candidatura": {
+     "000254": 13,
+     "000167": 14,
+     "000256": 12,
+     "000226": 2083,
+     "000201": 9,
+     "000122": 63,
+     "000219": 24,
+     "000073": 3,
+     "000144": 31,
+     "000162": 68,
+     "000096": 7,
+     "000152": 325,
+     "000252": 13,
+     "000044": 5,
+     "000064": 9,
+     "000268": 1441,
+     "000178": 10,
+     "000088": 2,
+     "000199": 23,
+     "000014": 3,
+     "000271": 31
+    }
+   },
+   "32": {
+    "mesas": 1,
+    "censo_escrutinio": 72248,
+    "blancos": 68,
+    "nulos": 221,
+    "votos_candidaturas": 23033,
+    "votos_por_candidatura": {
+     "000044": 45,
+     "000064": 26,
+     "000139": 211,
+     "000199": 67,
+     "000187": 90,
+     "000210": 9235,
+     "000197": 11942,
+     "000202": 80,
+     "000096": 32,
+     "000075": 139,
+     "000027": 738,
+     "000032": 44,
+     "000219": 119,
+     "000252": 166,
+     "000014": 23,
+     "000272": 76
+    }
+   },
+   "33": {
+    "mesas": 1,
+    "censo_escrutinio": 67643,
+    "blancos": 79,
+    "nulos": 209,
+    "votos_candidaturas": 24813,
+    "votos_por_candidatura": {
+     "000014": 6,
+     "000044": 24,
+     "000088": 5,
+     "000144": 179,
+     "000175": 71,
+     "000008": 4,
+     "000020": 30,
+     "000148": 8,
+     "000252": 78,
+     "000040": 6,
+     "000202": 34,
+     "000103": 10,
+     "000210": 6820,
+     "000226": 16158,
+     "000256": 23,
+     "000064": 33,
+     "000017": 18,
+     "000117": 642,
+     "000096": 18,
+     "000219": 69,
+     "000161": 240,
+     "000230": 19,
+     "000259": 15,
+     "000199": 58,
+     "000271": 86,
+     "000059": 70,
+     "000166": 4,
+     "000206": 57,
+     "000114": 28
+    }
+   },
+   "34": {
+    "mesas": 1,
+    "censo_escrutinio": 4867,
+    "blancos": 5,
+    "nulos": 3,
+    "votos_candidaturas": 1639,
+    "votos_por_candidatura": {
+     "000129": 22,
+     "000136": 19,
+     "000202": 4,
+     "000014": 3,
+     "000184": 7,
+     "000258": 10,
+     "000096": 5,
+     "000103": 2,
+     "000162": 20,
+     "000252": 6,
+     "000018": 1,
+     "000210": 618,
+     "000226": 896,
+     "000089": 2,
+     "000044": 1,
+     "000064": 7,
+     "000139": 7,
+     "000271": 8,
+     "000172": 1
+    }
+   },
+   "35": {
+    "mesas": 1,
+    "censo_escrutinio": 16476,
+    "blancos": 9,
+    "nulos": 68,
+    "votos_candidaturas": 5217,
+    "votos_por_candidatura": {
+     "000219": 21,
+     "000255": 7,
+     "000041": 4,
+     "000064": 13,
+     "000261": 17,
+     "000096": 8,
+     "000210": 856,
+     "000252": 64,
+     "000226": 2504,
+     "000014": 3,
+     "000149": 53,
+     "000019": 3,
+     "000118": 46,
+     "000135": 33,
+     "000044": 13,
+     "000271": 21,
+     "000051": 1347,
+     "000144": 8,
+     "000155": 56,
+     "000181": 60,
+     "000089": 0,
+     "000202": 26,
+     "000162": 35,
+     "000199": 19
+    }
+   },
+   "36": {
+    "mesas": 1,
+    "censo_escrutinio": 96312,
+    "blancos": 101,
+    "nulos": 316,
+    "votos_candidaturas": 32633,
+    "votos_por_candidatura": {
+     "000027": 787,
+     "000044": 36,
+     "000103": 30,
+     "000199": 67,
+     "000202": 68,
+     "000219": 118,
+     "000014": 15,
+     "000063": 19,
+     "000271": 64,
+     "000252": 102,
+     "000158": 66,
+     "000092": 48,
+     "000197": 19174,
+     "000210": 11235,
+     "000162": 507,
+     "000075": 192,
+     "000139": 105
+    }
+   },
+   "37": {
+    "mesas": 1,
+    "censo_escrutinio": 20358,
+    "blancos": 26,
+    "nulos": 44,
+    "votos_candidaturas": 6905,
+    "votos_por_candidatura": {
+     "000168": 3,
+     "000202": 20,
+     "000271": 47,
+     "000064": 28,
+     "000090": 7,
+     "000128": 66,
+     "000139": 68,
+     "000210": 1988,
+     "000040": 4,
+     "000005": 5,
+     "000073": 4,
+     "000089": 8,
+     "000216": 23,
+     "000219": 23,
+     "000014": 5,
+     "000161": 76,
+     "000044": 15,
+     "000212": 31,
+     "000226": 4453,
+     "000159": 12,
+     "000184": 15,
+     "000231": 4
+    }
+   },
+   "38": {
+    "mesas": 1,
+    "censo_escrutinio": 55974,
+    "blancos": 16,
+    "nulos": 49,
+    "votos_candidaturas": 17089,
+    "votos_por_candidatura": {
+     "000050": 9024,
+     "000088": 1,
+     "000199": 19,
+     "000202": 28,
+     "000219": 73,
+     "000252": 91,
+     "000064": 20,
+     "000103": 6,
+     "000019": 35,
+     "000144": 17,
+     "000226": 5543,
+     "000096": 7,
+     "000014": 9,
+     "000044": 3,
+     "000135": 43,
+     "000032": 13,
+     "000149": 34,
+     "000261": 4,
+     "000041": 3,
+     "000118": 53,
+     "000181": 80,
+     "000210": 1905,
+     "000266": 28,
+     "000272": 50
+    }
+   },
+   "39": {
+    "mesas": 1,
+    "censo_escrutinio": 20068,
+    "blancos": 16,
+    "nulos": 72,
+    "votos_candidaturas": 5995,
+    "votos_por_candidatura": {
+     "000088": 9,
+     "000139": 58,
+     "000271": 34,
+     "000064": 8,
+     "000177": 27,
+     "000161": 68,
+     "000096": 12,
+     "000013": 6,
+     "000201": 15,
+     "000209": 2251,
+     "000044": 12,
+     "000128": 84,
+     "000226": 3270,
+     "000252": 40,
+     "000219": 41,
+     "000256": 15,
+     "000014": 8,
+     "000017": 4,
+     "000042": 8,
+     "000199": 25
+    }
+   },
+   "40": {
+    "mesas": 1,
+    "censo_escrutinio": 2135,
+    "blancos": 2,
+    "nulos": 2,
+    "votos_candidaturas": 664,
+    "votos_por_candidatura": {
+     "000103": 0,
+     "000219": 1,
+     "000057": 0,
+     "000210": 244,
+     "000012": 1,
+     "000184": 4,
+     "000089": 0,
+     "000129": 24,
+     "000044": 1,
+     "000135": 15,
+     "000014": 0,
+     "000202": 0,
+     "000226": 349,
+     "000042": 0,
+     "000096": 0,
+     "000258": 1,
+     "000271": 9,
+     "000073": 1,
+     "000162": 9,
+     "000064": 1,
+     "000099": 4,
+     "000173": 0,
+     "000252": 0
+    }
+   },
+   "41": {
+    "mesas": 1,
+    "censo_escrutinio": 20251,
+    "blancos": 28,
+    "nulos": 97,
+    "votos_candidaturas": 5116,
+    "votos_por_candidatura": {
+     "000016": 0,
+     "000199": 18,
+     "000226": 3319,
+     "000271": 63,
+     "000189": 15,
+     "000096": 3,
+     "000202": 8,
+     "000252": 35,
+     "000064": 12,
+     "000256": 10,
+     "000135": 71,
+     "000162": 72,
+     "000044": 15,
+     "000089": 1,
+     "000124": 178,
+     "000207": 14,
+     "000210": 1218,
+     "000014": 4,
+     "000049": 60
+    }
+   },
+   "42": {
+    "mesas": 1,
+    "censo_escrutinio": 3357,
+    "blancos": 3,
+    "nulos": 11,
+    "votos_candidaturas": 1319,
+    "votos_por_candidatura": {
+     "000096": 9,
+     "000129": 7,
+     "000199": 2,
+     "000219": 15,
+     "000044": 2,
+     "000136": 4,
+     "000161": 9,
+     "000258": 3,
+     "000252": 8,
+     "000014": 2,
+     "000271": 6,
+     "000226": 753,
+     "000139": 12,
+     "000063": 5,
+     "000210": 475,
+     "000184": 6,
+     "000073": 1
+    }
+   },
+   "43": {
+    "mesas": 1,
+    "censo_escrutinio": 8555,
+    "blancos": 11,
+    "nulos": 21,
+    "votos_candidaturas": 2448,
+    "votos_por_candidatura": {
+     "000044": 11,
+     "000233": 30,
+     "000252": 22,
+     "000271": 6,
+     "000186": 12,
+     "000277": 1,
+     "000014": 1,
+     "000061": 327,
+     "000064": 10,
+     "000099": 8,
+     "000246": 13,
+     "000018": 2,
+     "000153": 0,
+     "000239": 1287,
+     "000096": 1,
+     "000202": 9,
+     "000249": 17,
+     "000065": 0,
+     "000088": 1,
+     "000219": 28,
+     "000008": 1,
+     "000073": 4,
+     "000211": 374,
+     "000111": 96,
+     "000247": 15,
+     "000203": 2,
+     "000234": 0,
+     "000278": 170
+    }
+   },
+   "44": {
+    "mesas": 1,
+    "censo_escrutinio": 3244,
+    "blancos": 2,
+    "nulos": 8,
+    "votos_candidaturas": 1151,
+    "votos_por_candidatura": {
+     "000014": 1,
+     "000164": 27,
+     "000210": 252,
+     "000271": 2,
+     "000177": 5,
+     "000038": 12,
+     "000129": 25,
+     "000162": 12,
+     "000226": 791,
+     "000142": 11,
+     "000220": 1,
+     "000174": 3,
+     "000097": 1,
+     "000088": 0,
+     "000171": 0,
+     "000044": 0,
+     "000064": 1,
+     "000073": 0,
+     "000008": 0,
+     "000252": 1,
+     "000199": 6
+    }
+   },
+   "45": {
+    "mesas": 1,
+    "censo_escrutinio": 6063,
+    "blancos": 6,
+    "nulos": 24,
+    "votos_candidaturas": 1893,
+    "votos_por_candidatura": {
+     "000008": 1,
+     "000073": 3,
+     "000252": 4,
+     "000089": 1,
+     "000177": 7,
+     "000014": 0,
+     "000064": 1,
+     "000171": 3,
+     "000271": 14,
+     "000202": 4,
+     "000042": 1,
+     "000144": 17,
+     "000219": 11,
+     "000030": 2,
+     "000129": 66,
+     "000139": 17,
+     "000209": 504,
+     "000044": 3,
+     "000226": 1226,
+     "000099": 2,
+     "000096": 5,
+     "000258": 1
+    }
+   },
+   "46": {
+    "mesas": 1,
+    "censo_escrutinio": 33237,
+    "blancos": 18,
+    "nulos": 85,
+    "votos_candidaturas": 9184,
+    "votos_por_candidatura": {
+     "000048": 27,
+     "000093": 19,
+     "000144": 75,
+     "000211": 2797,
+     "000008": 4,
+     "000044": 8,
+     "000088": 2,
+     "000252": 40,
+     "000226": 5392,
+     "000014": 6,
+     "000106": 20,
+     "000199": 25,
+     "000025": 57,
+     "000069": 80,
+     "000077": 39,
+     "000041": 6,
+     "000064": 9,
+     "000157": 18,
+     "000219": 51,
+     "000250": 20,
+     "000232": 84,
+     "000177": 36,
+     "000207": 29,
+     "000271": 68,
+     "000081": 245,
+     "000202": 11,
+     "000254": 12,
+     "000073": 4
+    }
+   },
+   "47": {
+    "mesas": 1,
+    "censo_escrutinio": 7896,
+    "blancos": 11,
+    "nulos": 12,
+    "votos_candidaturas": 2602,
+    "votos_por_candidatura": {
+     "000096": 8,
+     "000262": 27,
+     "000088": 4,
+     "000135": 19,
+     "000139": 13,
+     "000271": 35,
+     "000044": 6,
+     "000202": 8,
+     "000219": 11,
+     "000256": 5,
+     "000008": 3,
+     "000161": 20,
+     "000184": 8,
+     "000040": 2,
+     "000064": 13,
+     "000252": 16,
+     "000014": 5,
+     "000209": 897,
+     "000129": 77,
+     "000225": 1417,
+     "000258": 8
+    }
+   },
+   "48": {
+    "mesas": 1,
+    "censo_escrutinio": 22769,
+    "blancos": 49,
+    "nulos": 57,
+    "votos_candidaturas": 6306,
+    "votos_por_candidatura": {
+     "000044": 10,
+     "000084": 1713,
+     "000199": 25,
+     "000207": 30,
+     "000021": 53,
+     "000162": 80,
+     "000202": 10,
+     "000271": 79,
+     "000008": 4,
+     "000096": 6,
+     "000014": 7,
+     "000223": 2624,
+     "000176": 23,
+     "000252": 32,
+     "000083": 109,
+     "000169": 10,
+     "000210": 1312,
+     "000023": 63,
+     "000064": 15,
+     "000086": 97,
+     "000016": 4
+    }
+   },
+   "49": {
+    "mesas": 1,
+    "censo_escrutinio": 12409,
+    "blancos": 72,
+    "nulos": 384,
+    "votos_candidaturas": 4969,
+    "votos_por_candidatura": {
+     "000162": 64,
+     "000173": 6,
+     "000064": 13,
+     "000258": 6,
+     "000264": 10,
+     "000272": 25,
+     "000014": 4,
+     "000044": 10,
+     "000216": 32,
+     "000129": 39,
+     "000226": 3068,
+     "000210": 1574,
+     "000139": 38,
+     "000252": 39,
+     "000096": 10,
+     "000182": 17,
+     "000202": 14
+    }
+   },
+   "50": {
+    "mesas": 1,
+    "censo_escrutinio": 13311,
+    "blancos": 20,
+    "nulos": 9,
+    "votos_candidaturas": 4414,
+    "votos_por_candidatura": {
+     "000088": 1,
+     "000174": 5,
+     "000143": 74,
+     "000271": 51,
+     "000014": 2,
+     "000042": 1,
+     "000199": 13,
+     "000073": 4,
+     "000096": 2,
+     "000162": 34,
+     "000164": 105,
+     "000177": 9,
+     "000220": 8,
+     "000226": 2598,
+     "000129": 121,
+     "000202": 7,
+     "000252": 15,
+     "000274": 1,
+     "000044": 0,
+     "000064": 7,
+     "000008": 6,
+     "000038": 126,
+     "000210": 1224
+    }
+   },
+   "51": {
+    "mesas": 1,
+    "censo_escrutinio": 2002,
+    "blancos": 1,
+    "nulos": 5,
+    "votos_candidaturas": 464,
+    "votos_por_candidatura": {
+     "000226": 287,
+     "000272": 4,
+     "000096": 0,
+     "000120": 4,
+     "000252": 3,
+     "000210": 138,
+     "000161": 9,
+     "000014": 0,
+     "000044": 0,
+     "000219": 10,
+     "000144": 9
+    }
+   },
+   "52": {
+    "mesas": 1,
+    "censo_escrutinio": 3056,
+    "blancos": 4,
+    "nulos": 12,
+    "votos_candidaturas": 545,
+    "votos_por_candidatura": {
+     "000210": 207,
+     "000271": 3,
+     "000226": 314,
+     "000092": 4,
+     "000219": 3,
+     "000044": 2,
+     "000144": 9,
+     "000212": 3
+    }
+   }
+  },
+  "registros_superiores_no_sumados": {
+   "filas_10": 564,
+   "registros_09": 20
+  }
+ },
+ "secciones_sin_votos_con_municipio_con_votos": [
+  "4216101001"
+ ],
+ "totales_provinciales": {
+  "nota": "tipo_total: territorial = suma de las mesas (sin voto exterior); oficial = ficheros 07/08, que YA incluyen el CERA. Al oficial nunca se le suma el CERA. residuo_oficial = oficial − territorial − CERA provincial: se documenta, no se reparte.",
+  "provincias": {
+   "29": {
+    "territorial": {
+     "censo_mesas": 1049621,
+     "blancos": 7955,
+     "nulos": 4429,
+     "votos_candidaturas": 748253
+    },
+    "cera_provincial": {
+     "censo": 28046,
+     "blancos": 97,
+     "nulos": 128,
+     "votos_candidaturas": 8015
+    },
+    "oficial_07": {
+     "censo": 1077550,
+     "blancos": 8052,
+     "nulos": 4557,
+     "votos_candidaturas": 756268
+    },
+    "oficial_08_suma_candidaturas": 756268,
+    "residuo_oficial": {
+     "censo": -117,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "16": {
+    "territorial": {
+     "censo_mesas": 162222,
+     "blancos": 1255,
+     "nulos": 1014,
+     "votos_candidaturas": 131109
+    },
+    "cera_provincial": {
+     "censo": 2198,
+     "blancos": 4,
+     "nulos": 1,
+     "votos_candidaturas": 621
+    },
+    "oficial_07": {
+     "censo": 164387,
+     "blancos": 1259,
+     "nulos": 1015,
+     "votos_candidaturas": 131730
+    },
+    "oficial_08_suma_candidaturas": 131730,
+    "residuo_oficial": {
+     "censo": -33,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "24": {
+    "territorial": {
+     "censo_mesas": 416345,
+     "blancos": 3590,
+     "nulos": 1907,
+     "votos_candidaturas": 317338
+    },
+    "cera_provincial": {
+     "censo": 30997,
+     "blancos": 48,
+     "nulos": 28,
+     "votos_candidaturas": 11102
+    },
+    "oficial_07": {
+     "censo": 447306,
+     "blancos": 3638,
+     "nulos": 1935,
+     "votos_candidaturas": 328440
+    },
+    "oficial_08_suma_candidaturas": 328440,
+    "residuo_oficial": {
+     "censo": -36,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "34": {
+    "territorial": {
+     "censo_mesas": 145263,
+     "blancos": 1435,
+     "nulos": 889,
+     "votos_candidaturas": 114885
+    },
+    "cera_provincial": {
+     "censo": 4867,
+     "blancos": 5,
+     "nulos": 3,
+     "votos_candidaturas": 1639
+    },
+    "oficial_07": {
+     "censo": 150130,
+     "blancos": 1440,
+     "nulos": 892,
+     "votos_candidaturas": 116524
+    },
+    "oficial_08_suma_candidaturas": 116524,
+    "residuo_oficial": {
+     "censo": 0,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "30": {
+    "territorial": {
+     "censo_mesas": 952380,
+     "blancos": 5625,
+     "nulos": 5345,
+     "votos_candidaturas": 755311
+    },
+    "cera_provincial": {
+     "censo": 17663,
+     "blancos": 24,
+     "nulos": 57,
+     "votos_candidaturas": 5550
+    },
+    "oficial_07": {
+     "censo": 969946,
+     "blancos": 5649,
+     "nulos": 5402,
+     "votos_candidaturas": 760861
+    },
+    "oficial_08_suma_candidaturas": 760864,
+    "residuo_oficial": {
+     "censo": -97,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "03": {
+    "territorial": {
+     "censo_mesas": 1176068,
+     "blancos": 7472,
+     "nulos": 5800,
+     "votos_candidaturas": 921380
+    },
+    "cera_provincial": {
+     "censo": 18487,
+     "blancos": 63,
+     "nulos": 78,
+     "votos_candidaturas": 5398
+    },
+    "oficial_07": {
+     "censo": 1194069,
+     "blancos": 7535,
+     "nulos": 5878,
+     "votos_candidaturas": 926778
+    },
+    "oficial_08_suma_candidaturas": 926778,
+    "residuo_oficial": {
+     "censo": -486,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "51": {
+    "territorial": {
+     "censo_mesas": 55811,
+     "blancos": 341,
+     "nulos": 236,
+     "votos_candidaturas": 35558
+    },
+    "cera_provincial": {
+     "censo": 2002,
+     "blancos": 1,
+     "nulos": 5,
+     "votos_candidaturas": 464
+    },
+    "oficial_07": {
+     "censo": 57805,
+     "blancos": 342,
+     "nulos": 241,
+     "votos_candidaturas": 36022
+    },
+    "oficial_08_suma_candidaturas": 36022,
+    "residuo_oficial": {
+     "censo": -8,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "13": {
+    "territorial": {
+     "censo_mesas": 394425,
+     "blancos": 3231,
+     "nulos": 2325,
+     "votos_candidaturas": 306108
+    },
+    "cera_provincial": {
+     "censo": 3967,
+     "blancos": 12,
+     "nulos": 3,
+     "votos_candidaturas": 1174
+    },
+    "oficial_07": {
+     "censo": 398343,
+     "blancos": 3243,
+     "nulos": 2328,
+     "votos_candidaturas": 307282
+    },
+    "oficial_08_suma_candidaturas": 307282,
+    "residuo_oficial": {
+     "censo": -49,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "19": {
+    "territorial": {
+     "censo_mesas": 166583,
+     "blancos": 1394,
+     "nulos": 985,
+     "votos_candidaturas": 131468
+    },
+    "cera_provincial": {
+     "censo": 1984,
+     "blancos": 2,
+     "nulos": 5,
+     "votos_candidaturas": 734
+    },
+    "oficial_07": {
+     "censo": 168486,
+     "blancos": 1396,
+     "nulos": 990,
+     "votos_candidaturas": 132202
+    },
+    "oficial_08_suma_candidaturas": 132202,
+    "residuo_oficial": {
+     "censo": -81,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "09": {
+    "territorial": {
+     "censo_mesas": 292123,
+     "blancos": 3223,
+     "nulos": 1248,
+     "votos_candidaturas": 226070
+    },
+    "cera_provincial": {
+     "censo": 10201,
+     "blancos": 13,
+     "nulos": 31,
+     "votos_candidaturas": 3545
+    },
+    "oficial_07": {
+     "censo": 302302,
+     "blancos": 3236,
+     "nulos": 1279,
+     "votos_candidaturas": 229615
+    },
+    "oficial_08_suma_candidaturas": 229615,
+    "residuo_oficial": {
+     "censo": -22,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "49": {
+    "territorial": {
+     "censo_mesas": 166956,
+     "blancos": 1508,
+     "nulos": 1142,
+     "votos_candidaturas": 126222
+    },
+    "cera_provincial": {
+     "censo": 12409,
+     "blancos": 72,
+     "nulos": 384,
+     "votos_candidaturas": 4969
+    },
+    "oficial_07": {
+     "censo": 179355,
+     "blancos": 1580,
+     "nulos": 1526,
+     "votos_candidaturas": 131191
+    },
+    "oficial_08_suma_candidaturas": 131191,
+    "residuo_oficial": {
+     "censo": -10,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "43": {
+    "territorial": {
+     "censo_mesas": 534847,
+     "blancos": 5128,
+     "nulos": 2830,
+     "votos_candidaturas": 369197
+    },
+    "cera_provincial": {
+     "censo": 8555,
+     "blancos": 11,
+     "nulos": 21,
+     "votos_candidaturas": 2448
+    },
+    "oficial_07": {
+     "censo": 543383,
+     "blancos": 5139,
+     "nulos": 2851,
+     "votos_candidaturas": 371645
+    },
+    "oficial_08_suma_candidaturas": 371645,
+    "residuo_oficial": {
+     "censo": -19,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "32": {
+    "territorial": {
+     "censo_mesas": 283146,
+     "blancos": 1715,
+     "nulos": 1432,
+     "votos_candidaturas": 217170
+    },
+    "cera_provincial": {
+     "censo": 72248,
+     "blancos": 68,
+     "nulos": 221,
+     "votos_candidaturas": 23033
+    },
+    "oficial_07": {
+     "censo": 355289,
+     "blancos": 1783,
+     "nulos": 1653,
+     "votos_candidaturas": 240203
+    },
+    "oficial_08_suma_candidaturas": 240203,
+    "residuo_oficial": {
+     "censo": -105,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "36": {
+    "territorial": {
+     "censo_mesas": 772818,
+     "blancos": 6370,
+     "nulos": 4301,
+     "votos_candidaturas": 575397
+    },
+    "cera_provincial": {
+     "censo": 96312,
+     "blancos": 101,
+     "nulos": 316,
+     "votos_candidaturas": 32633
+    },
+    "oficial_07": {
+     "censo": 868560,
+     "blancos": 6471,
+     "nulos": 4617,
+     "votos_candidaturas": 608030
+    },
+    "oficial_08_suma_candidaturas": 608030,
+    "residuo_oficial": {
+     "censo": -570,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "12": {
+    "territorial": {
+     "censo_mesas": 407112,
+     "blancos": 3412,
+     "nulos": 2355,
+     "votos_candidaturas": 312817
+    },
+    "cera_provincial": {
+     "censo": 4561,
+     "blancos": 4,
+     "nulos": 7,
+     "votos_candidaturas": 1363
+    },
+    "oficial_07": {
+     "censo": 411081,
+     "blancos": 3416,
+     "nulos": 2362,
+     "votos_candidaturas": 314180
+    },
+    "oficial_08_suma_candidaturas": 314180,
+    "residuo_oficial": {
+     "censo": -592,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "27": {
+    "territorial": {
+     "censo_mesas": 304364,
+     "blancos": 2200,
+     "nulos": 1694,
+     "votos_candidaturas": 229376
+    },
+    "cera_provincial": {
+     "censo": 42241,
+     "blancos": 52,
+     "nulos": 70,
+     "votos_candidaturas": 16142
+    },
+    "oficial_07": {
+     "censo": 346534,
+     "blancos": 2252,
+     "nulos": 1764,
+     "votos_candidaturas": 245518
+    },
+    "oficial_08_suma_candidaturas": 245518,
+    "residuo_oficial": {
+     "censo": -71,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "52": {
+    "territorial": {
+     "censo_mesas": 47655,
+     "blancos": 281,
+     "nulos": 228,
+     "votos_candidaturas": 31225
+    },
+    "cera_provincial": {
+     "censo": 3056,
+     "blancos": 4,
+     "nulos": 12,
+     "votos_candidaturas": 545
+    },
+    "oficial_07": {
+     "censo": 50711,
+     "blancos": 285,
+     "nulos": 240,
+     "votos_candidaturas": 31770
+    },
+    "oficial_08_suma_candidaturas": 31770,
+    "residuo_oficial": {
+     "censo": 0,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "11": {
+    "territorial": {
+     "censo_mesas": 942339,
+     "blancos": 6629,
+     "nulos": 4108,
+     "votos_candidaturas": 632475
+    },
+    "cera_provincial": {
+     "censo": 17874,
+     "blancos": 10,
+     "nulos": 32,
+     "votos_candidaturas": 4194
+    },
+    "oficial_07": {
+     "censo": 960033,
+     "blancos": 6639,
+     "nulos": 4140,
+     "votos_candidaturas": 636669
+    },
+    "oficial_08_suma_candidaturas": 636669,
+    "residuo_oficial": {
+     "censo": -180,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "23": {
+    "territorial": {
+     "censo_mesas": 522227,
+     "blancos": 3210,
+     "nulos": 2283,
+     "votos_candidaturas": 408978
+    },
+    "cera_provincial": {
+     "censo": 8241,
+     "blancos": 13,
+     "nulos": 36,
+     "votos_candidaturas": 2405
+    },
+    "oficial_07": {
+     "censo": 530342,
+     "blancos": 3223,
+     "nulos": 2319,
+     "votos_candidaturas": 411383
+    },
+    "oficial_08_suma_candidaturas": 411383,
+    "residuo_oficial": {
+     "censo": -126,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "41": {
+    "territorial": {
+     "censo_mesas": 1449017,
+     "blancos": 11991,
+     "nulos": 6073,
+     "votos_candidaturas": 1061407
+    },
+    "cera_provincial": {
+     "censo": 20251,
+     "blancos": 28,
+     "nulos": 97,
+     "votos_candidaturas": 5116
+    },
+    "oficial_07": {
+     "censo": 1469076,
+     "blancos": 12019,
+     "nulos": 6170,
+     "votos_candidaturas": 1066523
+    },
+    "oficial_08_suma_candidaturas": 1066523,
+    "residuo_oficial": {
+     "censo": -192,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "01": {
+    "territorial": {
+     "censo_mesas": 244552,
+     "blancos": 2584,
+     "nulos": 2050,
+     "votos_candidaturas": 167294
+    },
+    "cera_provincial": {
+     "censo": 3380,
+     "blancos": 4,
+     "nulos": 5,
+     "votos_candidaturas": 707
+    },
+    "oficial_07": {
+     "censo": 247930,
+     "blancos": 2588,
+     "nulos": 2055,
+     "votos_candidaturas": 168001
+    },
+    "oficial_08_suma_candidaturas": 168001,
+    "residuo_oficial": {
+     "censo": -2,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "07": {
+    "territorial": {
+     "censo_mesas": 695904,
+     "blancos": 6018,
+     "nulos": 4050,
+     "votos_candidaturas": 464473
+    },
+    "cera_provincial": {
+     "censo": 11038,
+     "blancos": 8,
+     "nulos": 29,
+     "votos_candidaturas": 3084
+    },
+    "oficial_07": {
+     "censo": 706938,
+     "blancos": 6026,
+     "nulos": 4079,
+     "votos_candidaturas": 467557
+    },
+    "oficial_08_suma_candidaturas": 467557,
+    "residuo_oficial": {
+     "censo": -4,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "28": {
+    "territorial": {
+     "censo_mesas": 4341219,
+     "blancos": 33368,
+     "nulos": 18026,
+     "votos_candidaturas": 3459426
+    },
+    "cera_provincial": {
+     "censo": 149020,
+     "blancos": 171,
+     "nulos": 451,
+     "votos_candidaturas": 39416
+    },
+    "oficial_07": {
+     "censo": 4490040,
+     "blancos": 33539,
+     "nulos": 18477,
+     "votos_candidaturas": 3498842
+    },
+    "oficial_08_suma_candidaturas": 3498842,
+    "residuo_oficial": {
+     "censo": -199,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "48": {
+    "territorial": {
+     "censo_mesas": 934092,
+     "blancos": 10532,
+     "nulos": 6120,
+     "votos_candidaturas": 614030
+    },
+    "cera_provincial": {
+     "censo": 22769,
+     "blancos": 49,
+     "nulos": 57,
+     "votos_candidaturas": 6306
+    },
+    "oficial_07": {
+     "censo": 956709,
+     "blancos": 10581,
+     "nulos": 6177,
+     "votos_candidaturas": 620336
+    },
+    "oficial_08_suma_candidaturas": 620336,
+    "residuo_oficial": {
+     "censo": -152,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "37": {
+    "territorial": {
+     "censo_mesas": 290782,
+     "blancos": 2888,
+     "nulos": 1630,
+     "votos_candidaturas": 226575
+    },
+    "cera_provincial": {
+     "censo": 20358,
+     "blancos": 26,
+     "nulos": 44,
+     "votos_candidaturas": 6905
+    },
+    "oficial_07": {
+     "censo": 311095,
+     "blancos": 2914,
+     "nulos": 1674,
+     "votos_candidaturas": 233480
+    },
+    "oficial_08_suma_candidaturas": 233480,
+    "residuo_oficial": {
+     "censo": -45,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "33": {
+    "territorial": {
+     "censo_mesas": 914775,
+     "blancos": 8551,
+     "nulos": 4324,
+     "votos_candidaturas": 662292
+    },
+    "cera_provincial": {
+     "censo": 67643,
+     "blancos": 79,
+     "nulos": 209,
+     "votos_candidaturas": 24813
+    },
+    "oficial_07": {
+     "censo": 982230,
+     "blancos": 8630,
+     "nulos": 4533,
+     "votos_candidaturas": 687105
+    },
+    "oficial_08_suma_candidaturas": 687105,
+    "residuo_oficial": {
+     "censo": -188,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "35": {
+    "territorial": {
+     "censo_mesas": 747727,
+     "blancos": 4069,
+     "nulos": 3867,
+     "votos_candidaturas": 497161
+    },
+    "cera_provincial": {
+     "censo": 16476,
+     "blancos": 9,
+     "nulos": 68,
+     "votos_candidaturas": 5217
+    },
+    "oficial_07": {
+     "censo": 763957,
+     "blancos": 4078,
+     "nulos": 3935,
+     "votos_candidaturas": 502378
+    },
+    "oficial_08_suma_candidaturas": 502378,
+    "residuo_oficial": {
+     "censo": -246,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "21": {
+    "territorial": {
+     "censo_mesas": 381920,
+     "blancos": 2602,
+     "nulos": 1800,
+     "votos_candidaturas": 264794
+    },
+    "cera_provincial": {
+     "censo": 4831,
+     "blancos": 1,
+     "nulos": 4,
+     "votos_candidaturas": 1134
+    },
+    "oficial_07": {
+     "censo": 386672,
+     "blancos": 2603,
+     "nulos": 1804,
+     "votos_candidaturas": 265928
+    },
+    "oficial_08_suma_candidaturas": 265928,
+    "residuo_oficial": {
+     "censo": -79,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "40": {
+    "territorial": {
+     "censo_mesas": 122089,
+     "blancos": 1290,
+     "nulos": 820,
+     "votos_candidaturas": 97981
+    },
+    "cera_provincial": {
+     "censo": 2135,
+     "blancos": 2,
+     "nulos": 2,
+     "votos_candidaturas": 664
+    },
+    "oficial_07": {
+     "censo": 124226,
+     "blancos": 1292,
+     "nulos": 822,
+     "votos_candidaturas": 98645
+    },
+    "oficial_08_suma_candidaturas": 98645,
+    "residuo_oficial": {
+     "censo": 2,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "08": {
+    "territorial": {
+     "censo_mesas": 3893704,
+     "blancos": 42566,
+     "nulos": 12609,
+     "votos_candidaturas": 2732873
+    },
+    "cera_provincial": {
+     "censo": 86952,
+     "blancos": 106,
+     "nulos": 225,
+     "votos_candidaturas": 23683
+    },
+    "oficial_07": {
+     "censo": 3980181,
+     "blancos": 42672,
+     "nulos": 12834,
+     "votos_candidaturas": 2756556
+    },
+    "oficial_08_suma_candidaturas": 2756556,
+    "residuo_oficial": {
+     "censo": -475,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "15": {
+    "territorial": {
+     "censo_mesas": 953406,
+     "blancos": 8758,
+     "nulos": 4727,
+     "votos_candidaturas": 691989
+    },
+    "cera_provincial": {
+     "censo": 115434,
+     "blancos": 25,
+     "nulos": 505,
+     "votos_candidaturas": 41459
+    },
+    "oficial_07": {
+     "censo": 1068433,
+     "blancos": 8783,
+     "nulos": 5232,
+     "votos_candidaturas": 733448
+    },
+    "oficial_08_suma_candidaturas": 733448,
+    "residuo_oficial": {
+     "censo": -407,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "18": {
+    "territorial": {
+     "censo_mesas": 688527,
+     "blancos": 4594,
+     "nulos": 2757,
+     "votos_candidaturas": 516110
+    },
+    "cera_provincial": {
+     "censo": 28952,
+     "blancos": 6,
+     "nulos": 9,
+     "votos_candidaturas": 9613
+    },
+    "oficial_07": {
+     "censo": 717387,
+     "blancos": 4600,
+     "nulos": 2766,
+     "votos_candidaturas": 525723
+    },
+    "oficial_08_suma_candidaturas": 525723,
+    "residuo_oficial": {
+     "censo": -92,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "38": {
+    "territorial": {
+     "censo_mesas": 706562,
+     "blancos": 3242,
+     "nulos": 2624,
+     "votos_candidaturas": 471884
+    },
+    "cera_provincial": {
+     "censo": 55974,
+     "blancos": 16,
+     "nulos": 49,
+     "votos_candidaturas": 17089
+    },
+    "oficial_07": {
+     "censo": 762221,
+     "blancos": 3258,
+     "nulos": 2673,
+     "votos_candidaturas": 488973
+    },
+    "oficial_08_suma_candidaturas": 488973,
+    "residuo_oficial": {
+     "censo": -315,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "05": {
+    "territorial": {
+     "censo_mesas": 138669,
+     "blancos": 1153,
+     "nulos": 944,
+     "votos_candidaturas": 111660
+    },
+    "cera_provincial": {
+     "censo": 5322,
+     "blancos": 3,
+     "nulos": 27,
+     "votos_candidaturas": 2019
+    },
+    "oficial_07": {
+     "censo": 143967,
+     "blancos": 1156,
+     "nulos": 971,
+     "votos_candidaturas": 113679
+    },
+    "oficial_08_suma_candidaturas": 113679,
+    "residuo_oficial": {
+     "censo": -24,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "17": {
+    "territorial": {
+     "censo_mesas": 481383,
+     "blancos": 5706,
+     "nulos": 2715,
+     "votos_candidaturas": 325742
+    },
+    "cera_provincial": {
+     "censo": 8191,
+     "blancos": 8,
+     "nulos": 21,
+     "votos_candidaturas": 2425
+    },
+    "oficial_07": {
+     "censo": 489572,
+     "blancos": 5714,
+     "nulos": 2736,
+     "votos_candidaturas": 328167
+    },
+    "oficial_08_suma_candidaturas": 328167,
+    "residuo_oficial": {
+     "censo": -2,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "20": {
+    "territorial": {
+     "censo_mesas": 560223,
+     "blancos": 7438,
+     "nulos": 2930,
+     "votos_candidaturas": 315503
+    },
+    "cera_provincial": {
+     "censo": 16306,
+     "blancos": 75,
+     "nulos": 28,
+     "votos_candidaturas": 4799
+    },
+    "oficial_07": {
+     "censo": 576501,
+     "blancos": 7513,
+     "nulos": 2958,
+     "votos_candidaturas": 320302
+    },
+    "oficial_08_suma_candidaturas": 320302,
+    "residuo_oficial": {
+     "censo": -28,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "14": {
+    "territorial": {
+     "censo_mesas": 630142,
+     "blancos": 5451,
+     "nulos": 2936,
+     "votos_candidaturas": 475612
+    },
+    "cera_provincial": {
+     "censo": 13210,
+     "blancos": 9,
+     "nulos": 34,
+     "votos_candidaturas": 3639
+    },
+    "oficial_07": {
+     "censo": 643313,
+     "blancos": 5460,
+     "nulos": 2970,
+     "votos_candidaturas": 479251
+    },
+    "oficial_08_suma_candidaturas": 479251,
+    "residuo_oficial": {
+     "censo": -39,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "42": {
+    "territorial": {
+     "censo_mesas": 74013,
+     "blancos": 969,
+     "nulos": 1375,
+     "votos_candidaturas": 53742
+    },
+    "cera_provincial": {
+     "censo": 3357,
+     "blancos": 3,
+     "nulos": 11,
+     "votos_candidaturas": 1319
+    },
+    "oficial_07": {
+     "censo": 77370,
+     "blancos": 972,
+     "nulos": 1386,
+     "votos_candidaturas": 55061
+    },
+    "oficial_08_suma_candidaturas": 55061,
+    "residuo_oficial": {
+     "censo": 0,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "31": {
+    "territorial": {
+     "censo_mesas": 460495,
+     "blancos": 4958,
+     "nulos": 2329,
+     "votos_candidaturas": 330040
+    },
+    "cera_provincial": {
+     "censo": 13562,
+     "blancos": 43,
+     "nulos": 31,
+     "votos_candidaturas": 4189
+    },
+    "oficial_07": {
+     "censo": 474058,
+     "blancos": 5001,
+     "nulos": 2360,
+     "votos_candidaturas": 334229
+    },
+    "oficial_08_suma_candidaturas": 334229,
+    "residuo_oficial": {
+     "censo": 1,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "04": {
+    "territorial": {
+     "censo_mesas": 427416,
+     "blancos": 2490,
+     "nulos": 1438,
+     "votos_candidaturas": 315574
+    },
+    "cera_provincial": {
+     "censo": 22607,
+     "blancos": 38,
+     "nulos": 48,
+     "votos_candidaturas": 7744
+    },
+    "oficial_07": {
+     "censo": 449915,
+     "blancos": 2528,
+     "nulos": 1486,
+     "votos_candidaturas": 323318
+    },
+    "oficial_08_suma_candidaturas": 323318,
+    "residuo_oficial": {
+     "censo": -108,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "44": {
+    "territorial": {
+     "censo_mesas": 110971,
+     "blancos": 942,
+     "nulos": 659,
+     "votos_candidaturas": 84691
+    },
+    "cera_provincial": {
+     "censo": 3244,
+     "blancos": 2,
+     "nulos": 8,
+     "votos_candidaturas": 1151
+    },
+    "oficial_07": {
+     "censo": 114212,
+     "blancos": 944,
+     "nulos": 667,
+     "votos_candidaturas": 85842
+    },
+    "oficial_08_suma_candidaturas": 85842,
+    "residuo_oficial": {
+     "censo": -3,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "39": {
+    "territorial": {
+     "censo_mesas": 468067,
+     "blancos": 4535,
+     "nulos": 2854,
+     "votos_candidaturas": 359260
+    },
+    "cera_provincial": {
+     "censo": 20068,
+     "blancos": 16,
+     "nulos": 72,
+     "votos_candidaturas": 5995
+    },
+    "oficial_07": {
+     "censo": 488009,
+     "blancos": 4551,
+     "nulos": 2926,
+     "votos_candidaturas": 365255
+    },
+    "oficial_08_suma_candidaturas": 365255,
+    "residuo_oficial": {
+     "censo": -126,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "02": {
+    "territorial": {
+     "censo_mesas": 298341,
+     "blancos": 2707,
+     "nulos": 1732,
+     "votos_candidaturas": 235589
+    },
+    "cera_provincial": {
+     "censo": 4899,
+     "blancos": 10,
+     "nulos": 9,
+     "votos_candidaturas": 1503
+    },
+    "oficial_07": {
+     "censo": 303228,
+     "blancos": 2717,
+     "nulos": 1741,
+     "votos_candidaturas": 237092
+    },
+    "oficial_08_suma_candidaturas": 237092,
+    "residuo_oficial": {
+     "censo": -12,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "45": {
+    "territorial": {
+     "censo_mesas": 482464,
+     "blancos": 3052,
+     "nulos": 2905,
+     "votos_candidaturas": 387679
+    },
+    "cera_provincial": {
+     "censo": 6063,
+     "blancos": 6,
+     "nulos": 24,
+     "votos_candidaturas": 1893
+    },
+    "oficial_07": {
+     "censo": 488388,
+     "blancos": 3058,
+     "nulos": 2929,
+     "votos_candidaturas": 389572
+    },
+    "oficial_08_suma_candidaturas": 389572,
+    "residuo_oficial": {
+     "censo": -139,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "47": {
+    "territorial": {
+     "censo_mesas": 425317,
+     "blancos": 3784,
+     "nulos": 1721,
+     "votos_candidaturas": 342829
+    },
+    "cera_provincial": {
+     "censo": 7896,
+     "blancos": 11,
+     "nulos": 12,
+     "votos_candidaturas": 2602
+    },
+    "oficial_07": {
+     "censo": 433204,
+     "blancos": 3795,
+     "nulos": 1733,
+     "votos_candidaturas": 345431
+    },
+    "oficial_08_suma_candidaturas": 345431,
+    "residuo_oficial": {
+     "censo": -9,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "06": {
+    "territorial": {
+     "censo_mesas": 539008,
+     "blancos": 3585,
+     "nulos": 2733,
+     "votos_candidaturas": 421790
+    },
+    "cera_provincial": {
+     "censo": 8480,
+     "blancos": 10,
+     "nulos": 10,
+     "votos_candidaturas": 2130
+    },
+    "oficial_07": {
+     "censo": 547436,
+     "blancos": 3595,
+     "nulos": 2743,
+     "votos_candidaturas": 423920
+    },
+    "oficial_08_suma_candidaturas": 423920,
+    "residuo_oficial": {
+     "censo": -52,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "50": {
+    "territorial": {
+     "censo_mesas": 712679,
+     "blancos": 6897,
+     "nulos": 2701,
+     "votos_candidaturas": 537108
+    },
+    "cera_provincial": {
+     "censo": 13311,
+     "blancos": 20,
+     "nulos": 9,
+     "votos_candidaturas": 4414
+    },
+    "oficial_07": {
+     "censo": 725943,
+     "blancos": 6917,
+     "nulos": 2710,
+     "votos_candidaturas": 541522
+    },
+    "oficial_08_suma_candidaturas": 541522,
+    "residuo_oficial": {
+     "censo": -47,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "26": {
+    "territorial": {
+     "censo_mesas": 230810,
+     "blancos": 2058,
+     "nulos": 1309,
+     "votos_candidaturas": 183014
+    },
+    "cera_provincial": {
+     "censo": 8058,
+     "blancos": 10,
+     "nulos": 19,
+     "votos_candidaturas": 2951
+    },
+    "oficial_07": {
+     "censo": 238808,
+     "blancos": 2068,
+     "nulos": 1328,
+     "votos_candidaturas": 185965
+    },
+    "oficial_08_suma_candidaturas": 185965,
+    "residuo_oficial": {
+     "censo": -60,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "46": {
+    "territorial": {
+     "censo_mesas": 1866318,
+     "blancos": 12261,
+     "nulos": 10233,
+     "votos_candidaturas": 1471090
+    },
+    "cera_provincial": {
+     "censo": 33237,
+     "blancos": 18,
+     "nulos": 85,
+     "votos_candidaturas": 9184
+    },
+    "oficial_07": {
+     "censo": 1899263,
+     "blancos": 12279,
+     "nulos": 10318,
+     "votos_candidaturas": 1480274
+    },
+    "oficial_08_suma_candidaturas": 1480274,
+    "residuo_oficial": {
+     "censo": -292,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "22": {
+    "territorial": {
+     "censo_mesas": 171948,
+     "blancos": 1752,
+     "nulos": 772,
+     "votos_candidaturas": 128897
+    },
+    "cera_provincial": {
+     "censo": 4374,
+     "blancos": 7,
+     "nulos": 4,
+     "votos_candidaturas": 1599
+    },
+    "oficial_07": {
+     "censo": 176265,
+     "blancos": 1759,
+     "nulos": 776,
+     "votos_candidaturas": 130496
+    },
+    "oficial_08_suma_candidaturas": 130496,
+    "residuo_oficial": {
+     "censo": -57,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "25": {
+    "territorial": {
+     "censo_mesas": 301452,
+     "blancos": 3732,
+     "nulos": 1498,
+     "votos_candidaturas": 206819
+    },
+    "cera_provincial": {
+     "censo": 10338,
+     "blancos": 17,
+     "nulos": 20,
+     "votos_candidaturas": 2960
+    },
+    "oficial_07": {
+     "censo": 311773,
+     "blancos": 3749,
+     "nulos": 1518,
+     "votos_candidaturas": 209779
+    },
+    "oficial_08_suma_candidaturas": 209779,
+    "residuo_oficial": {
+     "censo": -17,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   },
+   "10": {
+    "territorial": {
+     "censo_mesas": 337704,
+     "blancos": 2197,
+     "nulos": 2061,
+     "votos_candidaturas": 266039
+    },
+    "cera_provincial": {
+     "censo": 11684,
+     "blancos": 48,
+     "nulos": 39,
+     "votos_candidaturas": 3681
+    },
+    "oficial_07": {
+     "censo": 349247,
+     "blancos": 2245,
+     "nulos": 2100,
+     "votos_candidaturas": 269720
+    },
+    "oficial_08_suma_candidaturas": 269720,
+    "residuo_oficial": {
+     "censo": -141,
+     "blancos": 0,
+     "nulos": 0,
+     "votos_candidaturas": 0
+    }
+   }
+  }
+ }
+}
