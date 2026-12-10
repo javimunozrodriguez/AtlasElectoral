@@ -1,0 +1,116 @@
+{
+ "nota": "Apartado Socioeconómica (v20). Una sola variable: renta neta media por persona del Atlas de distribución de renta de los hogares (ADRH) del INE, por sección censal. Solo años con elecciones municipales o generales desde 2015. La renta del año N se atribuye a la sección de residencia a 1 de enero de N+1 (metodología ADRH, octubre de 2026): cada año se cruza con la cartografía del INE de esa fecha y la correspondencia con las secciones electorales se decide por geometría (pipeline/build_renta_corr.py). Los ficheros originales del INE y las tablas de correspondencia son insumos del pipeline; la aplicación solo lee data/renta.",
+ "fuente": "INE. Atlas de distribución de renta de los hogares (ADRH)",
+ "fuente_url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177088&menu=resultados&idp=1254735976608",
+ "indicador": "Renta neta media por persona",
+ "unidad": "euros corrientes",
+ "umbrales": {
+  "comparable": 0.98,
+  "cautela": 0.95,
+  "trasvase_fraccion": 0.01,
+  "trasvase_m2": 10000,
+  "poblacion_minima": 100
+ },
+ "asignados_desde": 2020,
+ "anios": {
+  "2015": {
+   "convocatorias": [
+    "municipales-2015",
+    "generales-2015"
+   ],
+   "cartografia": "2015",
+   "config_electoral": "config/municipales_2015.json",
+   "seccionado_renta": {
+    "name": "SECC_CE_20160101",
+    "fecha": "2016-01-01",
+    "url": "https://www.ine.es/prodyser/cartografia/seccionado_2016.zip",
+    "sha256_zip": "3410af763bfe58d1b0f9c0d0038cbdd6417e0f3f6d0fce6a3e70bef64c84b3e1"
+   }
+  },
+  "2016": {
+   "convocatorias": [
+    "generales-2016"
+   ],
+   "cartografia": "2016",
+   "config_electoral": "config/generales_2016.json",
+   "seccionado_renta": {
+    "name": "SECC_CE_20170101",
+    "fecha": "2017-01-01",
+    "url": "https://www.ine.es/prodyser/cartografia/seccionado_2017.zip",
+    "sha256_zip": "c618661a51a9c15786c15125473e803b08aeb1f5306e5f25d5813b95ba5d760f"
+   }
+  },
+  "2019": {
+   "convocatorias": [
+    "generales-2019-04",
+    "municipales-2019",
+    "generales-2019-11"
+   ],
+   "cartografia": "2019",
+   "config_electoral": "config/municipales_2019.json",
+   "seccionado_renta": {
+    "name": "SECC_CE_20200101",
+    "fecha": "2020-01-01",
+    "url": "https://www.ine.es/prodyser/cartografia/seccionado_2020.zip",
+    "sha256_zip": "07544bb49256e9e9f290b6f459a0a833e69c97900eb840c3f5bbe863914ede6e"
+   }
+  },
+  "2023": {
+   "convocatorias": [
+    "municipales-2023",
+    "generales-2023"
+   ],
+   "cartografia": "2023",
+   "config_electoral": "config/municipales_2023.json",
+   "seccionado_renta": {
+    "name": "SECC_CE_20240101",
+    "fecha": "2024-01-01",
+    "url": "https://www.ine.es/prodyser/cartografia/seccionado_2024.zip",
+    "sha256_zip": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"
+   }
+  }
+ },
+ "avisos": {
+  "RENTA-EUROS": "Los importes están expresados en euros corrientes de cada año. No son directamente comparables entre distintos años, ya que no se ha aplicado ningún ajuste por inflación.",
+  "RENTA-ECOLOGICA": "Los datos describen secciones censales, no personas. Una asociación territorial entre renta y voto no permite inferir el comportamiento individual de los electores.",
+  "RENTA-DESFASE": "La renta corresponde a lo ingresado durante todo el año natural; en unas elecciones de primavera, parte del año es posterior a la votación.",
+  "RENTA-POBLACION": "La renta por persona se divide entre los residentes en viviendas familiares con alguna renta declarada («población encontrada»), según el INE.",
+  "NAV-PRE2017": "Navarra: la renta procede de Nastat. Según el INE, los datos de Navarra anteriores a 2017 no son comparables con los posteriores por diferencias metodológicas. No se comparan con otros años.",
+  "HUECO-ALAVA": "Álava: el INE no publica renta por sección censal en este año. Las secciones aparecen como «Sin dato en el INE».",
+  "HUECO-GIPUZKOA-2015": "Gipuzkoa: el INE no publica renta por sección censal en 2015. Las secciones aparecen como «Sin dato en el INE».",
+  "HUECO-NAVARRA-2019": "Navarra: en la renta de 2019 el INE solo publica 86 de sus 562 secciones; el resto figuran sin dato («.») en la tabla original y aparecen como «Sin dato en el INE».",
+  "HUECO-SEVILLA-2016": "Sevilla: en la renta de 2016 el INE no publica dato («.») para 272 secciones de la provincia; aparecen como «Sin dato en el INE»."
+ },
+ "avisos_provincia": {
+  "2015": {
+   "31": [
+    "NAV-PRE2017"
+   ],
+   "01": [
+    "HUECO-ALAVA"
+   ],
+   "20": [
+    "HUECO-GIPUZKOA-2015"
+   ]
+  },
+  "2016": {
+   "31": [
+    "NAV-PRE2017"
+   ],
+   "01": [
+    "HUECO-ALAVA"
+   ],
+   "41": [
+    "HUECO-SEVILLA-2016"
+   ]
+  },
+  "2019": {
+   "01": [
+    "HUECO-ALAVA"
+   ],
+   "31": [
+    "HUECO-NAVARRA-2019"
+   ]
+  }
+ }
+}

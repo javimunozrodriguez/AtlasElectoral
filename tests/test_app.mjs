@@ -31,7 +31,7 @@ console.log('OK participación por defecto |', tip, '| popup sin Población');
 
 // ===== Estructura de navegación: menú lateral (Resultados, Resumen, Cruce) + menú inferior independiente (Ideología, Suma; «Fortaleza» retirada en v14) =====
 const idx = fs.readFileSync('index.html', 'utf8'), labels = h => [...h.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]);
-assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico']);
+assert.deepEqual(labels(idx.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1]), ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico', 'Socioeconómica']);
 assert.ok(!/alidaci/.test(idx) && !/alidaci/.test(fs.readFileSync('js/ui.js', 'utf8')), 'sin Validación');
 assert.deepEqual([...els['#tabs'].innerHTML.matchAll(/data-tab="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Resultados', 'Resumen'], 'menú lateral: solo Resultados y Resumen'); assert.ok(!/Análisis|Mapa|Concejales/.test(els['#tabs'].innerHTML), 'ninguna pestaña principal en el menú lateral');
 assert.deepEqual([...els['#toolnav'].innerHTML.matchAll(/data-tool="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Ideología', 'Suma'], 'menú inferior: Ideología y Suma (sin Fortaleza)');
@@ -120,7 +120,7 @@ cxSet('y', 'kind', 'suma'); R = naiveReg(SEC.map(part), SEC.map(s => vo(s, [cod(
 els['#cx'].onchange({ target: { dataset: { ax: 'y', f: 'kind' }, value: 'grupo' } }); els['#cx'].onchange({ target: { dataset: { ax: 'y', f: 'group' }, value: 'na' } });
 assert.ok(/no tiene candidaturas asignadas/.test(cxh()) && cxh().includes('No hay secciones con datos válidos') && stat('n') === 0, 'sin datos: aviso y n = 0');
 // accesos rápidos
-const ids = [...cxh().matchAll(/data-preset="([^"]+)"/g)].map(m => m[1]); assert.deepEqual(ids, ['part-cand', 'part-grupo', 'part-idx', 'cand-cand', 'cand-grupo', 'censo-part', 'peso-pct']);
+const ids = [...cxh().matchAll(/data-preset="([^"]+)"/g)].map(m => m[1]); assert.deepEqual(ids, ['part-cand', 'part-grupo', 'part-idx', 'cand-cand', 'cand-grupo', 'censo-part', 'peso-pct']);   // v20: la renta no está en Cruces (tiene su apartado «Voto y renta»)
 for (const id of ids) { cxClick('[data-preset]', { preset: id }); assert.ok(stat('n') > 0 && tips().length > 0, 'preset ' + id); }
 cxClick('[data-preset]', { preset: 'censo-part' }); assert.ok(cxh().includes('Censo electoral') && cxh().includes('Participación (%)'));
 cxClick('[data-preset]', { preset: 'peso-pct' }); assert.ok(cxh().includes('Peso en el voto municipal (%) · PSOE'));
@@ -130,10 +130,10 @@ cxClick('[data-swap]', {}); page('mapa'); assert.equal(els['main'].hidden, false
 console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, Ideología/Suma, ausentes y accesos rápidos');
 
 // ===== Diagnóstico (sección principal): Situación, Fortalezas y debilidades, Competitividad, Cruces y Síntesis =====
-{ const DG = await import('../js/diagnostico.js?v=19'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
+{ const DG = await import('../js/diagnostico.js?v=20'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
   page('mapa'); page('diagnostico'); dxSub('situacion');   // al volver se recuerda el último subapartado (aquí, Cruces)
   assert.equal(els['#dxnav'].hidden, false); assert.equal(els['main'].hidden, false, 'Diagnóstico usa el mapa'); assert.equal(els['#dx'].hidden, false); for (const k of ['#hx', '#cx', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Diagnóstico');
-  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
+  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Voto y renta', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
   assert.ok(dx().includes('Situación electoral') && dx().includes('Lectura automática') && dx().includes('Diferencias con las demás candidaturas'), 'ficha de situación');
   assert.ok(!/D'Hondt|escaño|barrera/.test(dx()), 'sin D\'Hondt en Situación'); assert.ok(rec.legend.innerHTML.includes('% s/ válidos: PSOE'), 'mapa: % de voto de la candidatura del Diagnóstico');
   // candidatura propia del Diagnóstico (no cambia la del Mapa) y recordada por siglas al cambiar de municipio en la misma convocatoria

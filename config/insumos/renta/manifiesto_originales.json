@@ -1,0 +1,730 @@
+{
+ "30656": {
+  "provincia": "Albacete",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 3438507,
+  "sha256": "b256f17d6656d90d85ec1dc2438ed4e9d2d837382bc3925132b5296b5ce54509",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30656.csv?nocab=1"
+ },
+ "30814": {
+  "provincia": "Albacete",
+  "tabla": "Indicadores demográficos",
+  "bytes": 3832470,
+  "sha256": "b5d4f7f2248d5887fd946578e2d7a886677a88057b24f85680c632d0bae0a4ee",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30814.csv?nocab=1"
+ },
+ "30833": {
+  "provincia": "Alicante/Alacant",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 12119762,
+  "sha256": "731d2a695667b5f83078dcfe6c8d3767e9755ac2f842f8c5e4878509dac446bd",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30833.csv?nocab=1"
+ },
+ "30841": {
+  "provincia": "Alicante/Alacant",
+  "tabla": "Indicadores demográficos",
+  "bytes": 13800620,
+  "sha256": "7c0849a91d58cf1a5c4a04af3c120cd6bb27c4dfb8e27e8acbda0b6229076f5f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30841.csv?nocab=1"
+ },
+ "30842": {
+  "provincia": "Almería",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4896318,
+  "sha256": "124707183447f2e4394a994a34a715ae085b4c7d8395cbec339bde7753be37a2",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30842.csv?nocab=1"
+ },
+ "30850": {
+  "provincia": "Almería",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5559909,
+  "sha256": "d97769fe1350fa02a8777be38035682ebc87ce13f914355e4b371db1701531d5",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30850.csv?nocab=1"
+ },
+ "30851": {
+  "provincia": "Araba/Álava",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 2801457,
+  "sha256": "28350aee86d59447d2a5fa5c17da464b645a94a168d2cfac5faa4107ff25b596",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30851.csv?nocab=1"
+ },
+ "30859": {
+  "provincia": "Araba/Álava",
+  "tabla": "Indicadores demográficos",
+  "bytes": 3235265,
+  "sha256": "372554b80ac1f718a543c1ce022a86e41abeaabcd70568d75ece3b9771af23e5",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30859.csv?nocab=1"
+ },
+ "30860": {
+  "provincia": "Asturias",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7464842,
+  "sha256": "f05b050faafaae6db3f54fcf85be32f4566029169d68649643f7bee113dce17f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30860.csv?nocab=1"
+ },
+ "30868": {
+  "provincia": "Asturias",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8470244,
+  "sha256": "512aab884ffeeb70d8aa73d82301f98994fc5a2d9f5c9c7e5f6fdf81de8f49b6",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30868.csv?nocab=1"
+ },
+ "30869": {
+  "provincia": "Avila",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5242147,
+  "sha256": "da033e699af3d790afacb867b104a88fbf9ef69bb698d4df11a7c77bed5fee73",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30869.csv?nocab=1"
+ },
+ "30877": {
+  "provincia": "Avila",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5961539,
+  "sha256": "36fbf3641343d0869334ae0a50da94d885e2bc402b00394b57bf44106e74fbcc",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30877.csv?nocab=1"
+ },
+ "30878": {
+  "provincia": "Badajoz",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6832414,
+  "sha256": "1a63d083247b176bda129396091ca9e2b7894e7d728b72818da00b5ca4de7630",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30878.csv?nocab=1"
+ },
+ "30886": {
+  "provincia": "Badajoz",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7767596,
+  "sha256": "a3e2986101dc7554b34a8d40c37edc84f94c402434916100f5b44d3de6d02b02",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30886.csv?nocab=1"
+ },
+ "30887": {
+  "provincia": "Balears, Illes",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6201921,
+  "sha256": "bf5309dfcfe00c6b2d9860357038203df4c07abd472abd9f124d6aad0c1044e3",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30887.csv?nocab=1"
+ },
+ "30895": {
+  "provincia": "Balears, Illes",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7037769,
+  "sha256": "7276dd682114cc7adc8bb617b364a81f392bc2c72c084a876011bf56d729f73d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30895.csv?nocab=1"
+ },
+ "30896": {
+  "provincia": "Barcelona",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 35339648,
+  "sha256": "a4b64345f4ac25beb28c3e08d8ea05c7f5caa803b4a27d7009220079726ce942",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30896.csv?nocab=1"
+ },
+ "30904": {
+  "provincia": "Barcelona",
+  "tabla": "Indicadores demográficos",
+  "bytes": 40265746,
+  "sha256": "1ac1ce89e40275a07d9cca94c12bf3e6fb34e2ff9228e5882d9131a7be1e0c77",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30904.csv?nocab=1"
+ },
+ "30917": {
+  "provincia": "Bizkaia",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 8394251,
+  "sha256": "66320d212db91f7543b47022fe950408eb367faccf000fc437de7c8c5103501d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30917.csv?nocab=1"
+ },
+ "30925": {
+  "provincia": "Bizkaia",
+  "tabla": "Indicadores demográficos",
+  "bytes": 9521733,
+  "sha256": "a3793b9b4ac9a8804035edc540af1658647b787e9582abf2a8293be77aa12501",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30925.csv?nocab=1"
+ },
+ "30926": {
+  "provincia": "Burgos",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 8821377,
+  "sha256": "36137dd383e8501806a9b757e4a72ca9e99208dabd5e6d12937a020fc71146a9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30926.csv?nocab=1"
+ },
+ "30934": {
+  "provincia": "Burgos",
+  "tabla": "Indicadores demográficos",
+  "bytes": 10039225,
+  "sha256": "4c75f7734e00a3d6bea6ac5d29457ca02847d6f4d89073e1cca065b31c5a097b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30934.csv?nocab=1"
+ },
+ "30935": {
+  "provincia": "Cáceres",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6017140,
+  "sha256": "b585375cabcc720c23dc2ec21ad9bb3b05c4d7b511e8d57d36841766833dfe97",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30935.csv?nocab=1"
+ },
+ "30943": {
+  "provincia": "Cáceres",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6821407,
+  "sha256": "bcd067907a146da2d33b24ffdfc5ea7efc86fc8e83d31efb82e122d01539b17f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30943.csv?nocab=1"
+ },
+ "30944": {
+  "provincia": "Cádiz",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 9255740,
+  "sha256": "d10ccd7579309d3f1d03b021867cf51e3af2462bbdebee755433c3e8154382d0",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30944.csv?nocab=1"
+ },
+ "30952": {
+  "provincia": "Cádiz",
+  "tabla": "Indicadores demográficos",
+  "bytes": 10568434,
+  "sha256": "9a619fa0cee0f5458e91e065880f8d791710fa61b94884c456c9345ba52ddf61",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30952.csv?nocab=1"
+ },
+ "30953": {
+  "provincia": "Cantabria",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4908856,
+  "sha256": "0bddcf70880567317c5ac432c08a051fbbdd502f4bc88e999149cf040aba4194",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30953.csv?nocab=1"
+ },
+ "30961": {
+  "provincia": "Cantabria",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5573074,
+  "sha256": "ecb04ade787537dd20c0611764e42cfacdf0db20fb12679c4a5c28b756481795",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30961.csv?nocab=1"
+ },
+ "30962": {
+  "provincia": "Castellón/Castelló",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5609049,
+  "sha256": "0e53b7166e243011639330af437f9e94abaa79dbea70fe0d5481ab9467c881bc",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30962.csv?nocab=1"
+ },
+ "30970": {
+  "provincia": "Castellón/Castelló",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6381638,
+  "sha256": "aaf192a796825df7f49de5dd0cc2f5c3485130c9ca3f8394dd2da25477679f8c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30970.csv?nocab=1"
+ },
+ "30971": {
+  "provincia": "Ciudad Real",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5029853,
+  "sha256": "6963c88524c3c91eb592db5584b2f461f5a99b49ccdab26e9eebb703c4e9a618",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30971.csv?nocab=1"
+ },
+ "30979": {
+  "provincia": "Ciudad Real",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5720971,
+  "sha256": "d17618bdac6cc60f9a2ee47245692173a6ecf808006e1fdf145548293457f10d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30979.csv?nocab=1"
+ },
+ "30980": {
+  "provincia": "Córdoba",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6384047,
+  "sha256": "4a6d6386c1c189da2e95cbc002a30cb46ec46540025712068c5fe9617a9ff101",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30980.csv?nocab=1"
+ },
+ "30988": {
+  "provincia": "Córdoba",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7261729,
+  "sha256": "84d881f47fc093c671e990110e199fd33fc3ada06d434109e61573feeb2e8e5b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30988.csv?nocab=1"
+ },
+ "30989": {
+  "provincia": "Coruña, A",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 8475627,
+  "sha256": "855814cd0358b5905f665481993cd23fca19ffeca39180af358fd63dd7b60805",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30989.csv?nocab=1"
+ },
+ "30997": {
+  "provincia": "Coruña, A",
+  "tabla": "Indicadores demográficos",
+  "bytes": 9624808,
+  "sha256": "d9dc92f16478cb8bcadd0db64c617537b28144db7fa6109781738887c744a4e9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30997.csv?nocab=1"
+ },
+ "30998": {
+  "provincia": "Cuenca",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5143991,
+  "sha256": "88728b9498ed09d791ccdf5b9eaeacb501917c621a36d37d29ac16e31ecedeab",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30998.csv?nocab=1"
+ },
+ "31006": {
+  "provincia": "Cuenca",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5846387,
+  "sha256": "cb2dbe89e58289ad11e17f3e71194001e5e973d52113cc778f3f77a34cd85209",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31006.csv?nocab=1"
+ },
+ "31007": {
+  "provincia": "Gipuzkoa",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4932250,
+  "sha256": "43f6de435951be009953a3f20a664a1b0fa6e006212264ab0f673c5420ada388",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31007.csv?nocab=1"
+ },
+ "31015": {
+  "provincia": "Gipuzkoa",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6226314,
+  "sha256": "2a9ec73ce550d6de5db58fcec3df436caa0040849c643c06be93e0b5d39d3885",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31015.csv?nocab=1"
+ },
+ "31016": {
+  "provincia": "Girona",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6670217,
+  "sha256": "9119829e95707e14dbc5c23dec678f94c53193559febb8a0b2fc43775620ddcb",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31016.csv?nocab=1"
+ },
+ "31024": {
+  "provincia": "Girona",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7557219,
+  "sha256": "f089f78200d77015c67d1452840130f06e203e8fee4c51d402306064e3d6ef50",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31024.csv?nocab=1"
+ },
+ "31025": {
+  "provincia": "Granada",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7193968,
+  "sha256": "6e39e184b4ec90ef3a8e3444d2872241cf0516376e93f868a3df67cb6605d448",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31025.csv?nocab=1"
+ },
+ "31033": {
+  "provincia": "Granada",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8166757,
+  "sha256": "1ffe41a6c0f4f9ab67f864c090281c7d267c4ac2dc2da5275ad43086f2c0cc68",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31033.csv?nocab=1"
+ },
+ "31034": {
+  "provincia": "Guadalajara",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6136851,
+  "sha256": "eb7ee35506c23111c17b5f2e452486d6fd0b4296e176bf60fade64d5c18b3d39",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31034.csv?nocab=1"
+ },
+ "31042": {
+  "provincia": "Guadalajara",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7000183,
+  "sha256": "b6ae25b1cf4729936977894c212457ae33a954c3fbe6825e9a36f18f2957bb5a",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31042.csv?nocab=1"
+ },
+ "31043": {
+  "provincia": "Huelva",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4071207,
+  "sha256": "624805eb61d02c3dcb02f272ad499a133d74b3c017db8f16f6c9643549fa764c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31043.csv?nocab=1"
+ },
+ "31051": {
+  "provincia": "Huelva",
+  "tabla": "Indicadores demográficos",
+  "bytes": 4627723,
+  "sha256": "7c47f5b2513487be23e29aed0234877c4e2c899091f4e72d0b1e7204ce280875",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31051.csv?nocab=1"
+ },
+ "31052": {
+  "provincia": "Huesca",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4213450,
+  "sha256": "02d778057c7bc1a0ade177c17b504fba2b3146b6e41ff371bcbfd8bb3ddd9cca",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31052.csv?nocab=1"
+ },
+ "31060": {
+  "provincia": "Huesca",
+  "tabla": "Indicadores demográficos",
+  "bytes": 4764208,
+  "sha256": "a228a3641f55fe468a1b12797eed5305f72809af69a8d072a9a99ec90a35a9e9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31060.csv?nocab=1"
+ },
+ "31061": {
+  "provincia": "Jaén",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5533116,
+  "sha256": "c349e6e1270e18f1504f5bd7c7806fbdc81db18deb098dcd06af6296da853e4f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31061.csv?nocab=1"
+ },
+ "31069": {
+  "provincia": "Jaén",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6289261,
+  "sha256": "a3630a9769e1ee341f9795a3d2a022254fe0093afbcf2ae65d9c03eedab938ef",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31069.csv?nocab=1"
+ },
+ "31070": {
+  "provincia": "León",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6053097,
+  "sha256": "cefa2520a1c2c4d5310f9d6edc46daf983ddfa379aa56076fd7413b0826c00d1",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31070.csv?nocab=1"
+ },
+ "31078": {
+  "provincia": "León",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6855444,
+  "sha256": "6edd9a30596224ccc4d237e3da3bd63eb67eef6924fd928245959374b93f6012",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31078.csv?nocab=1"
+ },
+ "31079": {
+  "provincia": "Lleida",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5461412,
+  "sha256": "922e7d99908d5e161e243ab2a408a200900e94e16f1222715aca1a150746a4da",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31079.csv?nocab=1"
+ },
+ "31087": {
+  "provincia": "Lleida",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6178631,
+  "sha256": "bdc8067b836006cb5e72d3ed0cef8c3627efcea949bdf89c732b921b16c93db4",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31087.csv?nocab=1"
+ },
+ "31088": {
+  "provincia": "Lugo",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 2916806,
+  "sha256": "7d81246d1cac168124d789cd42c8acd0b5f7a8bc0f3f345db2198681aba615ff",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31088.csv?nocab=1"
+ },
+ "31096": {
+  "provincia": "Lugo",
+  "tabla": "Indicadores demográficos",
+  "bytes": 3301981,
+  "sha256": "78d04932c2c69a73be1cca23cf41dbeeeb1f58bb8baeead4a8a6f1e4f84d2060",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31096.csv?nocab=1"
+ },
+ "31097": {
+  "provincia": "Madrid",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 37419631,
+  "sha256": "badf74ee4e8a04bcd0901c384177c4bb959aa2f01d1b74203af1ef249644fd0f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31097.csv?nocab=1"
+ },
+ "31105": {
+  "provincia": "Madrid",
+  "tabla": "Indicadores demográficos",
+  "bytes": 42576727,
+  "sha256": "4168f4e1a0d4a4a9e60d1a43a721a701a644fd7c7016e9d89e09da8912edda31",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31105.csv?nocab=1"
+ },
+ "31106": {
+  "provincia": "Málaga",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 9777378,
+  "sha256": "f0d3609c33f91d07b6d0612fc8766ec79a91f7b199557a4702393981dc1f6d16",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31106.csv?nocab=1"
+ },
+ "31114": {
+  "provincia": "Málaga",
+  "tabla": "Indicadores demográficos",
+  "bytes": 11125033,
+  "sha256": "78852afad8c4b1d39b0fccb0318ce36dbc37bc878b985489bcf8c0f6299fed85",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31114.csv?nocab=1"
+ },
+ "31115": {
+  "provincia": "Murcia",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 9967480,
+  "sha256": "86c7a67f050fef178b4d3b700671bd553bce7aca2ac678b4f38bea3d9eb7efd5",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31115.csv?nocab=1"
+ },
+ "31123": {
+  "provincia": "Murcia",
+  "tabla": "Indicadores demográficos",
+  "bytes": 11341306,
+  "sha256": "5b1408ee96d47dfc8d9aa3ae63dc52beff0c3572e8659d107af5746bd6028e78",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31123.csv?nocab=1"
+ },
+ "31124": {
+  "provincia": "Navarra",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7615636,
+  "sha256": "05272c2fd91facf21ce8d8dde518e87a37964c3e7aa411df40d723cf8449b733",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31124.csv?nocab=1"
+ },
+ "31132": {
+  "provincia": "Navarra",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8785779,
+  "sha256": "87b692b9c29c4b36ef2fe95e40f578222935ce14d47a345287b5429b66e1e53e",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31132.csv?nocab=1"
+ },
+ "31133": {
+  "provincia": "Ourense",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 3181321,
+  "sha256": "4a115be82940f9b67c976c447ec55c6c2b439ab5ac2919dc92efd4dcb661770d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31133.csv?nocab=1"
+ },
+ "31141": {
+  "provincia": "Ourense",
+  "tabla": "Indicadores demográficos",
+  "bytes": 3602555,
+  "sha256": "01f7b5bd8cb4e3c6f96385fd9a195d4f069988410d39574a3392e49c0d798854",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31141.csv?nocab=1"
+ },
+ "31142": {
+  "provincia": "Palencia",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4442270,
+  "sha256": "f3970ea287b0eda4927a9631e680aab988e9a42d5964cd9f70f78f8dd5cf0097",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31142.csv?nocab=1"
+ },
+ "31150": {
+  "provincia": "Palencia",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5054168,
+  "sha256": "e8a92aa8aeeb45d7708c13e79c6dfa96331d1a52703aa7c2be3dd42bfe4fd5a6",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31150.csv?nocab=1"
+ },
+ "31151": {
+  "provincia": "Palmas, Las",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7264577,
+  "sha256": "63b7c76e090835d8c2025dfff3018300fa2d911a38d4890dfcea7276a253c71e",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31151.csv?nocab=1"
+ },
+ "31159": {
+  "provincia": "Palmas, Las",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8299661,
+  "sha256": "579bbf0f046a3a032cea4d2abbb7c6643066a9a18303e1275319cfde2bbc246b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31159.csv?nocab=1"
+ },
+ "31160": {
+  "provincia": "Pontevedra",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6768713,
+  "sha256": "05e89b67cb10a734f03f606aa141d08164d677a44db2a8698879ea54f6fbb2ee",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31160.csv?nocab=1"
+ },
+ "31168": {
+  "provincia": "Pontevedra",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7684516,
+  "sha256": "6e9b62806993227a394e299aff6df3524f1756c25817e581213dcb67a3153edf",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31168.csv?nocab=1"
+ },
+ "31169": {
+  "provincia": "Rioja, La",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4516433,
+  "sha256": "ff9e3cfcf1d17a5c561548c2f053dd7152cc525a842cc14ca4df67048c7553d9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31169.csv?nocab=1"
+ },
+ "31177": {
+  "provincia": "Rioja, La",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5130607,
+  "sha256": "6533b6170160ddb2e1df763b7d391ed765f1742712aa717f6ba99fa2da4b352f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31177.csv?nocab=1"
+ },
+ "31178": {
+  "provincia": "Salamanca",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 8285922,
+  "sha256": "a11a5c9c52b92e49c1e1eeb11ec140cac06dd6b52752f077338aacfcb81ec536",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31178.csv?nocab=1"
+ },
+ "31186": {
+  "provincia": "Salamanca",
+  "tabla": "Indicadores demográficos",
+  "bytes": 9401674,
+  "sha256": "2527b2b9aab1547e1715acf92f630bdc2cec2bb3a590ba2669932e072b80d9af",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31186.csv?nocab=1"
+ },
+ "31187": {
+  "provincia": "Santa Cruz de Tenerife",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7170420,
+  "sha256": "6b5f0478b77fdd7decb5642aed3343b90b188a43b44b57c7f6557e0feedf8730",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31187.csv?nocab=1"
+ },
+ "31195": {
+  "provincia": "Santa Cruz de Tenerife",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8188867,
+  "sha256": "ed82f023244570767849a13c9c94e547f6d0b71afa86ecdbbfcce37880843b5b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31195.csv?nocab=1"
+ },
+ "31196": {
+  "provincia": "Segovia",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4537673,
+  "sha256": "cc7ab676297c8783ab4c3994a755f240e7a2891b7bcd7f8df4480be022a007a8",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31196.csv?nocab=1"
+ },
+ "31204": {
+  "provincia": "Segovia",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5158565,
+  "sha256": "f20b055faa1327352ae86752028e76274938aefba6f69f31b57ae0c7fabcfb53",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31204.csv?nocab=1"
+ },
+ "31205": {
+  "provincia": "Sevilla",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 12959796,
+  "sha256": "48cdac8716b2c44e20871ba509438ac0cbad65bd7208ebc25791a7076ebf355d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31205.csv?nocab=1"
+ },
+ "31213": {
+  "provincia": "Sevilla",
+  "tabla": "Indicadores demográficos",
+  "bytes": 14768333,
+  "sha256": "d49029d415e7279d96f92efa0f5ef6caad1098031bb203a0858e83cbc0b9d43c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31213.csv?nocab=1"
+ },
+ "31214": {
+  "provincia": "Soria",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 3557416,
+  "sha256": "ced178c4237193b780f9b99ac26fd3f7b2e9dbd9d41ecba21132682d8cb3c8be",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31214.csv?nocab=1"
+ },
+ "31222": {
+  "provincia": "Soria",
+  "tabla": "Indicadores demográficos",
+  "bytes": 4058087,
+  "sha256": "4140cb8ca5d74dd0ca70d4ff6da41f63c48f09298b1e8ffba8c628f5d3112e10",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31222.csv?nocab=1"
+ },
+ "31223": {
+  "provincia": "Tarragona",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6548325,
+  "sha256": "c9711e5038dc2f8d6870361300c91be57900e0f82cd337ea6ec043b774f9cfad",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31223.csv?nocab=1"
+ },
+ "31231": {
+  "provincia": "Tarragona",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7427692,
+  "sha256": "565533f4866a075219feadc9178ed656116b7e012f4d534f697ef766dc8d98b9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31231.csv?nocab=1"
+ },
+ "31232": {
+  "provincia": "Teruel",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 4611975,
+  "sha256": "9589d25d5b5f86bc110e6bba12a6cbeb3a3bd412b7d9d178eacaf01ce2fe62dd",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31232.csv?nocab=1"
+ },
+ "31240": {
+  "provincia": "Teruel",
+  "tabla": "Indicadores demográficos",
+  "bytes": 5237966,
+  "sha256": "e2c20260a7e6c6059a4161d8a2f1b1279ea8ffea3fadc3a83ce974af9df10d49",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31240.csv?nocab=1"
+ },
+ "31241": {
+  "provincia": "Toledo",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 6896313,
+  "sha256": "533d6a255a53cb36a1deacf947d30f1ccba7c87003264ad51b3e8e42f0a67bd9",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31241.csv?nocab=1"
+ },
+ "31249": {
+  "provincia": "Toledo",
+  "tabla": "Indicadores demográficos",
+  "bytes": 7830732,
+  "sha256": "ae60e94bd23e93359580579c460cc46019ec6b88afbfc6025557c59e1c9d728a",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31249.csv?nocab=1"
+ },
+ "31250": {
+  "provincia": "Valencia/València",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 17483222,
+  "sha256": "e8af67bb805a910f5d2d861711d23b446341ad9d14ab8c61985468c53178dccc",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31250.csv?nocab=1"
+ },
+ "31258": {
+  "provincia": "Valencia/València",
+  "tabla": "Indicadores demográficos",
+  "bytes": 19865071,
+  "sha256": "d3fd642de44a4837f160f3de4c7cd35c738cccd8a48faaa51054bfe32fef4c1c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31258.csv?nocab=1"
+ },
+ "31259": {
+  "provincia": "Valladolid",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 7280278,
+  "sha256": "d574b00c4107458436a746f13a6d82947dcd4b98525ff002e739bc04735c6c00",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31259.csv?nocab=1"
+ },
+ "31267": {
+  "provincia": "Valladolid",
+  "tabla": "Indicadores demográficos",
+  "bytes": 8275944,
+  "sha256": "246514ccf219b8fe1cc854bff6afaa5f212e5da344bf969c7ce785aad4a662a7",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31267.csv?nocab=1"
+ },
+ "31268": {
+  "provincia": "Zamora",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 5310077,
+  "sha256": "adba79078c24245237f5fa2a51af41f028b9c0124195147c912ba1d3869bfe04",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31268.csv?nocab=1"
+ },
+ "31276": {
+  "provincia": "Zamora",
+  "tabla": "Indicadores demográficos",
+  "bytes": 6011967,
+  "sha256": "868a1d9c907c1260f2ea486e911fd1fc2f2bd6606cfc57d2d6958f335482fac0",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31276.csv?nocab=1"
+ },
+ "31277": {
+  "provincia": "Zaragoza",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 9897561,
+  "sha256": "2e1de75e0b95f94b16272b31b64467a4361056f672f87cc774833fe317d06e78",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31277.csv?nocab=1"
+ },
+ "31285": {
+  "provincia": "Zaragoza",
+  "tabla": "Indicadores demográficos",
+  "bytes": 11236704,
+  "sha256": "1c99b3d37ce56ad11992a2ba4964fbe064e641d7134d94f01e388423a6364054",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31285.csv?nocab=1"
+ },
+ "31286": {
+  "provincia": "Ceuta",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 422110,
+  "sha256": "02c9bb881d365d3e14d315cf6394ab7d2d3be8e1e03624f90f3ced0c81b85aa7",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31286.csv?nocab=1"
+ },
+ "31294": {
+  "provincia": "Ceuta",
+  "tabla": "Indicadores demográficos",
+  "bytes": 479162,
+  "sha256": "1d720d25a8867136ee2786f615f340de53833092d3e5b1dd6758b256bc342703",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31294.csv?nocab=1"
+ },
+ "31295": {
+  "provincia": "Melilla",
+  "tabla": "Indicadores de renta media y mediana",
+  "bytes": 366998,
+  "sha256": "428afdf2e83eaab5e809bd707ce86eaa7c67de6d43ef59cd282e1ddc4445f356",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31295.csv?nocab=1"
+ },
+ "31303": {
+  "provincia": "Melilla",
+  "tabla": "Indicadores demográficos",
+  "bytes": 417125,
+  "sha256": "346eb47a3af5140be8846cff242c1c49e05c5017b9d10fe36638e143ef39b944",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31303.csv?nocab=1"
+ }
+}

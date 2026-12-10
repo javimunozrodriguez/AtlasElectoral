@@ -21,8 +21,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ['CHROME']) if os.environ.get('CHROME') else p.chromium.launch()
     # ---------- escritorio
     pg = setup(b, 1366, 820); pick(pg, 'Burgos', '09059'); pg.screenshot(path=f'{out}/01_mapa_escritorio.png')
-    ok(pg.inner_text('.ver') == 'v19', 'versión v19 visible junto al título')
-    ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico'], 'pestañas principales: Mapa, Concejales, Diagnóstico, Histórico')
+    ok(pg.inner_text('.ver') == 'v20', 'versión v20 visible junto al título')
+    ok([x.strip() for x in pg.eval_on_selector_all('.main-nav button', 'e=>e.map(x=>x.textContent)')] == ['Mapa', 'Concejales', 'Diagnóstico', 'Histórico', 'Socioeconómica'], 'pestañas principales: Mapa, Concejales, Diagnóstico, Histórico, Socioeconómica')
     ok(pg.eval_on_selector_all('#tabs button', 'e=>e.map(x=>x.textContent)') == ['Resultados', 'Resumen'], 'menú lateral: Resultados, Resumen')
     ok(pg.eval_on_selector_all('#toolnav button', 'e=>e.map(x=>x.textContent)') == ['Ideología', 'Suma'], 'menú inferior: Ideología y Suma (sin Fortaleza)')
     # triángulo invertido (base arriba, vértice abajo) medido sobre el SVG renderizado

@@ -1,0 +1,111 @@
+{
+ "anios": {
+  "2015": {
+   "cartografia": "2015",
+   "seccionado_renta": "2016-01-01",
+   "convocatorias": [
+    "municipales-2015",
+    "generales-2015"
+   ],
+   "estados": {
+    "S": 2124,
+    "C": 33427,
+    "N": 452,
+    "P": 226
+   },
+   "avisos_provincia": {
+    "31": [
+     "NAV-PRE2017"
+    ],
+    "01": [
+     "HUECO-ALAVA"
+    ],
+    "20": [
+     "HUECO-GIPUZKOA-2015"
+    ]
+   },
+   "generado": "2026-12-10"
+  },
+  "2016": {
+   "cartografia": "2016",
+   "seccionado_renta": "2017-01-01",
+   "convocatorias": [
+    "generales-2016"
+   ],
+   "estados": {
+    "S": 1845,
+    "C": 33666,
+    "N": 372,
+    "P": 332
+   },
+   "avisos_provincia": {
+    "31": [
+     "NAV-PRE2017"
+    ],
+    "01": [
+     "HUECO-ALAVA"
+    ],
+    "41": [
+     "HUECO-SEVILLA-2016"
+    ]
+   },
+   "generado": "2026-12-10"
+  },
+  "2019": {
+   "cartografia": "2019",
+   "seccionado_renta": "2020-01-01",
+   "convocatorias": [
+    "generales-2019-04",
+    "municipales-2019",
+    "generales-2019-11"
+   ],
+   "estados": {
+    "S": 2090,
+    "N": 188,
+    "C": 33997,
+    "P": 42
+   },
+   "avisos_provincia": {
+    "01": [
+     "HUECO-ALAVA"
+    ],
+    "31": [
+     "HUECO-NAVARRA-2019"
+    ]
+   },
+   "generado": "2026-12-10"
+  },
+  "2023": {
+   "cartografia": "2023",
+   "seccionado_renta": "2024-01-01",
+   "convocatorias": [
+    "municipales-2023",
+    "generales-2023"
+   ],
+   "estados": {
+    "C": 34683,
+    "N": 322,
+    "S": 86,
+    "P": 43,
+    "A": 1328
+   },
+   "avisos_provincia": {},
+   "generado": "2026-12-10"
+  }
+ },
+ "fuente": "INE. Atlas de distribución de renta de los hogares (ADRH)",
+ "fuente_url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177088&menu=resultados&idp=1254735976608",
+ "indicador": "Renta neta media por persona",
+ "unidad": "euros corrientes",
+ "avisos": {
+  "RENTA-EUROS": "Los importes están expresados en euros corrientes de cada año. No son directamente comparables entre distintos años, ya que no se ha aplicado ningún ajuste por inflación.",
+  "RENTA-ECOLOGICA": "Los datos describen secciones censales, no personas. Una asociación territorial entre renta y voto no permite inferir el comportamiento individual de los electores.",
+  "RENTA-DESFASE": "La renta corresponde a lo ingresado durante todo el año natural; en unas elecciones de primavera, parte del año es posterior a la votación.",
+  "RENTA-POBLACION": "La renta por persona se divide entre los residentes en viviendas familiares con alguna renta declarada («población encontrada»), según el INE.",
+  "NAV-PRE2017": "Navarra: la renta procede de Nastat. Según el INE, los datos de Navarra anteriores a 2017 no son comparables con los posteriores por diferencias metodológicas. No se comparan con otros años.",
+  "HUECO-ALAVA": "Álava: el INE no publica renta por sección censal en este año. Las secciones aparecen como «Sin dato en el INE».",
+  "HUECO-GIPUZKOA-2015": "Gipuzkoa: el INE no publica renta por sección censal en 2015. Las secciones aparecen como «Sin dato en el INE».",
+  "HUECO-NAVARRA-2019": "Navarra: en la renta de 2019 el INE solo publica 86 de sus 562 secciones; el resto figuran sin dato («.») en la tabla original y aparecen como «Sin dato en el INE».",
+  "HUECO-SEVILLA-2016": "Sevilla: en la renta de 2016 el INE no publica dato («.») para 272 secciones de la provincia; aparecen como «Sin dato en el INE»."
+ }
+}
