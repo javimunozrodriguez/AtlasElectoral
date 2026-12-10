@@ -1,14 +1,14 @@
 // Orquestación: estado, selección de municipio, modalidades de mapa y paneles.
-import * as D from './data.js?v=20'; import * as CV from './convocatorias.js?v=20'; import * as C from './calc.js?v=20'; import * as M from './map.js?v=20'; import * as U from './ui.js?v=20'; import { createStore } from './store.js?v=20'; import * as H from './dhondt_view.js?v=20'; import * as X from './cruce.js?v=20'; import * as XV from './cruce_view.js?v=20'; import * as E from './evolucion.js?v=20'; import * as EV from './evolucion_view.js?v=20'; import * as DG from './diagnostico.js?v=20'; import * as DV from './diagnostico_view.js?v=20'; import * as EVD from './diag_evolucion.js?v=20'; import * as RX from './renta.js?v=20'; import * as SXV from './socioeconomica_view.js?v=20';
+import * as D from './data.js?v=21'; import * as CV from './convocatorias.js?v=21'; import * as C from './calc.js?v=21'; import * as M from './map.js?v=21'; import * as U from './ui.js?v=21'; import { createStore } from './store.js?v=21'; import * as H from './dhondt_view.js?v=21'; import * as X from './cruce.js?v=21'; import * as XV from './cruce_view.js?v=21'; import * as E from './evolucion.js?v=21'; import * as EV from './evolucion_view.js?v=21'; import * as DG from './diagnostico.js?v=21'; import * as DV from './diagnostico_view.js?v=21'; import * as EVD from './diag_evolucion.js?v=21'; import * as RX from './renta.js?v=21'; import * as SXV from './socioeconomica_view.js?v=21'; import * as ED from './educacion.js?v=21';
 const $ = s => document.querySelector(s);
 const BLUES = ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], GREENS = ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], PURPLES = ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], REDS = ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], GREYS = ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#737373', '#252525'];
 const GRAMP = { izq: REDS, der: BLUES, na: GREYS }, isG = m => m.startsWith('g:');
 const RAMP = { participacion: GREENS, votos: BLUES, pct: BLUES, agregado: PURPLES };
-const S = { rx: { year: null, idx: null, meta: null, data: null, key: null }, election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
-  dx: { sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
+const S = { rx: { year: null, idx: null, meta: null, data: null, key: null }, ed: { year: null, idx: null, meta: null, data: null, key: null }, sx: { ind: 'renta' }, election: null, index: [], cumun: null, muni: null, cands: {}, base: null, geo: [], provName: '', mode: 'participacion', cand: null, sel: new Set(), tab: 'resultados', tabs: 'abs', info: {}, tool: null, val: null, view: null, names: {}, dh: { cod: null, extra: 0 }, page: 'mapa', store: null, els: [], nac: {}, evo: { ref: null, others: [], selCur: new Set(), selRef: new Set(), refMuni: null, refCands: {}, refNames: {}, refNac: {}, table: null, idx: {}, viewIsOld: false }, geoNr: new Set(), cx: { x: { kind: 'part' }, y: { kind: 'part' }, excl: true, win: null, grp: null, note: '' },
+  dx: { edInd: 'sup', sub: 'situacion', cod: null, sigBy: {}, rival: null, thr: DG.CRIT.thr, cat: '', dist: '', sort: { k: 'pct', dir: -1 }, all: false, mapMode: {} },
   ev: { inc: {}, incUser: {}, sel: {}, sigBy: {}, metric: 'pct', scope: 'muni', sec: '', cmp: [], seq: 0, key: null, raw: null, loading: null }, evd: null };   // Evolución (Diagnóstico): estado propio, independiente del Histórico (S.evo). cmp = series de comparación [{ uid, sel: {elección: cod}, sigBy }]
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:'), isRx = m => m === 'renta';
+const isEvo = m => ['evo', 'evopart', 'comparab'].includes(m), isDx = m => m.startsWith('dx:'), isRx = m => m === 'renta', isEd = m => m === 'edu:sup' || m === 'edu:pri';
 // ---- Socioeconómica (v20, js/renta.js): renta neta media por persona del INE por sección. Solo C y P tienen valor; null nunca es cero.
 const TEALS = ['#f6eff7', '#bdc9e1', '#67a9cf', '#1c9099', '#016c59'];
 async function loadRx() {   // índice + fichero de la provincia del año de renta de la convocatoria vista (caché de js/data.js)
@@ -30,18 +30,58 @@ function computeRx() {
 }
 const rxText = (id, e) => { const st = RX.stateOf(e), v = RX.valueOf(e); return v != null ? RX.euros(v) + (st === 'P' ? ' · con cautela' : '') : st ? RX.ESTADOS[st].toLowerCase() : 'datos no disponibles'; };
 function rxPop(id) {
-  const X = S.rx, e = S.view.vals[id], st = RX.stateOf(e), v = RX.valueOf(e), code = RX.ineCode(e, id);
+  const X = S.rx, e = X.data ? X.data[id] || null : null, st = RX.stateOf(e), v = RX.valueOf(e), code = RX.ineCode(e, id);
   if (!X.year || !X.data) return `<b>${U.secLabel(id)}</b><p class="mut">${X.year ? 'Datos de renta todavía no generados.' : 'Esta convocatoria no tiene datos de renta.'}</p>`;
   return `<b>${U.secLabel(id)}</b><p class="tgt">Renta neta media por persona (${X.year}): <b>${v != null ? RX.euros(v) : 'no disponible'}</b><br><span class="lv lv-${st || 'S'}">${st || '—'}</span> ${U.esc(st ? RX.ESTADOS[st] : 'Sin entrada en el fichero de renta')}</p>`
     + `<p class="mut">${U.esc(st ? RX.ESTADO_TXT[st] : 'Datos no disponibles.')}</p>${code ? `<p class="mut">En el Atlas del INE es la sección ${U.esc(code)} (otro código, mismo territorio).</p>` : ''}<p class="mut">Euros corrientes de ${X.year}. Fuente: INE, Atlas de distribución de renta de los hogares.</p>`;
 }
+// ---- Socioeconómica · educación (js/educacion.js): % de la población de 15+ con estudios superiores o con primaria o inferiores, INE 1/1/2023.
+// Solo C y P tienen recuentos; N y S quedan «no disponible» y no entran en cálculos. Base < 100 personas de 15+: aviso, sin excluir.
+const EDRAMP = ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'];
+async function loadEd() {   // índice + fichero de la provincia del año educativo de la convocatoria vista (caché de js/data.js)
+  const X = S.ed, y = CV.educacionOf(S.election), p = S.cumun ? S.cumun.slice(0, 2) : null, key = [y, p].join('|');
+  if (X.key === key) return; X.year = y; X.idx = await D.educacionIndex(); X.meta = y && X.idx && X.idx.anios ? X.idx.anios[y] || null : null;
+  X.data = y && p && X.meta ? await D.educacion(y, p) : null; X.key = key;
+}
+const edInd = () => (S.mode === 'edu:pri' ? 'pri' : 'sup');
+const edSecs = () => (S.ed.data ? S.ed.data.s : null);
+function computeEd() {
+  const vals = {}, X = S.ed, ind = edInd(), ids = S.geo.map(f => f.properties.id), d = edSecs();
+  for (const id of ids) vals[id] = d ? d[id] || null : null;
+  const br = C.breaks(ids.map(id => ED.pctOf(vals[id], ind))), v = { vals, cods: [], label: '', br, ramp: EDRAMP };
+  const title = `${ED.IND[ind].nombre}${X.year ? `, 1/1/${X.year}` : ''}<br><span class="mut">% de la población de 15 y más años · INE, Censo Anual de Población</span>`;
+  if (!X.year) v.legend = { title, items: [{ color: '#e0e0e0', label: 'Sin datos educativos para esta convocatoria (solo 2023)' }] };
+  else if (!X.data) v.legend = { title, items: [{ color: '#e0e0e0', label: 'Datos educativos todavía no generados' }] };
+  else v.legend = { title, items: (br.length < 2 ? [] : br.slice(0, -1).map((b, i) => ({ color: EDRAMP[i], label: `${ED.pct(b)} – ${ED.pct(br[i + 1])}` })))
+    .concat([{ color: 'transparent;border:2px dotted #222', label: `Base pequeña: menos de ${ED.BASE_MIN} personas de 15 y más años` }, { color: 'transparent;border:2px dashed #d98b00', label: 'Con cautela (P): límites ligeramente distintos' },
+      { color: '#e0e0e0;border:2px dashed #d6001c', label: 'Sin correspondencia territorial (N)' }, { color: '#e0e0e0', label: 'Sin dato en el INE (S)' }]) };
+  return v;
+}
+const edText = (id, e) => { const st = ED.stateOf(e), v = ED.pctOf(e, edInd()); return v != null ? ED.pct(v) + (st === 'P' ? ' · con cautela' : '') + (ED.small(e) ? ' · base pequeña' : '') : st ? ED.ESTADOS[st].toLowerCase() : 'datos no disponibles'; };
+// Bloque educativo de la ficha de la sección. full = Socioeconómica (detalle); si no, versión breve para la ficha del Mapa.
+function edBlock(id, full) {
+  const X = S.ed; if (!X.year) return full ? '<p class="mut">Nivel educativo: esta convocatoria no tiene datos educativos (solo hay datos del INE a 1/1/2023, vinculados a las convocatorias de 2023).</p>' : '';
+  if (!X.data) return full ? '<p class="mut">Nivel educativo: datos todavía no generados.</p>' : '';
+  const e = edSecs()[id] || null, st = ED.stateOf(e), v = ED.countsOf(e), code = ED.ineCode(e, id);
+  const head = `Nivel educativo de las personas de 15 y más años (INE, 1/1/${X.year})`;
+  if (!v) return `<p class="tgt">${head}: <b>no disponible</b><br><span class="lv lv-${st || 'S'}">${st || '—'}</span> ${U.esc(st ? ED.ESTADOS[st] : 'Sin entrada en el fichero educativo')}</p>` + (full ? `<p class="mut">${U.esc(st ? ED.ESTADO_TXT[st] : 'Datos no disponibles.')}</p>` : '');
+  const sm = ED.small(e) ? `<br>⚠ Base pequeña: ${U.n0(v[0])} personas de 15 y más años; unas pocas personas cambian mucho el porcentaje.` : '';
+  const pc = ED.pct(ED.pctOf(e, 'sup')), pp = ED.pct(ED.pctOf(e, 'pri'));
+  if (!full) return `<p class="tgt">${head}: estudios superiores <b>${pc}</b> · primaria o inferiores <b>${pp}</b>${st === 'P' ? ' · con cautela' : ''}${sm}</p>`;
+  return `<p class="tgt">${head}<br>Estudios superiores: <b>${pc}</b> (${U.n0(v[4])} de ${U.n0(v[0])})<br>Primaria o inferiores: <b>${pp}</b> (${U.n0(v[1])} de ${U.n0(v[0])})${sm}<br><span class="lv lv-${st}">${st}</span> ${U.esc(ED.ESTADOS[st])}</p>`
+    + `${st === 'P' ? `<p class="mut">${U.esc(ED.ESTADO_TXT.P)}</p>` : ''}${code ? `<p class="mut">En el INE es la sección ${U.esc(code)} (otro código, mismo territorio).</p>` : ''}<p class="mut">El % con primaria o inferiores depende, entre otros factores, de la edad de la población de la sección.</p>`;
+}
+const sxPop = id => (isEd(S.mode) && S.page !== 'socioeconomica' ? `<b>${U.secLabel(id)}</b>${edBlock(id, true)}` : isEd(S.mode) ? `<b>${U.secLabel(id)}</b>${edBlock(id, true)}<hr>${rxPop(id).replace(/^<b>[^<]*<\/b>/, '')}` : `${rxPop(id)}<hr>${edBlock(id, true)}`);
 function renderSx() {
   if (S.page !== 'socioeconomica') return; const box = $('#sx'), top = box.scrollTop, X = S.rx;
   const ids = S.muni && !S.muni.small ? S.geo.map(f => f.properties.id) : [];
-  box.innerHTML = SXV.html(S, { year: X.year, idx: X.idx, meta: X.meta, data: X.data, sum: RX.summary(X.data, ids) }); box.scrollTop = top;
+  const E = S.ed, es = E.data ? E.data.s : null;
+  box.innerHTML = SXV.html(S, { year: X.year, idx: X.idx, meta: X.meta, data: X.data, sum: RX.summary(X.data, ids) },
+    { year: E.year, idx: E.idx, meta: E.meta, mun: E.data && S.cumun ? (S.cumun in E.data.m ? E.data.m[S.cumun] : undefined) : undefined, sup: ED.summary(es, ids, 'sup'), pri: ED.summary(es, ids, 'pri') }); box.scrollTop = top;
 }
 // Diagnóstico: modalidad de mapa por defecto de cada subapartado (Cruces no usa el mapa)
-const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', evolucion: 'dx:sec', sintesis: 'dx:cat', votorenta: 'renta' };
+const DXMODE = { situacion: 'pct', fortalezas: 'dx:cat', competitividad: 'dx:riv', evolucion: 'dx:sec', sintesis: 'dx:cat', votorenta: 'renta', votoeducacion: 'edu:sup' };
+const dxModeOf = sub => { const mm = S.dx.mapMode[sub]; return sub === 'votoeducacion' && (!mm || isEd(mm)) ? 'edu:' + S.dx.edInd : mm || DXMODE[sub]; };   // Voto y educación: el mapa sigue al indicador elegido
 const dxOn = () => S.page === 'diagnostico', dxCruces = () => dxOn() && S.dx.sub === 'cruces', dxMap = () => dxOn() && !dxCruces();
 const TOOL_ID = m => isG(m) ? 'ideologia' : m === 'agregado' ? 'suma' : null;
 const groupCods = g => Object.keys(S.muni.off || {}).filter(c => S.store.groupOf(S.cands[c]) === g);
@@ -73,8 +113,8 @@ let dxCache = { key: null, R: null };
 function dxResult() {
   if (!S.muni || S.muni.small || !S.muni.off || !S.dx.cod) return null;
   const sigs = Object.keys(S.muni.off).map(c => S.cands[c] + ':' + (S.store.groupOf(S.cands[c]) || '')).join('|');
-  const key = [S.election, S.cumun, S.dx.cod, S.dx.rival, S.dx.thr, sigs, S.rx.key, !!S.rx.data].join('#');   // v20: también el año de renta cargado
-  if (dxCache.key !== key) dxCache = { key, R: DG.diagnose({ m: S.muni, cands: S.cands, cod: S.dx.cod, groupOf: s => S.store.groupOf(s), groups: S.store.groups(), rival: S.dx.rival, thr: S.dx.thr, secLabel: U.secLabel, renta: { year: S.rx.year, data: S.rx.data } }) };
+  const key = [S.election, S.cumun, S.dx.cod, S.dx.rival, S.dx.thr, sigs, S.rx.key, !!S.rx.data, S.ed.key, !!S.ed.data, S.dx.edInd].join('#');   // v20: también el año de renta cargado; y el dato educativo y su indicador
+  if (dxCache.key !== key) dxCache = { key, R: DG.diagnose({ m: S.muni, cands: S.cands, cod: S.dx.cod, groupOf: s => S.store.groupOf(s), groups: S.store.groups(), rival: S.dx.rival, thr: S.dx.thr, secLabel: U.secLabel, renta: { year: S.rx.year, data: S.rx.data }, educacion: { year: S.ed.year, data: S.ed.data ? S.ed.data.s : null, ind: S.dx.edInd } }) };
   return dxCache.R;
 }
 const EVCOL = (k, n) => n ? ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'][Math.round(k / n * 4)] : '#e0e0e0';
@@ -97,6 +137,7 @@ function computeDx() {
 }
 function compute() {
   if (isRx(S.mode)) return computeRx();
+  if (isEd(S.mode)) return computeEd();
   if (isEvo(S.mode)) return computeEvo();
   if (isDx(S.mode)) return computeDx();
   const secs = S.muni.s, cods = targetCods(), vals = {};
@@ -125,6 +166,12 @@ const styleFn = id => {
     if (st === 'A') return { ...base, fillColor: '#e0e0e0', fillOpacity: .55, color: '#555', weight: 1.4, dashArray: '1 3' };
     return { ...base, fillColor: '#e0e0e0', fillOpacity: .55 };
   }
+  if (isEd(S.mode)) {   // tampoco depende de los resultados electorales
+    const e = v.vals[id], st = ED.stateOf(e), val = ED.pctOf(e, edInd());
+    if (val != null) { const fill = v.ramp[Math.min(C.classIndex(val, v.br), 4)]; return st === 'P' ? { ...base, fillColor: fill, color: '#d98b00', weight: 2, dashArray: '5 3' } : ED.small(e) ? { ...base, fillColor: fill, color: '#222', weight: 1.8, dashArray: '1 3' } : { ...base, fillColor: fill }; }
+    if (st === 'N') return { ...base, fillColor: '#e0e0e0', fillOpacity: .55, color: '#d6001c', weight: 1.4, dashArray: '4 3' };
+    return { ...base, fillColor: '#e0e0e0', fillOpacity: .55 };
+  }
   if (S.geoNr.has(id)) return { ...base, fillColor: '#bbb', fillOpacity: .3, dashArray: '3' };
   const x = v.vals[id];
   if (isEvo(S.mode)) {   // ruptura de la serie: gris con borde rojo discontinuo; cautela: borde ámbar discontinuo
@@ -148,6 +195,7 @@ const valText = id => {
   return x == null ? 'sin datos' : S.mode === 'votos' ? U.n0(x) + ' votos' : U.p1(x);
 };
 const popFn = id => {
+  if (isEd(S.mode) || (isRx(S.mode) && S.page === 'socioeconomica')) return sxPop(id);
   if (isRx(S.mode)) return rxPop(id);
   const s = S.muni.s[id]; if (!s) return `<b>${U.secLabel(id)}</b><p class="warn">Sin resultados electorales para esta sección.</p>`;
   const v = S.view, t = C.totals(s); let extra = '';
@@ -171,7 +219,7 @@ const popFn = id => {
   }
   const vs = C.votesOf(s, v.cods);
   if (S.mode !== 'participacion') extra = `<p class="tgt"><b>${U.esc(v.label)}</b>: ${U.n0(vs)} votos · ${U.p2(C.pct(vs, t.validos))} %`;
-  return U.popup(S, id, s, extra + (extra ? '</p>' : ''));
+  return U.popup(S, id, s, extra + (extra ? '</p>' : '') + (S.page === 'mapa' ? edBlock(id, false) : ''));   // ficha del Mapa: nivel educativo (solo convocatorias con dato)
 };
 
 function render() {
@@ -197,7 +245,7 @@ function openTool(id) {
 function refresh(redraw) {
   if (!S.muni || S.muni.small) { render(); return; }
   S.view = compute(); M.showLegend(S.view.legend);
-  if (redraw) M.draw(S.geo, styleFn, id => U.secLabel(id) + ' · ' + (isRx(S.mode) ? rxText(id, S.view.vals[id]) : S.geoNr.has(id) ? 'sin resultados' : valText(id)), popFn); else M.restyle(styleFn);
+  if (redraw) M.draw(S.geo, styleFn, id => U.secLabel(id) + ' · ' + (isRx(S.mode) ? rxText(id, S.view.vals[id]) : isEd(S.mode) ? edText(id, S.view.vals[id]) : S.geoNr.has(id) ? 'sin resultados' : valText(id)), popFn); else M.restyle(styleFn);
   render();
 }
 async function selectMuni(cumun) { await selectMuni0(cumun); renderDxNav(); renderDh(); renderCx(); renderDx(); }   // v20: también el selector de candidatura del Diagnóstico
@@ -206,7 +254,7 @@ async function selectMuni0(cumun) {
   S.muni = null; S.geo = []; M.clear();
   if (e[3] === 0) { S.tab = 'resumen'; $('#panel').innerHTML = `<h2>${U.esc(e[1])}</h2><p class="sub">${U.esc(e[2])}</p><p class="warn">Este municipio tiene polígono en la cartografía pero no aparece en ningún fichero de resultados.</p>`; $('#tabs').innerHTML = U.tabsHtml('resumen'); return; }
   const { res, geo } = await D.province(S.election, cumun.slice(0, 2));
-  await loadRx();   // v20: renta del año de esta convocatoria (Socioeconómica y Cruces)
+  await loadRx(); await loadEd();   // v20: renta del año de esta convocatoria (Socioeconómica y Cruces); nivel educativo (Socioeconómica y ficha)
   S.muni = res.muni[cumun]; S.cands = res.cands; S.names = res.names || {}; S.nac = res.nac || {}; S.tr = res.tr || {};
   if (S.muni.small) { S.tab = 'resumen'; refresh(true); return; }
   S.geo = geo.features.filter(f => f.properties.id.startsWith(cumun)); S.geoNr = new Set(S.geo.filter(f => f.properties.nr || !(f.properties.id in (S.muni.s || {}))).map(f => f.properties.id));   // «sin resultados»: la geometría compartida (v16) no lo trae; se deduce de los resultados de ESTA convocatoria
@@ -316,7 +364,7 @@ function renderDx() {
 function dxFocus(id) { if (M.focus(id) && window.innerWidth && window.innerWidth <= 900) $('#map').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); }
 function setDxSub(sub) {
   const was = dxCruces(); S.dx.sub = sub;
-  if (sub !== 'cruces') { S.mode = S.dx.mapMode[sub] || DXMODE[sub]; }
+  if (sub !== 'cruces') { S.mode = dxModeOf(sub); }
   if (was !== dxCruces()) { setPage('diagnostico'); return; }
   layout(); renderDxNav(); if (dxCruces()) renderCx(); else { $('#dx').scrollTop = 0; refresh(false); }
 }
@@ -329,11 +377,11 @@ function layout() {
 function setPage(p) {
   if (p === 'cruce') { S.dx.sub = 'cruces'; p = 'diagnostico'; }                                   // compatibilidad: el antiguo «Análisis» vive ahora en Diagnóstico › Cruces
   if (p === 'historico' && !isEvo(S.mode)) S.mode = 'comparab';                                   // los modos del histórico solo viven en esta sección
-  if (p === 'socioeconomica') S.mode = 'renta';   // v20: modo propio de Socioeconómica
-  if (p === 'diagnostico' && S.dx.sub !== 'cruces') S.mode = S.dx.mapMode[S.dx.sub] || DXMODE[S.dx.sub];   // y los del diagnóstico, en la suya
-  if (p === 'mapa' && (isEvo(S.mode) || isDx(S.mode) || isRx(S.mode) || S.page === 'diagnostico')) { S.mode = 'participacion'; $('#mode').value = S.mode; }   // al volver a Mapa se parte de la participación
+  if (p === 'socioeconomica') S.mode = S.sx.ind === 'renta' ? 'renta' : 'edu:' + S.sx.ind;   // modos propios de Socioeconómica: renta o un indicador educativo
+  if (p === 'diagnostico' && S.dx.sub !== 'cruces') S.mode = dxModeOf(S.dx.sub);   // y los del diagnóstico, en la suya
+  if (p === 'mapa' && (isEvo(S.mode) || isDx(S.mode) || isRx(S.mode) || isEd(S.mode) || S.page === 'diagnostico')) { S.mode = 'participacion'; $('#mode').value = S.mode; }   // al volver a Mapa se parte de la participación
   S.page = p; const map = layout(); renderDxNav();
-  if (map) { M.resize(); if (S.muni && !S.muni.small) refresh(true); else { if (p === 'socioeconomica') loadRx().then(render); else render(); } } else { renderDh(); renderCx(); }
+  if (map) { M.resize(); if (S.muni && !S.muni.small) refresh(true); else { if (p === 'socioeconomica') Promise.all([loadRx(), loadEd()]).then(render); else render(); } } else { renderDh(); renderCx(); }
 }
 async function loadElection(id) {
   // Generales: no hay concejales. Se oculta «Concejales» y, si se estaba en ella, se vuelve a «Mapa» (sin D'Hondt ni barrera del 5 %).
@@ -342,10 +390,10 @@ async function loadElection(id) {
   const keep = S.cumun; S.election = id; S.index = await D.index(id); S.val = await D.validation(id); S.store.setElection(id); S.muni = null; S.cumun = null; M.clear();
   if (isEvo(S.mode) && S.evo.ref === id) S.evo.ref = null;   // la de comparación pasa a ser otra
   if (keep && S.index.some(x => x[0] === keep)) { await selectMuni(keep); return; }   // al cambiar de año se conserva el municipio si existe
-  await loadRx(); render();
+  await loadRx(); await loadEd(); render();
 }
 async function init() {
-  document.querySelector('.ver').textContent = 'v20';   // marca visible: confirma que se ha cargado el JavaScript nuevo
+  document.querySelector('.ver').textContent = 'v21';   // marca visible: confirma que se ha cargado el JavaScript nuevo
   if (location.protocol === 'file:') $('#panel').innerHTML = '<p class="warn">Abre la aplicación desde un servidor local: <code>python3 -m http.server</code> y visita http://localhost:8000</p>';
   S.store = createStore(); M.init('map'); const els = await D.init(); S.els = els;   // v16: D.init registra también tipo, date y cartografía (js/convocatorias.js)
   // Un único selector. Si hay municipales y generales, se agrupan («Municipales» / «Generales»), cada grupo de la más reciente a la más antigua
@@ -361,7 +409,9 @@ async function init() {
   $('#cand').onchange = e => { S.cand = e.target.value; refresh(false); };
   $('#base').onchange = e => M.toggleBase(e.target.checked);
   // Socioeconómica: el año de renta está vinculado a las convocatorias (elegir un año abre una convocatoria de ese año; si la actual ya lo usa, no cambia)
-  $('#sx').onchange = async e => { if (e.target.id !== 'rxYear' || !e.target.value) return; const id = RX.electionFor(e.target.value, S.els, S.election, CV.tipoOf(S.election));
+  $('#sx').onchange = async e => {
+    if (e.target.id === 'sxInd') { S.sx.ind = e.target.value; S.mode = S.sx.ind === 'renta' ? 'renta' : 'edu:' + S.sx.ind; if (S.muni && !S.muni.small) refresh(false); else render(); return; }   // indicador del mapa
+    if (e.target.id !== 'rxYear' || !e.target.value) return; const id = RX.electionFor(e.target.value, S.els, S.election, CV.tipoOf(S.election));
     if (id && id !== S.election) { $('#elec').value = id; await loadElection(id); } };
   $('#cx').onchange = e => { const d = e.target.dataset;
     if (d.ax) { const sp = S.cx[d.ax]; sp[d.f] = e.target.value; if (d.f === 'kind') cxFix(sp); S.cx.note = ''; } else if (d.flt === 'incomplete') S.cx.excl = e.target.checked; renderCx(); };
@@ -377,9 +427,10 @@ async function init() {
   $('#cx').onmouseover = $('#cx').onmousemove = e => { const c = e.target.closest('[data-tip]'), tip = $('#cxTip'); if (!c) { tip.hidden = true; return; }
     tip.textContent = c.dataset.tip; tip.hidden = false; const r = $('#cxChart').getBoundingClientRect?.() || { left: 0, top: 0 }; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
   $('#cx').onmouseout = () => { $('#cxTip').hidden = true; };
-  $('#dx').onmouseout = () => { const t = $('#vrTip'); if (t && t.dataset) t.hidden = true; };
-  $('#dx').onmouseover = $('#dx').onmousemove = e => { const c = e.target.closest && e.target.closest('[data-tip]'), tip = $('#vrTip'); if (!tip || !tip.dataset) return; if (!c) { tip.hidden = true; return; }   // v20: gráfico de Voto y renta
-    tip.textContent = c.dataset.tip; tip.hidden = false; const r = $('#vrChart').getBoundingClientRect?.() || { left: 0, top: 0 }; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
+  const dxTip = () => (S.dx.sub === 'votoeducacion' ? ['#veTip', '#veChart'] : ['#vrTip', '#vrChart']);   // gráfico de Voto y renta o de Voto y educación
+  $('#dx').onmouseout = () => { const t = $(dxTip()[0]); if (t && t.dataset) t.hidden = true; };
+  $('#dx').onmouseover = $('#dx').onmousemove = e => { const c = e.target.closest && e.target.closest('[data-tip]'), [ti, ch] = dxTip(), tip = $(ti); if (!tip || !tip.dataset) return; if (!c) { tip.hidden = true; return; }
+    tip.textContent = c.dataset.tip; tip.hidden = false; const r = $(ch).getBoundingClientRect?.() || { left: 0, top: 0 }; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
   $('#toolnav').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) openTool(b.dataset.tool); };
   $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { S.tab = b.dataset.tab; render(); $('#panel').scrollTop = 0; } };
   $('#panel').onclick = $('#toolbody').onclick = $('#hx').onclick = e => { const b = e.target.closest('[data-tm]'); if (b) { S.tabs = b.dataset.tm; render(); } if (e.target.matches('[data-clear]')) { S.sel.clear(); refresh(false); } if (e.target.closest('[data-closetool]')) { S.tool = null; render(); } const inf = e.target.closest('[data-info]'); if (inf) { S.info[inf.dataset.info] = !S.info[inf.dataset.info]; render(); } const vm = e.target.closest('[data-viewmode]'); if (vm) { S.mode = vm.dataset.viewmode; $('#mode').value = S.mode; refresh(false); } const g = e.target.closest('[data-viewg]'); if (g) { S.mode = 'g:' + g.dataset.viewg; $('#mode').value = S.mode; refresh(false); } };
@@ -413,6 +464,7 @@ async function init() {
   $('#map').onclick = e => { const b = e.target.closest && e.target.closest('[data-evpick]'); if (b) evPick(b.dataset.evpick); };
   $('#dx').onkeydown = e => { const sec = e.key === 'Enter' && e.target.closest('[data-dxsec]'); if (sec) dxFocus(sec.dataset.dxsec); };
   $('#dx').onchange = e => { const t = e.target, ds = t.dataset;
+    if (t.id === 'veInd') { S.dx.edInd = t.value; if (isEd(S.mode)) S.mode = 'edu:' + t.value; refresh(false); return; }   // Voto y educación: indicador (conclusión, gráfico, mapa y Síntesis)
     if (ds.evinc) { S.ev.inc[ds.evinc] = t.checked; S.ev.incUser[ds.evinc] = true; renderDx(); return; }
     if (ds.evsel) { S.ev.sel[ds.evsel] = t.value; const r = S.ev.raw[ds.evsel].res; if (t.value && r) S.ev.sigBy[ds.evsel] = r.cands[t.value]; else delete S.ev.sigBy[ds.evsel]; renderDx(); return; }
     if ('evadd' in ds) { if (!t.value || S.ev.cmp.length >= EVD.MAX_CMP) return; const uid = 'c' + (++S.ev.seq), x = { uid, sel: {}, sigBy: {} };

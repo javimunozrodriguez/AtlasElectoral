@@ -1,0 +1,81 @@
+{
+ "anios": {
+  "2023": {
+   "fecha_referencia": "2023-01-01",
+   "cartografia": "2023",
+   "seccionado": "2023-01-01",
+   "convocatorias": [
+    "municipales-2023",
+    "generales-2023"
+   ],
+   "estados": {
+    "C": 35889,
+    "S": 573
+   },
+   "base_pequena": 894,
+   "municipios": {
+    "con_dato": 7563,
+    "sin_dato": 569
+   },
+   "generado": "2026-12-10"
+  }
+ },
+ "fuente": "INE. Censo Anual de Población (Educación y Relación con la actividad)",
+ "fuente_url": "https://www.ine.es/dynt3/inebase/es/index.htm?padre=10608",
+ "metodologia_url": "https://www.ine.es/metodologia/t20/meto_censo_poblacion_anual.pdf",
+ "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+ "universo": "Población residente de 15 y más años",
+ "clasificacion": "CNED-A adaptada por el INE, publicada por sección en 4 niveles agrupados",
+ "categorias": [
+  "Educación primaria e inferior",
+  "Primera etapa de Educación Secundaria y similar",
+  "Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior",
+  "Educación superior"
+ ],
+ "indicadores": {
+  "sup": {
+   "nombre": "Población con estudios superiores",
+   "categoria": "Educación superior"
+  },
+  "pri": {
+   "nombre": "Población con estudios de primaria o inferiores",
+   "categoria": "Educación primaria e inferior"
+  }
+ },
+ "avisos": {
+  "EDU-FUENTE": "Censo Anual de Población del INE, elaborado a partir de registros administrativos (padrón, títulos del Ministerio de Educación, censos anteriores, SEPE, matrículas y otros). El INE imputa el nivel educativo a alrededor del 1,5 % de las personas de 15 y más años.",
+  "EDU-AGRUPACION": "Por sección censal el INE solo publica cuatro niveles agrupados: «Educación primaria e inferior», «Primera etapa de Educación Secundaria y similar», «Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior» y «Educación superior». Cada indicador es una sola de esas categorías, tal como la publica el INE, dividida entre el total de la población de 15 y más años; no se suman ni se reclasifican categorías.",
+  "EDU-SUPERIOR": "«Educación superior» es la categoría agrupada del INE: incluye la formación profesional de grado superior y equivalentes, los grados universitarios, diplomaturas y licenciaturas, los másteres y especialidades sanitarias y el doctorado. No equivale a «estudios universitarios».",
+  "EDU-PRIMARIA": "«Educación primaria e inferior» es la categoría agrupada del INE: incluye a las personas analfabetas, con estudios primarios incompletos y con educación primaria. Por sección no se puede separar a quienes no tienen estudios.",
+  "EDU-EDAD": "Por sección el INE no publica la edad junto con el nivel de estudios. El porcentaje con estudios de primaria o inferiores depende, entre otros factores, de la estructura de edad de la sección: las generaciones mayores estudiaron menos, así que una sección envejecida tiende a tener un porcentaje más alto.",
+  "EDU-UNIVERSO": "El universo es la población residente de 15 y más años, no el censo electoral: incluye a personas de 15 a 17 años y a extranjeros residentes.",
+  "EDU-FECHA": "Fecha de referencia: 1 de enero de 2023, unos meses antes de las elecciones municipales (28 de mayo) y generales (23 de julio) de 2023.",
+  "EDU-BASE": "Base pequeña: menos de 100 personas de 15 y más años. Unas pocas personas cambian mucho el porcentaje. La sección no se excluye.",
+  "EDU-COBERTURA": "El INE no publica dato para unos 570 municipios de una sola sección (todos muy pequeños) ni para 5 secciones de otros municipios. Aparecen como «Sin dato en el INE» y no entran en ningún cálculo.",
+  "EDU-ECOLOGICA": "Los datos describen secciones censales, no personas. Una asociación territorial no permite inferir el comportamiento individual ni indica una relación causal."
+ },
+ "base_minima": 100,
+ "agrupacion": {
+  "nota": "Composición de cada nivel agrupado según la clasificación detallada del INE (CNED-A adaptada). Comprobada con las tablas nacionales 66596 (detalle) y 67215 (agrupado) a 1/1/2023: cada nivel agrupado es exactamente la suma de sus categorías detalladas.",
+  "Educación primaria e inferior": [
+   "Analfabetos",
+   "Estudios primarios incompletos",
+   "Educación primaria"
+  ],
+  "Primera etapa de Educación Secundaria y similar": [
+   "Primera etapa de Educación Secundaria y similar"
+  ],
+  "Segunda etapa de Educación Secundaria y Educación Postsecundaria no Superior": [
+   "Segunda etapa de educación secundaria, con orientación general",
+   "Segunda etapa de educación secundaria con orientación profesional",
+   "Educación postsecundaria no superior"
+  ],
+  "Educación superior": [
+   "Enseñanzas de formación profesional, artes plásticas y diseño y deportivas de grado superior y equivalentes",
+   "Grados universitarios de hasta 240 créditos ECTS, diplomados universitarios y equivalentes",
+   "Grados universitarios de más de 240 créditos ECTS, licenciados y equivalentes",
+   "Másteres, especialidades en Ciencias de la Salud por el sistema de residencia y similares",
+   "Doctorado universitario"
+  ]
+ }
+}

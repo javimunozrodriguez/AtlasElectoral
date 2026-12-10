@@ -320,3 +320,19 @@ body[data-view=socioeconomica] aside{display:none}
   #sx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}
   body[data-view=socioeconomica] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}
 }
+
+/* v21 · Diseño móvil. Causa del desbordamiento horizontal: la barra principal (.main-nav) tenía cinco pestañas
+   con white-space:nowrap y overflow:visible; su anchura mínima (~500 px) superaba la pantalla y ensanchaba toda la página.
+   Corrección: en pantallas estrechas las pestañas pueden pasar a una segunda línea (sin ocultar ninguna), y los bloques,
+   selectores y tablas se ajustan a su contenedor; las tablas anchas se desplazan dentro de su propio marco. */
+@media (max-width:900px){
+  .main-nav{flex-wrap:wrap;row-gap:4px}
+  .main-nav button{flex:1 1 auto;min-width:0;padding:9px 10px;margin-bottom:0}
+  #sx table,#hx table,#dx table{display:block;max-width:100%;overflow-x:auto}
+  #sx select,#dx select,#hx select{max-width:100%}
+  #sx,#dx,#hx{min-width:0;overflow-wrap:anywhere}
+  .evo-t td,.evo-t th{white-space:normal}.evo-t td.r,.evo-t th.r{white-space:nowrap}
+  .tcols{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+  .dx-flt label,.ev-add{max-width:100%;min-width:0;flex-wrap:wrap}
+  .dx-flt label select,.ev-add select{min-width:0;max-width:100%;flex:1 1 160px}
+}

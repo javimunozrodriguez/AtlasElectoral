@@ -1,7 +1,7 @@
 // Evolución entre convocatorias: interfaz (HTML). No calcula; recibe valores de js/evolucion.js.
-import { esc, n0, p1, p2, truncMark } from './ui.js?v=20';
-import { muniRow, muniDelta, levelCounts, byDate, matchOf } from './evolucion.js?v=20';
-import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=20';
+import { esc, n0, p1, p2, truncMark } from './ui.js?v=21';
+import { muniRow, muniDelta, levelCounts, byDate, matchOf } from './evolucion.js?v=21';
+import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=21';
 // v19: avisos de sección que afectan a una comparación (generales 2015: delimitación incierta y código renumerado). No cambian la categoría IoU.
 const CMP_AV = ['G15-DELIM', 'G15-RENUM'];
 export function cmpAvisos(ids, idx, cur, ref) {

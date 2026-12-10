@@ -20,6 +20,8 @@ export const MIXED_WARN = 'Se mezclan elecciones municipales y generales. Son co
 export const cartoOf = id => meta(id)?.cartografia || null;
 // v20: año de renta (Socioeconómica). Solo convocatorias desde 2015; las de un mismo año comparten el mismo fichero.
 export const rentaOf = id => meta(id)?.renta || null;
+// Nivel educativo (Socioeconómica): solo el Censo Anual de Población a 1/1/2023, vinculado a las convocatorias de 2023.
+export const educacionOf = id => meta(id)?.educacion || null;
 // v19: avisos metodológicos. Los códigos vienen de las especificaciones de generales 2011 (G11-…) y 2015 (G15-…); el pipeline los asigna
 // por convocatoria (data/elections.json «avisos»), por sección (res: muni.av = {sección: {código: [detalles]}}) o por municipio (muni.dc).
 // Son ADVERTENCIAS: ningún dato marcado se excluye, corrige o reparte.

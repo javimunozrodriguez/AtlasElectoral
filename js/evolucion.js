@@ -7,8 +7,8 @@
 //  · Sin repartos estimados entre secciones divididas o fusionadas.
 //  · v16: el orden y las parejas se deciden por la FECHA de cada convocatoria (js/convocatorias.js), no por el año; la tabla
 //    depende de las cartografías. Dos convocatorias con la misma cartografía se corresponden directamente por código.
-import { totals, pct, votesOf, sumSections } from './calc.js?v=20';
-import * as CV from './convocatorias.js?v=20';
+import { totals, pct, votesOf, sumSections } from './calc.js?v=21';
+import * as CV from './convocatorias.js?v=21';
 // Se re-exportan para no romper a quien los importaba de aquí (una línea por nombre: lo exige pipeline/build_single.py)
 export const yearOf = CV.yearOf;
 export const pairOf = CV.pairOf;

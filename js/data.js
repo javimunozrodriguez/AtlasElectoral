@@ -2,7 +2,7 @@
 // v16: la geometría se lee de data/geo/<cartografía> (compartida por todas las convocatorias que usan esa cartografía) y la
 // comparabilidad de data/comparabilidad/<cartografía_a>__<cartografía_b>. Las rutas anteriores (data/<elección>/geo y
 // data/comparabilidad/<elección_a>__<elección_b>) siguen funcionando como respaldo.
-import * as C from './convocatorias.js?v=20';
+import * as C from './convocatorias.js?v=21';
 const cache = new Map();
 const get = async url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url + ' → ' + r.status); return r.json(); })); return cache.get(url); };
 export const elections = () => get('data/elections.json').then(j => j.elections);
@@ -41,3 +41,7 @@ export const comparability = (a, b, p) => comparabilityFor(a, b, p).then(r => r.
 // (la app dice que los datos no están generados; nunca se sustituyen por los de otro año).
 export const rentaIndex = () => get('data/renta/index.json').catch(() => null);
 export const renta = (year, p) => get(`data/renta/${year}/${p}.json`).catch(() => null);
+// Socioeconómica · educación (data/educacion/<año>/<prov>.json, pipeline/build_educacion.py): { s: secciones, m: filas municipales del INE }.
+// Sin índice o sin fichero: null (la app dice que los datos no están generados; nunca se sustituyen por los de otro año).
+export const educacionIndex = () => get('data/educacion/index.json').catch(() => null);
+export const educacion = (year, p) => get(`data/educacion/${year}/${p}.json`).catch(() => null);

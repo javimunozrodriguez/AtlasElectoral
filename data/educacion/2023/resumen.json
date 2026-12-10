@@ -1,0 +1,423 @@
+{
+ "anio": 2023,
+ "fecha_referencia": "2023-01-01",
+ "fuente": "INE. Censo Anual de Población (Educación y Relación con la actividad)",
+ "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+ "universo": "Población residente de 15 y más años",
+ "cartografia": "2023",
+ "seccionado": "2023-01-01",
+ "convocatorias": [
+  "municipales-2023",
+  "generales-2023"
+ ],
+ "estados": {
+  "C": 35889,
+  "S": 573
+ },
+ "base_pequena": 894,
+ "por_provincia": {
+  "01": {
+   "C": 240
+  },
+  "02": {
+   "C": 294
+  },
+  "03": {
+   "C": 1234,
+   "S": 2
+  },
+  "04": {
+   "C": 459
+  },
+  "05": {
+   "C": 276,
+   "S": 35
+  },
+  "06": {
+   "C": 553
+  },
+  "07": {
+   "C": 670
+  },
+  "08": {
+   "C": 3638,
+   "S": 4
+  },
+  "09": {
+   "S": 77,
+   "C": 505
+  },
+  "10": {
+   "C": 412
+  },
+  "11": {
+   "C": 926
+  },
+  "12": {
+   "C": 440,
+   "S": 4
+  },
+  "13": {
+   "C": 420
+  },
+  "14": {
+   "C": 621
+  },
+  "15": {
+   "C": 886
+  },
+  "16": {
+   "C": 276,
+   "S": 34
+  },
+  "17": {
+   "C": 536
+  },
+  "18": {
+   "C": 672
+  },
+  "19": {
+   "C": 305,
+   "S": 95
+  },
+  "20": {
+   "C": 547,
+   "S": 1
+  },
+  "21": {
+   "C": 371
+  },
+  "22": {
+   "C": 281,
+   "S": 5
+  },
+  "23": {
+   "C": 507
+  },
+  "24": {
+   "C": 446,
+   "S": 1
+  },
+  "25": {
+   "C": 387,
+   "S": 1
+  },
+  "26": {
+   "C": 309,
+   "S": 34
+  },
+  "27": {
+   "C": 279
+  },
+  "28": {
+   "C": 4479
+  },
+  "29": {
+   "C": 1084
+  },
+  "30": {
+   "C": 1223
+  },
+  "31": {
+   "C": 559,
+   "S": 19
+  },
+  "32": {
+   "C": 257
+  },
+  "33": {
+   "C": 832
+  },
+  "34": {
+   "S": 27,
+   "C": 248
+  },
+  "35": {
+   "C": 713,
+   "S": 2
+  },
+  "36": {
+   "C": 727
+  },
+  "37": {
+   "C": 513,
+   "S": 19
+  },
+  "38": {
+   "C": 681
+  },
+  "39": {
+   "C": 460
+  },
+  "40": {
+   "C": 240,
+   "S": 36
+  },
+  "41": {
+   "C": 1364
+  },
+  "42": {
+   "C": 146,
+   "S": 70
+  },
+  "43": {
+   "C": 539,
+   "S": 3
+  },
+  "44": {
+   "C": 244,
+   "S": 40
+  },
+  "45": {
+   "C": 529,
+   "S": 1
+  },
+  "46": {
+   "C": 1820,
+   "S": 3
+  },
+  "47": {
+   "C": 542,
+   "S": 23
+  },
+  "48": {
+   "C": 933
+  },
+  "49": {
+   "C": 311,
+   "S": 8
+  },
+  "50": {
+   "C": 855,
+   "S": 29
+  },
+  "51": {
+   "C": 56
+  },
+  "52": {
+   "C": 44
+  }
+ },
+ "municipios": {
+  "con_dato": 7563,
+  "sin_dato": 569
+ },
+ "secciones_ine_sin_usar": 0,
+ "entradas": {
+  "tablas": [
+   {
+    "fichero": "66637.csv",
+    "sha256": "2cbbf353dbc73773c328ebc931ab2ea82fefb556ced777f5d02379beab9fe945"
+   },
+   {
+    "fichero": "66641.csv",
+    "sha256": "85c50a853c746a5b8eae4c1f1b3ad276b5f2c418ad280c45dddec43b123bc747"
+   },
+   {
+    "fichero": "66645.csv",
+    "sha256": "b12e2644cbb29cd8fedb4178f6274be8d6d306350a404d9ec41b58f0e0ee451c"
+   },
+   {
+    "fichero": "66649.csv",
+    "sha256": "d696dd1d226bbd5fa6afa4f984b1cc5dee1894c905fd497e28b0130708e0f9c8"
+   },
+   {
+    "fichero": "66653.csv",
+    "sha256": "ef9e8bee1d6222cb3c971b1f815f456c396f9b32e698922c20a5a33b87e0a181"
+   },
+   {
+    "fichero": "66657.csv",
+    "sha256": "ad4246225e76f5e9b2818be020b33350dca622aa6b93f897cc46fd34d38a9887"
+   },
+   {
+    "fichero": "66661.csv",
+    "sha256": "38951ead914d5a1ef533a4be845128bc0eb1423a317983a6b6edd32dd554d720"
+   },
+   {
+    "fichero": "66665.csv",
+    "sha256": "c772a1bdeb53ecbdeeec35f6719e2a90b76d5674793c496c96903ea6764c6099"
+   },
+   {
+    "fichero": "66669.csv",
+    "sha256": "ded33c0623d3d896a2b359ba90823e071583df3a23193fb1538ef3ac18f9703f"
+   },
+   {
+    "fichero": "66673.csv",
+    "sha256": "a3c7e1c482893210022d6989432f6e46d9c7aec28b4732e759ca15f99e2b89bf"
+   },
+   {
+    "fichero": "66677.csv",
+    "sha256": "006da1d16fe46b22dbfbe486f01d7ea92be3051dd1d3269cb5cf591c9fb04631"
+   },
+   {
+    "fichero": "66681.csv",
+    "sha256": "20ce4be6e20bf1c4f7233a90b93dc82f32737b0d9b38dc1ab89bb491e286623b"
+   },
+   {
+    "fichero": "66685.csv",
+    "sha256": "3e271243d7839ed6f0a16d467abb1df84a7b2a39a093af4a6774945969ab950c"
+   },
+   {
+    "fichero": "66689.csv",
+    "sha256": "639c311906195c48ec5d90c65cb02066b2d8e1f92deee04cfdf2bd10b9fa2fab"
+   },
+   {
+    "fichero": "66693.csv",
+    "sha256": "9c2670fb7d5e4a159af61e717a088f44ddc92d2c4a195f827d7a1bfef8c94446"
+   },
+   {
+    "fichero": "66697.csv",
+    "sha256": "3fcef36e44d0143b408759f53d72f2d86e8649841e119102f4b7d0dbaddc1e4c"
+   },
+   {
+    "fichero": "66701.csv",
+    "sha256": "cff45c83ed41342e1b7adfc692b09b7a68aff0928f1f55a99346d4a76c71e339"
+   },
+   {
+    "fichero": "66705.csv",
+    "sha256": "f6d7b80ec40a552f1ab97b1e05c08e5f3998e319dcbd21fd66db7f74375c8980"
+   },
+   {
+    "fichero": "66709.csv",
+    "sha256": "dbb11f8b5122251ba768ed776de4e84acef97519c66068809ab43efb95a645c7"
+   },
+   {
+    "fichero": "66713.csv",
+    "sha256": "fe6ae2925d4e6ec9a7187f2b9f98d85421140014b432cb949286f403bfc57948"
+   },
+   {
+    "fichero": "66717.csv",
+    "sha256": "884f987513d2ac6f6a9f2f9e6870563027ba005e2e4a51489100d6115ba6028a"
+   },
+   {
+    "fichero": "66721.csv",
+    "sha256": "d2a95a39c9f42fee8aa72650efb6109e3b73847e34e7b4130f7941a6c1cea54e"
+   },
+   {
+    "fichero": "66725.csv",
+    "sha256": "82bc72876c47ca4edf24c2d4f73347936325fdd0230f7cdfab97cc77257e428a"
+   },
+   {
+    "fichero": "66729.csv",
+    "sha256": "ec0c5712671804b1074be0aebace871c8434a35813b76804ca371d1ff9150e1f"
+   },
+   {
+    "fichero": "66733.csv",
+    "sha256": "8acc51c53b863fb7a234c7ab4fadc39e2785b4a50c13800c1dc7d4780313beeb"
+   },
+   {
+    "fichero": "66737.csv",
+    "sha256": "b5abb63a62a37ae146428a10f4ddb61116debae0527e1e8d7a6cb964740b4322"
+   },
+   {
+    "fichero": "66741.csv",
+    "sha256": "5c225432339ae065eac8520a6bd08c9f464c9fdb4ce399ed627ee29f2f1dcd88"
+   },
+   {
+    "fichero": "66745.csv",
+    "sha256": "b970c7476e363b4175375efaeba1a16b30cadb448ec8870a6714baed1d8f5e60"
+   },
+   {
+    "fichero": "66749.csv",
+    "sha256": "c3aedff5b25a2edf1795c08adb36fde49a0349534abaa15e2ce6b62859173535"
+   },
+   {
+    "fichero": "66753.csv",
+    "sha256": "867f068cf644e2d00a39d4645ff477a644be1abe596e1fcba91959469adf9625"
+   },
+   {
+    "fichero": "66757.csv",
+    "sha256": "c315c95babe5c19daa8f19de0c11dd0cc080353eb8a00d040e0ce93ddf401d63"
+   },
+   {
+    "fichero": "66761.csv",
+    "sha256": "3d3941d2a91b76074a0bb82dbaaabb36a87de968bab76f840f02e0129983b506"
+   },
+   {
+    "fichero": "66765.csv",
+    "sha256": "4c6bc3bb0810bd40a0ebd71ecaad53c1181a0d1974529cccd4686f8c051d345d"
+   },
+   {
+    "fichero": "66769.csv",
+    "sha256": "26e21d2fa9f2776faef2f127584898b3ead6f8d6798c85b76973a862fce8053f"
+   },
+   {
+    "fichero": "66773.csv",
+    "sha256": "2a88ea32dd07981273bf78b5dc74edf4edda3bd79680d5e4c3fd1bebfb635434"
+   },
+   {
+    "fichero": "66777.csv",
+    "sha256": "f046b0e09e499a4e174ecde7f02a93d242c22092c021064e8756db8c04f9bdef"
+   },
+   {
+    "fichero": "66781.csv",
+    "sha256": "96b1c3a398b4eda669379e20dba5aa9aecae0e2e200beffa06fdf5aa25a6eab1"
+   },
+   {
+    "fichero": "66785.csv",
+    "sha256": "d81e18b642786aab9a4b5652de2bd50066e93928249e155fa790dcd12293fe3a"
+   },
+   {
+    "fichero": "66789.csv",
+    "sha256": "607b0ae32d4b499c4c5abf62c29f3e8f88a3138ca3955bbf6e8bbb90aec94216"
+   },
+   {
+    "fichero": "66793.csv",
+    "sha256": "84c9f5c2f4743ed0cc233379e25e478f56d12a697e03af61ea7b80700382b295"
+   },
+   {
+    "fichero": "66797.csv",
+    "sha256": "5c66b50f5bd595194ccb6ca02e49ed660daa33066627d277a46dbbd00cd83b2f"
+   },
+   {
+    "fichero": "66801.csv",
+    "sha256": "f5bb598e408a521a44068bd5acc9296eeaf68c830d417eab1ca9f915e738a0bf"
+   },
+   {
+    "fichero": "66805.csv",
+    "sha256": "c48ef6931cc0c3eacc0b3c9ad99e04685459dd07185aeed8a99e9ca25070646b"
+   },
+   {
+    "fichero": "66809.csv",
+    "sha256": "939153f8f1aa7cae3360cbbb624ffcad28ea947adb4a7fa7a2045489ceb06305"
+   },
+   {
+    "fichero": "66813.csv",
+    "sha256": "ba485b998d12c6f4d05a141e49b7397c8e94fc879fbb810325b39409ba743ba1"
+   },
+   {
+    "fichero": "66817.csv",
+    "sha256": "3a6d8b509a1c64db71e396bb5113ccaa51865d67aefc9b7058ca0934d19e663d"
+   },
+   {
+    "fichero": "66821.csv",
+    "sha256": "fb456fe3ed8a9771b0cfaf150f21bada84121ef539ac2853b7b11c7745ab29e1"
+   },
+   {
+    "fichero": "66825.csv",
+    "sha256": "bb8abb905c7de2e7baf5717c8322c016283abb3b76039b8565163478298448f5"
+   },
+   {
+    "fichero": "66829.csv",
+    "sha256": "2ebdf697d8e3bbde85adc1f26c1bd3e0a9210f7bde3b0a7c087adee5d7ae2fdb"
+   },
+   {
+    "fichero": "66833.csv",
+    "sha256": "8dc663d44381c8dbcd71c8c8bdd12d7ad65aa9dbed8c751a55b95a164e0ebc08"
+   },
+   {
+    "fichero": "66837.csv",
+    "sha256": "5fabb0c3c2f884b26e48ef55613c6f120a91f35aa5518219a430b55834d2a956"
+   },
+   {
+    "fichero": "66841.csv",
+    "sha256": "53ac26549401c340be0f7de833b7ca1c50a7e599a894262951000c885daf7be1"
+   }
+  ],
+  "correspondencia": {
+   "fichero": "correspondencia_2023.json",
+   "sha256": "79662824110d70b69d12d05454c2f8eb55cffa831b5ddbe76530e88f2fef7065"
+  }
+ },
+ "generado": "2026-12-10"
+}
