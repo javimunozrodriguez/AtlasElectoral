@@ -18,6 +18,8 @@ export const hasConcejales = id => tipoOf(id) !== 'generales';
 export const mixedTypes = ids => new Set((ids || []).map(tipoOf)).size > 1;
 export const MIXED_WARN = 'Se mezclan elecciones municipales y generales. Son convocatorias distintas: el censo no es el mismo (en las generales votan también los residentes en el extranjero, el C.E.R.A., que aquí se excluye de municipios y secciones; en las municipales votan los extranjeros de la UE y de países con convenio), y cambian las candidaturas, la campaña y la movilización. Las diferencias de porcentaje entre ambas no miden un cambio de apoyo a la misma opción, y la participación de unas y otras no es directamente comparable.';
 export const cartoOf = id => meta(id)?.cartografia || null;
+// v20: año de renta (Socioeconómica). Solo convocatorias desde 2015; las de un mismo año comparten el mismo fichero.
+export const rentaOf = id => meta(id)?.renta || null;
 // v19: avisos metodológicos. Los códigos vienen de las especificaciones de generales 2011 (G11-…) y 2015 (G15-…); el pipeline los asigna
 // por convocatoria (data/elections.json «avisos»), por sección (res: muni.av = {sección: {código: [detalles]}}) o por municipio (muni.dc).
 // Son ADVERTENCIAS: ningún dato marcado se excluye, corrige o reparte.

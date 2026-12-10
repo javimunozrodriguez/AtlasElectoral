@@ -7,9 +7,10 @@
 //    (ponderadas por los votos válidos de cada sección). Destacada = al menos CRIT.z desviaciones típicas.
 //  · Nada de concejales, D'Hondt ni barreras: eso vive solo en «Concejales».
 //  · Proximidad electoral = cercanía de porcentajes. No se interpreta como transferencia de votos.
-import { totals, pct, votesOf, resultRows } from './calc.js?v=19';
-import { profile } from './territorio.js?v=19';
-import { regression } from './cruce.js?v=19';
+import { totals, pct, votesOf, resultRows } from './calc.js?v=20';
+import { profile } from './territorio.js?v=20';
+import { regression } from './cruce.js?v=20';
+import { analyzeVR } from './votorenta.js?v=20';
 
 // Umbrales y convenciones (un único lugar). z: desviaciones típicas; thr: puntos porcentuales (ajustable por el usuario);
 // rMod / rFuerte: convención de Cohen para |r|; minSecs: por debajo, los indicadores territoriales se marcan como poco fiables.
@@ -136,7 +137,7 @@ const fp = (v, d = 1) => v == null ? '—' : v.toLocaleString('es-ES', { minimum
 const fn = v => Math.round(v).toLocaleString('es-ES');
 const ord = n => n + '.ª';
 export function sintesis(D, crit = CRIT) {
-  const { SIT, SX, IMP, COMP, PA, m, secLabel, name } = D, out = [], att = [];
+  const { SIT, SX, IMP, COMP, PA, VR, m, secLabel, name } = D, out = [], att = [];
   if (SIT.na) return { items: [], att: [] };
   const s = SIT.sel;
   // ¿Posición?
@@ -172,6 +173,14 @@ export function sintesis(D, crit = CRIT) {
       ind: [`Diferencia municipal con ${n.siglas}: ${fp(Math.abs(n.dp), 2)} puntos (${fn(Math.abs(n.dv))} votos).`, t ? `Competidora directa más frecuente en las secciones (inmediatamente por delante o por detrás): ${t.siglas}, en ${t.adj} de ${t.n} secciones.` : ''].filter(Boolean),
       it: [`${COMP.closeMuni.length ? `De las candidaturas inmediatamente por delante y por detrás en el municipio, ${COMP.closeMuni.map(r => r.siglas).join(' y ')} ${COMP.closeMuni.length > 1 ? 'están' : 'está'} a ${fp(COMP.thr, 0)} puntos o menos.` : `Las candidaturas inmediatamente por delante y por detrás están a más de ${fp(COMP.thr, 0)} puntos a escala municipal.`} Proximidad de porcentajes no significa intercambio de votos: los datos agregados no permiten conocer el comportamiento individual.`] });
   }
+  // ¿Renta y voto? (v20, Diagnóstico › Voto y renta): misma conclusión, en versión breve
+  if (VR) {
+    const fpe = v => Math.round(v).toLocaleString('es-ES') + ' €';
+    out.push({ id: 'renta', q: '¿Cómo se relaciona su voto con la renta de las secciones?',
+      obs: VR.year ? [`Renta neta media por persona de ${VR.year} (INE). Secciones con renta válida y resultados: ${VR.n} (${VR.nP} con cautela). Sin renta válida: ${VR.fuera.N + VR.fuera.A + VR.fuera.S + VR.fuera.X}.`] : ['Esta convocatoria no tiene datos de renta.'],
+      ind: VR.na ? [] : [`r de Pearson = ${fp(VR.r, 2)} (relación ${VR.strength}). Tercio de menor renta (hasta ${fpe(VR.low.max)}): ${fp(VR.low.pct)} %; tercio de mayor renta (desde ${fpe(VR.high.min)}): ${fp(VR.high.pct)} %.`],
+      it: [VR.short + (VR.na ? '' : ' Es una asociación entre secciones, no entre personas.')] });
+  }
   // ¿Qué mirar con más detalle?
   if (m.diff) att.push('Los totales oficiales del municipio (fichero 05) no coinciden con la suma de sus mesas: la situación municipal usa los oficiales y el análisis territorial, la suma de mesas.');
   if (m.al) att.push('Advertencia de alineación territorial (2007): la cartografía de este municipio no coincide con la de 2011.');
@@ -186,11 +195,12 @@ export function sintesis(D, crit = CRIT) {
 }
 
 // ---------------------------------------------------------------- Todo el diagnóstico de una candidatura (lo usa la interfaz y la síntesis)
-export function diagnose({ m, cands, cod, groupOf, groups, rival = null, thr = CRIT.thr, secLabel = id => id, crit = CRIT }) {
+export function diagnose({ m, cands, cod, groupOf, groups, rival = null, thr = CRIT.thr, secLabel = id => id, crit = CRIT, renta = null }) {   // renta (v20): { year, data } o null
   const SIT = situacion(m, cands, cod, groupOf, groups);
   if (SIT.na) return { SIT, na: true };
   const secs = m.s || {}, offCods = Object.keys(m.off || {}), SX = secciones(secs, [cod], crit), IMP = SX.na ? { na: true } : implantacion(secs, offCods, cod, SX);
   const COMP = competencia(secs, m, cands, cod, SIT, rival, thr, crit), PA = SX.na ? null : partAssoc(secs, [cod]);
-  const SYN = sintesis({ SIT, SX, IMP, COMP, PA, m, secLabel, name: cands[cod] || cod }, crit);
-  return { na: false, SIT, SX, IMP, COMP, PA, SYN, cod, name: cands[cod] || cod };
+  const VR = renta ? analyzeVR({ secs, cods: [cod], name: cands[cod] || cod, renta }) : null, VRP = renta ? analyzeVR({ secs, renta, measure: 'part' }) : null;
+  const SYN = sintesis({ SIT, SX, IMP, COMP, PA, VR, m, secLabel, name: cands[cod] || cod }, crit);
+  return { na: false, SIT, SX, IMP, COMP, PA, VR, VRP, SYN, cod, name: cands[cod] || cod };
 }

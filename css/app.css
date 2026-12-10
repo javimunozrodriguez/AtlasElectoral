@@ -305,3 +305,18 @@ body[data-view=diagnostico] aside{display:none}
 .ev-k.nd{background:#fff;border:1.8px solid var(--mut);position:relative}.ev-k.cautm{background:#fff;border:2.5px solid var(--ink)}
 .ev-cmp td.na{color:var(--mut)}.ev-cmp td{vertical-align:top}.ev-det{margin-top:8px}.ev-det summary{cursor:pointer;color:var(--mut)}
 #dx .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Socioeconómica (v20): misma disposición que el Histórico (mapa a la izquierda, panel propio a la derecha) */
+body[data-view=socioeconomica] .main-nav [data-view=socioeconomica]{background:var(--red);border-color:var(--red);color:#fff}
+body[data-view=socioeconomica] main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body[data-view=socioeconomica] aside{display:none}
+#sx{min-width:0;min-height:0;overflow:auto;padding:14px 20px 20px;background:var(--card);border-left:1px solid var(--line)}#sx[hidden]{display:none}
+#sx .tool{border:0;padding:0;margin:0}#sx .tool-t{font-size:21px;font-weight:800;letter-spacing:-.015em;text-decoration:none}
+#sx .tool-t::before{content:"";display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--red);margin-right:9px;vertical-align:3px}
+#sx select{max-width:100%}
+.lv-A{background:#eee;border:1px dotted #555}.lv-S{background:#eee}
+@media (max-width:900px){
+  body[data-view=socioeconomica] main{grid-template-columns:1fr;grid-template-rows:minmax(280px,46vh) auto}
+  #sx{border-left:0;border-top:1px solid var(--line);padding:10px 12px 14px}
+  body[data-view=socioeconomica] #map .legend{margin-bottom:28px;max-width:calc(100vw - 30px)}
+}

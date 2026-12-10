@@ -2,7 +2,7 @@
 // v16: la geometría se lee de data/geo/<cartografía> (compartida por todas las convocatorias que usan esa cartografía) y la
 // comparabilidad de data/comparabilidad/<cartografía_a>__<cartografía_b>. Las rutas anteriores (data/<elección>/geo y
 // data/comparabilidad/<elección_a>__<elección_b>) siguen funcionando como respaldo.
-import * as C from './convocatorias.js?v=19';
+import * as C from './convocatorias.js?v=20';
 const cache = new Map();
 const get = async url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url + ' → ' + r.status); return r.json(); })); return cache.get(url); };
 export const elections = () => get('data/elections.json').then(j => j.elections);
@@ -37,3 +37,7 @@ export async function comparabilityFor(view, other, p) {
 }
 // Formato anterior (a = antigua, b = reciente): solo la tabla
 export const comparability = (a, b, p) => comparabilityFor(a, b, p).then(r => r.table);
+// v20 · Socioeconómica: renta por año (data/renta/<año>/<prov>.json, pipeline/build_renta.py). Sin índice o sin fichero: null
+// (la app dice que los datos no están generados; nunca se sustituyen por los de otro año).
+export const rentaIndex = () => get('data/renta/index.json').catch(() => null);
+export const renta = (year, p) => get(`data/renta/${year}/${p}.json`).catch(() => null);

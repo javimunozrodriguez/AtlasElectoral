@@ -4,6 +4,7 @@
  "tipo": "municipales",
  "date": "2015-05-24",
  "cartografia": "2015",
+ "renta": "2015",
  "fuente_fecha": "fichero 02041505.DAT, posiciones 13-20",
  "suffix": "041505",
  "files": {

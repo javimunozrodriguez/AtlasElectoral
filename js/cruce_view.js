@@ -1,28 +1,30 @@
 // Diagnóstico › Cruces (antes «Análisis» y, antes, «Cruce»): HTML + gráfico de dispersión en SVG (sin librerías). Recibe los datos ya calculados por js/cruce.js.
-import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=19';
-import { esc, n0, secLabel } from './ui.js?v=19';
+import { KINDS, MEASURES, hasMeasure, WIN_NONE } from './cruce.js?v=20';
+import { esc, n0, secLabel } from './ui.js?v=20';
 const f = (v, d = 2) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }), sig = v => v.toLocaleString('es-ES', { maximumSignificantDigits: 5 });
-const val = (v, u) => u === 'n' ? n0(v) : u === '%' ? f(v, 2) + ' %' : f(v, 3);
+const val = (v, u) => u === 'n' ? n0(v) : u === 'eur' ? n0(v) + ' €' : u === '%' ? f(v, 2) + ' %' : f(v, 3);
 const PAL = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#6a3d9a'], GREY = '#9aa6b6';
 const niceStep = (range, n) => { const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
 const ticks = (lo, hi, n = 5) => { const step = niceStep(hi - lo, n), t = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(12)); return { t, step }; };
 const tf = (v, step) => v.toLocaleString('es-ES', { maximumFractionDigits: Math.max(0, -Math.floor(Math.log10(step))) });
 const dom = a => { let lo = Math.min(...a), hi = Math.max(...a); const pad = hi === lo ? (Math.abs(lo) * 0.05 || 1) : (hi - lo) * 0.05; return [lo - pad, hi + pad]; };
 
+// v20: también lo usa Diagnóstico › Voto y renta (p.cau = renta con cautela; unidad 'eur')
 function chart(D, color) {
   const W = 720, H = 440, m = { l: 74, r: 22, t: 14, b: 58 }, pw = W - m.l - m.r, ph = H - m.t - m.b, P = D.points;
   if (!P.length) return '<div class="cx-empty">No hay secciones con datos válidos para estas dos variables y estos filtros.</div>';
   const [x0, x1] = dom(P.map(p => p.x)), [y0, y1] = dom(P.map(p => p.y)), sx = v => m.l + (v - x0) / (x1 - x0) * pw, sy = v => m.t + ph - (v - y0) / (y1 - y0) * ph;
   const tx = ticks(x0, x1), ty = ticks(y0, y1), r = D.reg, fs = l => l.length > 52 ? 10.5 : 12;
-  const line = r.ok ? `<line x1="${sx(x0).toFixed(1)}" y1="${sy(r.intercept + r.slope * x0).toFixed(1)}" x2="${sx(x1).toFixed(1)}" y2="${sy(r.intercept + r.slope * x1).toFixed(1)}" class="reg" clip-path="url(#cxclip)"/>` : '';
-  return `<svg class="cx-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de dispersión: ${esc(D.ay.label)} frente a ${esc(D.ax.label)}"><defs><clipPath id="cxclip"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>
+  const line = r.ok ? `<line x1="${sx(x0).toFixed(1)}" y1="${sy(r.intercept + r.slope * x0).toFixed(1)}" x2="${sx(x1).toFixed(1)}" y2="${sy(r.intercept + r.slope * x1).toFixed(1)}" class="reg" clip-path="url(#${D.clip || 'cxclip'})"/>` : '';
+  return `<svg class="cx-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de dispersión: ${esc(D.ay.label)} frente a ${esc(D.ax.label)}"><defs><clipPath id="${D.clip || 'cxclip'}"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>
   ${tx.t.map(v => `<line x1="${sx(v).toFixed(1)}" y1="${m.t}" x2="${sx(v).toFixed(1)}" y2="${m.t + ph}" class="grid"/><text x="${sx(v).toFixed(1)}" y="${m.t + ph + 18}" text-anchor="middle">${tf(v, tx.step)}</text>`).join('')}
   ${ty.t.map(v => `<line x1="${m.l}" y1="${sy(v).toFixed(1)}" x2="${m.l + pw}" y2="${sy(v).toFixed(1)}" class="grid"/><text x="${m.l - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${tf(v, ty.step)}</text>`).join('')}
   <rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" class="frame"/>
-  <g clip-path="url(#cxclip)">${P.map((p, i) => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.2" fill="${color(p.w)}" data-pt="${i}" data-tip="${esc(`${secLabel(p.id)}\n${D.ax.label}: ${val(p.x, D.ax.unit)}\n${D.ay.label}: ${val(p.y, D.ay.unit)}`)}"/>`).join('')}</g>${line}
+  <g clip-path="url(#${D.clip || 'cxclip'})">${P.map((p, i) => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.2" fill="${color(p.w)}"${p.cau ? ' stroke="#d98b00" stroke-width="2.2" class="cau"' : ''} data-pt="${i}" data-tip="${esc(`${secLabel(p.id)}\n${D.ax.label}: ${val(p.x, D.ax.unit)}\n${D.ay.label}: ${val(p.y, D.ay.unit)}${p.cau ? '\nRenta con cautela (límites ligeramente distintos)' : ''}`)}"/>`).join('')}</g>${line}
   <text x="${m.l + pw / 2}" y="${H - 12}" text-anchor="middle" class="al" style="font-size:${fs(D.ax.label)}px">${esc(D.ax.label)}</text>
   <text transform="rotate(-90 18 ${m.t + ph / 2})" x="18" y="${m.t + ph / 2}" text-anchor="middle" class="al" style="font-size:${fs(D.ay.label)}px">${esc(D.ay.label)}</text></svg>`;
 }
+export const scatter = chart;   // alias para Voto y renta
 const axisCtl = (key, sp, ctx, S) => { const cm = hasMeasure(sp.kind);
   return `<fieldset class="axis"><legend>Eje ${key.toUpperCase()}</legend><select data-ax="${key}" data-f="kind" aria-label="Variable del eje ${key.toUpperCase()}">${KINDS.map(([k, l]) => `<option value="${k}" ${k === sp.kind ? 'selected' : ''}>${l}</option>`).join('')}</select>
   ${sp.kind === 'cand' ? `<select data-ax="${key}" data-f="cod">${ctx.candList.map(c => `<option value="${c.cod}" ${c.cod === sp.cod ? 'selected' : ''}>${esc(c.siglas)}</option>`).join('')}</select>` : ''}

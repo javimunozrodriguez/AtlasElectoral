@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import assert from 'node:assert/strict';
 const seen = []; let blocked = new Set();
 globalThis.fetch = async u => { seen.push(u); const f = String(u).split('?')[0], ok = !blocked.has(f) && fs.existsSync(f); return { ok, status: ok ? 200 : 404, json: async () => JSON.parse(fs.readFileSync(f)) }; };
-const C = await import('../js/convocatorias.js?v=19'), E = await import('../js/evolucion.js?v=19');
+const C = await import('../js/convocatorias.js?v=20'), E = await import('../js/evolucion.js?v=20');
 const J = f => JSON.parse(fs.readFileSync(f));
 
 // 1. Metadatos: toda convocatoria lleva tipo, fecha (de los ficheros 02) y cartografía registrada
@@ -41,7 +41,7 @@ C.register(els, cartos); assert.deepEqual(els.map(e => C.shortOf(e.id)), ['2023'
 C.register([], []); assert.deepEqual(C.pairOf('municipales-2023', 'municipales-2007'), ['municipales-2007', 'municipales-2023']); assert.equal(C.cartoOf('municipales-2023'), null);
 
 // 3. Correspondencia identidad (misma cartografía)
-const D = await import('../js/data.js?v=19');
+const D = await import('../js/data.js?v=20');
 const idx = E.matchIndex(D.IDENTITY, true); assert.deepEqual(E.matchOf(idx, '0905901001'), { other: '0905901001', iou: 1, lvl: 'C' });
 
 // 4. Carga real con data.js: geometría compartida, comparabilidad por cartografía y respaldos

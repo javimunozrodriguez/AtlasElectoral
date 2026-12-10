@@ -1,11 +1,15 @@
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
-import { esc, n0, p2, secLabel } from './ui.js?v=19';
-import { CATS, CRIT, strength } from './diagnostico.js?v=19';
-import { ECRIT, LV } from './diag_evolucion.js?v=19';
-import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=19';
+import { esc, n0, p2, secLabel } from './ui.js?v=20';
+import { CATS, CRIT, strength } from './diagnostico.js?v=20';
+import { ECRIT, LV } from './diag_evolucion.js?v=20';
+import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=20';
+import { scatter } from './cruce_view.js?v=20';
+import { regression } from './cruce.js?v=20';
+import { VCRIT } from './votorenta.js?v=20';
+import { AVISO_ECOLOGICA, AVISO_EUROS } from './renta.js?v=20';
 
-export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
+export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['votorenta', 'Voto y renta'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 export const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
 export const CAT_ORDER = ['fd', 'enc', 'med', 'deb', 'dd'];
 const f = (v, d = 2) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -143,6 +147,7 @@ function sintesis(S, R) {
       <li>Concentración del volumen: secciones que reúnen la mitad de sus votos, comparadas con las que reúnen la mitad de los votos válidos.</li>
       <li>Proximidad: diferencia de porcentajes a escala municipal y candidaturas que van justo por delante o por detrás en cada sección. Margen de proximidad: ${f(S.dx.thr, 1)} puntos (ajustable en Competitividad).</li>
       <li>Asociación con la participación: r de Pearson entre secciones; |r| ≥ ${CRIT.rMod} moderada y ≥ ${CRIT.rFuerte} fuerte (convención de Cohen). Una correlación entre secciones no permite conclusiones sobre electores individuales (falacia ecológica).</li>
+      <li>Renta y voto: misma conclusión que en Voto y renta (r de Pearson entre secciones con renta C o P; tercios de renta; al menos ${VCRIT.minSecs} secciones). Es una asociación entre secciones, no una relación causal ni individual.</li>
       <li>Aspectos señalados: discrepancias de origen, pocas secciones, fortalezas con poco volumen, debilidades en secciones con mucho electorado, distancia corta con la candidatura inmediatamente anterior o posterior y asociación con la participación.</li></ul></section>${sources(R)}`;
 }
 
@@ -246,7 +251,34 @@ function evolucion(S, R) {
       <p><b>Municipios con alerta de alineación (2007)</b> y de menos de 250 habitantes quedan fuera de la serie en esa convocatoria.</p>`, 'Cómo se calcula')}${sources(R)}`;
 }
 
-const VIEWS = { situacion, fortalezas, competitividad, evolucion, sintesis };
+
+// ------------------------------------------------------------------ Voto y renta (v20): % de voto de la candidatura frente a la renta de las secciones
+function votorenta(S, R) {
+  const V = R.VR, P = R.VRP;
+  const h = head(S, R, 'Voto y renta');
+  if (!V) return h + '<p class="mut">Sin datos de renta.</p>';
+  const nd = V.fuera.N + V.fuera.A + V.fuera.S + V.fuera.X;
+  const counts = V.year ? `<p class="mut">Renta neta media por persona de ${V.year} (INE, euros corrientes), la que corresponde a ${esc(S.elLabel)}. Secciones analizadas: <b data-vr="n">${n0(V.n)}</b> con renta directa (C: ${n0(V.nC)}) o con cautela (P: ${n0(V.nP)}). Fuera del análisis por no tener renta válida: ${n0(nd)} (sin correspondencia territorial ${n0(V.fuera.N)}, valor asignado por el INE ${n0(V.fuera.A)}, sin dato del INE ${n0(V.fuera.S + V.fuera.X)})${V.sinRes ? `; sin votos válidos: ${n0(V.sinRes)}` : ''}.</p>` : '';
+  const concl = `<section class="card vr-concl"><h3>Conclusión</h3><p class="vr-main" data-vr="concl" data-cls="${V.na || V.cls}">${esc(V.long)}</p>${V.na ? '' : `<p>${esc(V.quant)}</p>`}
+    ${V.na ? '' : `<p class="mut">Intensidad de la relación: ${esc(V.strength)} (r = ${f(V.r)}; Spearman ρ = ${V.sp.ok ? f(V.sp.rho) : '—'}).${V.sens === 'cambia' ? ' <b>Sin las secciones con cautela (P) la conclusión sería otra:</b> tómala con prudencia.' : V.sens === 'igual' ? ' Sin las secciones con cautela (P) la conclusión es la misma.' : ''}</p>`}
+    ${counts}<p class="warn">⚠ ${esc(AVISO_ECOLOGICA)} La renta no explica por sí sola el voto: otras características de las secciones pueden influir.</p></section>`;
+  let graph = '';
+  if (!V.na) {
+    const pts = V.points.map(p => ({ id: p.id, x: p.x, y: p.y, w: p.st, cau: p.st === 'P' }));
+    const D = { points: pts, reg: regression(pts.map(p => p.x), pts.map(p => p.y)), ax: { label: `Renta neta media por persona ${V.year} (€)`, unit: 'eur' }, ay: { label: `% de voto · ${R.name}`, unit: '%' }, clip: 'vrclip' };
+    graph = `<section class="card cx-chart" id="vrChart"><h3>Cada punto es una sección</h3>${scatter(D, () => '#2b6cb0')}<div id="vrTip" class="cxtip" hidden></div>
+      <p class="mut">Línea discontinua: tendencia (regresión lineal). Puntos con borde naranja: renta con cautela (P). ${esc(AVISO_EUROS)}</p>
+      <p class="seg"><button data-dxmap="renta">Ver la renta en el mapa</button><button data-dxmap="pct">Ver el % de voto en el mapa</button></p></section>`;
+  }
+  const part = P && !P.na ? `<section class="card"><h3>Renta y participación</h3><p>${esc(P.long)}</p><p>${esc(P.quant)}</p><p class="mut">r = ${f(P.r)} (${esc(P.strength)}); ${n0(P.n)} secciones. La participación es votantes ÷ censo.</p></section>` : '';
+  const how = help(S, 'vr', `<p><b>Variables:</b> porcentaje de voto de la candidatura sobre los votos válidos de cada sección (suma de mesas) y renta neta media por persona del INE para el año de la convocatoria. Solo entran las secciones con renta directa (C) o con cautela (P); las secciones sin correspondencia territorial (N), con valor asignado por el INE (A) o sin dato (S) quedan fuera y nunca cuentan como cero. No se mezclan convocatorias ni años de renta.</p>
+    <p><b>Conclusión automática:</b> se necesitan al menos ${VCRIT.minSecs} secciones. Se usa la r de Pearson entre secciones: por debajo de ${f(VCRIT.rNula, 1)} (en valor absoluto) no hay relación clara; por debajo de ${f(VCRIT.rMod, 1)} la relación es débil; desde ${f(VCRIT.rMod, 1)} es moderada y desde ${f(VCRIT.rFuerte, 1)}, fuerte («claramente»). Aunque la relación sea moderada o fuerte, si la diferencia entre el tercio de secciones de menor renta y el de mayor renta es menor de ${f(VCRIT.minDif, 0)} punto se indica que la diferencia es pequeña y no relevante. Si la tendencia y los tercios no van en el mismo sentido, no se afirma ninguna relación.</p>
+    <p><b>Tercios:</b> las secciones se ordenan por renta y se comparan el tercio inferior y el superior. El porcentaje de cada tercio es la suma de sus votos ÷ la suma de sus votos válidos.</p>
+    <p><b>Interpretación:</b> describe cómo se distribuye el voto entre secciones de distinta renta. No indica que las personas con más (o menos) renta voten más a la candidatura (falacia ecológica) ni que la renta sea la causa.</p>`);
+  return h + concl + graph + part + how + sources(R);
+}
+
+const VIEWS = { situacion, fortalezas, competitividad, evolucion, sintesis, votorenta };
 export function html(S, R) {
   if (!S.muni) return '<p class="mut">Busca un municipio en el buscador superior para ver su diagnóstico.</p>';
   if (S.muni.small || !S.muni.off) return `<h2>${esc(S.muni.n)}</h2><p class="warn">Municipio de menos de 250 habitantes: los datos no incluyen resultados por candidatura ni por sección, así que no se puede hacer el diagnóstico.</p>`;
