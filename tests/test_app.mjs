@@ -133,7 +133,7 @@ console.log('OK Cruces (dentro de Diagnóstico): variables correctas, filtros, I
 { const DG = await import('../js/diagnostico.js?v=20'), dx = () => els['#dx'].innerHTML, dxClick = (k, d) => els['#dx'].onclick({ target: { closest: s => s === k ? { dataset: d } : null } });
   page('mapa'); page('diagnostico'); dxSub('situacion');   // al volver se recuerda el último subapartado (aquí, Cruces)
   assert.equal(els['#dxnav'].hidden, false); assert.equal(els['main'].hidden, false, 'Diagnóstico usa el mapa'); assert.equal(els['#dx'].hidden, false); for (const k of ['#hx', '#cx', '#dh', '#toolbar']) assert.equal(els[k].hidden, true, k + ' oculto en Diagnóstico');
-  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Voto y renta', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
+  assert.deepEqual([...els['#dxnav'].innerHTML.matchAll(/data-dxsub="\w+"[^>]*>([^<]+)</g)].map(m => m[1]), ['Situación electoral', 'Fortalezas y debilidades', 'Competitividad electoral', 'Cruces', 'Voto y renta', 'Voto y educación', 'Evolución', 'Síntesis'], 'subapartados del Diagnóstico');
   assert.ok(dx().includes('Situación electoral') && dx().includes('Lectura automática') && dx().includes('Diferencias con las demás candidaturas'), 'ficha de situación');
   assert.ok(!/D'Hondt|escaño|barrera/.test(dx()), 'sin D\'Hondt en Situación'); assert.ok(rec.legend.innerHTML.includes('% s/ válidos: PSOE'), 'mapa: % de voto de la candidatura del Diagnóstico');
   // candidatura propia del Diagnóstico (no cambia la del Mapa) y recordada por siglas al cambiar de municipio en la misma convocatoria

@@ -1,0 +1,470 @@
+{
+ "66637": {
+  "provincia": "04 Almería",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10843",
+  "bytes": 3870304,
+  "sha256": "2cbbf353dbc73773c328ebc931ab2ea82fefb556ced777f5d02379beab9fe945",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66637.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66641": {
+  "provincia": "01 Araba/Álava",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10844",
+  "bytes": 2198135,
+  "sha256": "85c50a853c746a5b8eae4c1f1b3ad276b5f2c418ad280c45dddec43b123bc747",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66641.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66645": {
+  "provincia": "02 Albacete",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10615",
+  "bytes": 2560522,
+  "sha256": "b12e2644cbb29cd8fedb4178f6274be8d6d306350a404d9ec41b58f0e0ee451c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66645.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66649": {
+  "provincia": "33 Asturias",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10845",
+  "bytes": 6215789,
+  "sha256": "d696dd1d226bbd5fa6afa4f984b1cc5dee1894c905fd497e28b0130708e0f9c8",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66649.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66653": {
+  "provincia": "05 Ávila",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10846",
+  "bytes": 3607067,
+  "sha256": "ef9e8bee1d6222cb3c971b1f815f456c396f9b32e698922c20a5a33b87e0a181",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66653.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66657": {
+  "provincia": "03 Alicante/Alacant",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10616",
+  "bytes": 10651161,
+  "sha256": "ad4246225e76f5e9b2818be020b33350dca622aa6b93f897cc46fd34d38a9887",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66657.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66661": {
+  "provincia": "06 Badajoz",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10847",
+  "bytes": 5001786,
+  "sha256": "38951ead914d5a1ef533a4be845128bc0eb1423a317983a6b6edd32dd554d720",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66661.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66665": {
+  "provincia": "07 Balears, Illes",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10848",
+  "bytes": 5340771,
+  "sha256": "c772a1bdeb53ecbdeeec35f6719e2a90b76d5674793c496c96903ea6764c6099",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66665.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66669": {
+  "provincia": "08 Barcelona",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10849",
+  "bytes": 29679313,
+  "sha256": "ded33c0623d3d896a2b359ba90823e071583df3a23193fb1538ef3ac18f9703f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66669.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66673": {
+  "provincia": "48 Bizkaia",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10850",
+  "bytes": 7026427,
+  "sha256": "a3c7e1c482893210022d6989432f6e46d9c7aec28b4732e759ca15f99e2b89bf",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66673.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66677": {
+  "provincia": "09 Burgos",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10851",
+  "bytes": 6284365,
+  "sha256": "006da1d16fe46b22dbfbe486f01d7ea92be3051dd1d3269cb5cf591c9fb04631",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66677.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66681": {
+  "provincia": "10 Cáceres",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10852",
+  "bytes": 4273317,
+  "sha256": "20ce4be6e20bf1c4f7233a90b93dc82f32737b0d9b38dc1ab89bb491e286623b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66681.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66685": {
+  "provincia": "11 Cádiz",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10853",
+  "bytes": 7446855,
+  "sha256": "3e271243d7839ed6f0a16d467abb1df84a7b2a39a093af4a6774945969ab950c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66685.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66689": {
+  "provincia": "39 Cantabria",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10854",
+  "bytes": 3992155,
+  "sha256": "639c311906195c48ec5d90c65cb02066b2d8e1f92deee04cfdf2bd10b9fa2fab",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66689.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66693": {
+  "provincia": "12 Castellón/Castelló",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10855",
+  "bytes": 4535571,
+  "sha256": "9c2670fb7d5e4a159af61e717a088f44ddc92d2c4a195f827d7a1bfef8c94446",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66693.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66697": {
+  "provincia": "13 Ciudad Real",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10856",
+  "bytes": 3856263,
+  "sha256": "3fcef36e44d0143b408759f53d72f2d86e8649841e119102f4b7d0dbaddc1e4c",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66697.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66701": {
+  "provincia": "14 Córdoba",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10857",
+  "bytes": 4930444,
+  "sha256": "cff45c83ed41342e1b7adfc692b09b7a68aff0928f1f55a99346d4a76c71e339",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66701.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66705": {
+  "provincia": "15 Coruña, A",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10858",
+  "bytes": 6957892,
+  "sha256": "f6d7b80ec40a552f1ab97b1e05c08e5f3998e319dcbd21fd66db7f74375c8980",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66705.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66709": {
+  "provincia": "16 Cuenca",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10859",
+  "bytes": 3542882,
+  "sha256": "dbb11f8b5122251ba768ed776de4e84acef97519c66068809ab43efb95a645c7",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66709.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66713": {
+  "provincia": "20 Gipuzkoa",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10860",
+  "bytes": 4517143,
+  "sha256": "fe6ae2925d4e6ec9a7187f2b9f98d85421140014b432cb949286f403bfc57948",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66713.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66717": {
+  "provincia": "17 Girona",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10861",
+  "bytes": 4966594,
+  "sha256": "884f987513d2ac6f6a9f2f9e6870563027ba005e2e4a51489100d6115ba6028a",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66717.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66721": {
+  "provincia": "18 Granada",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10862",
+  "bytes": 5643921,
+  "sha256": "d2a95a39c9f42fee8aa72650efb6109e3b73847e34e7b4130f7941a6c1cea54e",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66721.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66725": {
+  "provincia": "19 Guadalajara",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10863",
+  "bytes": 4597580,
+  "sha256": "82bc72876c47ca4edf24c2d4f73347936325fdd0230f7cdfab97cc77257e428a",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66725.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66729": {
+  "provincia": "21 Huelva",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10864",
+  "bytes": 3074030,
+  "sha256": "ec0c5712671804b1074be0aebace871c8434a35813b76804ca371d1ff9150e1f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66729.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66733": {
+  "provincia": "22 Huesca",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10865",
+  "bytes": 3014769,
+  "sha256": "8acc51c53b863fb7a234c7ab4fadc39e2785b4a50c13800c1dc7d4780313beeb",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66733.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66737": {
+  "provincia": "23 Jaén",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10866",
+  "bytes": 4033878,
+  "sha256": "b5abb63a62a37ae146428a10f4ddb61116debae0527e1e8d7a6cb964740b4322",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66737.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66741": {
+  "provincia": "24 León",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10867",
+  "bytes": 4353372,
+  "sha256": "5c225432339ae065eac8520a6bd08c9f464c9fdb4ce399ed627ee29f2f1dcd88",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66741.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66745": {
+  "provincia": "25 Lleida",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10868",
+  "bytes": 3924240,
+  "sha256": "b970c7476e363b4175375efaeba1a16b30cadb448ec8870a6714baed1d8f5e60",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66745.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66749": {
+  "provincia": "27 Lugo",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10869",
+  "bytes": 2198808,
+  "sha256": "c3aedff5b25a2edf1795c08adb36fde49a0349534abaa15e2ce6b62859173535",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66749.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66753": {
+  "provincia": "28 Madrid",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10870",
+  "bytes": 32536777,
+  "sha256": "867f068cf644e2d00a39d4645ff477a644be1abe596e1fcba91959469adf9625",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66753.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66757": {
+  "provincia": "29 Málaga",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10871",
+  "bytes": 8264806,
+  "sha256": "c315c95babe5c19daa8f19de0c11dd0cc080353eb8a00d040e0ce93ddf401d63",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66757.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66761": {
+  "provincia": "30 Murcia",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10872",
+  "bytes": 8717763,
+  "sha256": "3d3941d2a91b76074a0bb82dbaaabb36a87de968bab76f840f02e0129983b506",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66761.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66765": {
+  "provincia": "31 Navarra",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10873",
+  "bytes": 5703475,
+  "sha256": "4c6bc3bb0810bd40a0ebd71ecaad53c1181a0d1974529cccd4686f8c051d345d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66765.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66769": {
+  "provincia": "32 Ourense",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10874",
+  "bytes": 2323163,
+  "sha256": "26e21d2fa9f2776faef2f127584898b3ead6f8d6798c85b76973a862fce8053f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66769.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66773": {
+  "provincia": "34 Palencia",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10875",
+  "bytes": 3146507,
+  "sha256": "2a88ea32dd07981273bf78b5dc74edf4edda3bd79680d5e4c3fd1bebfb635434",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66773.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66777": {
+  "provincia": "35 Palmas, Las",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10876",
+  "bytes": 6155011,
+  "sha256": "f046b0e09e499a4e174ecde7f02a93d242c22092c021064e8756db8c04f9bdef",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66777.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66781": {
+  "provincia": "36 Pontevedra",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10877",
+  "bytes": 5499883,
+  "sha256": "96b1c3a398b4eda669379e20dba5aa9aecae0e2e200beffa06fdf5aa25a6eab1",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66781.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66785": {
+  "provincia": "26 Rioja, La",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10878",
+  "bytes": 3420441,
+  "sha256": "d81e18b642786aab9a4b5652de2bd50066e93928249e155fa790dcd12293fe3a",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66785.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66789": {
+  "provincia": "37 Salamanca",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10879",
+  "bytes": 6022950,
+  "sha256": "607b0ae32d4b499c4c5abf62c29f3e8f88a3138ca3955bbf6e8bbb90aec94216",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66789.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66793": {
+  "provincia": "38 Santa Cruz de Tenerife",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10880",
+  "bytes": 6444736,
+  "sha256": "84c9f5c2f4743ed0cc233379e25e478f56d12a697e03af61ea7b80700382b295",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66793.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66797": {
+  "provincia": "40 Segovia",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10881",
+  "bytes": 3167774,
+  "sha256": "5c66b50f5bd595194ccb6ca02e49ed660daa33066627d277a46dbbd00cd83b2f",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66797.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66801": {
+  "provincia": "41 Sevilla",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10882",
+  "bytes": 10595052,
+  "sha256": "f5bb598e408a521a44068bd5acc9296eeaf68c830d417eab1ca9f915e738a0bf",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66801.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66805": {
+  "provincia": "42 Soria",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10883",
+  "bytes": 2476346,
+  "sha256": "c48ef6931cc0c3eacc0b3c9ad99e04685459dd07185aeed8a99e9ca25070646b",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66805.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66809": {
+  "provincia": "43 Tarragona",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10884",
+  "bytes": 4894780,
+  "sha256": "939153f8f1aa7cae3360cbbb624ffcad28ea947adb4a7fa7a2045489ceb06305",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66809.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66813": {
+  "provincia": "44 Teruel",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10885",
+  "bytes": 3226895,
+  "sha256": "ba485b998d12c6f4d05a141e49b7397c8e94fc879fbb810325b39409ba743ba1",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66813.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66817": {
+  "provincia": "45 Toledo",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10886",
+  "bytes": 5021499,
+  "sha256": "3a6d8b509a1c64db71e396bb5113ccaa51865d67aefc9b7058ca0934d19e663d",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66817.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66821": {
+  "provincia": "46 Valencia/València",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10887",
+  "bytes": 15796826,
+  "sha256": "fb456fe3ed8a9771b0cfaf150f21bada84121ef539ac2853b7b11c7745ab29e1",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66821.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66825": {
+  "provincia": "47 Valladolid",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10888",
+  "bytes": 5600508,
+  "sha256": "bb8abb905c7de2e7baf5717c8322c016283abb3b76039b8565163478298448f5",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66825.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66829": {
+  "provincia": "49 Zamora",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10889",
+  "bytes": 3654281,
+  "sha256": "2ebdf697d8e3bbde85adc1f26c1bd3e0a9210f7bde3b0a7c087adee5d7ae2fdb",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66829.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66833": {
+  "provincia": "50 Zaragoza",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10890",
+  "bytes": 7831852,
+  "sha256": "8dc663d44381c8dbcd71c8c8bdd12d7ad65aa9dbed8c751a55b95a164e0ebc08",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66833.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66837": {
+  "provincia": "51 Ceuta",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10891",
+  "bytes": 369170,
+  "sha256": "5fabb0c3c2f884b26e48ef55613c6f120a91f35aa5518219a430b55834d2a956",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66837.csv?nocab=1",
+  "descargado": "2026-12-10"
+ },
+ "66841": {
+  "provincia": "52 Melilla",
+  "tabla": "Población de 15 y más años por sexo y nivel de estudios (agrupado)",
+  "capsel": "10892",
+  "bytes": 308627,
+  "sha256": "53ac26549401c340be0f7de833b7ca1c50a7e599a894262951000c885daf7be1",
+  "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/66841.csv?nocab=1",
+  "descargado": "2026-12-10"
+ }
+}

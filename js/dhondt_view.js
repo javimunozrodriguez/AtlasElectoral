@@ -1,6 +1,6 @@
 // Apartado Concejales: reparto D'Hondt, competitividad, coste del siguiente concejal, simulador, mayorías y tabla de cocientes.
-import { distribute, simulate, votesNeeded, nextQuotient, timeline, analysis } from './dhondt.js?v=20';
-import { esc, n0, p2 } from './ui.js?v=20';
+import { distribute, simulate, votesNeeded, nextQuotient, timeline, analysis } from './dhondt.js?v=21';
+import { esc, n0, p2 } from './ui.js?v=21';
 const q1 = v => v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const PAL = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#6a3d9a'];
 const ctx = S => { const m = S.muni; return { cands: Object.entries(m.off || {}).map(([cod, [votos, conc]]) => ({ cod, votos, conc })).sort((a, b) => b.votos - a.votos), validos: m.t[3] + m.t[1], N: m.t[4] }; };

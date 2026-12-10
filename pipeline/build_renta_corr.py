@@ -43,7 +43,7 @@ def main():
     a = ap.parse_args()
     cfg = json.load(open(a.config)); Y = cfg['anios'][a.anio]; U = cfg['umbrales']
     ce = json.load(open(Y['config_electoral'])); ce = {'id': 'electoral-' + Y['cartografia'], 'cartografia': Y['cartografia'], 'shapefile': ce['shapefile']}
-    sr = Y['seccionado_renta']; cr = {'id': 'renta-' + a.anio, 'cartografia': 'ine' + sr['fecha'][:4],
+    sr = Y.get('seccionado') or Y['seccionado_renta']; cr = {'id': 'renta-' + a.anio, 'cartografia': 'ine' + sr['fecha'][:4],
                                       'shapefile': {'name': sr['name'], 'crs': 'EPSG:25830', 'key': 'CUSEC', 'muni': 'CUMUN', 'muniName': 'NMUN', 'proName': 'NPRO', 'pro': 'CPRO'}}
     with tempfile.TemporaryDirectory() as tmp:
         for n, c in (('a', ce), ('b', cr)): json.dump(c, open(os.path.join(tmp, n + '.json'), 'w'))

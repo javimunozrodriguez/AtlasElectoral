@@ -85,6 +85,10 @@ node tests/test_desplegables.mjs  # desplegables de Análisis (un clic no repint
 node tests/test_app.mjs         # app real con DOM simulado y subruta tipo GitHub Pages
 node tests/test_socioeconomica.mjs  # v20: renta (datos simulados), mapa, selector de año y Cruces
 python3 tests/test_renta_pipeline.py # v20: pipeline de renta con tablas simuladas
+node tests/test_educacion.mjs [carpeta CSV INE]  # v21: nivel educativo (datos reales; con la carpeta, lectura comparada con los originales)
+python3 tests/test_educacion_pipeline.py # v21: pipeline de educación con tablas simuladas
+node tests/test_votoeducacion.mjs        # v21: Diagnóstico › Voto y educación (lógica, Síntesis y app con datos reales)
+node tests/visual/movil_desbordes.cjs     # v21: Chromium real; sin desplazamiento horizontal a 320–1400 px en todas las vistas
 python3 tests/verify_data.py <carpeta DAT> data/municipales-2023
 ```
 
@@ -209,6 +213,22 @@ Esta versión **no añade elecciones generales**: solo prepara la estructura par
 - **Interfaz:** avisos de convocatoria (CERA, suma de candidaturas), «Votantes (calculados)» en 2015, doble censo con las dos participaciones en 2011, marca `*` de posible truncación, avisos por sección en el popup, en Diagnóstico y en el Histórico (recuento de delimitación incierta y código renumerado junto a la categoría IoU, que no cambia).
 - **Validación independiente:** `python3 tests/verify_generales_historicas.py "<carpeta Elecciones generales>" <carpeta auditoría 2011-2015> [salida.json]` (V1–V8 y pruebas P de las especificaciones de 2011 y 2015).
 - **Navegador:** `tests/visual/comprueba_generales_historicas.mjs`.
+
+## v21: nivel educativo por sección censal en Socioeconómica (INE, 1 de enero de 2023)
+- **Fuente:** INE, Censo Anual de Población (Educación y Relación con la actividad), tablas «Población de 15 y más años por sexo y nivel de estudios (agrupado)» por sección censal (una por provincia; manifiesto con URL y SHA-256 en `config/insumos/educacion/manifiesto_originales.json`). Solo la referencia **1/1/2023**, vinculada a las municipales y generales de 2023 (`"educacion": "2023"` en `data/elections.json`). Ninguna otra convocatoria tiene datos educativos y nunca se usa el dato de otro año.
+- **Indicadores** (universo: población de 15 y más años): % con estudios superiores = categoría «Educación superior» ÷ total; % con estudios de primaria o inferiores = categoría «Educación primaria e inferior» ÷ total. Cada indicador es una sola categoría publicada por el INE. Composición de cada categoría agrupada (CNED-A adaptada) en `config/educacion.json` («agrupacion»), comprobada con las tablas nacionales 66596 y 67215.
+- **Correspondencia:** el censo de 2023 usa las secciones del INE a 1/1/2023, el mismo fichero que la cartografía electoral 2023 (hashes iguales). IoU con `pipeline/build_renta_corr.py` (mismos umbrales que la renta): 36.462 secciones C. `config/insumos/educacion/correspondencia_2023.json`.
+- **Datos:** `pipeline/build_educacion.py` → `data/educacion/2023/<prov>.json` = `{s: {sección: [recuentos | null, estado]}, m: {municipio: recuentos | null}}` con recuentos = [total 15+, primaria e inferior, 1.ª etapa de secundaria, 2.ª etapa y postsecundaria, superior]. Estados C/P/N/S como en la renta (sin A: el INE no asigna valores). 35.889 secciones con dato y 573 «Sin dato en el INE» (568 municipios de una sola sección y 5 secciones). Los ausentes son null, nunca cero, y no entran en cálculos. La cifra municipal es la fila municipal del INE, no una suma de secciones.
+- **Interfaz:** en Socioeconómica, selector «Indicador del mapa» (renta, estudios superiores, primaria o inferiores), bloque «Nivel educativo» (dato municipal del INE, recuento de secciones por estado, rango) y «Fuente y metodología» (fuente, fecha, universo, clasificación y agrupaciones, cobertura, aviso de edad, sin causalidad). Ficha de la sección: detalle en Socioeconómica y versión breve en la ficha del Mapa (solo 2023). Base de menos de 100 personas de 15+: aviso en ficha, etiqueta y mapa (borde punteado), sin excluirla. Sin análisis de educación y voto.
+- **Cambios mínimos fuera de la educación:** `build_renta_corr.py` acepta la clave `seccionado` además de `seccionado_renta`; la ficha de renta lee su valor del fichero de renta (antes, de los valores del mapa); `build_data.py` conserva el campo `educacion`; versión v21 (cache-busting).
+
+
+### v21 (continuación): Voto y educación en Diagnóstico y diseño móvil
+
+- **Diagnóstico › Voto y educación** (tras Voto y renta): mismo método que Voto y renta, con el núcleo común `analyzeRel` de `js/votorenta.js` (Voto y renta da exactamente el mismo resultado). Selector de candidatura y de indicador (% con estudios superiores o % con estudios primarios o inferiores; se analiza uno cada vez, nunca combinados). Diagrama de dispersión, r de Pearson (Spearman como comprobación), intensidad y signo, número de secciones, comparación de tercios y conclusión en lenguaje llano sin afirmar causalidad. Avisos visibles: falacia ecológica, población de 15 y más años (no censo electoral) y estructura de edad.
+- Solo hay datos para las convocatorias de 2023; en las demás se muestra «No existen datos educativos para esta convocatoria» (sin interpolar). Las secciones sin dato (N, S o recuentos inválidos) quedan fuera del cálculo, nunca como cero.
+- **Síntesis:** nueva pregunta «¿Cómo se relaciona su voto con el nivel educativo de las secciones?», que reutiliza la conclusión breve de Voto y educación y se actualiza con candidatura, indicador y convocatoria.
+- **Diseño móvil:** la causa del desplazamiento horizontal en todas las vistas era la barra principal (`.main-nav`): cinco pestañas sin salto de línea (`white-space:nowrap`) y `overflow:visible`, unos 500 px de anchura mínima. En pantallas de hasta 900 px las pestañas pasan a una segunda línea; las rejillas de dos columnas (`.tcols`) se convierten en una; los selectores ocupan como máximo el ancho disponible; las etiquetas largas de las tablas de Socioeconómica pasan a varias líneas y las tablas numéricas anchas se desplazan dentro de su propio marco. Todos los cambios están dentro de `@media (max-width:900px)`, así que el escritorio no cambia.
 
 ## v20: apartado Socioeconómica (renta neta media por persona del INE)
 

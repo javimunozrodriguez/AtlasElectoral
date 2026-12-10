@@ -1,15 +1,17 @@
 // Apartado Diagnóstico: interfaz (HTML). No calcula: presenta lo que devuelve js/diagnostico.js.
 // Subapartados registrados en SUBS: para añadir uno nuevo basta una entrada aquí y su función de presentación.
-import { esc, n0, p2, secLabel } from './ui.js?v=20';
-import { CATS, CRIT, strength } from './diagnostico.js?v=20';
-import { ECRIT, LV } from './diag_evolucion.js?v=20';
-import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=20';
-import { scatter } from './cruce_view.js?v=20';
-import { regression } from './cruce.js?v=20';
-import { VCRIT } from './votorenta.js?v=20';
-import { AVISO_ECOLOGICA, AVISO_EUROS } from './renta.js?v=20';
+import { esc, n0, p2, secLabel } from './ui.js?v=21';
+import { CATS, CRIT, strength } from './diagnostico.js?v=21';
+import { ECRIT, LV } from './diag_evolucion.js?v=21';
+import { mixedTypes, MIXED_WARN, AVISOS, AVISO_CORTO } from './convocatorias.js?v=21';
+import { scatter } from './cruce_view.js?v=21';
+import { regression } from './cruce.js?v=21';
+import { VCRIT } from './votorenta.js?v=21';
+import { AVISO_ECOLOGICA, AVISO_EUROS } from './renta.js?v=21';
+import { IND_TXT, AVISO_ECOLOGICA_EDU, AVISO_POBLACION } from './votoeducacion.js?v=21';
+import * as EDU from './educacion.js?v=21';
 
-export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['votorenta', 'Voto y renta'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
+export const SUBS = [['situacion', 'Situación electoral'], ['fortalezas', 'Fortalezas y debilidades'], ['competitividad', 'Competitividad electoral'], ['cruces', 'Cruces'], ['votorenta', 'Voto y renta'], ['votoeducacion', 'Voto y educación'], ['evolucion', 'Evolución'], ['sintesis', 'Síntesis']];
 export const DXCOL = { fd: '#542788', enc: '#998ec3', med: '#f7f7f7', deb: '#f1a340', dd: '#b35806' };
 export const CAT_ORDER = ['fd', 'enc', 'med', 'deb', 'dd'];
 const f = (v, d = 2) => v == null || !isFinite(v) ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -278,7 +280,37 @@ function votorenta(S, R) {
   return h + concl + graph + part + how + sources(R);
 }
 
-const VIEWS = { situacion, fortalezas, competitividad, evolucion, sintesis, votorenta };
+// ------------------------------------------------------------------ Voto y educación: % de voto de la candidatura frente a un indicador educativo
+// Misma organización y criterios que Voto y renta (núcleo común en js/votorenta.js). Un indicador cada vez; nunca un índice combinado.
+function votoeducacion(S, R) {
+  const V = R.VE, ind = (V && V.ind) || S.dx.edInd || 'sup';
+  const h = head(S, R, 'Voto y educación');
+  const sel = `<section class="card"><label class="dx-ind">Indicador educativo <select id="veInd" aria-label="Indicador educativo">${Object.keys(EDU.IND).map(k => `<option value="${k}" ${k === ind ? 'selected' : ''}>${esc(EDU.IND[k].nombre)} (%)</option>`).join('')}</select></label>
+    <p class="mut">Se analiza un indicador cada vez; los dos no se combinan en un índice.</p></section>`;
+  if (!V) return h + sel + '<p class="mut">Sin datos educativos.</p>';
+  const nd = V.fuera.N + V.fuera.S + V.fuera.X;
+  const counts = V.year ? `<p class="mut">${esc(V.indNombre)}: porcentaje de la población de 15 y más años (INE, Censo Anual de Población, 1/1/${V.year}), la referencia que corresponde a ${esc(S.elLabel)}. Secciones analizadas: <b data-ve="n">${n0(V.n)}</b> con dato directo (C: ${n0(V.nC)}) o con cautela (P: ${n0(V.nP)}). Fuera del análisis por no tener dato educativo: ${n0(nd)} (sin correspondencia territorial ${n0(V.fuera.N)}, sin dato del INE ${n0(V.fuera.S + V.fuera.X)})${V.sinRes ? `; sin votos válidos: ${n0(V.sinRes)}` : ''}.</p>` : '';
+  const ageW = ind === 'pri' ? `<p class="warn">⚠ ${esc(EDU.AVISO_EDAD)}</p>` : `<p class="mut">${esc(EDU.AVISO_EDAD)}</p>`;
+  const concl = `<section class="card vr-concl"><h3>Conclusión</h3><p class="vr-main" data-ve="concl" data-cls="${V.na || V.cls}">${esc(V.long)}</p>${V.na ? '' : `<p>${esc(V.quant)}</p>`}
+    ${V.na ? '' : `<p class="mut">Medida de correlación: r de Pearson (relación lineal entre secciones; signo positivo = el voto sube con el indicador, negativo = baja). Intensidad: ${esc(V.strength)} (r = ${f(V.r)}; como comprobación, Spearman ρ = ${V.sp.ok ? f(V.sp.rho) : '—'}).${V.sens === 'cambia' ? ' <b>Sin las secciones con cautela (P) la conclusión sería otra:</b> tómala con prudencia.' : V.sens === 'igual' ? ' Sin las secciones con cautela (P) la conclusión es la misma.' : ''}</p>`}
+    ${counts}<p class="warn">⚠ ${esc(AVISO_ECOLOGICA_EDU)}</p>${V.year ? `<p class="mut">${esc(AVISO_POBLACION)}</p>${ageW}` : ''}</section>`;
+  let graph = '';
+  if (!V.na) {
+    const pts = V.points.map(p => ({ id: p.id, x: p.x, y: p.y, w: p.st, cau: p.st === 'P' }));
+    const D = { points: pts, reg: regression(pts.map(p => p.x), pts.map(p => p.y)), ax: { label: `${IND_TXT[ind].eje} (1/1/${V.year})`, unit: '%' }, ay: { label: `% de voto · ${R.name}`, unit: '%' }, clip: 'veclip' };
+    graph = `<section class="card cx-chart" id="veChart"><h3>Cada punto es una sección</h3>${scatter(D, () => '#2b6cb0')}<div id="veTip" class="cxtip" hidden></div>
+      <p class="mut">Línea discontinua: tendencia (regresión lineal). Puntos con borde naranja: dato educativo con cautela (P).</p>
+      <p class="seg"><button data-dxmap="edu:${ind}">Ver el indicador educativo en el mapa</button><button data-dxmap="pct">Ver el % de voto en el mapa</button></p></section>`;
+  }
+  const how = help(S, 've', `<p><b>Variables:</b> porcentaje de voto de la candidatura sobre los votos válidos de cada sección (suma de mesas), igual que en Voto y renta, y el indicador educativo elegido: porcentaje de la población de 15 y más años con estudios superiores (categoría «Educación superior» del INE) o con estudios de primaria o inferiores (categoría «Educación primaria e inferior»). Solo entran las secciones con dato educativo directo (C) o con cautela (P); las secciones sin correspondencia territorial (N) o sin dato del INE (S) quedan fuera y nunca cuentan como cero.</p>
+    <p><b>Disponibilidad:</b> solo hay datos educativos a 1 de enero de 2023, que se usan con las elecciones municipales y generales de 2023. Las demás convocatorias no tienen análisis: no se usan datos de otro año ni se estiman.</p>
+    <p><b>Conclusión automática:</b> mismos criterios que Voto y renta. Se necesitan al menos ${VCRIT.minSecs} secciones. Se usa la r de Pearson entre secciones: por debajo de ${f(VCRIT.rNula, 1)} (en valor absoluto) no hay relación clara; por debajo de ${f(VCRIT.rMod, 1)} la relación es débil; desde ${f(VCRIT.rMod, 1)} es moderada y desde ${f(VCRIT.rFuerte, 1)}, fuerte («claramente»). Si la diferencia entre el tercio de secciones con menor valor del indicador y el de mayor valor es menor de ${f(VCRIT.minDif, 0)} punto, se indica que la diferencia es pequeña. Si la tendencia y los tercios no van en el mismo sentido, no se afirma ninguna relación.</p>
+    <p><b>Tercios:</b> las secciones se ordenan por el indicador educativo y se comparan el tercio inferior y el superior. El porcentaje de cada tercio es la suma de sus votos ÷ la suma de sus votos válidos.</p>
+    <p><b>Interpretación:</b> describe cómo se distribuye el voto entre secciones con distinto nivel educativo. No indica que las personas con más (o menos) estudios voten más a la candidatura (falacia ecológica) ni que el nivel educativo sea la causa: la educación está ligada a la edad, la renta y otras características de las secciones.</p>`);
+  return h + sel + concl + graph + how + sources(R);
+}
+
+const VIEWS = { situacion, fortalezas, competitividad, evolucion, sintesis, votorenta, votoeducacion };
 export function html(S, R) {
   if (!S.muni) return '<p class="mut">Busca un municipio en el buscador superior para ver su diagnóstico.</p>';
   if (S.muni.small || !S.muni.off) return `<h2>${esc(S.muni.n)}</h2><p class="warn">Municipio de menos de 250 habitantes: los datos no incluyen resultados por candidatura ni por sección, así que no se puede hacer el diagnóstico.</p>`;

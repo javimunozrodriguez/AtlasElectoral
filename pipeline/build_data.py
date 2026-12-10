@@ -321,7 +321,7 @@ def main():
     # Desde v16 cada entrada lleva tipo, date (AAAA-MM-DD, del fichero 02; único campo de fecha) y cartografía; el orden es por fecha (antes, por id),
     # porque puede haber varias convocatorias en un mismo año (generales de abril y noviembre de 2019).
     ep = os.path.join(a.out, 'elections.json'); els = json.load(open(ep))['elections'] if os.path.exists(ep) else []
-    ent = {"id": eid, "label": cfg['label'], **{k: cfg[k] for k in ('tipo', 'date', 'cartografia', 'renta', 'avisos', 'votantes_calculados') if cfg.get(k)}}
+    ent = {"id": eid, "label": cfg['label'], **{k: cfg[k] for k in ('tipo', 'date', 'cartografia', 'renta', 'educacion', 'avisos', 'votantes_calculados') if cfg.get(k)}}
     els = [e for e in els if e['id'] != eid] + [ent]; els.sort(key=lambda e: (e.get('date') or '', e['id']), reverse=True)
     json.dump({"elections": els}, open(ep, 'w'))
     # Registro de incidencias 05 (total municipal oficial) vs suma de mesas: CSV legible y reproducible
